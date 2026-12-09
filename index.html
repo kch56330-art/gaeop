@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>가업지게차 | 여주 지게차 임대 · 상하차 · 자재이동</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --navy: #091d3b;
+      --orange: #e83e0c;
+      --orange-hover: #cf3407;
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --text: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: #0b1324;
+      flex-shrink: 0;
+    }
+    .brand img { width: 42px; height: 42px; object-fit: contain; display: block; }
+    .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; color: #1f2937; }
+    .nav a:hover { color: var(--orange); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-staff {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn-header {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero { position: relative; background: var(--navy); overflow: hidden; }
+    .hero-wrap { max-width: 1120px; margin: 0 auto; position: relative; min-height: 420px; display: grid; grid-template-columns: 1fr; }
+    .hero-photo { position: relative; height: 240px; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+    .hero-panel {
+      background: var(--navy);
+      color: #fff;
+      padding: 32px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #f3f4f6; margin-bottom: 14px; }
+    .eyebrow::before { content: ""; display: inline-block; width: 4px; height: 16px; background: var(--orange); border-radius: 2px; }
+    .hero-title { font-size: clamp(30px, 6vw, 48px); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero-sub { font-size: 16px; color: #d1d5db; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--orange); color: #fff; font-weight: 700; font-size: 15px;
+      padding: 13px 26px; border-radius: 7px;
+    }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; font-size: 15px;
+      padding: 12px 20px; border-radius: 7px;
+    }
+    @media (min-width: 760px) {
+      .hero-wrap { min-height: 460px; grid-template-columns: 52% 48%; }
+      .hero-panel { order: 1; padding: 52px 48px 52px 28px; background: transparent; }
+      .hero-panel::before {
+        content: ""; position: absolute; inset: 0; left: -200px; right: -56px;
+        background: var(--navy); clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); z-index: -1;
+      }
+      .hero-photo { order: 2; position: absolute; top: 0; right: -120px; bottom: 0; width: 62%; height: auto; }
+    }
+    @media (max-width: 540px) { .nav { display: none; } }
+
+    /* Sections */
+    .section { max-width: 1120px; margin: 0 auto; padding: 40px 20px; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; margin-bottom: 24px; color: #0b1324; }
+    .section-title::before { content: ""; display: inline-block; width: 5px; height: 22px; background: var(--orange); border-radius: 2px; }
+
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .services-grid { grid-template-columns: repeat(3, 1fr); gap: 0; } }
+    .service-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; cursor: pointer;
+    }
+    @media (min-width: 700px) {
+      .service-card { border: none; border-radius: 0; border-right: 1px solid var(--line); padding: 16px 28px; }
+      .service-card:last-child { border-right: none; }
+    }
+    .service-card.active { border-color: var(--orange); box-shadow: 0 4px 14px rgba(232, 62, 12, 0.1); }
+    .service-head { display: flex; align-items: center; gap: 14px; }
+    .service-icon { width: 52px; height: 52px; flex-shrink: 0; }
+    .service-name { font-size: 19px; font-weight: 800; color: #0b1324; }
+    .service-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 700px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+    .guide-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+    .guide-step { display: inline-block; font-size: 12px; font-weight: 800; color: var(--orange); background: #fff1ed; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .guide-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .guide-card p { font-size: 14px; color: var(--muted); }
+    .area-note { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; padding: 14px 18px; font-size: 14px; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 760px) { .contact-grid { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+    .contact-box { background: var(--navy); color: #fff; border-radius: 12px; padding: 26px 24px; }
+    .contact-box h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .contact-box p { font-size: 14px; color: #d1d5db; margin-bottom: 20px; }
+    .phone-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange); color: #fff; font-weight: 800; font-size: 18px; padding: 14px 20px; border-radius: 8px; margin-bottom: 12px; }
+    .contact-meta { font-size: 13px; color: #cbd5e1; line-height: 1.7; }
+
+    .inquiry-form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .inquiry-form label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 5px; }
+    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
+    .inquiry-form textarea { resize: vertical; min-height: 76px; }
+    .copy-btn { background: var(--navy); color: #fff; border: none; font: inherit; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 7px; cursor: pointer; }
+    .copy-status { font-size: 13px; color: #111827; font-weight: 500; white-space: pre-line; background: #fff; border: 1px solid #d1d5db; border-radius: 7px; padding: 10px 12px; display: none; }
+
+    .footer { border-top: 1px solid var(--line); padding: 24px 20px calc(28px + env(safe-area-inset-bottom)); text-align: center; font-size: 13px; color: #6b7280; }
+
+    /* Modals & Staff Portal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(6, 20, 42, 0.72); z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 360px; background: #fff; border-radius: 14px; padding: 24px 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); }
+    .modal-card h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .pin-input { width: 100%; font: inherit; font-size: 22px; font-weight: 800; letter-spacing: 0.35em; text-align: center; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; margin-bottom: 10px; }
+    .pin-error { font-size: 13px; color: #dc2626; min-height: 18px; margin-bottom: 10px; font-weight: 600; }
+    .modal-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+    .btn-cancel { background: #f3f4f6; color: #374151; border: none; border-radius: 8px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+    .btn-submit { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+
+    .staff-portal {
+      position: fixed; inset: 0; background: #f8fafc; z-index: 60; display: none;
+      flex-direction: column; overflow-y: auto; padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+    .staff-portal.open { display: flex; }
+    .staff-topbar { position: sticky; top: 0; background: var(--navy); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
+    .staff-topbar-title { font-size: 17px; font-weight: 800; }
+    .btn-exit { background: rgba(255, 255, 255, 0.16); color: #fff; border: none; border-radius: 7px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .staff-body { max-width: 760px; width: 100%; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
+    .staff-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .staff-action-btn {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 18px 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; font: inherit;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .staff-action-btn:hover { border-color: var(--orange); }
+    .staff-action-icon { font-size: 28px; line-height: 1; }
+    .staff-action-label { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .staff-action-sub { font-size: 11px; color: var(--muted); }
+
+    /* Live Camera Overlay */
+    .camera-overlay {
+      position: fixed; inset: 0; background: #000; z-index: 80; display: none; flex-direction: column;
+    }
+    .camera-overlay.open { display: flex; }
+    .camera-top {
+      padding: 14px 18px; color: #fff; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0, 0, 0, 0.65); z-index: 2;
+    }
+    .camera-stage {
+      position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .camera-stage video {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .camera-guide {
+      position: absolute; inset: 10% 8%; border: 2px dashed rgba(255, 255, 255, 0.78);
+      border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.28);
+    }
+    .camera-controls {
+      padding: 18px 20px calc(22px + env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: space-around; gap: 12px;
+    }
+    .shutter-btn {
+      width: 70px; height: 70px; border-radius: 50%; border: 4px solid #fff;
+      background: var(--orange); cursor: pointer; flex-shrink: 0;
+    }
+    .cam-alt-btn {
+      background: rgba(255, 255, 255, 0.18); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .composer-card { background: #fff; border: 1.5px solid var(--navy); border-radius: 12px; padding: 18px; display: none; flex-direction: column; gap: 12px; }
+    .composer-card.open { display: flex; }
+    .composer-head { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 800; color: var(--navy); }
+    .composer-preview { width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; background: #f1f5f9; display: none; }
+    .composer-preview.show { display: block; }
+    .scan-modes { display: none; gap: 8px; }
+    .scan-modes.show { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .scan-mode-btn { background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 8px 6px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .scan-mode-btn.active { background: #fff1ed; color: var(--orange); border-color: var(--orange); }
+    .composer-card input, .composer-card textarea { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .composer-card textarea { min-height: 90px; resize: vertical; }
+
+    .staff-list-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .entry-list { display: flex; flex-direction: column; gap: 10px; }
+    .entry-item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; }
+    .entry-thumb { width: 68px; height: 68px; border-radius: 7px; object-fit: cover; flex-shrink: 0; background: #f1f5f9; cursor: pointer; }
+    .entry-info { flex: 1; min-width: 0; }
+    .entry-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .entry-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #e0e7ff; color: #1e3a8a; }
+    .entry-badge.receipt { background: #ffedd5; color: #9a3412; }
+    .entry-badge.memo { background: #dcfce7; color: #166534; }
+    .entry-time { font-size: 12px; color: #6b7280; }
+    .entry-title { font-size: 15px; font-weight: 700; color: #111827; word-break: break-word; }
+    .entry-note { font-size: 13px; color: #4b5563; margin-top: 3px; white-space: pre-line; word-break: break-word; }
+    .entry-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .entry-mini-btn { background: #f1f5f9; color: #1e293b; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .entry-del { background: #f3f4f6; color: #6b7280; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+    .entry-del.confirming { background: #dc2626; color: #fff; }
+    .empty-state { text-align: center; padding: 28px 16px; color: #6b7280; font-size: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="가업지게차 로고" />
+        <span>가업지게차</span>
+      </a>
+      <nav class="nav">
+        <a href="#services">서비스</a>
+        <a href="#guide">이용 안내</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-staff" onclick="openPinModal()">직원 입장</button>
+        <a href="#contact" class="btn-header">작업 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-wrap">
+      <div class="hero-photo"><img src="hero.png" alt="가업지게차 현장 장비" /></div>
+      <div class="hero-panel">
+        <div class="eyebrow">여주 지게차 임대</div>
+        <h1 class="hero-title">현장에 맞는<br />지게차 임대</h1>
+        <p class="hero-sub">작업 장소와 일정을 알려주세요.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">임대·작업 문의</a>
+          <a href="tel:010-3328-4001" class="btn-outline-light">바로 전화하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2 class="section-title">서비스 안내</h2>
+    <div class="services-grid">
+      <div class="service-card active" data-service="지게차 임대" onclick="selectService(this)">
+        <div class="service-head">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none"><path d="M12 40V26H22L30 14H40V42H12V40Z" fill="#e83e0c"/><path d="M18 26L23 14H39V42" stroke="#111827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 10V45H57" stroke="#111827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="44" r="6" fill="#fff" stroke="#111827" stroke-width="2.6"/><circle cx="19" cy="44" r="2" fill="#111827"/><circle cx="35" cy="44" r="6" fill="#fff" stroke="#111827" stroke-width="2.6"/><circle cx="35" cy="44" r="2" fill="#111827"/></svg>
+          <div class="service-name">지게차 임대</div>
+        </div>
+        <p class="service-desc">3톤 지게차, 3톤 클램프 등 현장 조건과 중량에 맞춘 장비 배차 및 단기·장기 임대</p>
+      </div>
+      <div class="service-card" data-service="상·하차 작업" onclick="selectService(this)">
+        <div class="service-head">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect x="8" y="34" width="20" height="18" rx="1.5" fill="#fff" stroke="#111827" stroke-width="2.6"/><rect x="36" y="34" width="20" height="18" rx="1.5" fill="#fff" stroke="#111827" stroke-width="2.6"/><rect x="22" y="14" width="20" height="18" rx="1.5" fill="#fff" stroke="#111827" stroke-width="2.6"/><path d="M30 14V20H34V14" fill="#e83e0c"/><path d="M16 34V40H20V34" fill="#e83e0c"/><path d="M44 34V40H48V34" fill="#e83e0c"/></svg>
+          <div class="service-name">상·하차 작업</div>
+        </div>
+        <p class="service-desc">화물차·컨테이너 파렛트 및 건축 자재, 기계 설비의 신속하고 안전한 상·하차</p>
+      </div>
+      <div class="service-card" data-service="자재 이동" onclick="selectService(this)">
+        <div class="service-head">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect x="14" y="14" width="36" height="24" rx="1.5" fill="#fff" stroke="#111827" stroke-width="2.6"/><path d="M14 26H50M32 14V38" stroke="#111827" stroke-width="2.4"/><path d="M10 42H54V50H46V46H36V50H28V46H18V50H10V42Z" fill="#e83e0c" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <div class="service-name">자재 이동</div>
+        </div>
+        <p class="service-desc">건설 현장·물류 창고 내 자재 운반, 적재 정리, 협소 공간 정밀 작업 지원</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="section-alt">
+    <div class="section">
+      <h2 class="section-title">이용 안내</h2>
+      <div class="guide-grid">
+        <div class="guide-card"><span class="guide-step">STEP 01</span><h3>장소·일정 문의</h3><p>작업하실 주소, 날짜·시간, 화물 종류와 무게를 알려주시면 바로 확인해 드립니다.</p></div>
+        <div class="guide-card"><span class="guide-step">STEP 02</span><h3>맞춤 장비 배차</h3><p>현장 여건에 맞는 지게차·클램프 장비를 배정하고 견적과 도착 시간을 확정합니다.</p></div>
+        <div class="guide-card"><span class="guide-step">STEP 03</span><h3>현장 안전 작업</h3><p>숙련 기사가 약속된 시간에 도착해 꼼꼼하고 안전하게 작업을 마무리합니다.</p></div>
+      </div>
+      <div class="area-note"><strong>주요 작업 지역</strong> · 여주시 전지역(오학동, 점동, 가남, 능서, 흥천, 산북 등) 및 인근 경기 동부 현장 배차 가능</div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 class="section-title">작업 문의</h2>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>가업지게차 빠른 배차 상담</h3>
+        <p>현장 위치와 작업 시간을 말씀해 주시면 빠르게 안내해 드립니다.</p>
+        <a href="tel:010-3328-4001" class="phone-btn">📞 010-3328-4001</a>
+        <div class="contact-meta">• 상호: 가업지게차 (대표 김차현)<br />• 서비스: 3톤 지게차 · 클램프 · 상하차 · 자재이동<br />• 지역: 여주시 전지역 및 인근 현장</div>
+      </div>
+      <div class="inquiry-form">
+        <div><label for="workType">필요한 작업</label><select id="workType"><option value="지게차 임대">지게차 임대</option><option value="상·하차 작업">상·하차 작업</option><option value="자재 이동">자재 이동</option><option value="클램프 작업">3톤 클램프 작업</option></select></div>
+        <div><label for="place">작업 장소</label><input id="place" type="text" placeholder="예: 여주시 오학동 현장" /></div>
+        <div><label for="schedule">희망 일정</label><input id="schedule" type="text" placeholder="예: 내일 오전 9시 (약 2시간)" /></div>
+        <div><label for="memo">작업 내용 (선택)</label><textarea id="memo" placeholder="예: 파렛트 10개 하차 및 창고 이동"></textarea></div>
+        <button type="button" class="copy-btn" onclick="buildInquiry()">문의 문구 만들기</button>
+        <div id="copyStatus" class="copy-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">© 가업지게차 · 여주 지게차 임대 및 상·하차 전문 · 문의 010-3328-4001</footer>
+
+  <input id="fallbackFileInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFallbackFile(this)" />
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closePinModal()">
+    <div class="modal-card">
+      <h3>직원 입장</h3>
+      <p>직원 비밀번호를 입력해 주세요.</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') submitPin()" />
+      <div id="pinError" class="pin-error"></div>
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="closePinModal()">취소</button>
+        <button type="button" class="btn-submit" onclick="submitPin()">입장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Portal -->
+  <div id="staffPortal" class="staff-portal">
+    <div class="staff-topbar">
+      <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
+      <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
+    </div>
+    <div class="staff-body">
+      <div class="staff-actions">
+        <button type="button" class="staff-action-btn" onclick="openCamera('work_sheet')">
+          <span class="staff-action-icon">📋</span>
+          <span class="staff-action-label">작업확인서</span>
+          <span class="staff-action-sub">카메라 스캔</span>
+        </button>
+        <button type="button" class="staff-action-btn" onclick="openCamera('receipt')">
+          <span class="staff-action-icon">🧾</span>
+          <span class="staff-action-label">영수증</span>
+          <span class="staff-action-sub">카메라 스캔</span>
+        </button>
+        <button type="button" class="staff-action-btn" onclick="openMemoComposer()">
+          <span class="staff-action-icon">📝</span>
+          <span class="staff-action-label">메모</span>
+          <span class="staff-action-sub">내용 입력</span>
+        </button>
+      </div>
+
+      <div id="composerCard" class="composer-card">
+        <div class="composer-head">
+          <span id="composerTitle">메모 작성</span>
+          <button type="button" class="btn-cancel" style="padding:6px 12px;font-size:12px;" onclick="closeComposer()">닫기</button>
+        </div>
+        <img id="composerPreview" class="composer-preview" alt="미리보기" />
+        <div id="scanModes" class="scan-modes">
+          <button type="button" class="scan-mode-btn active" onclick="applyScanMode('scan_color', this)">스캔(선명 컬러)</button>
+          <button type="button" class="scan-mode-btn" onclick="applyScanMode('scan_bw', this)">스캔(흑백 문서)</button>
+          <button type="button" class="scan-mode-btn" onclick="applyScanMode('original', this)">원본 그대로</button>
+        </div>
+        <input id="entryTitle" type="text" placeholder="제목 (예: 오학동 현장 / 주유비 50,000원)" />
+        <textarea id="entryNote" placeholder="상세 내용을 입력하세요 (선택)"></textarea>
+        <button type="button" class="btn-submit" onclick="saveEntry()">저장하기</button>
+      </div>
+
+      <div>
+        <div class="staff-list-title">최근 등록 내역 (이 기기 저장)</div>
+        <div id="entryList" class="entry-list"><div class="empty-state">등록된 내역이 아직 없습니다.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Camera Overlay -->
+  <div id="cameraOverlay" class="camera-overlay">
+    <div class="camera-top">
+      <strong id="cameraLabel">📋 작업확인서 촬영</strong>
+      <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
+    </div>
+    <div class="camera-stage">
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <div class="camera-guide"></div>
+    </div>
+    <div class="camera-controls">
+      <button type="button" class="cam-alt-btn" onclick="triggerFallback()">사진 선택</button>
+      <button type="button" class="shutter-btn" aria-label="촬영" onclick="captureFrame()"></button>
+      <button type="button" class="cam-alt-btn" onclick="closeCamera()">취소</button>
+    </div>
+  </div>
+
+  <div id="imgModal" class="modal-backdrop" onclick="this.classList.remove('open')">
+    <img id="imgModalView" src="" alt="확대 보기" style="max-width:94vw;max-height:86vh;border-radius:10px;background:#fff;" />
+  </div>
+
+  <script>
+    var STAFF_PIN = '4001';
+    var STORAGE_KEY = 'gaeop_staff_entries_v1';
+    var cameraStream = null;
+    var activeKind = '';
+    var pendingImageData = '';
+    var rawCanvasData = null;
+
+    function selectService(card) {
+      document.querySelectorAll('.service-card').forEach(function (el) { el.classList.remove('active'); });
+      card.classList.add('active');
+      var sel = document.getElementById('workType');
+      if (sel && card.dataset.service) sel.value = card.dataset.service;
+    }
+
+    function buildInquiry() {
+      var workType = document.getElementById('workType').value;
+      var place = document.getElementById('place').value.trim() || '(미입력)';
+      var schedule = document.getElementById('schedule').value.trim() || '(미입력)';
+      var memo = document.getElementById('memo').value.trim();
+      var text = '[가업지게차 작업 문의]\n• 작업: ' + workType + '\n• 장소: ' + place + '\n• 일정: ' + schedule + (memo ? '\n• 내용: ' + memo : '');
+      var status = document.getElementById('copyStatus');
+      status.style.display = 'block';
+      status.textContent = text + '\n\n(위 내용을 복사해 010-3328-4001로 문자 보내시면 됩니다)';
+    }
+
+    function openPinModal() {
+      if (sessionStorage.getItem('gaeop_staff_ok') === '1') { openStaffPortal(); return; }
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(function () { document.getElementById('pinInput').focus(); }, 100);
+    }
+    function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
+    function submitPin() {
+      var pin = document.getElementById('pinInput').value.trim();
+      if (pin !== STAFF_PIN) {
+        document.getElementById('pinError').textContent = '비밀번호가 맞지 않습니다.';
+        return;
+      }
+      sessionStorage.setItem('gaeop_staff_ok', '1');
+      closePinModal();
+      openStaffPortal();
+    }
+    function openStaffPortal() {
+      document.getElementById('staffPortal').classList.add('open');
+      renderEntries();
+    }
+    function closeStaffPortal() {
+      closeCamera();
+      closeComposer();
+      document.getElementById('staffPortal').classList.remove('open');
+    }
+
+    function openCamera(kind) {
+      activeKind = kind;
+      document.getElementById('cameraLabel').textContent = kind === 'work_sheet' ? '📋 작업확인서 촬영' : '🧾 영수증 촬영';
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        triggerFallback();
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+        audio: false
+      }).then(function (stream) {
+        cameraStream = stream;
+        var video = document.getElementById('cameraVideo');
+        video.srcObject = stream;
+        document.getElementById('cameraOverlay').classList.add('open');
+      }).catch(function () {
+        triggerFallback();
+      });
+    }
+
+    function closeCamera() {
+      document.getElementById('cameraOverlay').classList.remove('open');
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(function (t) { t.stop(); });
+        cameraStream = null;
+      }
+    }
+
+    function captureFrame() {
+      var video = document.getElementById('cameraVideo');
+      if (!video.videoWidth) return;
+      var maxSide = 1100;
+      var w = video.videoWidth;
+      var h = video.videoHeight;
+      if (w > maxSide || h > maxSide) {
+        if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+        else { w = Math.round(w * maxSide / h); h = maxSide; }
+      }
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(video, 0, 0, w, h);
+      closeCamera();
+      openScanPreviewFromCanvas(c, activeKind);
+    }
+
+    function triggerFallback() {
+      closeCamera();
+      var el = document.getElementById('fallbackFileInput');
+      el.value = '';
+      el.click();
+    }
+
+    function handleFallbackFile(input) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var maxSide = 1100;
+          var w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          openScanPreviewFromCanvas(c, activeKind || 'work_sheet');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openScanPreviewFromCanvas(sourceCanvas, kind) {
+      rawCanvasData = { img: sourceCanvas, w: sourceCanvas.width, h: sourceCanvas.height };
+      document.getElementById('composerTitle').textContent = kind === 'work_sheet' ? '📋 작업확인서 스캔 등록' : '🧾 영수증 스캔 등록';
+      document.getElementById('scanModes').classList.add('show');
+      document.querySelectorAll('.scan-mode-btn').forEach(function (b, idx) { b.classList.toggle('active', idx === 0); });
+      renderScanCanvas('scan_color');
+      document.getElementById('entryTitle').value = '';
+      document.getElementById('entryTitle').placeholder = kind === 'work_sheet' ? '현장명 또는 거래처 (예: 오학동 서한디앤씨)' : '사용처 및 금액 (예: 주유비 50,000원)';
+      document.getElementById('entryNote').value = '';
+      document.getElementById('composerCard').classList.add('open');
+    }
+
+    function applyScanMode(mode, btn) {
+      document.querySelectorAll('.scan-mode-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderScanCanvas(mode);
+    }
+
+    function renderScanCanvas(mode) {
+      if (!rawCanvasData) return;
+      var w = rawCanvasData.w, h = rawCanvasData.h;
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(rawCanvasData.img, 0, 0, w, h);
+      if (mode === 'scan_color' || mode === 'scan_bw') {
+        var imgData = ctx.getImageData(0, 0, w, h);
+        var d = imgData.data;
+        var contrast = mode === 'scan_bw' ? 1.55 : 1.28;
+        var brightness = mode === 'scan_bw' ? 18 : 10;
+        for (var i = 0; i < d.length; i += 4) {
+          var r = d[i], g = d[i + 1], b = d[i + 2];
+          if (mode === 'scan_bw') { var lum = 0.299 * r + 0.587 * g + 0.114 * b; r = g = b = lum; }
+          d[i] = Math.min(255, Math.max(0, (r - 128) * contrast + 128 + brightness));
+          d[i + 1] = Math.min(255, Math.max(0, (g - 128) * contrast + 128 + brightness));
+          d[i + 2] = Math.min(255, Math.max(0, (b - 128) * contrast + 128 + brightness));
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+      pendingImageData = canvas.toDataURL('image/jpeg', 0.72);
+      var prev = document.getElementById('composerPreview');
+      prev.src = pendingImageData;
+      prev.classList.add('show');
+    }
+
+    function openMemoComposer() {
+      activeKind = 'memo';
+      pendingImageData = '';
+      rawCanvasData = null;
+      document.getElementById('scanModes').classList.remove('show');
+      document.getElementById('composerTitle').textContent = '📝 메모 작성';
+      var prev = document.getElementById('composerPreview');
+      prev.src = ''; prev.classList.remove('show');
+      document.getElementById('entryTitle').value = '';
+      document.getElementById('entryTitle').placeholder = '메모 제목 (예: 내일 오전 배차 일정)';
+      document.getElementById('entryNote').value = '';
+      document.getElementById('composerCard').classList.add('open');
+    }
+
+    function closeComposer() {
+      document.getElementById('composerCard').classList.remove('open');
+      activeKind = ''; pendingImageData = ''; rawCanvasData = null;
+    }
+
+    function getEntries() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveEntry() {
+      if (!activeKind) return;
+      var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
+      var title = document.getElementById('entryTitle').value.trim() || labels[activeKind];
+      var note = document.getElementById('entryNote').value.trim();
+      var now = new Date();
+      var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      var items = getEntries();
+      items.unshift({ id: Date.now(), kind: activeKind, title: title, note: note, image: pendingImageData, created_at: ts });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 40)));
+      closeComposer();
+      renderEntries();
+    }
+
+    function renderEntries() {
+      var list = document.getElementById('entryList');
+      var items = getEntries();
+      if (!items.length) { list.innerHTML = '<div class="empty-state">등록된 내역이 아직 없습니다.</div>'; return; }
+      var kindMap = { work_sheet: { label: '작업확인서', cls: '' }, receipt: { label: '영수증', cls: 'receipt' }, memo: { label: '메모', cls: 'memo' } };
+      list.innerHTML = items.map(function (item) {
+        var meta = kindMap[item.kind] || { label: item.kind, cls: '' };
+        var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : '';
+        var actionBtns = item.image
+          ? '<div class="entry-btns"><button type="button" class="entry-mini-btn" onclick="shareEntry(' + item.id + ')">📤 공유(드라이브/카톡)</button><a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a></div>'
+          : '';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span><span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div><button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button></div>';
+      }).join('');
+    }
+
+    function shareEntry(id) {
+      var item = getEntries().find(function (x) { return x.id === id; });
+      if (!item || !item.image) return;
+      fetch(item.image).then(function (r) { return r.blob(); }).then(function (blob) {
+        var file = new File([blob], 'gaeop_' + item.id + '.jpg', { type: 'image/jpeg' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          return navigator.share({ title: item.title, text: item.note || item.title, files: [file] });
+        }
+        var a = document.createElement('a');
+        a.href = item.image;
+        a.download = 'gaeop_' + item.id + '.jpg';
+        a.click();
+      });
+    }
+
+    function deleteEntry(btn, id) {
+      if (!btn.classList.contains('confirming')) {
+        btn.classList.add('confirming'); btn.textContent = '확인';
+        setTimeout(function () { btn.classList.remove('confirming'); btn.textContent = '삭제'; }, 2500);
+        return;
+      }
+      var items = getEntries().filter(function (x) { return x.id !== id; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderEntries();
+    }
+
+    function openImgModal(src) { document.getElementById('imgModalView').src = src; document.getElementById('imgModal').classList.add('open'); }
+    function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  </script>
+</body>
+</html>

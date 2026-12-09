@@ -446,8 +446,10 @@
   </div>
 
   <script>
-    var STAFF_PIN = '4001';
+    var STAFF_PIN = '1258';
+    var EDITOR_PIN = '8003';
     var STORAGE_KEY = 'gaeop_staff_entries_v1';
+    var currentRole = sessionStorage.getItem('gaeop_staff_role') || '';
     var cameraStream = null;
     var activeKind = '';
     var pendingImageData = '';
@@ -472,7 +474,7 @@
     }
 
     function openPinModal() {
-      if (sessionStorage.getItem('gaeop_staff_ok') === '1') { openStaffPortal(); return; }
+      if (currentRole) { openStaffPortal(); return; }
       document.getElementById('pinError').textContent = '';
       document.getElementById('pinInput').value = '';
       document.getElementById('pinModal').classList.add('open');
@@ -481,21 +483,33 @@
     function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
     function submitPin() {
       var pin = document.getElementById('pinInput').value.trim();
-      if (pin !== STAFF_PIN) {
+      if (pin === EDITOR_PIN) {
+        currentRole = 'editor';
+      } else if (pin === STAFF_PIN) {
+        currentRole = 'staff';
+      } else {
         document.getElementById('pinError').textContent = '비밀번호가 맞지 않습니다.';
         return;
       }
-      sessionStorage.setItem('gaeop_staff_ok', '1');
+      sessionStorage.setItem('gaeop_staff_role', currentRole);
       closePinModal();
       openStaffPortal();
     }
     function openStaffPortal() {
+      var titleEl = document.querySelector('.staff-topbar-title');
+      if (titleEl) {
+        titleEl.textContent = currentRole === 'editor'
+          ? '🚜 가업지게차 · 편집자 모드'
+          : '🚜 가업지게차 · 직원 전용 (읽기·등록)';
+      }
       document.getElementById('staffPortal').classList.add('open');
       renderEntries();
     }
     function closeStaffPortal() {
       closeCamera();
       closeComposer();
+      currentRole = '';
+      sessionStorage.removeItem('gaeop_staff_role');
       document.getElementById('staffPortal').classList.remove('open');
     }
 
@@ -668,7 +682,10 @@
         var actionBtns = item.image
           ? '<div class="entry-btns"><button type="button" class="entry-mini-btn" onclick="shareEntry(' + item.id + ')">📤 공유(드라이브/카톡)</button><a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a></div>'
           : '';
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span><span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div><button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button></div>';
+        var delBtn = currentRole === 'editor'
+          ? '<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>'
+          : '';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span><span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
       }).join('');
     }
 

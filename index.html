@@ -244,8 +244,13 @@
     .scan-modes.show { display: grid; grid-template-columns: repeat(3, 1fr); }
     .scan-mode-btn { background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 8px 6px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .scan-mode-btn.active { background: #fff1ed; color: var(--orange); border-color: var(--orange); }
-    .composer-card input, .composer-card textarea { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
     .composer-card textarea { min-height: 90px; resize: vertical; }
+    .memo-type-row { display: none; flex-direction: column; gap: 6px; }
+    .memo-type-row.show { display: flex; }
+    .memo-type-row label { font-size: 13px; font-weight: 700; color: #334155; }
+    .entry-badge.income { background: #dbeafe; color: #1d4ed8; }
+    .entry-badge.expense { background: #fee2e2; color: #b91c1c; }
 
     .staff-list-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
     .entry-list { display: flex; flex-direction: column; gap: 10px; }
@@ -411,6 +416,14 @@
           <button type="button" class="scan-mode-btn active" onclick="applyScanMode('scan_color', this)">스캔(선명 컬러)</button>
           <button type="button" class="scan-mode-btn" onclick="applyScanMode('scan_bw', this)">스캔(흑백 문서)</button>
           <button type="button" class="scan-mode-btn" onclick="applyScanMode('original', this)">원본 그대로</button>
+        </div>
+        <div id="memoTypeRow" class="memo-type-row">
+          <label for="memoCategory">메모 구분</label>
+          <select id="memoCategory">
+            <option value="수입">수입</option>
+            <option value="지출">지출</option>
+            <option value="일반">일반 메모</option>
+          </select>
         </div>
         <input id="entryTitle" type="text" placeholder="제목 (예: 오학동 현장 / 주유비 50,000원)" />
         <textarea id="entryNote" placeholder="상세 내용을 입력하세요 (선택)"></textarea>
@@ -591,6 +604,7 @@
     function openScanPreviewFromCanvas(sourceCanvas, kind) {
       rawCanvasData = { img: sourceCanvas, w: sourceCanvas.width, h: sourceCanvas.height };
       document.getElementById('composerTitle').textContent = kind === 'work_sheet' ? '📋 작업확인서 스캔 등록' : '🧾 영수증 스캔 등록';
+      document.getElementById('memoTypeRow').classList.remove('show');
       document.getElementById('scanModes').classList.add('show');
       document.querySelectorAll('.scan-mode-btn').forEach(function (b, idx) { b.classList.toggle('active', idx === 0); });
       renderScanCanvas('scan_color');
@@ -638,6 +652,8 @@
       pendingImageData = '';
       rawCanvasData = null;
       document.getElementById('scanModes').classList.remove('show');
+      document.getElementById('memoTypeRow').classList.add('show');
+      document.getElementById('memoCategory').value = '수입';
       document.getElementById('composerTitle').textContent = '📝 메모 작성';
       var prev = document.getElementById('composerPreview');
       prev.src = ''; prev.classList.remove('show');
@@ -649,6 +665,7 @@
 
     function closeComposer() {
       document.getElementById('composerCard').classList.remove('open');
+      document.getElementById('memoTypeRow').classList.remove('show');
       activeKind = ''; pendingImageData = ''; rawCanvasData = null;
     }
 
@@ -660,12 +677,14 @@
     function saveEntry() {
       if (!activeKind) return;
       var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
-      var title = document.getElementById('entryTitle').value.trim() || labels[activeKind];
+      var category = activeKind === 'memo' ? document.getElementById('memoCategory').value : '';
+      var defaultTitle = (category === '수입' || category === '지출') ? category + ' 메모' : labels[activeKind];
+      var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
       var note = document.getElementById('entryNote').value.trim();
       var now = new Date();
       var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       var items = getEntries();
-      items.unshift({ id: Date.now(), kind: activeKind, title: title, note: note, image: pendingImageData, created_at: ts });
+      items.unshift({ id: Date.now(), kind: activeKind, category: category, title: title, note: note, image: pendingImageData, created_at: ts });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 40)));
       closeComposer();
       renderEntries();
@@ -685,7 +704,10 @@
         var delBtn = currentRole === 'editor'
           ? '<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>'
           : '';
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span><span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
+        var catBadge = '';
+        if (item.category === '수입') catBadge = '<span class="entry-badge income">수입</span>';
+        else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
       }).join('');
     }
 

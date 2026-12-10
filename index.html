@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>가업지게차 | 여주 지게차 임대 · 상하차 · 자재이동</title>
   <meta name="description" content="경기도 여주시 전지역 지게차 임대, 전동지게차, 3톤~7톤 지게차, 상하차 작업 및 자재 이동 전문 가업지게차입니다. 배차 문의 010-3328-4001" />
   <meta name="keywords" content="가업지게차, 여주 지게차, 여주 지게차 임대, 여주시 지게차, 오학동 지게차, 전동지게차, 3톤 지게차, 상하차, 자재이동" />
@@ -215,6 +215,11 @@
     .staff-portal.open { display: flex; }
     .staff-topbar { position: sticky; top: 0; background: var(--navy); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
     .staff-topbar-title { font-size: 17px; font-weight: 800; }
+    /* 상단 버전 표시: 지금 보이는 화면이 새로 배포된 화면(v13)인지 옛 캐시인지 한눈에 구분한다 */
+    .staff-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+    .staff-topbar-left .staff-topbar-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .staff-ver { flex-shrink: 0; font-size: 11px; font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; letter-spacing: 0.02em; }
+    @media (max-width: 420px) { .staff-topbar { padding: 12px 14px; } .staff-topbar .staff-topbar-title { font-size: 15px; } }
     .btn-exit { background: rgba(255, 255, 255, 0.16); color: #fff; border: none; border-radius: 7px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .staff-body { max-width: 760px; width: 100%; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
     .staff-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -488,7 +493,10 @@
   <!-- Staff Portal -->
   <div id="staffPortal" class="staff-portal">
     <div class="staff-topbar">
-      <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
+      <div class="staff-topbar-left">
+        <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
+        <span class="staff-ver" aria-label="화면 버전 13">v13</span>
+      </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
     <div class="staff-body">

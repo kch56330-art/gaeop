@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>가업지게차 | 여주 지게차 임대 · 상하차 · 자재이동</title>
   <meta name="description" content="경기도 여주시 전지역 지게차 임대, 전동지게차, 3톤~7톤 지게차, 상하차 작업 및 자재 이동 전문 가업지게차입니다. 배차 문의 010-3328-4001" />
   <meta name="keywords" content="가업지게차, 여주 지게차, 여주 지게차 임대, 여주시 지게차, 오학동 지게차, 전동지게차, 3톤 지게차, 상하차, 자재이동" />
@@ -189,7 +189,7 @@
 
     .inquiry-form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
     .inquiry-form label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 5px; }
-    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
+    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
     .inquiry-form textarea { resize: vertical; min-height: 76px; }
     .copy-btn { background: var(--navy); color: #fff; border: none; font: inherit; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 7px; cursor: pointer; }
     .copy-status { font-size: 13px; color: #111827; font-weight: 500; white-space: pre-line; background: #fff; border: 1px solid #d1d5db; border-radius: 7px; padding: 10px 12px; display: none; }
@@ -202,7 +202,7 @@
     .modal-card { width: 100%; max-width: 360px; background: #fff; border-radius: 14px; padding: 24px 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); }
     .modal-card h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
     .modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .pin-input { width: 100%; font: inherit; font-size: 22px; font-weight: 800; letter-spacing: 0.35em; text-align: center; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; margin-bottom: 10px; }
+    .pin-input { width: 100%; font: inherit; font-size: 22px; font-weight: 800; letter-spacing: 0.35em; text-align: center; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; margin-bottom: 10px; touch-action: manipulation; }
     .pin-error { font-size: 13px; color: #dc2626; min-height: 18px; margin-bottom: 10px; font-weight: 600; }
     .modal-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
     .btn-cancel { background: #f3f4f6; color: #374151; border: none; border-radius: 8px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; }
@@ -324,8 +324,12 @@
     .corner-controls { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.06); }
     .corner-controls .btn-cancel { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .corner-controls .btn-submit { background: var(--orange); }
-    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
-    .composer-card textarea { min-height: 90px; resize: vertical; }
+    /* 모든 입력 요소를 16px 이상으로 두어 모바일 브라우저의 포커스 자동 확대(auto-zoom)를 막는다
+       (아이폰 사파리·삼성 인터넷은 입력칸 글자가 16px 미만이면 누를 때 화면을 확대한다) */
+    input, select, textarea { font-size: 16px; touch-action: manipulation; }
+    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+    /* 내용 칸은 기본 110px에서 내용에 따라 최대 240px까지 늘어나 위아래 맥락이 잘리지 않는다 */
+    .composer-card textarea { min-height: 110px; max-height: 240px; resize: vertical; overflow-y: auto; }
     .memo-type-row { display: none; flex-direction: column; gap: 6px; }
     .memo-type-row.show { display: flex; }
     .memo-type-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -814,6 +818,7 @@
       document.getElementById('entryNote').value = '';
       document.getElementById('entryNote').placeholder = '상세 내용을 입력하세요 (선택)';
       document.getElementById('composerCard').classList.add('open');
+      autoResizeNote();
       document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
@@ -1197,9 +1202,20 @@
       document.getElementById('entryTitle').placeholder = '메모 제목 (예: 내일 오전 배차 일정)';
       document.getElementById('entryNote').value = '';
       document.getElementById('entryNote').placeholder = '상세 내용을 입력하세요 (선택)';
+      autoResizeNote();
       var hint = document.getElementById('smsPasteHint');
       hint.textContent = ''; hint.classList.remove('show');
       document.getElementById('composerCard').classList.add('open');
+      document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    /* 입력한 만큼만 늘리되 최대 240px까지만 커지게 해, 키보드가 올라와도 앞뒤 맥락을 볼 수 있게 한다 */
+    function autoResizeNote() {
+      var el = document.getElementById('entryNote');
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 240) + 'px';
+      el.style.overflowY = el.scrollHeight > 240 ? 'auto' : 'hidden';
     }
 
     function applySmsText(rawText) {
@@ -1240,6 +1256,7 @@
         navigator.clipboard.readText().then(function (txt) {
           if (txt && txt.trim()) {
             noteEl.value = txt.trim();
+            autoResizeNote();
             applySmsText(txt.trim());
           } else {
             hint.textContent = '복사된 문자가 비어 있어요. 아래 내용 칸을 길게 눌러 붙여넣기 하세요.';
@@ -1261,6 +1278,7 @@
     }
 
     function onMemoNoteInput() {
+      autoResizeNote();
       if (activeKind !== 'memo') return;
       var txt = document.getElementById('entryNote').value;
       if (txt.length >= 8 && /[0-9,]+원|입금|출금|승인|결제/.test(txt)) {

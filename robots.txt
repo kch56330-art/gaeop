@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kch56330-art.github.io/gaeop/sitemap.xml

@@ -269,6 +269,14 @@
     .entry-del { background: #f3f4f6; color: #6b7280; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
     .entry-del.confirming { background: #dc2626; color: #fff; }
     .empty-state { text-align: center; padding: 28px 16px; color: #6b7280; font-size: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 700px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+    .gallery-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; }
+    .gallery-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #e2e8f0; }
+    .gallery-video-wrap { background: #0b1324; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+    .gallery-video-wrap video { width: 100%; max-height: 360px; display: block; }
+    #imgModal { z-index: 2600; }
   </style>
 </head>
 <body>
@@ -284,6 +292,7 @@
       </nav>
       <div class="header-actions">
         <a href="#contact" class="btn-header">작업 문의</a>
+        <button type="button" class="btn-header" style="background:#f1f5f9;color:var(--navy);border:1px solid #cbd5e1;" onclick="openGalleryModal()">📸 갤러리</button>
         <button type="button" class="btn-staff" onclick="openPinModal()">직원 입장</button>
       </div>
     </div>
@@ -298,6 +307,7 @@
         <p class="hero-sub">작업 장소와 일정을 알려주세요.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn-primary">임대·작업 문의</a>
+          <button type="button" class="btn-outline-light" onclick="openGalleryModal()">📸 장비 갤러리</button>
           <a href="tel:010-3328-4001" class="btn-outline-light">바로 전화하기</a>
         </div>
       </div>
@@ -451,6 +461,20 @@
       <button type="button" class="cam-alt-btn" onclick="triggerFallback()">사진 선택</button>
       <button type="button" class="shutter-btn" aria-label="촬영" onclick="captureFrame()"></button>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">취소</button>
+    </div>
+  </div>
+
+  <!-- Public Gallery Modal -->
+  <div id="galleryModal" class="staff-portal" style="z-index:2100;">
+    <div class="staff-topbar">
+      <div class="staff-topbar-title">📸 가업지게차 · 장비 갤러리</div>
+      <button type="button" class="btn-exit" onclick="closeGalleryModal()">닫기</button>
+    </div>
+    <div class="staff-body" style="max-width:960px;">
+      <div class="gallery-video-wrap">
+        <video id="galleryVideo" controls playsinline preload="metadata" src="gallery/video_01.mp4"></video>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
     </div>
   </div>
 
@@ -738,6 +762,30 @@
     }
 
     function openImgModal(src) { document.getElementById('imgModalView').src = src; document.getElementById('imgModal').classList.add('open'); }
+
+    var GALLERY_PHOTOS = [
+      'gallery/photo_12.jpg', 'gallery/photo_17.jpg', 'gallery/photo_01.jpg', 'gallery/photo_02.jpg',
+      'gallery/photo_07.jpg', 'gallery/photo_11.jpg', 'gallery/photo_19.jpg', 'gallery/photo_21.jpg',
+      'gallery/photo_13.jpg', 'gallery/photo_03.jpg', 'gallery/photo_05.jpg', 'gallery/photo_06.jpg',
+      'gallery/photo_08.jpg', 'gallery/photo_10.jpg', 'gallery/photo_18.jpg', 'gallery/photo_14.jpg',
+      'gallery/photo_15.jpg', 'gallery/photo_16.jpg', 'gallery/photo_20.jpg', 'gallery/photo_04.jpg',
+      'gallery/photo_09.jpg'
+    ];
+    function openGalleryModal() {
+      var grid = document.getElementById('galleryGrid');
+      if (!grid.dataset.rendered) {
+        grid.innerHTML = GALLERY_PHOTOS.map(function (src) {
+          return '<div class="gallery-card" onclick="openImgModal(\'' + src + '\')"><img loading="lazy" src="' + src + '" alt="가업지게차 장비 사진" /></div>';
+        }).join('');
+        grid.dataset.rendered = '1';
+      }
+      document.getElementById('galleryModal').classList.add('open');
+    }
+    function closeGalleryModal() {
+      var v = document.getElementById('galleryVideo');
+      if (v) v.pause();
+      document.getElementById('galleryModal').classList.remove('open');
+    }
     function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   </script>
 </body>

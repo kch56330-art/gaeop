@@ -26,12 +26,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    /* html에 overflow-x:hidden을 주면 sticky 헤더가 같이 밀려 올라가므로 max-width만 제한 */
+    html { scroll-behavior: smooth; max-width: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      max-width: 100%;
       overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
     }
@@ -118,8 +120,10 @@
     }
     .btn-outline-light {
       display: inline-flex; align-items: center; justify-content: center;
+      background: transparent;
       border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; font-size: 15px;
       padding: 12px 20px; border-radius: 7px;
+      cursor: pointer; font-family: inherit;
     }
     @media (min-width: 760px) {
       .hero-wrap { min-height: 460px; grid-template-columns: 52% 48%; }
@@ -130,7 +134,20 @@
       }
       .hero-photo { order: 2; position: absolute; top: 0; right: -120px; bottom: 0; width: 62%; height: auto; }
     }
-    @media (max-width: 540px) { .nav { display: none; } }
+    /* Mobile: 헤더가 한 줄에 들어가도록 축소 (작은 화면에서 페이지 전체가 zoom-out 되던 문제 수정) */
+    @media (max-width: 540px) {
+      .nav { display: none; }
+      .header-inner { padding: 10px 12px; gap: 6px; }
+      .brand { font-size: 16px; gap: 6px; min-width: 0; }
+      .brand img { width: 32px; height: 32px; }
+      .brand span { white-space: nowrap; }
+      .header-actions { gap: 5px; min-width: 0; flex-shrink: 1; }
+      .btn-staff, .btn-header { font-size: 11.5px; padding: 9px 8px; }
+    }
+    /* 아주 좁은 화면(320~344px): 로고만 남기고 버튼 3개는 그대로 한 줄 유지 */
+    @media (max-width: 344px) {
+      .brand span { display: none; }
+    }
 
     /* Sections */
     .section { max-width: 1120px; margin: 0 auto; padding: 40px 20px; }

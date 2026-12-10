@@ -281,6 +281,11 @@
 
     .staff-list-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
     .entry-list { display: flex; flex-direction: column; gap: 10px; }
+    .drive-status { display: none; font-size: 12.5px; font-weight: 700; padding: 8px 11px; border-radius: 8px; margin-top: 12px; line-height: 1.45; }
+    .drive-status.show { display: block; }
+    .drive-status.sending { background: #eff6ff; color: #1d4ed8; }
+    .drive-status.ok { background: #dcfce7; color: #166534; }
+    .drive-status.fail { background: #fef2f2; color: #b91c1c; }
     .entry-item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; }
     .entry-thumb { width: 68px; height: 68px; border-radius: 7px; object-fit: cover; flex-shrink: 0; background: #f1f5f9; cursor: pointer; }
     .entry-info { flex: 1; min-width: 0; }
@@ -474,6 +479,7 @@
       <div>
         <div class="staff-list-title">최근 등록 내역 (이 기기 저장)</div>
         <div id="entryList" class="entry-list"><div class="empty-state">등록된 내역이 아직 없습니다.</div></div>
+        <div id="driveStatus" class="drive-status"></div>
       </div>
     </div>
   </div>
@@ -521,6 +527,8 @@
   <script>
     var STAFF_PIN = '1258';
     var EDITOR_PIN = '8003';
+    var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+    var DRIVE_TOKEN = 'gaeop-1258-8003';
     var STORAGE_KEY = 'gaeop_staff_entries_v1';
     var currentRole = sessionStorage.getItem('gaeop_staff_role') || '';
     var cameraStream = null;
@@ -831,11 +839,51 @@
       var note = document.getElementById('entryNote').value.trim();
       var now = new Date();
       var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      var entry = { id: Date.now(), kind: activeKind, category: category, title: title, note: note, image: pendingImageData, created_at: ts };
       var items = getEntries();
-      items.unshift({ id: Date.now(), kind: activeKind, category: category, title: title, note: note, image: pendingImageData, created_at: ts });
+      items.unshift(entry);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 40)));
       closeComposer();
       renderEntries();
+      sendEntryToDrive(entry);
+    }
+
+    function setDriveStatus(cls, text) {
+      var el = document.getElementById('driveStatus');
+      if (!el) return;
+      el.className = 'drive-status show ' + cls;
+      el.textContent = text;
+    }
+
+    function sendEntryToDrive(entry) {
+      if (!DRIVE_WEBHOOK_URL) {
+        setDriveStatus('fail', '⚠️ 구글 드라이브 주소가 없어 이 기기에만 저장했습니다.');
+        return;
+      }
+      setDriveStatus('sending', '☁️ 구글 드라이브로 보내는 중...');
+      var payload = {
+        token: DRIVE_TOKEN,
+        kind: entry.kind,
+        category: entry.category || '',
+        title: entry.title,
+        note: entry.note || '',
+        image: entry.image || '',
+        created_at: entry.created_at
+      };
+      try {
+        fetch(DRIVE_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function () {
+          setDriveStatus('ok', '☁️ 구글 드라이브 자동 저장 요청됨 · ' + entry.created_at);
+        }).catch(function () {
+          setDriveStatus('fail', '⚠️ 구글 드라이브 저장 실패 · 이 기기에는 저장됨');
+        });
+      } catch (e) {
+        setDriveStatus('fail', '⚠️ 구글 드라이브 저장 실패 · 이 기기에는 저장됨');
+      }
     }
 
     function renderEntries() {

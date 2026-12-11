@@ -46,7 +46,7 @@
 
       var hold = /[?&]hold=1/.test(location.search);
       if (hold) {
-        d.getElementById('composerTitle').scrollIntoView();
+        d.getElementById('composerCard').scrollIntoView({ block: 'start', behavior: 'auto' });
         log('[hold] 스크린샷용 상태 유지 · (1 / 3장)');
         return;
       }

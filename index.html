@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>가업지게차 | 여주 지게차 임대 · 상하차 · 자재이동</title>
   <meta name="description" content="경기도 여주시 전지역 지게차 임대, 전동지게차, 3톤~7톤 지게차, 상하차 작업 및 자재 이동 전문 가업지게차입니다. 배차 문의 010-3328-4001" />
   <meta name="keywords" content="가업지게차, 여주 지게차, 여주 지게차 임대, 여주시 지게차, 오학동 지게차, 전동지게차, 3톤 지게차, 상하차, 자재이동" />
@@ -27,7 +27,9 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     /* html에 overflow-x:hidden을 주면 sticky 헤더가 같이 밀려 올라가므로 max-width만 제한 */
-    html { scroll-behavior: smooth; max-width: 100%; }
+    /* text-size-adjust: 휴대폰의 글자 크기 설정 때문에 브라우저가 글자를 임의로 키워
+       화면이 확대된 것처럼 보이는 것을 막는다 */
+    html { scroll-behavior: smooth; max-width: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
       background: var(--bg);
@@ -36,6 +38,8 @@
       max-width: 100%;
       overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
     a { color: inherit; text-decoration: none; }
 
@@ -189,7 +193,7 @@
 
     .inquiry-form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
     .inquiry-form label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 5px; }
-    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
+    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 18px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
     .inquiry-form textarea { resize: vertical; min-height: 76px; }
     .copy-btn { background: var(--navy); color: #fff; border: none; font: inherit; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 7px; cursor: pointer; }
     .copy-status { font-size: 13px; color: #111827; font-weight: 500; white-space: pre-line; background: #fff; border: 1px solid #d1d5db; border-radius: 7px; padding: 10px 12px; display: none; }
@@ -215,7 +219,7 @@
     .staff-portal.open { display: flex; }
     .staff-topbar { position: sticky; top: 0; background: var(--navy); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
     .staff-topbar-title { font-size: 17px; font-weight: 800; }
-    /* 상단 버전 표시: 지금 보이는 화면이 새로 배포된 화면(v14)인지 옛 캐시인지 한눈에 구분한다 */
+    /* 상단 버전 표시: 지금 보이는 화면이 새로 배포된 화면(v15)인지 옛 캐시인지 한눈에 구분한다 */
     .staff-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
     .staff-topbar-left .staff-topbar-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .staff-ver { flex-shrink: 0; font-size: 11px; font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; letter-spacing: 0.02em; }
@@ -347,10 +351,11 @@
     .corner-controls { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.06); }
     .corner-controls .btn-cancel { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .corner-controls .btn-submit { background: var(--orange); }
-    /* 모든 입력 요소를 16px 이상으로 두어 모바일 브라우저의 포커스 자동 확대(auto-zoom)를 막는다
-       (아이폰 사파리·삼성 인터넷은 입력칸 글자가 16px 미만이면 누를 때 화면을 확대한다) */
-    input, select, textarea { font-size: 16px; touch-action: manipulation; }
-    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+    /* 모든 입력 요소를 18px로 두어 모바일 브라우저의 포커스 자동 확대(auto-zoom)를 막는다
+       (아이폰 사파리·삼성 인터넷·크롬은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대한다.
+        휴대폰 글자 크기 설정에 따라 16px이 실제로는 16px 미만으로 계산되는 경우가 있어 18px로 여유를 둔다) */
+    input, select, textarea { font-size: 18px; touch-action: manipulation; }
+    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 18px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
     /* 내용 칸은 기본 110px에서 내용에 따라 최대 240px까지 늘어나 위아래 맥락이 잘리지 않는다 */
     .composer-card textarea { min-height: 110px; max-height: 240px; resize: vertical; overflow-y: auto; }
     .memo-type-row { display: none; flex-direction: column; gap: 6px; }
@@ -513,7 +518,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 14">v14</span>
+        <span class="staff-ver" aria-label="화면 버전 15">v15</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -1738,6 +1743,28 @@
       }
     });
     bindCornerHandles();
+
+    /* 안전장치: 휴대폰 브라우저가 입력칸에 커서를 넣을 때 화면을 확대한 경우(배율 1 초과)
+       뷰포트 설정을 다시 적용해 배율을 1로 되돌린다. 확대가 없으면 아무 것도 하지 않는다. */
+    (function () {
+      var meta = document.querySelector('meta[name="viewport"]');
+      if (!meta || !window.visualViewport) return;
+      var baseContent = meta.getAttribute('content');
+      var timer = null;
+      function resetZoom() {
+        if (!window.visualViewport || window.visualViewport.scale <= 1.02) return;
+        var x = window.pageXOffset;
+        var y = window.pageYOffset;
+        meta.setAttribute('content', baseContent);
+        window.scrollTo(x, y);
+      }
+      document.addEventListener('focusin', function (e) {
+        var t = e.target;
+        if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+        clearTimeout(timer);
+        timer = setTimeout(resetZoom, 320);
+      });
+    })();
   </script>
 </body>
 </html>

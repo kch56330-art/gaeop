@@ -193,7 +193,7 @@
 
     .inquiry-form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
     .inquiry-form label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 5px; }
-    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 18px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
+    .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; }
     .inquiry-form textarea { resize: vertical; min-height: 76px; }
     .copy-btn { background: var(--navy); color: #fff; border: none; font: inherit; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 7px; cursor: pointer; }
     .copy-status { font-size: 13px; color: #111827; font-weight: 500; white-space: pre-line; background: #fff; border: 1px solid #d1d5db; border-radius: 7px; padding: 10px 12px; display: none; }
@@ -353,11 +353,10 @@
     .corner-controls { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.06); }
     .corner-controls .btn-cancel { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .corner-controls .btn-submit { background: var(--orange); }
-    /* 모든 입력 요소를 18px로 두어 모바일 브라우저의 포커스 자동 확대(auto-zoom)를 막는다
-       (아이폰 사파리·삼성 인터넷·크롬은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대한다.
-        휴대폰 글자 크기 설정에 따라 16px이 실제로는 16px 미만으로 계산되는 경우가 있어 18px로 여유를 둔다) */
-    input, select, textarea { font-size: 18px; touch-action: manipulation; }
-    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 18px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+    /* v18: 입력 요소를 자동 확대 방지 표준 최소 크기인 16px로 낮춘다(18px은 휴대폰 글자 크기 설정과
+       겹쳐 너무 크게 보였다). 입력칸 글자가 16px보다 작으면 사파리·삼성 인터넷·크롬이 커서를 넣을 때 확대한다. */
+    input, select, textarea { font-size: 16px; touch-action: manipulation; }
+    .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
     /* 내용 칸은 기본 110px에서 내용에 따라 최대 240px까지 늘어나 위아래 맥락이 잘리지 않는다 */
     .composer-card textarea { min-height: 110px; max-height: 240px; resize: vertical; overflow-y: auto; }
     .memo-type-row { display: none; flex-direction: column; gap: 6px; }
@@ -535,7 +534,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 17">v17</span>
+        <span class="staff-ver" aria-label="화면 버전 18">v18</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -1608,11 +1607,18 @@
       }
       if (!box) return;
       box.classList.add('show');
+      /* v18: 열린 것을 알아채기 쉽게 잠깐 파란 테두리로 강조한다 */
+      box.style.boxShadow = '0 0 0 3px rgba(59, 110, 245, 0.45)';
+      setTimeout(function () { box.style.boxShadow = ''; }, 1200);
       var input = document.getElementById('smsPasteInput');
       if (input) {
         input.value = '';
         input.focus();
       }
+      /* v18: 상자가 화면 밖에 있으면 버튼 아래 상자가 바로 보이도록 가운데로 당긴다 */
+      setTimeout(function () {
+        if (box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 80);
     }
 
     function closeSmsPasteBox() {
@@ -1636,22 +1642,34 @@
 
     function pasteSmsMemo() {
       var noteEl = document.getElementById('entryNote');
-      var hint = document.getElementById('smsPasteHint');
+      var done = false;
+      /* v18: 클립보드를 못 읽거나 300ms 안에 응답이 없으면 무조건 붙여넣기 상자를 눈에 띄게 연다 */
+      function openFallback(message) {
+        if (done) return;
+        done = true;
+        if (noteEl) noteEl.placeholder = '여기를 길게 눌러 복사한 문자를 붙여넣기 하세요';
+        openSmsPasteBox(message);
+      }
+      var timer = setTimeout(function () {
+        openFallback('복사한 문자를 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
+      }, 300);
       if (navigator.clipboard && navigator.clipboard.readText) {
         navigator.clipboard.readText().then(function (txt) {
+          clearTimeout(timer);
           if (txt && txt.trim()) {
+            done = true;
             closeSmsPasteBox();
             appendSmsToNote(txt);
           } else {
-            openSmsPasteBox('복사된 문자가 비어 있어요. 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
+            openFallback('복사된 문자가 비어 있어요. 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
           }
         }).catch(function () {
-          noteEl.placeholder = '여기를 길게 눌러 복사한 문자를 붙여넣기 하세요';
-          openSmsPasteBox('브라우저 보안상 클립보드를 바로 읽지 못했어요. 복사한 문자를 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
+          clearTimeout(timer);
+          openFallback('브라우저 보안상 클립보드를 바로 읽지 못했어요. 복사한 문자를 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
         });
       } else {
-        noteEl.placeholder = '여기를 길게 눌러 복사한 문자를 붙여넣기 하세요';
-        openSmsPasteBox('이 브라우저는 클립보드 자동 읽기를 지원하지 않아요. 복사한 문자를 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
+        clearTimeout(timer);
+        openFallback('이 브라우저는 클립보드 자동 읽기를 지원하지 않아요. 복사한 문자를 아래 상자에 길게 눌러 붙여넣고 [추가]를 눌러 주세요.');
       }
     }
 
@@ -1815,37 +1833,89 @@
     });
     bindCornerHandles();
 
-    /* 안전장치: 휴대폰 브라우저(안드로이드 크롬·삼성 인터넷)가 입력칸에 커서를 넣을 때
-   키보드가 올라오는 사이(약 100~350ms) 화면을 확대하는 경우가 있어, 커서가 들어간 직후와
-   120ms·350ms 뒤에 배율을 확인해 1을 넘으면 뷰포트 설정을 다시 적용해 배율을 1로 되돌린다.
-   키보드가 올라와 화면 크기가 바뀔 때(resize)도 입력칸에 커서가 있으면 같은 확인을 한다. */
+    /* v18 확대 차단: 브라우저는 뷰포트 메타에 이미 들어 있는 것과 똑같은 문자열을 다시 넣으면
+   DOM이 바뀐 것으로 보지 않아 배율을 다시 계산하지 않는다. 그래서 배율이 1을 넘으면
+   ① 살짝 다른 설정(maximum-scale=1.001, user-scalable=yes)으로 한 번 바꿔 배율 재계산을 유도하고,
+   ② 30ms 뒤에 원래 잠금 설정으로 되돌린다. 커서가 들어간 직후 0ms·80ms·200ms·450ms에 확인하고,
+   visualViewport의 resize·scroll 순간에도 배율이 1을 넘으면 바로 되돌린다.
+   그래도 배율이 1보다 크면 화면 왼쪽 아래에 아주 작은 '확대됨' 배지를 띄워 눌러 되돌릴 수 있게 한다. */
 (function () {
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) return;
-  var BASE = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover';
+  var LOCK = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover';
+  var NUDGE = 'width=device-width, initial-scale=1.0, maximum-scale=1.001, user-scalable=yes';
   var focused = false;
-  function resetViewportZoom() {
+  var resetting = false;
+  var badge = null;
+
+  function currentScale() {
     var vv = window.visualViewport;
-    if (!vv || vv.scale <= 1.02) return;
+    return (vv && vv.scale) ? vv.scale : 1;
+  }
+
+  function updateZoomBadge() {
+    if (!badge) return;
+    var s = currentScale();
+    if (s > 1.02) {
+      badge.textContent = '확대됨 ' + (Math.round(s * 100) / 100) + '배 · 눌러서 1배로';
+      badge.style.display = 'block';
+    } else if (badge.style.display !== 'none') {
+      badge.style.display = 'none';
+    }
+  }
+
+  function resetViewportZoom(force) {
+    if (!window.visualViewport) return;
+    if (resetting) return;
+    if (currentScale() <= 1.02 && force !== true) return;
+    resetting = true;
     var x = window.pageXOffset;
     var y = window.pageYOffset;
-    meta.setAttribute('content', BASE);
-    window.scrollTo(x, y);
+    meta.setAttribute('content', NUDGE);
+    setTimeout(function () {
+      meta.setAttribute('content', LOCK);
+      window.scrollTo(x, y);
+      resetting = false;
+      updateZoomBadge();
+    }, 30);
+    updateZoomBadge();
   }
+
+  function makeZoomBadge() {
+    if (badge || !document.body) return;
+    badge = document.createElement('button');
+    badge.type = 'button';
+    badge.id = 'zoomWarnBadge';
+    badge.setAttribute('aria-label', '화면이 확대되어 있습니다. 눌러서 원래 크기로 되돌립니다.');
+    badge.style.cssText = 'display:none;position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;margin:0;border:0;border-radius:999px;padding:5px 9px;background:rgba(185,28,28,0.92);color:#fff;font-family:inherit;font-size:10px;font-weight:700;line-height:1.2;letter-spacing:0.01em;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;';
+    badge.addEventListener('click', function () {
+      resetViewportZoom(true);
+      setTimeout(updateZoomBadge, 80);
+      setTimeout(updateZoomBadge, 300);
+    });
+    document.body.appendChild(badge);
+  }
+
+  makeZoomBadge();
+
   document.addEventListener('focusin', function (e) {
     var t = e.target;
     if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     focused = true;
-    resetViewportZoom();
-    setTimeout(resetViewportZoom, 120);
-    setTimeout(resetViewportZoom, 350);
+    [0, 80, 200, 450].forEach(function (delay) {
+      setTimeout(function () { resetViewportZoom(); }, delay);
+    });
   });
   document.addEventListener('focusout', function () { focused = false; });
+
   if (window.visualViewport && window.visualViewport.addEventListener) {
     window.visualViewport.addEventListener('resize', function () {
-      if (focused) resetViewportZoom();
+      if (currentScale() > 1.02) resetViewportZoom();
+      updateZoomBadge();
     });
+    window.visualViewport.addEventListener('scroll', updateZoomBadge);
   }
+  setInterval(updateZoomBadge, 1000);
 })();
   </script>
 </body>

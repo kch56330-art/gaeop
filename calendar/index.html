@@ -294,6 +294,9 @@
       transition: transform 0.24s cubic-bezier(0.22, 0.9, 0.3, 1), visibility 0s;
     }
 
+    /* Pickle 앱 안에서 열리면 앱 하단 탭 바에 입력칸이 가리지 않게 여유를 둡니다. */
+    html.app-env .sheet { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
     .sheet-grip {
       width: 40px;
       height: 4px;
@@ -902,6 +905,7 @@
       }
 
       migrateOldNotes();
+      if (window.pickle) document.documentElement.classList.add('app-env');
       renderCalendar();
     })();
   </script>

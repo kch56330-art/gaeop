@@ -46,7 +46,12 @@
 
       var hold = /[?&]hold=1/.test(location.search);
       if (hold) {
-        d.getElementById('composerCard').scrollIntoView({ block: 'start', behavior: 'auto' });
+        var portal = d.querySelector('.staff-portal');
+        var card = d.getElementById('composerCard');
+        if (portal && card) {
+          var delta = card.getBoundingClientRect().top - portal.getBoundingClientRect().top - 72;
+          portal.scrollTop += delta;
+        }
         log('[hold] 스크린샷용 상태 유지 · (1 / 3장)');
         return;
       }

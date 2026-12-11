@@ -13,6 +13,7 @@
 <body>
 <h1>v21 여러 장 선택 시험 페이지(임시)</h1>
 <iframe id="app" src="./index.html?v=21"></iframe>
+<script>document.getElementById('app').src = './index.html?v=21&cb=' + Date.now();</script>
 <pre id="log">[wait] loading</pre>
 <script>
   var out = [];

@@ -1680,7 +1680,7 @@
         var meta = kindMap[item.kind] || { label: item.kind, cls: '' };
         var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : '';
         var actionBtns = item.image
-          ? '<div class="entry-btns"><button type="button" class="entry-mini-btn" onclick="shareEntry(' + item.id + ')">📤 공유(드라이브/카톡)</button><a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a></div>'
+          ? '<div class="entry-btns"><a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a></div>'
           : '';
         var delBtn = currentRole === 'editor'
           ? '<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>'
@@ -1690,21 +1690,6 @@
         else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
         return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
       }).join('');
-    }
-
-    function shareEntry(id) {
-      var item = getEntries().find(function (x) { return x.id === id; });
-      if (!item || !item.image) return;
-      fetch(item.image).then(function (r) { return r.blob(); }).then(function (blob) {
-        var file = new File([blob], 'gaeop_' + item.id + '.jpg', { type: 'image/jpeg' });
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          return navigator.share({ title: item.title, text: item.note || item.title, files: [file] });
-        }
-        var a = document.createElement('a');
-        a.href = item.image;
-        a.download = 'gaeop_' + item.id + '.jpg';
-        a.click();
-      });
     }
 
     function deleteEntry(btn, id) {

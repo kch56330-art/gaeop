@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>가업지게차 | 여주 지게차 임대 · 상하차 · 자재이동</title>
   <meta name="description" content="경기도 여주시 전지역 지게차 임대, 전동지게차, 3톤~7톤 지게차, 상하차 작업 및 자재 이동 전문 가업지게차입니다. 배차 문의 010-3328-4001" />
   <meta name="keywords" content="가업지게차, 여주 지게차, 여주 지게차 임대, 여주시 지게차, 오학동 지게차, 전동지게차, 3톤 지게차, 상하차, 자재이동" />
@@ -372,9 +372,10 @@
        겹쳐 너무 크게 보였다). 입력칸 글자가 16px보다 작으면 사파리·삼성 인터넷·크롬이 커서를 넣을 때 확대한다. */
     input, select, textarea { font-size: 16px; touch-action: manipulation; }
     .composer-card input, .composer-card textarea, .composer-card select { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; touch-action: manipulation; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
-    /* v19: 차현님이 메모 입력칸 글씨를 40%로 줄여 달라고 해서 10px로 크게 줄인다(줄간격 1.45).
-       위쪽 16px 규칙보다 우선하도록 ID 선택자로 지정한다. */
-    #entryTitle, #entryNote, #smsPasteInput, #memoCategory { font-size: 10px; line-height: 1.45; }
+    /* v19에서 메모 입력칸을 10px로 줄였지만, 입력칸 글자가 16px보다 작으면 휴대폰이 커서를 넣을 때
+       화면을 확대하므로 v22에서 코파일럿 수정안대로 16px로 되돌렸다.
+       이제 크기는 CSS 맨 끝의 16px !important 규칙이 정한다(줄간격만 여기서 따로 잡는다). */
+    #entryTitle, #entryNote, #smsPasteInput, #memoCategory { line-height: 1.45; }
     /* 내용 칸은 기본 110px에서 내용에 따라 최대 240px까지 늘어나 위아래 맥락이 잘리지 않는다 */
     .composer-card textarea { min-height: 110px; max-height: 240px; resize: vertical; overflow-y: auto; }
     .memo-type-row { display: none; flex-direction: column; gap: 6px; }
@@ -433,6 +434,12 @@
      휴대폰 글자 크기 설정 때문에 글자가 임의로 커지는 것도 막는다 */
   html, body, input, textarea, select, button { touch-action: manipulation; }
   html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  /* v22: 코파일럿이 알려 준 수정안대로 모든 입력칸 글자를 16px로 통일한다(2026-12-12).
+     사파리·크롬·삼성 인터넷은 입력칸 글자가 16px보다 작으면 커서를 넣을 때 화면을 저절로 확대한다.
+     그래서 임대 문의·직원 로그인·메모·배차일보 추가 등 어느 입력칸이든 16px 아래로 내려가지 않도록
+     CSS 맨 끝(우선순위 최상)에서 !important 로 못 박는다. 위쪽에 남은 작은 글자 규칙도 이 규칙이 이긴다. */
+  input, textarea, select { font-size: 16px !important; }
 </style>
 </head>
 <body>
@@ -555,7 +562,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 21">v21</span>
+        <span class="staff-ver" aria-label="화면 버전 22">v22</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -2066,7 +2073,7 @@
 (function () {
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) return;
-  var LOCK = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover';
+  var LOCK = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content';
   var NUDGE = 'width=device-width, initial-scale=1.0, maximum-scale=1.001, user-scalable=yes';
   var focused = false;
   var resetting = false;

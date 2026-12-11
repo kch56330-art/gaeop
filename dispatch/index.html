@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 배차일보</title>
 <link rel="icon" href="../logo.png">
 <link rel="apple-touch-icon" href="../logo.png">
@@ -257,6 +257,11 @@
      휴대폰 글자 크기 설정 때문에 글자가 임의로 커지는 것도 막는다 */
   html, body, input, textarea, select, button { touch-action: manipulation; }
   html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  /* v22: 코파일럿 수정안대로 모든 입력칸 글자를 16px로 통일한다(2026-12-12).
+     입력칸 글자가 16px보다 작으면 휴대폰이 커서를 넣을 때 화면을 저절로 확대하므로,
+     배차일보의 날짜·거래처·작업내용·일당·비고 입력칸을 포함해 CSS 맨 끝에서 !important 로 못 박는다. */
+  input, textarea, select { font-size: 16px !important; }
 </style>
 </head>
 <body>
@@ -590,7 +595,7 @@ function showToast(msg) {
 (function () {
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) return;
-  var LOCK = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover';
+  var LOCK = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content';
   var NUDGE = 'width=device-width, initial-scale=1.0, maximum-scale=1.001, user-scalable=yes';
   var focused = false;
   var resetting = false;

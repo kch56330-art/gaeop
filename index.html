@@ -253,9 +253,9 @@
     /* 문서(작업확인서·영수증)는 세로로 긴 종이라 가이드도 A4 비율(약 1:1.44)의 세로 직사각형으로 화면 정중앙에 둔다 */
     .camera-guide {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      height: 86%; height: min(calc(100cqh - 100px), calc(90cqw * 7.2 / 5));
-      max-height: calc(100% - 56px);
-      aspect-ratio: 5 / 7.2; width: auto;
+      width: 90%; width: min(calc((100cqh - 100px) * 5 / 7.2), 90cqw);
+      max-width: 90%; max-height: calc(100% - 56px);
+      aspect-ratio: 5 / 7.2; height: auto;
       border: 1.5px dashed rgba(255, 255, 255, 0.5);
       border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.34);
     }

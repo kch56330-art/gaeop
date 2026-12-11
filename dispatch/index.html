@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 배차일보</title>
 <link rel="icon" href="../logo.png">
 <link rel="apple-touch-icon" href="../logo.png">
@@ -42,8 +42,10 @@
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* v23: 어떤 화면 폭에서도 페이지가 화면보다 넓어지지 않게 한다(clip 은 sticky 를 깨지 않는다) */
   html, body {
     margin: 0; padding: 0;
+    width: 100%; max-width: 100%; overflow-x: clip;
     background: var(--bg); color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.45;
@@ -262,6 +264,9 @@
      입력칸 글자가 16px보다 작으면 휴대폰이 커서를 넣을 때 화면을 저절로 확대하므로,
      배차일보의 날짜·거래처·작업내용·일당·비고 입력칸을 포함해 CSS 맨 끝에서 !important 로 못 박는다. */
   input, textarea, select { font-size: 16px !important; }
+
+  /* v23: 사진·영상이 원본 크기 때문에 화면보다 넓어지지 않게 한다 */
+  img, video, canvas { max-width: 100%; }
 </style>
 </head>
 <body>
@@ -586,90 +591,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
 }
 
-/* v18 확대 차단: 브라우저는 뷰포트 메타에 이미 들어 있는 것과 똑같은 문자열을 다시 넣으면
-   DOM이 바뀐 것으로 보지 않아 배율을 다시 계산하지 않는다. 그래서 배율이 1을 넘으면
-   ① 살짝 다른 설정(maximum-scale=1.001, user-scalable=yes)으로 한 번 바꿔 배율 재계산을 유도하고,
-   ② 30ms 뒤에 원래 잠금 설정으로 되돌린다. 커서가 들어간 직후 0ms·80ms·200ms·450ms에 확인하고,
-   visualViewport의 resize·scroll 순간에도 배율이 1을 넘으면 바로 되돌린다.
-   그래도 배율이 1보다 크면 화면 왼쪽 아래에 아주 작은 '확대됨' 배지를 띄워 눌러 되돌릴 수 있게 한다. */
-(function () {
-  var meta = document.querySelector('meta[name="viewport"]');
-  if (!meta) return;
-  var LOCK = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content';
-  var NUDGE = 'width=device-width, initial-scale=1.0, maximum-scale=1.001, user-scalable=yes';
-  var focused = false;
-  var resetting = false;
-  var badge = null;
-
-  function currentScale() {
-    var vv = window.visualViewport;
-    return (vv && vv.scale) ? vv.scale : 1;
-  }
-
-  function updateZoomBadge() {
-    if (!badge) return;
-    var s = currentScale();
-    if (s > 1.02) {
-      badge.textContent = '확대됨 ' + (Math.round(s * 100) / 100) + '배 · 눌러서 1배로';
-      badge.style.display = 'block';
-    } else if (badge.style.display !== 'none') {
-      badge.style.display = 'none';
-    }
-  }
-
-  function resetViewportZoom(force) {
-    if (!window.visualViewport) return;
-    if (resetting) return;
-    if (currentScale() <= 1.02 && force !== true) return;
-    resetting = true;
-    var x = window.pageXOffset;
-    var y = window.pageYOffset;
-    meta.setAttribute('content', NUDGE);
-    setTimeout(function () {
-      meta.setAttribute('content', LOCK);
-      window.scrollTo(x, y);
-      resetting = false;
-      updateZoomBadge();
-    }, 30);
-    updateZoomBadge();
-  }
-
-  function makeZoomBadge() {
-    if (badge || !document.body) return;
-    badge = document.createElement('button');
-    badge.type = 'button';
-    badge.id = 'zoomWarnBadge';
-    badge.setAttribute('aria-label', '화면이 확대되어 있습니다. 눌러서 원래 크기로 되돌립니다.');
-    badge.style.cssText = 'display:none;position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;margin:0;border:0;border-radius:999px;padding:5px 9px;background:rgba(185,28,28,0.92);color:#fff;font-family:inherit;font-size:10px;font-weight:700;line-height:1.2;letter-spacing:0.01em;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;';
-    badge.addEventListener('click', function () {
-      resetViewportZoom(true);
-      setTimeout(updateZoomBadge, 80);
-      setTimeout(updateZoomBadge, 300);
-    });
-    document.body.appendChild(badge);
-  }
-
-  makeZoomBadge();
-
-  document.addEventListener('focusin', function (e) {
-    var t = e.target;
-    if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-    focused = true;
-    [0, 80, 200, 450].forEach(function (delay) {
-      setTimeout(function () { resetViewportZoom(); }, delay);
-    });
-  });
-  document.addEventListener('focusout', function () { focused = false; });
-
-  if (window.visualViewport && window.visualViewport.addEventListener) {
-    window.visualViewport.addEventListener('resize', function () {
-      if (currentScale() > 1.02) resetViewportZoom();
-      updateZoomBadge();
-    });
-    window.visualViewport.addEventListener('scroll', updateZoomBadge);
-  }
-  setInterval(updateZoomBadge, 1000);
-})();
 
 render();
 </script>

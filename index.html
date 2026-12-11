@@ -411,7 +411,12 @@
     .gallery-video-wrap { background: #0b1324; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
     .gallery-video-wrap video { width: 100%; max-height: 360px; display: block; }
     #imgModal { z-index: 2600; }
-  </style>
+  
+  /* 확대 방지: 손가락으로 입력칸·단추를 누를 때 브라우저가 두 번 탭 확대를 하지 않게 하고,
+     휴대폰 글자 크기 설정 때문에 글자가 임의로 커지는 것도 막는다 */
+  html, body, input, textarea, select, button { touch-action: manipulation; }
+  html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+</style>
 </head>
 <body>
   <header class="header">
@@ -1810,27 +1815,38 @@
     });
     bindCornerHandles();
 
-    /* 안전장치: 휴대폰 브라우저가 입력칸에 커서를 넣을 때 화면을 확대한 경우(배율 1 초과)
-       뷰포트 설정을 다시 적용해 배율을 1로 되돌린다. 확대가 없으면 아무 것도 하지 않는다. */
-    (function () {
-      var meta = document.querySelector('meta[name="viewport"]');
-      if (!meta || !window.visualViewport) return;
-      var baseContent = meta.getAttribute('content');
-      var timer = null;
-      function resetZoom() {
-        if (!window.visualViewport || window.visualViewport.scale <= 1.02) return;
-        var x = window.pageXOffset;
-        var y = window.pageYOffset;
-        meta.setAttribute('content', baseContent);
-        window.scrollTo(x, y);
-      }
-      document.addEventListener('focusin', function (e) {
-        var t = e.target;
-        if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-        clearTimeout(timer);
-        timer = setTimeout(resetZoom, 320);
-      });
-    })();
+    /* 안전장치: 휴대폰 브라우저(안드로이드 크롬·삼성 인터넷)가 입력칸에 커서를 넣을 때
+   키보드가 올라오는 사이(약 100~350ms) 화면을 확대하는 경우가 있어, 커서가 들어간 직후와
+   120ms·350ms 뒤에 배율을 확인해 1을 넘으면 뷰포트 설정을 다시 적용해 배율을 1로 되돌린다.
+   키보드가 올라와 화면 크기가 바뀔 때(resize)도 입력칸에 커서가 있으면 같은 확인을 한다. */
+(function () {
+  var meta = document.querySelector('meta[name="viewport"]');
+  if (!meta) return;
+  var BASE = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover';
+  var focused = false;
+  function resetViewportZoom() {
+    var vv = window.visualViewport;
+    if (!vv || vv.scale <= 1.02) return;
+    var x = window.pageXOffset;
+    var y = window.pageYOffset;
+    meta.setAttribute('content', BASE);
+    window.scrollTo(x, y);
+  }
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    focused = true;
+    resetViewportZoom();
+    setTimeout(resetViewportZoom, 120);
+    setTimeout(resetViewportZoom, 350);
+  });
+  document.addEventListener('focusout', function () { focused = false; });
+  if (window.visualViewport && window.visualViewport.addEventListener) {
+    window.visualViewport.addEventListener('resize', function () {
+      if (focused) resetViewportZoom();
+    });
+  }
+})();
   </script>
 </body>
 </html>

@@ -52,6 +52,16 @@
     max-width: 960px; margin: 0 auto;
     padding: 14px 14px calc(104px + env(safe-area-inset-bottom));
   }
+  /* 직원 화면으로 돌아가기 (v16) */
+  .topnav { display: flex; margin-bottom: 8px; }
+  .back-home {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .back-home:active { background: var(--surface-2); }
   .header {
     background: var(--navy); color: #fff;
     border-radius: 16px; padding: 16px 18px;
@@ -247,6 +257,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="topnav">
+    <a class="back-home" href="../index.html">← 직원화면</a>
+  </div>
   <div class="header">
     <div class="header-top">
       <h1>📋 12월 배차일보</h1>
@@ -279,7 +292,7 @@
     </div>
     <div class="search-row">
       <input type="search" id="searchInput" class="search-input" placeholder="거래처, 작업내용 검색...">
-      <a href="https://kch56330-art.github.io/gaeop/?v=14" class="scan-btn">📷 스캔</a>
+      <a href="https://kch56330-art.github.io/gaeop/?v=16" class="scan-btn">📷 스캔</a>
       <button class="add-btn" id="openAddBtn">+ 추가</button>
     </div>
     <div class="chips" id="workerChips"></div>

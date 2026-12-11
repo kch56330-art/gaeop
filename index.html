@@ -219,18 +219,20 @@
     .staff-portal.open { display: flex; }
     .staff-topbar { position: sticky; top: 0; background: var(--navy); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
     .staff-topbar-title { font-size: 17px; font-weight: 800; }
-    /* 상단 버전 표시: 지금 보이는 화면이 새로 배포된 화면(v15)인지 옛 캐시인지 한눈에 구분한다 */
+    /* 상단 버전 표시: 지금 보이는 화면이 새로 배포된 화면(v16)인지 옛 캐시인지 한눈에 구분한다 */
     .staff-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
     .staff-topbar-left .staff-topbar-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .staff-ver { flex-shrink: 0; font-size: 11px; font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; letter-spacing: 0.02em; }
     @media (max-width: 420px) { .staff-topbar { padding: 12px 14px; gap: 8px; } .staff-topbar .staff-topbar-title { font-size: 15px; } .staff-topbar .btn-exit { padding: 8px 10px; font-size: 12px; } }
     .btn-exit { background: rgba(255, 255, 255, 0.16); color: #fff; border: none; border-radius: 7px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .staff-body { max-width: 760px; width: 100%; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
-    .staff-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    /* 단추 4개(v16 배차일보 추가): 휴대폰은 2×2 카드형으로 크게, 넓은 화면은 4열 한 줄 */
+    .staff-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .staff-actions { grid-template-columns: repeat(4, 1fr); } }
     .staff-action-btn {
       background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 18px 8px;
       display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; font: inherit;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); text-decoration: none;
     }
     .staff-action-btn:hover { border-color: var(--orange); }
     .staff-action-icon { font-size: 28px; line-height: 1; }
@@ -518,7 +520,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 15">v15</span>
+        <span class="staff-ver" aria-label="화면 버전 16">v16</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -539,6 +541,11 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
+        <a class="staff-action-btn" href="./dispatch/">
+          <span class="staff-action-icon">📑</span>
+          <span class="staff-action-label">배차일보</span>
+          <span class="staff-action-sub">12월 내역</span>
+        </a>
       </div>
 
       <div id="composerCard" class="composer-card">

@@ -1903,8 +1903,8 @@
       var savedCount = 0;
       var storeFail = false;
 
-      /* 지금 보고 있는 사진은 제목·내용 칸에 적은 그대로 먼저 저장 */
-      var title0 = document.getElementById('entryTitle').value.trim() || baseTitle;
+      /* 지금 보고 있는 사진은 제목·내용 칸에 적은 대로, 비였으면 순서 번호를 붙여 먼저 저장 */
+      var title0 = document.getElementById('entryTitle').value.trim() || (baseTitle + ' ' + firstNo);
       var note0 = document.getElementById('entryNote').value.trim();
       var entry0 = makeEntry(kind, pendingImageData, title0, note0, '');
       var saved0 = storeEntry(entry0);

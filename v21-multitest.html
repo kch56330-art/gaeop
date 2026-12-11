@@ -44,6 +44,13 @@
       w.handleFallbackFile({ files: files });
       await wait(2500);
 
+      var hold = /[?&]hold=1/.test(location.search);
+      if (hold) {
+        d.getElementById('composerTitle').scrollIntoView();
+        log('[hold] 스크린샷용 상태 유지 · (1 / 3장)');
+        return;
+      }
+
       var badge = d.getElementById('multiProgress');
       var allBtn = d.getElementById('saveAllBtn');
       log('[1장] 제목=' + d.getElementById('composerTitle').textContent);

@@ -308,7 +308,20 @@
 
     .composer-card { background: #fff; border: 1.5px solid var(--navy); border-radius: 12px; padding: 18px; display: none; flex-direction: column; gap: 12px; }
     .composer-card.open { display: flex; }
-    .composer-head { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 800; color: var(--navy); }
+    .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; font-weight: 800; color: var(--navy); }
+    /* v21: 여러 장을 고른 뒤 지금 몇 번째 사진인지 보여 주는 표시와, 남은 사진을 한꺼번에 저장하는 버튼 */
+    .composer-head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .multi-progress {
+      display: none; background: #fff1ed; color: var(--orange); border: 1.5px solid var(--orange);
+      border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; white-space: nowrap;
+    }
+    .multi-progress.show { display: inline-block; }
+    .btn-save-all {
+      display: none; background: #fff; color: var(--orange); border: 2px solid var(--orange);
+      border-radius: 8px; padding: 11px 12px; font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .btn-save-all.show { display: block; }
+    .btn-save-all:active { transform: scale(0.99); }
     .composer-preview { width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; background: #f1f5f9; display: none; }
     .composer-preview.show { display: block; }
     .scan-modes { display: none; gap: 8px; }
@@ -520,7 +533,8 @@
 
   <input id="fallbackFileInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFallbackFile(this)" />
   <!-- v20: 사진 선택은 카메라가 아니라 갤러리(사진첩)가 열리도록 capture 속성 없는 입력을 따로 둔다 -->
-  <input id="galleryFileInput" type="file" accept="image/*" style="display:none" onchange="handleFallbackFile(this)" />
+  <!-- v21: 갤러리에서 사진을 여러 장 한 번에 고를 수 있게 multiple 을 붙인다(여러 장이면 차례로 등록) -->
+  <input id="galleryFileInput" type="file" accept="image/*" multiple style="display:none" onchange="handleFallbackFile(this)" />
 
   <!-- PIN Modal -->
   <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closePinModal()">
@@ -541,7 +555,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 20">v20</span>
+        <span class="staff-ver" aria-label="화면 버전 21">v21</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -571,7 +585,7 @@
 
       <div id="composerCard" class="composer-card">
         <div class="composer-head">
-          <span id="composerTitle">메모 작성</span>
+          <span class="composer-head-left"><span id="composerTitle">메모 작성</span><span id="multiProgress" class="multi-progress"></span></span>
           <button type="button" class="btn-cancel" style="padding:6px 12px;font-size:12px;" onclick="closeComposer()">닫기</button>
         </div>
         <img id="composerPreview" class="composer-preview" alt="미리보기" />
@@ -611,6 +625,7 @@
         <input id="entryTitle" type="text" placeholder="제목 (예: 오학동 현장 / 주유비 50,000원)" />
         <textarea id="entryNote" placeholder="상세 내용을 입력하세요 (선택)" oninput="onMemoNoteInput()"></textarea>
         <button type="button" class="btn-submit" onclick="saveEntry()">저장하기</button>
+        <button type="button" id="saveAllBtn" class="btn-save-all" onclick="saveAllAtOnce()">한번에 모두 저장</button>
       </div>
 
       <div>
@@ -699,6 +714,100 @@
     var activeKind = '';
     var pendingImageData = '';
     var rawCanvasData = null;
+
+    /* ---------- v21: 갤러리에서 여러 장 골랐을 때 한 장씩 차례로 등록 ---------- */
+    var multiFileQueue = [];   /* 아직 등록하지 않고 기다리는 사진들(File) */
+    var multiFileTotal = 0;    /* 이번에 고른 사진 전체 장수 */
+    var multiFileIndex = 0;    /* 지금 화면에 띄운 사진 번호(1부터) */
+    var batchSaving = false;   /* 한번에 모두 저장 진행 중 */
+    var entryIdSeq = 0;
+
+    function updateMultiBadge() {
+      var badge = document.getElementById('multiProgress');
+      if (badge) {
+        if (multiFileTotal > 1 && multiFileIndex > 0) {
+          badge.textContent = '(' + multiFileIndex + ' / ' + multiFileTotal + '장)';
+          badge.classList.add('show');
+        } else {
+          badge.textContent = '';
+          badge.classList.remove('show');
+        }
+      }
+      var btn = document.getElementById('saveAllBtn');
+      if (btn) {
+        /* 지금 보고 있는 사진까지 합쳐 몇 장인지 보여 준다 */
+        var remain = (multiFileTotal > 1 && multiFileIndex > 0) ? (multiFileTotal - multiFileIndex + 1) : 0;
+        if (remain > 1 && !batchSaving) {
+          btn.textContent = '📥 ' + remain + '장 한번에 모두 저장';
+          btn.classList.add('show');
+        } else {
+          btn.classList.remove('show');
+        }
+      }
+    }
+
+    function clearMultiQueue() {
+      multiFileQueue = [];
+      multiFileTotal = 0;
+      multiFileIndex = 0;
+      updateMultiBadge();
+    }
+
+    /* 고른 사진 파일을 화면 크기에 맞게 줄여 캔버스로 만든다 */
+    function fileToCanvas(file, cb) {
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var w = img.width, h = img.height;
+          if (!w || !h) { cb(null); return; }
+          if (w > MAX_SCAN_SIDE || h > MAX_SCAN_SIDE) {
+            if (w > h) { h = Math.round(h * MAX_SCAN_SIDE / w); w = MAX_SCAN_SIDE; }
+            else { w = Math.round(w * MAX_SCAN_SIDE / h); h = MAX_SCAN_SIDE; }
+          }
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          cb(c);
+        };
+        img.onerror = function () { cb(null); };
+        img.src = e.target.result;
+      };
+      reader.onerror = function () { cb(null); };
+      reader.readAsDataURL(file);
+    }
+
+    function openFileInComposer(file, kind) {
+      fileToCanvas(file, function (c) {
+        if (!c) {
+          setDriveStatus('fail', '⚠️ 사진을 열지 못했어요. 갤러리에서 다시 골라 주세요.');
+          return;
+        }
+        openScanPreviewFromCanvas(c, kind || 'work_sheet');
+      });
+    }
+
+    /* 사진 한 장을 스캔 보정(자동 쫙 펴기 + 문서 컬러)까지 거쳐 JPEG 문자열로 만든다 (일괄 저장용) */
+    function makeFlatScanData(sourceCanvas) {
+      try {
+        var img = sourceCanvas;
+        var quad = detectDocumentQuad(sourceCanvas);
+        if (quad) {
+          var px = quad.map(function (pt) { return { x: pt.x * sourceCanvas.width, y: pt.y * sourceCanvas.height }; });
+          var warped = warpPerspective(sourceCanvas, px, sourceCanvas.width, sourceCanvas.height);
+          if (warped) img = warped;
+        }
+        var w = img.width, h = img.height;
+        var out = document.createElement('canvas');
+        out.width = w; out.height = h;
+        var ctx = out.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, w, h);
+        try { enhanceDocument(ctx, w, h, 'scan_color'); } catch (e) {}
+        return out.toDataURL('image/jpeg', 0.76);
+      } catch (err) {
+        try { return sourceCanvas.toDataURL('image/jpeg', 0.76); } catch (e2) { return ''; }
+      }
+    }
 
     function selectService(card) {
       document.querySelectorAll('.service-card').forEach(function (el) { el.classList.remove('active'); });
@@ -868,26 +977,23 @@
     }
 
     function handleFallbackFile(input) {
-      var file = input.files && input.files[0];
-      if (!file) return;
+      var files = (input && input.files) ? Array.prototype.slice.call(input.files) : [];
+      if (!files.length) return;
       closeCamera();
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        var img = new Image();
-        img.onload = function () {
-          var w = img.width, h = img.height;
-          if (w > MAX_SCAN_SIDE || h > MAX_SCAN_SIDE) {
-            if (w > h) { h = Math.round(h * MAX_SCAN_SIDE / w); w = MAX_SCAN_SIDE; }
-            else { w = Math.round(w * MAX_SCAN_SIDE / h); h = MAX_SCAN_SIDE; }
-          }
-          var c = document.createElement('canvas');
-          c.width = w; c.height = h;
-          c.getContext('2d').drawImage(img, 0, 0, w, h);
-          openScanPreviewFromCanvas(c, activeKind || 'work_sheet');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      var kind = activeKind || 'work_sheet';
+      if (files.length === 1) {
+        multiFileQueue = [];
+        multiFileTotal = 1;
+        multiFileIndex = 1;
+        openFileInComposer(files[0], kind);
+        return;
+      }
+      /* 여러 장을 고르면 첫 장부터 미리보기를 열고, 나머지는 대기열에 넣어 두었다가
+         한 장씩 저장할 때마다 다음 장을 자동으로 열어 준다 */
+      multiFileTotal = files.length;
+      multiFileIndex = 1;
+      multiFileQueue = files.slice(1);
+      openFileInComposer(files[0], kind);
     }
 
     function openScanPreviewFromCanvas(sourceCanvas, kind) {
@@ -907,6 +1013,7 @@
       document.getElementById('entryNote').placeholder = '상세 내용을 입력하세요 (선택)';
       document.getElementById('composerCard').classList.add('open');
       autoResizeNote();
+      updateMultiBadge();
       document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
@@ -1169,7 +1276,8 @@
     function retakePhoto() {
       var kind = activeKind;
       if (!kind || kind === 'memo') return;
-      closeComposer();
+      /* 다시 찍어도 이어서 등록할 사진들이 남아 있으면 그대로 두고, 새로 찍은 사진이 같은 순서로 들어간다 */
+      resetComposerUI();
       openCamera(kind);
     }
 
@@ -1531,6 +1639,8 @@
       activeKind = 'memo';
       pendingImageData = '';
       rawCanvasData = null;
+      /* 메모를 쓰기 시작하면 사진 대기열은 끝난 것으로 본다 */
+      clearMultiQueue();
       document.getElementById('scanModes').classList.remove('show');
       document.getElementById('scanTools').classList.remove('show');
       document.getElementById('memoTypeRow').classList.add('show');
@@ -1704,6 +1814,14 @@
     }
 
     function closeComposer() {
+      resetComposerUI();
+      /* 닫기·취소를 누르면 이어서 등록할 사진 대기열도 비운다 */
+      batchSaving = false;
+      clearMultiQueue();
+    }
+
+    /* 입력·미리보기 상태만 처음으로 돌린다(대기열은 건드리지 않는다) */
+    function resetComposerUI() {
       document.getElementById('composerCard').classList.remove('open');
       document.getElementById('memoTypeRow').classList.remove('show');
       document.getElementById('scanModes').classList.remove('show');
@@ -1722,33 +1840,118 @@
       catch (e) { return []; }
     }
 
-    function saveEntry() {
-      if (!activeKind) return;
-      var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
-      var category = activeKind === 'memo' ? document.getElementById('memoCategory').value : '';
-      var defaultTitle = (category === '수입' || category === '지출') ? category + ' 메모' : labels[activeKind];
-      var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
-      var note = document.getElementById('entryNote').value.trim();
+    /* 등록 내역 한 건을 만든다 */
+    function makeEntry(kind, image, title, note, category) {
       var now = new Date();
       var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      var entry = { id: Date.now(), kind: activeKind, category: category, title: title, note: note, image: pendingImageData, created_at: ts };
+      entryIdSeq += 1;
+      return { id: Date.now() * 100 + (entryIdSeq % 100), kind: kind, category: category || '', title: title, note: note, image: image, created_at: ts };
+    }
+
+    /* 이 기기에 저장한다(공간이 부족하면 8건까지만 남기고 다시 시도) */
+    function storeEntry(entry) {
       var items = getEntries();
       items.unshift(entry);
-      var saved = false;
       var trimmed = items.slice(0, 40);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
-        saved = true;
+        return true;
       } catch (err) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed.slice(0, 8)));
-          saved = true;
-        } catch (err2) { saved = false; }
+          return true;
+        } catch (err2) { return false; }
       }
-      closeComposer();
+    }
+
+    function saveEntry() {
+      if (!activeKind) return;
+      var kind = activeKind;
+      var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
+      var category = kind === 'memo' ? document.getElementById('memoCategory').value : '';
+      var defaultTitle = (category === '수입' || category === '지출') ? category + ' 메모' : labels[kind];
+      var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
+      var note = document.getElementById('entryNote').value.trim();
+      var entry = makeEntry(kind, pendingImageData, title, note, category);
+      var saved = storeEntry(entry);
+      /* 다음 사진이 남아 있으면 화면만 초기화하고 그 사진의 미리보기를 이어서 연다 */
+      var next = multiFileQueue.length ? multiFileQueue.shift() : null;
+      var nextIndex = multiFileTotal - multiFileQueue.length;
+      resetComposerUI();
       renderEntries();
       if (!saved) setDriveStatus('fail', '⚠️ 이 기기 저장 공간이 부족합니다. 구글 드라이브로만 보냈습니다.');
       sendEntryToDrive(entry);
+      if (next) {
+        multiFileIndex = nextIndex;
+        updateMultiBadge();
+        openFileInComposer(next, kind);
+      } else {
+        clearMultiQueue();
+      }
+    }
+
+    /* 여러 장을 고른 뒤 저장하기를 여러 번 누르지 않고, 지금 사진부터 남은 사진까지
+       자동 쫙 펴기·스캔 보정을 거쳐 차례로 저장한다 */
+    function saveAllAtOnce() {
+      if (!activeKind || batchSaving) return;
+      var kind = activeKind;
+      var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
+      var baseTitle = labels[kind] || '사진';
+      var total = multiFileTotal;
+      var files = multiFileQueue.slice();   /* 지금 사진을 뺀, 남은 사진들 */
+      var firstNo = multiFileIndex;
+      var savedCount = 0;
+      var storeFail = false;
+
+      /* 지금 보고 있는 사진은 제목·내용 칸에 적은 그대로 먼저 저장 */
+      var title0 = document.getElementById('entryTitle').value.trim() || baseTitle;
+      var note0 = document.getElementById('entryNote').value.trim();
+      var entry0 = makeEntry(kind, pendingImageData, title0, note0, '');
+      var saved0 = storeEntry(entry0);
+      if (saved0) savedCount += 1; else storeFail = true;
+      renderEntries();
+      sendEntryToDrive(entry0);
+
+      /* 대기열을 비우고 화면을 접은 뒤 남은 사진을 한 장씩 처리한다 */
+      multiFileQueue = [];
+      multiFileTotal = 0;
+      multiFileIndex = 0;
+      batchSaving = true;
+      resetComposerUI();
+      updateMultiBadge();
+      if (!saved0) setDriveStatus('fail', '⚠️ 이 기기 저장 공간이 부족합니다. 구글 드라이브로만 보냈습니다.');
+
+      var done = 0;
+      var hint = '☁️ ' + total + '장 중 ' + savedCount + '장 저장됨 · 남은 사진 정리하는 중...';
+      setDriveStatus('sending', hint);
+
+      function step() {
+        if (done >= files.length) {
+          batchSaving = false;
+          renderEntries();
+          setDriveStatus(storeFail ? 'fail' : 'ok', storeFail
+            ? '⚠️ ' + total + '장을 저장했지만 이 기기 저장 공간이 부족해 일부만 기기에 남았습니다.'
+            : '☁️ ' + total + '장을 차례로 저장했어요 · ' + entry0.created_at);
+          return;
+        }
+        var f = files[done];
+        fileToCanvas(f, function (c) {
+          done += 1;
+          if (c) {
+            var data = makeFlatScanData(c);
+            var num = firstNo + done;
+            var e2 = makeEntry(kind, data, baseTitle + ' ' + num, '', '');
+            if (storeEntry(e2)) savedCount += 1; else storeFail = true;
+            renderEntries();
+            sendEntryToDrive(e2);
+            setDriveStatus('sending', '☁️ ' + total + '장 중 ' + savedCount + '장 저장됨 · 남은 사진 정리하는 중...');
+          } else {
+            storeFail = true;
+          }
+          setTimeout(step, 300);
+        });
+      }
+      step();
     }
 
     function setDriveStatus(cls, text) {

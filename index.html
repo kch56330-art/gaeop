@@ -432,6 +432,31 @@
     .memo-photo-state { display: none; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: #166534; }
     .memo-photo-state.show { display: flex; }
     .memo-photo-state button { flex-shrink: 0; background: #f1f5f9; color: #334155; border: 0; border-radius: 7px; padding: 8px 11px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    /* v32: 문자 가져오기로 들어온 내용을 × 한 번에 지우는 단추.
+       입력칸 오른쪽 위에 동그란 × 를 얹고, 글자가 단추 밑으로 들어가지 않도록 오른쪽 여백만 넉넉히 준다.
+       입력칸 글자 크기(16px) 규칙은 건드리지 않는다 — 확대 방지 규칙 그대로. */
+    .field-wrap { position: relative; display: block; }
+    .field-wrap > input, .field-wrap > textarea { display: block; }
+    .field-wrap-title > input { padding-right: 46px; }
+    .field-wrap-note > textarea { padding-right: 48px; }
+    .field-clear {
+      position: absolute; top: 7px; right: 7px; width: 32px; height: 32px;
+      display: none; align-items: center; justify-content: center; margin: 0; padding: 0;
+      border: 1.5px solid #cbd5e1; border-radius: 50%; background: #f8fafc; color: #475569;
+      font: inherit; font-size: 19px; font-weight: 900; line-height: 1; cursor: pointer;
+      z-index: 3; touch-action: manipulation;
+    }
+    .field-clear.show { display: inline-flex; }
+    .field-clear:active { background: #e2e8f0; }
+    .field-wrap-title .field-clear { top: 5px; width: 30px; height: 30px; font-size: 17px; }
+    .memo-type-head { flex-wrap: wrap; }
+    .memo-type-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+    .btn-clear-sms {
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+      background: #fff; color: #b91c1c; border: 2px solid #fca5a5; border-radius: 10px;
+      padding: 8px 11px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .btn-clear-sms:active { background: #fef2f2; }
 
     .staff-list-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
     .entry-list { display: flex; flex-direction: column; gap: 10px; }
@@ -601,7 +626,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 31">v31</span>
+        <span class="staff-ver" aria-label="화면 버전 32">v32</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -656,7 +681,10 @@
         <div id="memoTypeRow" class="memo-type-row">
           <div class="memo-type-head">
             <label for="memoCategory">메모 구분</label>
-            <button type="button" class="btn-paste-sms" onclick="pasteSmsMemo()"><span class="plus-badge" aria-hidden="true">+</span> 문자 가져오기</button>
+            <div class="memo-type-actions">
+              <button type="button" class="btn-paste-sms" onclick="pasteSmsMemo()"><span class="plus-badge" aria-hidden="true">+</span> 문자 가져오기</button>
+              <button type="button" class="btn-clear-sms" onclick="clearImportedSms()" aria-label="가져온 문자 지우기">× 지우기</button>
+            </div>
           </div>
           <select id="memoCategory" onchange="onMemoCategoryChange()">
             <option value="수입">수입</option>
@@ -688,8 +716,14 @@
             </div>
           </div>
         </div>
-        <input id="entryTitle" type="text" placeholder="제목 (예: 오학동 현장 / 주유비 50,000원)" />
-        <textarea id="entryNote" placeholder="상세 내용을 입력하세요 (선택)" oninput="onMemoNoteInput()"></textarea>
+        <div class="field-wrap field-wrap-title">
+          <input id="entryTitle" type="text" placeholder="제목 (예: 오학동 현장 / 주유비 50,000원)" aria-label="메모 제목" oninput="updateFieldClearButtons()" />
+          <button type="button" class="field-clear" id="entryTitleClear" aria-label="제목 지우기" title="제목 지우기" onclick="clearEntryTitle()">×</button>
+        </div>
+        <div class="field-wrap field-wrap-note">
+          <textarea id="entryNote" placeholder="상세 내용을 입력하세요 (선택)" aria-label="메모 내용" oninput="onMemoNoteInput()"></textarea>
+          <button type="button" class="field-clear" id="entryNoteClear" aria-label="가져온 문자 지우기" title="가져온 문자 지우기" onclick="clearImportedSms()">×</button>
+        </div>
         <button type="button" class="btn-submit" id="saveEntryBtn" onclick="saveEntry()">저장하기</button>
         <button type="button" id="saveAllBtn" class="btn-save-all" onclick="saveAllAtOnce()">한번에 모두 저장</button>
       </div>
@@ -960,7 +994,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=31'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=32'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -1782,6 +1816,7 @@
       var titleEl = document.getElementById('entryTitle');
       if (!titleEl) return;
       titleEl.value = title;
+      updateFieldClearButtons();
       if (btn) {
         btn.classList.add('active');
         setTimeout(function () { btn.classList.remove('active'); }, 900);
@@ -1803,6 +1838,7 @@
       autoResizeNote();
       noteEl.scrollTop = noteEl.scrollHeight;
       document.querySelectorAll('.memo-supplier').forEach(function (el) { el.classList.toggle('active', el === btn); });
+      updateFieldClearButtons();
     }
 
     /* 📷 사진 붙이기: 메모 작성 중에도 사업자등록증 사진 1장을 미리보기에 올리고 함께 보낸다 */
@@ -1873,9 +1909,12 @@
       autoResizeNote();
       var hint = document.getElementById('smsPasteHint');
       hint.textContent = ''; hint.classList.remove('show');
+      clearTimeout(clearImportedSms.timer);
+      smsImportCategoryBefore = '';
       closeSmsPasteBox();
       var pasteInput = document.getElementById('smsPasteInput');
       if (pasteInput) pasteInput.value = '';
+      updateFieldClearButtons();
       baseCanvasData = null; autoQuad = null; perspectiveApplied = false;
       updateScanFlatNote();
       applyPendingReviewUI();
@@ -1936,6 +1975,7 @@
         }
         hint.classList.add('show');
       }
+      updateFieldClearButtons();
     }
 
     /* 문자를 내용 칸에 이어 붙인다(v17). 내용이 이미 있으면 빈 줄 하나(\n\n)를 두고 뒤에 덧붙여,
@@ -1945,6 +1985,10 @@
       var hint = document.getElementById('smsPasteHint');
       var incoming = (rawText || '').replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '');
       if (!incoming) return false;
+      /* v32: 처음 가져올 때의 메모 구분을 적어 두었다가, × 로 지울 때 그 구분으로 되돌린다 */
+      var catEl0 = document.getElementById('memoCategory');
+      if (!smsImportCategoryBefore && catEl0) smsImportCategoryBefore = catEl0.value;
+      clearTimeout(clearImportedSms.timer);
       var current = noteEl.value;
       var hadContent = !!current.trim();
       noteEl.value = hadContent ? (current.replace(/\s+$/, '') + '\n\n' + incoming) : incoming;
@@ -1960,7 +2004,76 @@
         hint.textContent = (hadContent ? '문자를 아래 내용에 이어 붙였어요.' : '문자를 아래 내용에 넣었어요.') + more;
         hint.classList.add('show');
       }
+      updateFieldClearButtons();
       return true;
+    }
+
+    /* ---------- v32: 가져온 문자 × 지우기 ---------- */
+    var smsImportCategoryBefore = '';   /* 문자를 가져오기 전의 메모 구분(수입/지출/기타) */
+
+    /* 입력칸에 내용이 있을 때만 그 칸 오른쪽 위의 × 를 보여 준다 */
+    function updateFieldClearButtons() {
+      var t = document.getElementById('entryTitle');
+      var n = document.getElementById('entryNote');
+      var tb = document.getElementById('entryTitleClear');
+      var nb = document.getElementById('entryNoteClear');
+      if (tb && t) tb.classList.toggle('show', !!t.value.trim());
+      if (nb && n) nb.classList.toggle('show', !!n.value.trim());
+    }
+
+    /* 제목 칸만 지운다 */
+    function clearEntryTitle() {
+      var t = document.getElementById('entryTitle');
+      if (!t) return;
+      t.value = '';
+      updateFieldClearButtons();
+    }
+
+    /* × 한 번으로 가져온 문자를 모두 비운다 — 제목·내용·안내문·붙여넣기 상자,
+       그리고 내용에 따라 늘어난 입력칸 높이와 자동으로 바뀌었던 메모 구분까지 처음 상태로 돌린다. */
+    function clearImportedSms() {
+      var t = document.getElementById('entryTitle');
+      var n = document.getElementById('entryNote');
+      var hint = document.getElementById('smsPasteHint');
+      var box = document.getElementById('smsPasteBox');
+      var pasteInput = document.getElementById('smsPasteInput');
+      var catEl = document.getElementById('memoCategory');
+      var hadContent = !!((t && t.value.trim()) || (n && n.value.trim()));
+      if (t) t.value = '';
+      if (n) n.value = '';
+      if (pasteInput) pasteInput.value = '';
+      if (box) box.classList.remove('show');
+      if (n) { n.style.height = ''; n.style.overflowY = ''; }
+      if (smsImportCategoryBefore) {
+        if (catEl) catEl.value = smsImportCategoryBefore;
+        smsImportCategoryBefore = '';
+        syncMemoEtcTools();
+      }
+      if (activeKind === 'memo') {
+        if (n) n.placeholder = '상세 내용을 입력하세요 (선택)';
+        if (t) {
+          t.placeholder = (catEl && catEl.value === '기타')
+            ? '제목 (예: 사업자등록증 / 김차현)'
+            : '메모 제목 (예: 내일 오전 배차 일정)';
+        }
+      }
+      document.querySelectorAll('.memo-chip.active').forEach(function (el) { el.classList.remove('active'); });
+      autoResizeNote();
+      updateFieldClearButtons();
+      if (hint) {
+        clearTimeout(clearImportedSms.timer);
+        if (hadContent) {
+          hint.textContent = '가져온 문자를 지웠어요. 다시 넣으려면 위의 + 문자 가져오기를 눌러 주세요.';
+          hint.classList.add('show');
+          clearImportedSms.timer = setTimeout(function () {
+            hint.textContent = '';
+            hint.classList.remove('show');
+          }, 4000);
+        } else {
+          hint.textContent = '';
+          hint.classList.remove('show');
+        }
+      }
     }
 
     function openSmsPasteBox(message) {
@@ -2040,6 +2153,7 @@
 
     function onMemoNoteInput() {
       autoResizeNote();
+      updateFieldClearButtons();
       if (activeKind !== 'memo') return;
       var txt = document.getElementById('entryNote').value;
       if (txt.length >= 8 && /[0-9,]+원|입금|출금|승인|결제|사업자등록증|사업자번호/.test(txt)) {

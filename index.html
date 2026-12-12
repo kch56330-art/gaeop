@@ -245,6 +245,9 @@
     .staff-action-sub { font-size: 11px; color: var(--muted); }
     /* v28: 이 폰에 비밀번호를 저장한다는 안내와, 다른 비밀번호로 들어가는 '계정 전환' 작은 단추 */
     .modal-card p.pin-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+    /* v29: '직원 입장'은 늘 비밀번호 창을 거치되, 저장한 비번은 미리 채워 두고 이 칸에 저장 여부를 고른다 */
+    .pin-save-row { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #334155; cursor: pointer; }
+    .pin-save-row input { width: 18px; height: 18px; flex-shrink: 0; accent-color: #0f2544; }
     .staff-switch-row { text-align: center; }
     .staff-switch-btn { background: none; border: none; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
@@ -593,7 +596,11 @@
       <p>직원 비밀번호를 입력해 주세요.</p>
       <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') submitPin()" />
       <div id="pinError" class="pin-error"></div>
-      <p class="pin-note">✅ 이 폰에서는 다음부터 비밀번호를 묻지 않고 바로 들어갑니다.</p>
+      <label class="pin-save-row" for="pinSave">
+        <input id="pinSave" type="checkbox" checked />
+        <span>이 폰에 비밀번호 저장</span>
+      </label>
+      <p id="pinSavedNote" class="pin-note">✅ 저장한 비밀번호는 다음에 이 칸에 채워집니다. 그대로 입장하기만 누르면 됩니다.</p>
       <div class="modal-btns">
         <button type="button" class="btn-cancel" onclick="closePinModal()">취소</button>
         <button type="button" class="btn-submit" onclick="submitPin()">입장하기</button>
@@ -945,31 +952,42 @@
       status.textContent = text + '\n\n(위 내용을 복사해 010-3328-4001로 문자 보내시면 됩니다)';
     }
 
+    /* v29: '직원 입장'을 누르면 저장된 비번이 있어도 항상 비밀번호 창을 먼저 연다.
+       대신 이 폰에 저장한 비번(1258/8019)은 입력칸에 미리 채워 두어 '입장하기'만 누르면 바로 들어간다. */
+    function readStoredPin() {
+      try {
+        var saved = localStorage.getItem(PIN_STORE_KEY) || '';
+        return roleForPin(saved) ? saved : '';
+      } catch (e) { return ''; }
+    }
     function openPinModal() {
-      if (!currentRole) {
-        /* v28: 이 폰에 저장된 비밀번호가 지금 비밀번호와 맞으면 입력창 없이 바로 연다 */
-        var savedRole = readStoredRole();
-        if (savedRole) rememberRole(savedRole);
-      }
-      if (currentRole) { openStaffPortal(); return; }
+      var saved = readStoredPin();
       document.getElementById('pinError').textContent = '';
-      document.getElementById('pinInput').value = '';
+      document.getElementById('pinInput').value = saved;
+      var saveBox = document.getElementById('pinSave');
+      if (saveBox) saveBox.checked = true;
+      var note = document.getElementById('pinSavedNote');
+      if (note) {
+        note.textContent = saved
+          ? '✅ 이 폰에 저장한 비밀번호를 채웠습니다. 그대로 입장하기만 누르면 되고, 8019(편집자)·1258(직원)로 바꿔 넣어도 됩니다.'
+          : '✅ 이 폰에 비밀번호를 저장해 두면 다음에 이 칸에 채워집니다. 그대로 입장하기만 누르면 됩니다.';
+      }
       document.getElementById('pinModal').classList.add('open');
       setTimeout(function () { document.getElementById('pinInput').focus(); }, 100);
     }
     function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
     function submitPin() {
       var pin = document.getElementById('pinInput').value.trim();
-      if (pin === EDITOR_PIN) {
-        currentRole = 'editor';
-      } else if (pin === STAFF_PIN) {
-        currentRole = 'staff';
-      } else {
+      var role = roleForPin(pin);
+      if (!role) {
         document.getElementById('pinError').textContent = '비밀번호가 맞지 않습니다.';
         return;
       }
-      rememberRole(currentRole);
-      saveStoredRole(currentRole);   /* v28: 이 폰에 저장 — 다음부터는 비밀번호를 묻지 않는다 */
+      rememberRole(role);
+      /* v29: '이 폰에 비밀번호 저장'을 켜 둔 채 입장하면 저장하고, 꺼 두었으면 지운다 */
+      var saveBox = document.getElementById('pinSave');
+      var wantSave = !saveBox || saveBox.checked;
+      if (wantSave) saveStoredRole(role); else forgetStoredRole();
       closePinModal();
       openStaffPortal();
     }

@@ -47,11 +47,11 @@
   .back-home:active { background: var(--surface-2); }
   .header {
     background: var(--navy); color: #fff; border-radius: 16px;
-    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 12px;
+    padding: 13px 16px; box-shadow: var(--shadow); margin-bottom: 10px;
   }
   .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .header h1 {
-    margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
     min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
@@ -59,17 +59,9 @@
     font-size: 12px; background: rgba(255,255,255,0.16);
     padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
   }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .stat { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 10px; min-width: 0; }
-  .stat-label { font-size: 11px; color: rgba(255,255,255,0.75); }
-  .stat-val {
-    font-size: 17px; font-weight: 800; margin-top: 2px;
-    font-family: 'JetBrains Mono', 'Pretendard', monospace;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .stat-sub { font-size: 10px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+  .count-line { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.82); margin-top: 6px; }
 
-  .toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 6px; }
   .search-input {
     width: 100%; height: 44px; padding: 0 12px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--surface); color: var(--ink);
@@ -87,62 +79,20 @@
   }
   .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
-  .list { display: flex; flex-direction: column; gap: 8px; }
-  .day-group { margin-bottom: 10px; }
+  /* 날짜 경계만 얇게 */
   .day-head {
     display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-    padding: 8px 4px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted);
+    padding: 12px 2px 6px; font-size: 12px; font-weight: 800; color: var(--muted);
   }
-  .day-head .dh-sub { font-weight: 700; white-space: nowrap; font-size: 11.5px; }
+  .day-head span:last-child { font-weight: 700; font-size: 11.5px; white-space: nowrap; }
 
-  .card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 8px;
-  }
-  /* 직접 올린 작업확인서 스캔 — 누르면 크게 */
+  /* 스캔 사진만 위아래로 — 가로 꽉 차게, 세로는 원본 비율 그대로(잘림 없음) */
+  .stack { margin: 0 -14px; display: flex; flex-direction: column; gap: 2px; }
   .shot {
     display: block; width: 100%; padding: 0; margin: 0; border: 0;
-    background: #dfe5ee; position: relative; cursor: zoom-in; line-height: 0;
+    background: var(--surface-2); cursor: zoom-in; line-height: 0;
   }
-  @media (prefers-color-scheme: dark) { .shot { background: #0a1424; } }
-  .shot img { width: 100%; height: 250px; object-fit: cover; object-position: top center; display: block; }
-  .shot .zoom {
-    position: absolute; right: 8px; bottom: 8px;
-    background: rgba(15,37,68,0.82); color: #fff; font-size: 11px; font-weight: 800;
-    padding: 5px 9px; border-radius: 999px; line-height: 1.2;
-  }
-  .card-body { padding: 10px 13px 11px; }
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .client-name { font-size: 15.5px; font-weight: 800; color: var(--ink); min-width: 0; }
-  .worker-pill {
-    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-    background: var(--navy-soft); color: var(--navy); white-space: nowrap; flex-shrink: 0;
-  }
-  @media (prefers-color-scheme: dark) { .worker-pill { color: #93c5fd; } }
-  .work-desc { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 4px; word-break: keep-all; }
-  .note-line { font-size: 11.5px; color: var(--accent); font-weight: 700; margin-top: 3px; }
-  .card-bot {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
-    font-size: 12px; color: var(--muted);
-  }
-  .amt { font-family: 'JetBrains Mono', 'Pretendard', monospace; font-weight: 800; font-size: 14px; color: var(--ink); }
-  .doc-btn {
-    display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
-    text-decoration: none; font-size: 12px; font-weight: 800;
-    color: #fff; background: var(--navy); padding: 7px 11px; border-radius: 9px;
-  }
-  .doc-btn:active { opacity: 0.8; }
-
-  .extra-box { margin-top: 4px; }
-  .extra-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 2px 0 5px 2px; }
-  .thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-  .thumbs::-webkit-scrollbar { display: none; }
-  .thumb {
-    flex: 0 0 auto; width: 72px; height: 96px; border-radius: 9px; overflow: hidden;
-    border: 1px solid var(--line); padding: 0; background: #dfe5ee; cursor: zoom-in; line-height: 0;
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .shot img { width: 100%; height: auto; max-height: none; object-fit: fill; display: block; }
 
   .empty {
     background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
@@ -203,9 +153,9 @@
   <div class="header">
     <div class="header-top">
       <h1>📂 작업확인서 정리</h1>
-      <span class="badge-date">2026.12 · 가업지게차</span>
+      <span class="badge-date">2026.12</span>
     </div>
-    <div class="stats" id="statsRow"></div>
+    <div class="count-line" id="countLine">올린 확인서 0장</div>
   </div>
 
   <div class="toolbar">
@@ -220,7 +170,7 @@
     </div>
   </div>
 
-  <div id="contentArea" class="list"></div>
+  <div id="contentArea"></div>
 </div>
 
 <div class="sync-bar">
@@ -246,15 +196,12 @@ if (new URLSearchParams(location.search).get('tab') === 'receipt') {
   location.replace('receipt.html' + (location.search ? location.search.replace(/([?&])tab=receipt&?/, '$1').replace(/[?&]$/, '') : ''));
 }
 const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
-const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 
 let selDate = '전체', selWho = '전체', q = '';
 const $ = id => document.getElementById(id);
-const num = v => Number(v || 0).toLocaleString('ko-KR');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const dayOf = d => parseInt(String(d).slice(8, 10), 10);
 const dateLabel = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + dayOf(d) + '일';
-const hoursLabel = h => (h == null || h === '') ? '시간 미기재' : Number(h) + '시간';
 
 /* 크게 보기 목록 (지금 화면에 보이는 이미지 순서) */
 let shots = [], shotIdx = -1;
@@ -279,15 +226,8 @@ function stepShot(d) {
   $('lbCap').textContent = (s.cap || '') + '  (' + (shotIdx + 1) + '/' + shots.length + ')';
 }
 
-function stat(label, val, sub) {
-  return '<div class="stat"><div class="stat-label">' + label + '</div>'
-    + '<div class="stat-val">' + val + '</div><div class="stat-sub">' + sub + '</div></div>';
-}
-
-/* 첫 그리기는 html 문자열을 그대로 넣는다 */
 function paint() {
   const area = $('contentArea');
-  area.innerHTML = '';
   const rows = DATA.rows;
   $('folderLink').href = FOLDER;
 
@@ -316,76 +256,44 @@ function paint() {
     return true;
   });
 
-  const shotsN = filtered.reduce((s, r) => s + r.img.length, 0);
-  const hours = filtered.reduce((s, r) => s + (Number(r.h) || 0), 0);
-  const amount = filtered.reduce((s, r) => s + (Number(r.a) || 0), 0);
-  $('statsRow').innerHTML =
-      stat('올린 확인서', shotsN + '장', '실제 스캔 이미지')
-    + stat('작업 건수', filtered.length + '건', '이미지 연결 ' + filtered.filter(r => r.img.length).length + '건')
-    + stat('기재 금액', Math.round(amount / 10000).toLocaleString('ko-KR') + '만원', hours + '시간');
+  /* 날짜별로 사진만 모은다 (요약 글씨 없음) */
+  const byDate = {};
+  filtered.forEach(r => {
+    const cap = dateLabel(r.d) + (r.c ? ' · ' + r.c : '');
+    const list = (byDate[r.d] = byDate[r.d] || []);
+    r.img.forEach(f => list.push({f, cap}));
+  });
+  const loose = !key && selWho === '전체';
+  Object.keys(DATA.extras || {}).forEach(d => {
+    if (!loose) return;
+    if (selDate !== '전체' && d !== selDate) return;
+    const list = (byDate[d] = byDate[d] || []);
+    DATA.extras[d].forEach(f => list.push({f, cap: dateLabel(d) + ' 스캔'}));
+  });
 
-  if (!filtered.length) {
+  const dkeys = Object.keys(byDate).filter(d => byDate[d].length).sort((a, b) => b.localeCompare(a));
+  const total = dkeys.reduce((s, d) => s + byDate[d].length, 0);
+  $('countLine').textContent = '올린 확인서 ' + total + '장';
+
+  if (!total) {
     area.innerHTML = '<div class="empty">조건에 맞는 작업확인서가 없어요.</div>';
     shots = [];
     return;
   }
 
-  const byDate = {};
-  filtered.forEach(r => { (byDate[r.d] = byDate[r.d] || []).push(r); });
-  const dkeys = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
-
   shots = [];
   let html = '';
   dkeys.forEach(d => {
     const list = byDate[d];
-    const hrs = list.reduce((s, r) => s + (Number(r.h) || 0), 0);
-    const amt = list.reduce((s, r) => s + (Number(r.a) || 0), 0);
-    const nImg = list.reduce((s, r) => s + r.img.length, 0);
-    html += '<div class="day-group"><div class="day-head"><span>' + dateLabel(d) + ' · ' + list.length + '건'
-      + (nImg ? ' · 사진 ' + nImg + '장' : '') + '</span>'
-      + '<span class="dh-sub">' + hrs + '시간 · ' + num(amt) + '원</span></div>';
-
-    list.forEach(r => {
-      const cap = dateLabel(r.d) + ' ' + r.c + ' / ' + hoursLabel(r.h) + ' / ' + num(r.a) + '원';
-      html += '<article class="card">';
-      if (r.img.length) {
-        const src = 'imgs/' + r.img[0];
-        shots.push({src, cap});
-        html += '<button class="shot" type="button" data-src="' + src + '" data-cap="' + esc(cap) + '">'
-          + '<img src="' + src + '" alt="' + esc(r.c) + ' 작업확인서" loading="lazy">'
-          + '<span class="zoom">🔍 크게 보기</span></button>';
-      }
-      html += '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(r.c) + '</div>'
-        + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
-        + '<div class="work-desc">' + esc(r.w) + '</div>'
-        + (r.n ? '<div class="note-line">' + esc(r.n) + '</div>' : '')
-        + '<div class="card-bot"><span>' + hoursLabel(r.h) + ' · <span class="amt">' + num(r.a) + '원</span></span>'
-        + '<a class="doc-btn" href="' + FOLDER + '" target="_blank" rel="noopener">📁 원본 폴더</a></div>';
-      if (r.img.length > 1) {
-        html += '<div class="extra-label" style="margin-top:8px">이 건 스캔 ' + r.img.length + '장</div><div class="thumbs">';
-        r.img.slice(1).forEach(f => {
-          const s2 = 'imgs/' + f;
-          shots.push({src: s2, cap});
-          html += '<button class="thumb" type="button" data-src="' + s2 + '" data-cap="' + esc(cap) + '">'
-            + '<img src="' + s2 + '" alt="작업확인서" loading="lazy"></button>';
-        });
-        html += '</div>';
-      }
-      html += '</div></article>';
+    html += '<div class="day-group"><div class="day-head"><span>' + dateLabel(d) + '</span>'
+      + '<span>' + list.length + '장</span></div><div class="stack">';
+    list.forEach(it => {
+      const src = 'imgs/' + it.f;
+      shots.push({src, cap: it.cap});
+      html += '<button class="shot" type="button" data-src="' + src + '" data-cap="' + esc(it.cap) + '">'
+        + '<img src="' + src + '" alt="작업확인서" loading="lazy"></button>';
     });
-
-    const extras = (DATA.extras[d] || []);
-    if (extras.length) {
-      html += '<div class="extra-box"><div class="extra-label">📎 이 날 올린 스캔 ' + extras.length + '장 (배차 건에 붙지 않은 것)</div><div class="thumbs">';
-      extras.forEach(f => {
-        const src = 'imgs/' + f;
-        shots.push({src, cap: dateLabel(d) + ' 스캔'});
-        html += '<button class="thumb" type="button" data-src="' + src + '" data-cap="' + esc(dateLabel(d) + ' 스캔') + '">'
-          + '<img src="' + src + '" alt="작업확인서 스캔" loading="lazy"></button>';
-      });
-      html += '</div></div>';
-    }
-    html += '</div>';
+    html += '</div></div>';
   });
   area.innerHTML = html;
 }

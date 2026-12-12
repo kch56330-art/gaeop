@@ -2280,6 +2280,8 @@
     function openSmsPasteBox(message) {
       var box = document.getElementById('smsPasteBox');
       var hint = document.getElementById('smsPasteHint');
+      /* v37: 앞서 × 로 지울 때 걸어 둔 '잠시 뒤 안내문 지우기' 타이머가 새 안내문까지 지우지 않게 한다 */
+      clearTimeout(clearImportedSms.timer);
       if (message) {
         hint.textContent = message;
         hint.classList.add('show');

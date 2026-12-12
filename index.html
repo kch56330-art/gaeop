@@ -479,7 +479,7 @@
     .entry-mini-btn { background: #f1f5f9; color: #1e293b; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .entry-del { background: #f3f4f6; color: #6b7280; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
     .entry-del.confirming { background: #dc2626; color: #fff; }
-    /* v33: 편집자(8019)가 검토 대기 건을 정식으로 반영하는 단추 — 삭제 단추 옆에 나란히 */
+    /* v33: 편집자(8019)가 검토 대기 건을 정식으로 반영하는 단추 — 삭제 단추 옆에 나란히 (v34: 반영 끝난 건은 단추 숨김) */
     .entry-approve { background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
     .entry-approve:active { transform: scale(0.98); }
     .entry-approve.done { background: #dcfce7; color: #166534; }
@@ -632,7 +632,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 33">v33</span>
+        <span class="staff-ver" aria-label="화면 버전 34">v34</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -653,7 +653,7 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
-        <a class="staff-action-btn" href="./dispatch/?v=33">
+        <a class="staff-action-btn" href="./dispatch/?v=34">
           <span class="staff-action-icon">📑</span>
           <span class="staff-action-label">배차일보</span>
           <span class="staff-action-sub">12월 내역</span>
@@ -1000,7 +1000,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=33'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=34'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -2374,15 +2374,13 @@
       list.innerHTML = items.map(function (item) {
         var meta = kindMap[item.kind] || { label: item.kind, cls: '' };
         var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : '';
-        /* v33: 편집자에게는 저장(있을 때) · 반영 · 삭제 단추를 한 줄에 보여 준다 */
+        /* v34: 편집자에게는 저장(있을 때) · 반영 · 삭제 단추를 한 줄에 보여 준다.
+           한 번 반영이 끝난 건(approved)은 반영·삭제 단추를 아예 그리지 않고 ✅ 반영 요청됨 배지만 남긴다. */
         var btnParts = [];
         if (item.image) btnParts.push('<a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a>');
-        var delBtn = '';
-        if (currentRole === 'editor') {
-          btnParts.push('<button type="button" class="entry-approve' + (item.approved ? ' done' : '') + '" onclick="approveEntry(this, ' + item.id + ')">' + (item.approved ? '✅ 반영됨' : '반영') + '</button>');
-          delBtn = '<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>';
-          btnParts.push(delBtn);
-          delBtn = '';
+        if (currentRole === 'editor' && !item.approved) {
+          btnParts.push('<button type="button" class="entry-approve" onclick="approveEntry(this, ' + item.id + ')">반영</button>');
+          btnParts.push('<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>');
         }
         var actionBtns = btnParts.length ? '<div class="entry-btns">' + btnParts.join('') + '</div>' : '';
         var catBadge = '';
@@ -2392,12 +2390,13 @@
         var pendingBadge = item.pending
           ? '<span class="entry-badge pending">⏳ 편집자 검토 대기</span>'
           : (item.approved ? '<span class="entry-badge approved">✅ 반영 요청됨</span>' : '');
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + pendingBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + pendingBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
       }).join('');
     }
 
-    /* v33: 편집자가 '반영'을 누르면 [검토대기] 표시를 떼고 정식으로 다시 보낸다.
-       전송이 되면 pending 플래그를 끄고 제목·내용을 정리해 이 기기에도 반영됨으로 남긴다. */
+    /* v33~v34: 편집자가 '반영'을 누르면 [검토대기] 표시를 떼고 정식으로 다시 보낸다.
+       전송이 되면 pending 플래그를 끄고 제목·내용을 정리해 이 기기에도 반영됨으로 남긴다.
+       approved가 되면 renderEntries가 반영·삭제 단추를 그리지 않는다. */
     function stripReviewMarks(item) {
       var title = String(item.title || '').replace(/^\[검토대기\]_\s*/, '');
       var note = String(item.note || '').replace(/\[편집자검토대기\]/g, '').replace(/^[\s\n]+/, '');
@@ -2419,7 +2418,7 @@
       sendEntryToDrive(sendEntry, function (ok) {
         if (!ok) {
           btn.disabled = false;
-          btn.textContent = item.approved ? '✅ 반영됨' : '반영';
+          btn.textContent = '반영';
           setDriveStatus('fail', '⚠️ 반영 전송 실패 · 잠시 뒤 다시 눌러 주세요');
           return;
         }

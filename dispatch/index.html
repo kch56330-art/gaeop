@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v33">
+<meta name="gaeop-version" content="v34">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 배차일보</title>
 <link rel="icon" href="../logo.png">
@@ -323,7 +323,7 @@
     border: 0; background: transparent; color: #ef4444; font-size: 11px;
     font-weight: 700; padding: 2px 6px; cursor: pointer;
   }
-  /* v33: 편집자(8019)가 검토 대기 건을 확정 목록으로 옮기는 '반영' 단추 — 삭제 단추 옆 */
+  /* v33: 편집자(8019)가 검토 대기 건을 확정 목록으로 옮기는 '반영' 단추 — 삭제 단추 옆 (v34: 반영 끝난 건은 삭제·반영 단추 숨김) */
   .pending-card .card-bot { flex-wrap: wrap; gap: 6px; }
   .pending-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; margin-left: auto; }
   .approve-btn {
@@ -1062,7 +1062,7 @@ function renderDispatch() {
             <span>${hoursLabel(r)}${r.note ? ' · ' + esc(r.note) : ''}</span>
             <span>
               <span class="amt ${r.amount === null ? 'none' : ''}">${fmtMoney(r.amount)}</span>
-              ${r.isAdded ? `<button class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
+              ${r.isAdded && !r.approved ? `<button class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
             </span>
           </div>
         </div>
@@ -1108,7 +1108,7 @@ function renderDispatch() {
           <div class="ex-foot">
             <span class="worker-pill">${esc(pill)}</span>
             ${r.note ? `<span class="ex-note">${esc(r.note)}</span>` : ''}
-            ${r.isAdded ? `<button class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
+            ${r.isAdded && !r.approved ? `<button class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
           </div>
         </div>`;
       }).join('');
@@ -1160,9 +1160,10 @@ window.delPending = function(id) {
   render();
 };
 
-/* v33: 편집자가 '반영'을 누르면 대기 건을 확정 목록(ADDED_PREFIX)으로 옮기고,
+/* v33~v34: 편집자가 '반영'을 누르면 대기 건을 확정 목록(ADDED_PREFIX)으로 옮기고,
    [검토대기]·'상태: 편집자검토대기' 없이 정식 배차추가로 다시 보내 5분 감시가 반영하게 한다.
-   옮기는 순간 합계·시간·건수가 다시 계산된다. */
+   옮기는 순간 합계·시간·건수가 다시 계산된다.
+   v34: approved: true를 남겨 확정 카드의 삭제·반영 단추가 사라진다. */
 window.approvePending = function(id) {
   if (!isEditor()) return;
   const raw = localStorage.getItem(PENDING_PREFIX + id);
@@ -1170,6 +1171,7 @@ window.approvePending = function(id) {
   let item;
   try { item = JSON.parse(raw); } catch (e) { return; }
   delete item.pending;
+  item.approved = true;
   localStorage.setItem(ADDED_PREFIX + id, JSON.stringify(item));
   localStorage.removeItem(PENDING_PREFIX + id);
   render();

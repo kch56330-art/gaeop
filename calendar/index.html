@@ -873,8 +873,6 @@
       var EV_PREFIX = 'ev_';
       var TIME_PREFIX = 'evt_';
       var MEMO_PREFIX = 'evd_';
-      var MODE_KEY = 'sc_mode';
-
       var now = new Date();
       var today = { y: now.getFullYear(), m: now.getMonth(), d: now.getDate() };
 
@@ -885,11 +883,6 @@
         confirm: { sheet: null, day: null },
         dayForm: false
       };
-
-      try {
-        var savedMode = sessionStorage.getItem(MODE_KEY);
-        if (savedMode === 'week' || savedMode === 'day') state.mode = savedMode;
-      } catch (e) {}
 
       var els = {
         viewTitle: document.getElementById('viewTitle'),
@@ -1459,7 +1452,6 @@
         }
         state.mode = mode;
         state.confirm.day = null;
-        try { sessionStorage.setItem(MODE_KEY, mode); } catch (e) {}
         render();
       }
 

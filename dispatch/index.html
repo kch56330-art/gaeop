@@ -248,6 +248,12 @@
     font-size: 16px; line-height: 1.45; touch-action: manipulation;
   }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rate-hint {
+    margin: -2px 0 10px; padding: 7px 10px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 700; line-height: 1.35;
+  }
+  .rate-hint[hidden] { display: none; }
   .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
   .btn-cancel {
     height: 44px; border-radius: 10px; border: 1px solid var(--line);
@@ -330,7 +336,7 @@
 
 <div class="sync-bar">
   <div class="sync-info" id="syncInfo">드라이브 배차일보.xlsx 기준 (12/12)</div>
-  <div class="sync-hint" id="syncHint">추가 내역은 이 기기에만 저장</div>
+  <div class="sync-hint" id="syncHint">추가하면 드라이브로도 보내 5분 안에 반영돼요</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -371,6 +377,7 @@
         <input type="number" id="fAmount" step="10000" placeholder="80000">
       </div>
     </div>
+    <div class="rate-hint" id="rateHint" hidden></div>
     <div class="field">
       <label>비고</label>
       <input type="text" id="fNote" placeholder="선택 입력">
@@ -385,6 +392,10 @@
 <script>
 const BASE_ROWS = [{"id": "r1622", "date": "2026-12-01", "client": "오엔건설", "work": "1동렌탈운반 3,4동 자재 정리·운반, 폐기물 정리", "hours": 3.0, "amount": 240000, "worker": "권철오", "note": ""}, {"id": "r1623", "date": "2026-12-01", "client": "오엔건설", "work": "시스템 하차 및 각동 운반 4동자재운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1624", "date": "2026-12-01", "client": "서한산업", "work": "자재 및 폐기물 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1625", "date": "2026-12-01", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1626", "date": "2026-12-01", "client": "오엔건설", "work": "철근 하차 및 운반", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1627", "date": "2026-12-01", "client": "현금", "work": "자재상차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "열라동 오륙사"}, {"id": "r1628", "date": "2026-12-02", "client": "청우개발", "work": "각재류 상차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1629", "date": "2026-12-02", "client": "오엔건설", "work": "유로폼 하차, 철근 하차, 6동 자재 정리", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": ""}, {"id": "r1630", "date": "2026-12-02", "client": "오엔건설", "work": "6동 자재 정리 및 이동", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": ""}, {"id": "r1631", "date": "2026-12-02", "client": "와이에스테크", "work": "환기 자재 하차 및 지하 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1632", "date": "2026-12-02", "client": "신아산업개발", "work": "파이프 하차 및 지하 운반", "hours": 3.0, "amount": 240000, "worker": "김영건", "note": ""}, {"id": "r1633", "date": "2026-12-02", "client": "오엔건설", "work": "시스템하차 및 철근 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1634", "date": "2026-12-02", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1635", "date": "2026-12-02", "client": "다온산업", "work": "안전시설물 자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1636", "date": "2026-12-02", "client": "천년건설", "work": "벽돌 및 레미탈 하차", "hours": 3.0, "amount": 240000, "worker": "권철오", "note": ""}, {"id": "r1637", "date": "2026-12-02", "client": "대광건영", "work": "컨테이너 운반", "hours": 1.0, "amount": 50000, "worker": "권철오", "note": ""}, {"id": "r1638", "date": "2026-12-02", "client": "서한산업", "work": "방수 자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1639", "date": "2026-12-02", "client": "서한디앤씨", "work": "자재 정리", "hours": 1.0, "amount": 80000, "worker": "오학지게차", "note": ""}, {"id": "r1640", "date": "2026-12-02", "client": "천년건설", "work": "레미탈 하차 및 정리", "hours": 1.0, "amount": 80000, "worker": "오학지게차", "note": ""}, {"id": "r1641", "date": "2026-12-02", "client": "현금", "work": "폐기물 상차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "나래자동차"}, {"id": "r1642", "date": "2026-12-02", "client": "현금", "work": "환기자재 상차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "여주남로 184-5"}, {"id": "r1643", "date": "2026-12-03", "client": "서한디앤씨", "work": "레미탈 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1644", "date": "2026-12-03", "client": "오엔건설", "work": "목재 하차, 펌프카 작업, 6동~1동 자재 이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1645", "date": "2026-12-03", "client": "천년건설", "work": "벽돌 하차 및 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": ""}, {"id": "r1646", "date": "2026-12-03", "client": "천년건설", "work": "벽돌 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1647", "date": "2026-12-03", "client": "오엔건설", "work": "펌프카 자리 작업 및 철물 하차, 6동~2동자재 이동", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1648", "date": "2026-12-03", "client": "오엔건설", "work": "세륜장 슬러지마대 교체, 1동자재 하차·1~6동자재이동정리", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": ""}, {"id": "r1649", "date": "2026-12-03", "client": "더원종합건설(15번지)", "work": "간이화장실 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1650", "date": "2026-12-03", "client": "삼보이엔씨", "work": "단열재 3동 운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1651", "date": "2026-12-03", "client": "에이치케이", "work": "안전 자재 하차 및 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1652", "date": "2026-12-03", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1653", "date": "2026-12-03", "client": "더원종합건설(15번지)", "work": "15번지 컨테이너 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1654", "date": "2026-12-03", "client": "가온이엔씨", "work": "빔 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1655", "date": "2026-12-03", "client": "서한디앤씨", "work": "레미탈 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1656", "date": "2026-12-03", "client": "현금", "work": "주유기 하차 교체", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": "남여주 주유소"}, {"id": "r1657", "date": "2026-12-03", "client": "현금", "work": "지게차 구난", "hours": null, "amount": 100000, "worker": "권철오", "note": "경수환경"}, {"id": "r1658", "date": "2026-12-04", "client": "덕산피씨", "work": "렌탈 장비 및 빔 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1659", "date": "2026-12-04", "client": "오엔건설", "work": "PC 자재 하차 및 철판 이동", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1660", "date": "2026-12-04", "client": "오엔건설", "work": "철근 하차·운반, 5동 앞 자재 운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1661", "date": "2026-12-04", "client": "삼보이엔씨", "work": "단열재 하차 및 102·103동 운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1662", "date": "2026-12-04", "client": "가온이엔씨", "work": "발전기 작업", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1663", "date": "2026-12-04", "client": "디에스씨대성", "work": "방통기계하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1664", "date": "2026-12-04", "client": "서한산업", "work": "폐기물 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1665", "date": "2026-12-04", "client": "오엔건설", "work": "써포트 각파이프 데크,십자조인트하차 6동자재및 유로폼 이동", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": ""}, {"id": "r1666", "date": "2026-12-04", "client": "금강호이스트", "work": "호이스트 자재 이동 및 하차", "hours": 3.0, "amount": 240000, "worker": "오학지게차", "note": ""}, {"id": "r1667", "date": "2026-12-05", "client": "오엔건설", "work": "철판·렌탈 이동, 1·5·6동 자재 이동", "hours": 5.0, "amount": 400000, "worker": "김차현", "note": ""}, {"id": "r1668", "date": "2026-12-05", "client": "덕산피씨", "work": "렌탈 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1669", "date": "2026-12-05", "client": "오엔건설", "work": "지게차 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1670", "date": "2026-12-07", "client": "넥스로지텍", "work": "자재 상차", "hours": 1.0, "amount": 100000, "worker": "김영건", "note": ""}, {"id": "r1671", "date": "2026-12-07", "client": "포스코이앤씨", "work": "물통 운반, 이미지휀스 운반", "hours": 1.0, "amount": 50000, "worker": "김차현", "note": ""}, {"id": "r1672", "date": "2026-12-07", "client": "삼보이엔씨", "work": "단열재 하차 및 운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1673", "date": "2026-12-07", "client": "삼보이엔씨", "work": "폐기물 정리, 자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1674", "date": "2026-12-07", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1675", "date": "2026-12-08", "client": "오엔건설", "work": "톤백 자재, 파이프 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1676", "date": "2026-12-08", "client": "영이엔씨", "work": "소방자재 1층 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1677", "date": "2026-12-08", "client": "스마일테크", "work": "각파이프 1층 양중", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1678", "date": "2026-12-08", "client": "현금", "work": "컨테이너 작업(7톤)", "hours": null, "amount": 120000, "worker": "권철오", "note": ""}, {"id": "r1679", "date": "2026-12-08", "client": "오엔건설", "work": "4·5동 자재 이동, 렌탈 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1680", "date": "2026-12-08", "client": "서한산업", "work": "방수자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1681", "date": "2026-12-09", "client": "오엔건설", "work": "6동 자재 정리 및 보데크 하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": ""}, {"id": "r1682", "date": "2026-12-09", "client": "오엔건설", "work": "목재 하차 및 자재 1동으로 이동", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1683", "date": "2026-12-09", "client": "오엔건설", "work": "6동·1동 자재 이동", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1684", "date": "2026-12-10", "client": "오엔건설", "work": "파이프 하차, 자재 운반, 컨테이너 하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": ""}, {"id": "r1685", "date": "2026-12-10", "client": "오엔건설", "work": "합판 하차, 렌탈, 철판 운반, 6층 자재 이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1686", "date": "2026-12-10", "client": "삼보이엔씨", "work": "단열재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1687", "date": "2026-12-11", "client": "덕산피씨", "work": "렌탈 운반", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1688", "date": "2026-12-11", "client": "오엔건설", "work": "6동 자재 이동, 펌프카 작업, 야적장 단열재·폼판넬 운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "07:30~09:30"}, {"id": "r1689", "date": "2026-12-11", "client": "오엔건설", "work": "6동 앞 자재 이동", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "09:40~10:30"}, {"id": "r1690", "date": "2026-12-11", "client": "오엔건설", "work": "5동 자재 이동, 열풍기 석유 운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "13:30~15:00"}, {"id": "r1691", "date": "2026-12-11", "client": "오엔건설", "work": "야적장~5동 자재 운반, 5동 자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1692", "date": "2026-12-11", "client": "디에스씨대성", "work": "벽돌 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1693", "date": "2026-12-11", "client": "아주스틸", "work": "자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1694", "date": "2026-12-11", "client": "청우개발", "work": "현장 자재 정리", "hours": 1.0, "amount": 70000, "worker": "김영건", "note": ""}, {"id": "r1698", "date": "2026-12-11", "client": "아주스틸", "work": "방화문 하차 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": "대광 · 세금계산서"}, {"id": "r1695", "date": "2026-12-12", "client": "오엔건설", "work": "철근, 폼 하차, 야적장 자재운반, 폐기물 운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "07:10~09:30"}, {"id": "r1696", "date": "2026-12-12", "client": "오엔건설", "work": "써포트 하차 및 6동 자재이동", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "07:40~08:30"}, {"id": "r1697", "date": "2026-12-12", "client": "신의실업", "work": "샷시 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}];
 const ADDED_PREFIX = 'dispatch_202612_item_';
+
+/* + 추가한 배차를 구글 드라이브로도 보내는 주소 (홈페이지 직원용 메모와 같은 앱스 스크립트) */
+const DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+const DRIVE_TOKEN = 'gaeop-1258-8003';
 
 let currentTab = 'daily';
 let selectedWorker = '전체';
@@ -405,8 +416,25 @@ function getAddedRows() {
   return out;
 }
 
+/* 같은 건이 배차일보.xlsx(BASE_ROWS)에도 들어오면 기기에 저장한 복사본은 숨긴다(두 번 세지 않게) */
+function normWork(s) { return String(s || '').replace(/\s+/g, '').replace(/[·,ㆍ.]/g, '').toLowerCase(); }
+function isSameDispatch(a, b) {
+  if (a.date !== b.date) return false;
+  if (String(a.client || '') !== String(b.client || '')) return false;
+  if (String(a.worker || '') !== String(b.worker || '')) return false;
+  if (Number(a.amount || 0) !== Number(b.amount || 0)) return false;
+  const wa = normWork(a.work), wb = normWork(b.work);
+  return wa === wb || wa.includes(wb) || wb.includes(wa);
+}
+function pendingAddedRows() {
+  return getAddedRows().filter(x => !BASE_ROWS.some(b => isSameDispatch(b, x)));
+}
+function syncedOutCount() {
+  return getAddedRows().length - pendingAddedRows().length;
+}
+
 function getAllRows() {
-  const added = getAddedRows().map(x => Object.assign({}, x, { isAdded: true }));
+  const added = pendingAddedRows().map(x => Object.assign({}, x, { isAdded: true }));
   return BASE_ROWS.concat(added).sort((a, b) => {
     if (a.date !== b.date) return b.date.localeCompare(a.date);
     return String(b.id).localeCompare(String(a.id));
@@ -478,9 +506,12 @@ function render() {
   document.getElementById('statAmountSub').textContent = allDays.length
     ? `12월 ${Math.min.apply(null, allDays)}~${Math.max.apply(null, allDays)}일 합계`
     : '기재 금액 합계';
+  const syncedOut = syncedOutCount();
   document.getElementById('syncInfo').textContent = addedCount > 0
     ? `직접 추가한 ${addedCount}건이 있어요`
-    : '드라이브 배차일보.xlsx 기준 (12/12)';
+    : (syncedOut > 0
+      ? `드라이브 배차일보.xlsx 기준 (12/12) · 추가분 ${syncedOut}건 반영됨`
+      : '드라이브 배차일보.xlsx 기준 (12/12)');
 
   const area = document.getElementById('contentArea');
   if (filtered.length === 0) {
@@ -594,7 +625,12 @@ document.getElementById('searchInput').oninput = e => {
 };
 
 const modalBg = document.getElementById('modalBg');
-document.getElementById('openAddBtn').onclick = () => modalBg.classList.add('open');
+document.getElementById('openAddBtn').onclick = () => {
+  modalBg.classList.add('open');
+  amountTouched = false;
+  rateAmountEl.value = '';
+  refreshAutoAmount();
+};
 document.getElementById('cancelAddBtn').onclick = () => modalBg.classList.remove('open');
 modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove('open'); };
 
@@ -604,7 +640,11 @@ document.getElementById('saveAddBtn').onclick = () => {
   if (!client && !work) return;
   const id = 'u' + Date.now();
   const h = document.getElementById('fHours').value;
-  const a = document.getElementById('fAmount').value;
+  let a = document.getElementById('fAmount').value;
+  if (a === '') {
+    const auto = autoAmount(client, h);
+    if (auto !== null) { a = String(auto); document.getElementById('fAmount').value = a; }
+  }
   const item = {
     id,
     date: document.getElementById('fDate').value || '2026-12-11',
@@ -623,8 +663,158 @@ document.getElementById('saveAddBtn').onclick = () => {
   document.getElementById('fNote').value = '';
   modalBg.classList.remove('open');
   render();
-  showToast('이 기기에만 저장했어요 · 엑셀에 넣으시려면 피클 앱에서 반영을 요청해 주세요');
+  sendDispatchToDrive(item);
 };
+
+/* 거래회사_정보 단가표(2026-12-12 구글 시트 기준) — 금액 칸이 비어 있으면 시간 × 단가로 채운다.
+   사용자가 금액을 직접 고친 경우에는 그 값을 그대로 둔다. */
+const CLIENT_RATES = {"SB공영": 80000, "건희건설": 80000, "계룡건설산업": 80000, "계명전기": 80000, "금강호이스트": 80000, "금해산업": 80000, "네오이앤씨": 80000, "넥스로지텍": 100000, "다온산업": 80000, "대광건영": 50000, "대영유리": 80000, "대윤기술공영": 80000, "더에이알피": 150000, "더원종합건설(15)": 80000, "덕산피씨": 80000, "동산이엔지": 80000, "동양아이텔": 80000, "동원세라믹": 100000, "동화케이팅": 80000, "디에스씨대성": 80000, "리치하우스": 100000, "명인건업": 80000, "보노이엔지": 100000, "보운건설": 80000, "산들조경": 80000, "삼보이엔씨": 80000, "삼원건설": 80000, "서한디앤씨": 80000, "서한산업": 80000, "선광이엔지": 80000, "성원토건": 80000, "세광플렌트": 100000, "세영이엔지": 100000, "스마일테크": 80000, "신승에프앤티": 80000, "신아산업개발": 80000, "신의실업": 80000, "에스엘테크": 150000, "에스원안전": 80000, "에이치와이": 80000, "에이치케이": 80000, "영이엔씨": 80000, "오엔건설": 80000, "와이에스테크": 80000, "우림수피아": 80000, "유광토건": 80000, "이화건영": 80000, "정원건설": 80000, "제나컴퍼니": 80000, "지오건설": 70000, "지티일렉콘": 80000, "진흥설비": 80000, "천년건설": 80000, "청우개발": 70000, "탑이엔씨": 80000, "포스코이앤씨": 50000, "피티솔루션": 80000, "한국지엔피": 80000, "현금": 80000, "더원종합건설(19)": 80000};
+
+function normName(s) { return String(s || '').replace(/\s+/g, '').replace(/[()\[\]\-·,./]/g, '').toLowerCase(); }
+
+const RATE_TABLE = (function () {
+  const t = {};
+  Object.keys(CLIENT_RATES).forEach(function (k) { t[normName(k)] = CLIENT_RATES[k]; });
+  return t;
+})();
+
+/* 단가표에 없는 거래회사는 기존 배차일보 건들의 금액 / 시간에서 단가를 뽑아 쓴다 */
+const BASE_RATE_BY_CLIENT = (function () {
+  const acc = {};
+  BASE_ROWS.forEach(function (r) {
+    const h = Number(r.hours), a = Number(r.amount);
+    if (!(h > 0) || !(a > 0)) return;
+    const k = normName(r.client);
+    if (!acc[k]) acc[k] = [];
+    acc[k].push(a / h);
+  });
+  const out = {};
+  Object.keys(acc).forEach(function (k) {
+    const counts = {};
+    acc[k].forEach(function (v) {
+      const key = String(Math.round(v));
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    let best = 0, bestN = 0;
+    Object.keys(counts).forEach(function (v) {
+      if (counts[v] >= bestN) { best = Number(v); bestN = counts[v]; }
+    });
+    if (best > 0) out[k] = best;
+  });
+  return out;
+})();
+
+function lookupRate(table, key) {
+  if (!key) return 0;
+  if (table[key]) return table[key];
+  const keys = Object.keys(table);
+  /* 고객 이름이 표 이름의 앞부분일 때 (예: '청우' → '청우개발') */
+  const short = keys.filter(function (k) { return k.length >= 2 && k.indexOf(key) === 0; })
+    .sort(function (a, b) { return a.length - b.length; });
+  if (short.length) {
+    const vals = short.map(function (k) { return table[k]; });
+    if (vals.every(function (v) { return v === vals[0]; })) return vals[0];
+  }
+  /* 표 이름이 고객 이름의 앞부분일 때 (예: '더원종합건설(15번지)' → '더원종합건설(15)') */
+  const long = keys.filter(function (k) { return k.length >= 2 && key.indexOf(k) === 0; })
+    .sort(function (a, b) { return b.length - a.length; });
+  if (long.length) return table[long[0]];
+  return 0;
+}
+
+function rateForClient(client) {
+  const key = normName(client);
+  return lookupRate(RATE_TABLE, key) || lookupRate(BASE_RATE_BY_CLIENT, key) || 0;
+}
+
+const DEFAULT_RATE = 80000;
+
+/* 시간이 있고 거래회사가 적혀 있으면 단가 × 시간. 단가표·기존 건에 없는 거래회사는 기본 80,000원/시간 */
+function autoAmount(client, hours) {
+  const h = Number(hours);
+  if (!(h > 0)) return null;
+  if (!String(client || '').trim()) return null;
+  const rate = rateForClient(client) || DEFAULT_RATE;
+  return Math.round(rate * h);
+}
+
+const rateClientEl = document.getElementById('fClient');
+const rateHoursEl = document.getElementById('fHours');
+const rateAmountEl = document.getElementById('fAmount');
+const rateHintEl = document.getElementById('rateHint');
+let amountTouched = false;
+
+function refreshRateHint() {
+  const client = rateClientEl.value.trim();
+  const h = Number(rateHoursEl.value);
+  if (!client) { rateHintEl.hidden = true; rateHintEl.textContent = ''; return; }
+  const found = rateForClient(client);
+  const rate = found || DEFAULT_RATE;
+  const label = client + (found ? ' 단가 ' : ' 기본 단가 ');
+  if (!(h > 0)) {
+    rateHintEl.textContent = label + rate.toLocaleString('ko-KR') + '원 · 시간을 넣으면 금액을 채워요';
+  } else {
+    rateHintEl.textContent = label + rate.toLocaleString('ko-KR')
+      + '원 × ' + h + '시간 = ' + Math.round(rate * h).toLocaleString('ko-KR') + '원';
+  }
+  rateHintEl.hidden = false;
+}
+
+function refreshAutoAmount() {
+  if (!amountTouched) {
+    const auto = autoAmount(rateClientEl.value.trim(), rateHoursEl.value);
+    if (auto !== null) rateAmountEl.value = String(auto);
+  }
+  refreshRateHint();
+}
+
+rateClientEl.addEventListener('input', refreshAutoAmount);
+rateHoursEl.addEventListener('input', refreshAutoAmount);
+rateAmountEl.addEventListener('input', function () { amountTouched = rateAmountEl.value.trim() !== ''; });
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function driveNow() {
+  const n = new Date();
+  return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate()) + ' ' + pad2(n.getHours()) + ':' + pad2(n.getMinutes());
+}
+
+/* + 추가한 배차를 앱스 스크립트로 보내 월별 정리 폴더에 .txt로 남긴다(5분 자동 감시가 읽어 감) */
+function sendDispatchToDrive(item) {
+  const title = '배차추가_' + item.client + '_' + item.date;
+  const note = [
+    '구분: 배차추가',
+    '날짜: ' + item.date,
+    '거래회사: ' + item.client,
+    '작업내용: ' + item.work,
+    '시간: ' + (item.hours === null ? '' : item.hours),
+    '금액: ' + (item.amount === null ? '' : item.amount),
+    '작업자: ' + item.worker,
+    '비고: ' + (item.note || '')
+  ].join('\n');
+  showToast('드라이브로 보내는 중...');
+  try {
+    fetch(DRIVE_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        token: DRIVE_TOKEN,
+        kind: 'memo',
+        category: '기타',
+        title: title,
+        note: note,
+        image: '',
+        created_at: driveNow()
+      })
+    }).then(function () {
+      showToast('드라이브로 보냈어! 5분 안에 자동 반영돼');
+    }).catch(function () {
+      showToast('드라이브로 못 보냈어 · 이 기기에는 저장됨');
+    });
+  } catch (e) {
+    showToast('드라이브로 못 보냈어 · 이 기기에는 저장됨');
+  }
+}
 
 let toastTimer = null;
 function showToast(msg) {

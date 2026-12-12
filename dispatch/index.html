@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v34">
+<meta name="gaeop-version" content="v35">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 배차일보</title>
 <link rel="icon" href="../logo.png">
@@ -458,8 +458,8 @@
 <div class="wrap">
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
-    <a class="back-home" href="../records/?v=4">📂 작업확인서 정리</a>
-    <a class="back-home" href="../records/receipt.html?v=4">🧾 영수증 정리</a>
+    <a class="back-home" href="../records/?v=35">📂 작업확인서 정리</a>
+    <a class="back-home" href="../records/receipt.html?v=35">🧾 영수증 정리</a>
   </div>
   <div class="header">
     <div class="header-top">
@@ -1430,6 +1430,31 @@ function showToast(msg) {
 
 
 render();
+
+/* v35: 폰의 되돌리기를 한 번 누르면 바탕화면으로 나가지 않고 직원 메뉴로 돌아간다.
+   + 추가 창이 열려 있으면 그 창만 닫고 배차일보에 머문다.
+   홈 화면 아이콘·새 탭으로 바로 들어와 이전 기록이 없을 때도 한 번은 메뉴로 돌아가게,
+   화면을 열 때 보호용 히스토리 한 칸을 세워 둔다. */
+(function () {
+  if (!(window.history && history.pushState && history.back)) return;
+  var armed = false;
+  function arm() {
+    if (armed) return;
+    try { history.pushState({ gaeopSubGuard: true }, ''); armed = true; } catch (e) {}
+  }
+  function toMenu() { location.replace('../index.html?staff=1'); }
+  window.addEventListener('popstate', function () {
+    armed = false;                                   /* 세워 둔 칸이 쓰였다 — 지금은 그 아래 칸 */
+    var mb = document.getElementById('modalBg');
+    if (mb && mb.classList.contains('open')) {       /* + 추가 창만 닫고 이 화면에 머문다 */
+      mb.classList.remove('open');
+      arm();
+      return;
+    }
+    toMenu();
+  });
+  arm();
+})();
 </script>
 </body>
 </html>

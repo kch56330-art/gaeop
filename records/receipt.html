@@ -358,6 +358,31 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') stepShot(1);
 });
 paint();
+
+/* v35: 폰의 되돌리기를 한 번 누르면 바탕화면으로 나가지 않고 직원 메뉴로 돌아간다.
+   확대 보기가 열려 있으면 그 보기만 먼저 닫는다.
+   홈 화면 아이콘·새 탭으로 바로 들어와 이전 기록이 없을 때도 한 번은 메뉴로 돌아가게,
+   화면을 열 때 보호용 히스토리 한 칸을 세워 둔다. */
+(function () {
+  if (!(window.history && history.pushState && history.back)) return;
+  var armed = false;
+  function arm() {
+    if (armed) return;
+    try { history.pushState({ gaeopSubGuard: true }, ''); armed = true; } catch (e) {}
+  }
+  function toMenu() { location.replace('../index.html?staff=1'); }
+  window.addEventListener('popstate', function () {
+    armed = false;                                   /* 세워 둔 칸이 쓰였다 — 지금은 그 아래 칸 */
+    var lb = document.getElementById('lb');
+    if (lb && lb.classList.contains('on')) {         /* 확대 보기만 닫고 이 화면에 머문다 */
+      closeShot();
+      arm();
+      return;
+    }
+    toMenu();
+  });
+  arm();
+})();
 </script>
 </body>
 </html>

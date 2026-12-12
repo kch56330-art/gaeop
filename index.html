@@ -601,7 +601,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 30">v30</span>
+        <span class="staff-ver" aria-label="화면 버전 31">v31</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -779,10 +779,18 @@
     var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
     var DRIVE_TOKEN = 'gaeop-1258-8003';
     var STORAGE_KEY = 'gaeop_staff_entries_v1';
+    var PIN_STORE_KEY = 'gaeop_staff_pin';   /* v31: 한 번 맞힌 비밀번호를 이 폰에 저장해 두는 자리 */
     var currentRole = sessionStorage.getItem('gaeop_staff_role') || '';
-    /* v30: v28~v29에서 이 폰(localStorage)에 저장해 둔 비밀번호가 남아 있으면 지운다 — 비밀번호 저장 기능을 되돌렸으므로,
-       예전에 저장된 값이 로그인 화면을 건너뛰게 하지 않도록 확실히 없앤다. */
-    try { localStorage.removeItem('gaeop_staff_pin'); } catch (e) {}
+    /* v31: 이 폰에 저장해 둔 비밀번호를 읽는다. 지금 쓰는 비번(편집자 8019·직원 1258)과 같을 때만 돌려주고,
+       옛 비번(8003 등)이 남아 있으면 지우고 빈 값으로 돌려준다. */
+    function readStoredPin() {
+      var saved = '';
+      try { saved = localStorage.getItem(PIN_STORE_KEY) || ''; } catch (e) { return ''; }
+      if (!saved) return '';
+      if (saved === EDITOR_PIN || saved === STAFF_PIN) return saved;
+      try { localStorage.removeItem(PIN_STORE_KEY); } catch (e) {}
+      return '';
+    }
     var cameraStream = null;
     var activeKind = '';
     var pendingImageData = '';
@@ -903,9 +911,11 @@
     function openPinModal() {
       if (currentRole) { openStaffPortal(); return; }
       document.getElementById('pinError').textContent = '';
-      document.getElementById('pinInput').value = '';
+      document.getElementById('pinInput').value = readStoredPin();
       document.getElementById('pinModal').classList.add('open');
-      setTimeout(function () { document.getElementById('pinInput').focus(); }, 100);
+      /* v31: 자동 focus() 를 하지 않는다 — 모달이 열리면서 입력칸에 강제로 포커스를 주면 모바일 크롬에서
+         화면이 확대되고 키보드가 튀어 오른다. 저장된 비번은 이미 채워져 있으니 '입장하기'만 누르거나
+         필요할 때만 입력칸을 터치하면 된다. */
     }
     function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
     function submitPin() {
@@ -919,6 +929,7 @@
         return;
       }
       sessionStorage.setItem('gaeop_staff_role', currentRole);
+      try { localStorage.setItem(PIN_STORE_KEY, pin); } catch (e) {}   /* v31: 다음 '직원 입장' 때 미리 채운다 */
       closePinModal();
       openStaffPortal();
     }
@@ -937,6 +948,7 @@
       closeComposer();
       currentRole = '';
       sessionStorage.removeItem('gaeop_staff_role');
+      /* v31: 나가기는 세션(역할)만 비운다. localStorage 의 비밀번호는 그대로 두어 다음 입장 때 미리 채운다. */
       document.getElementById('staffPortal').classList.remove('open');
     }
 
@@ -948,7 +960,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=30'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=31'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {

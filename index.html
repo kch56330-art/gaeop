@@ -595,7 +595,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 25">v25</span>
+        <span class="staff-ver" aria-label="화면 버전 26">v26</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -616,7 +616,7 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
-        <a class="staff-action-btn" href="./dispatch/?v=30">
+        <a class="staff-action-btn" href="./dispatch/?v=31">
           <span class="staff-action-icon">📑</span>
           <span class="staff-action-label">배차일보</span>
           <span class="staff-action-sub">12월 내역</span>
@@ -698,7 +698,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=3">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=4">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -927,6 +927,25 @@
       document.getElementById('staffPortal').classList.remove('open');
     }
 
+    /* ---------- v26: 하위 화면(배차일보·정리)의 '← 직원화면'으로 돌아왔을 때 직원 메뉴를 바로 연다 ---------- */
+    function enterStaffFromUrl() {
+      try {
+        var wantsStaff = false;
+        try { wantsStaff = new URLSearchParams(location.search).get('staff') === '1'; } catch (e) {}
+        if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
+        if (!wantsStaff) return false;
+        /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
+        try { history.replaceState(null, '', location.pathname + '?v=26'); } catch (e) {}
+        if (currentRole) {
+          openStaffPortal();
+        } else {
+          /* 배차일보·정리 화면을 새 탭·바로가기로 단독으로 열었다가 돌아온 경우: 직원 비밀번호부터 받는다 */
+          openPinModal();
+        }
+        return true;
+      } catch (err) { return false; }
+    }
+
     var scanMode = 'scan_color';
     var MAX_SCAN_SIDE = 1400;
     var cornerPoints = [];
@@ -941,7 +960,7 @@
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=3' : './records/receipt.html?v=3';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=4' : './records/receipt.html?v=4';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');
@@ -2234,6 +2253,9 @@
       }
     });
     bindCornerHandles();
+
+    /* v26: ?staff=1(또는 #staff)로 들어오면 공개 첫 화면 대신 직원 메뉴(또는 비밀번호 입력)를 바로 연다 */
+    enterStaffFromUrl();
 
   </script>
 </body>

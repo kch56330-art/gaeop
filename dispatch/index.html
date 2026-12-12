@@ -280,6 +280,81 @@
 
   /* v23: 사진·영상이 원본 크기 때문에 화면보다 넓어지지 않게 한다 */
   img, video, canvas { max-width: 100%; }
+
+  /* v25: 배차일보 · 수금내역 · 비용내역 선택 단추 — 한 화면에서 세 내역을 골라 본다 */
+  .view-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin-top: 12px;
+  }
+  .view-btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08);
+    color: #fff; padding: 9px 2px; border-radius: 10px; min-width: 0;
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    letter-spacing: -0.03em; white-space: nowrap; cursor: pointer;
+  }
+  .view-btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+  .stat-val.sm { font-size: 14.5px; }
+  .toolbar[hidden] { display: none; }
+  .sync-link[hidden] { display: none; }
+
+  .list-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 2px 4px 7px; font-size: 12px; font-weight: 800; color: var(--muted);
+  }
+  .settle-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 12px 10px;
+    box-shadow: var(--shadow); margin-bottom: 2px;
+  }
+  .settle-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 8px; margin-bottom: 7px;
+  }
+  .settle-title { font-size: 14px; font-weight: 800; }
+  .settle-total { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  table.settle { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.settle th, table.settle td {
+    padding: 5px 2px; text-align: right; white-space: nowrap;
+    font-size: 11.5px; font-variant-numeric: tabular-nums;
+  }
+  table.settle th:first-child, table.settle td:first-child {
+    width: 68px; text-align: left; font-family: inherit;
+    color: var(--muted); font-weight: 700; font-size: 11.5px;
+  }
+  table.settle th {
+    color: var(--muted); font-weight: 800; font-size: 11px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.settle td { font-family: 'JetBrains Mono', monospace; color: var(--ink); }
+  table.settle tr.strong td { font-weight: 800; border-top: 1px solid var(--line); }
+  table.settle tr.strong td:first-child { color: var(--ink); }
+  table.settle td.neg { color: #d92d20; }
+  @media (prefers-color-scheme: dark) {
+    table.settle td.neg { color: #f87171; }
+  }
+  .settle-foot { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+  .meta-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: 6px; font-size: 12px; color: var(--muted);
+  }
+  .meta-row .amt { font-size: 15px; }
+  .note-tag {
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); padding: 1px 6px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .split-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 7px; }
+  .split-cell {
+    background: var(--surface-2); border-radius: 8px; padding: 5px 3px;
+    text-align: center; min-width: 0;
+  }
+  .split-name { font-size: 10px; font-weight: 700; color: var(--muted); }
+  .split-amt {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 800;
+    color: var(--ink); margin-top: 1px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
 </style>
 </head>
 <body>
@@ -289,29 +364,18 @@
   </div>
   <div class="header">
     <div class="header-top">
-      <h1>📋 12월 배차일보</h1>
+      <h1 id="headerTitle">📋 12월 배차일보</h1>
       <span class="badge-date">2026.12 · 가업지게차</span>
     </div>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-label">작업 건수</div>
-        <div class="stat-val" id="statCount">-</div>
-        <div class="stat-sub" id="statAdded"></div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">작업 시간</div>
-        <div class="stat-val" id="statHours">-</div>
-        <div class="stat-sub">시간 합계</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">기재 금액</div>
-        <div class="stat-val" id="statAmount">-</div>
-        <div class="stat-sub" id="statAmountSub">12월 1~12일 합계</div>
-      </div>
+    <div class="view-tabs" id="viewTabs">
+      <button class="view-btn active" type="button" data-view="dispatch">📋 배차일보</button>
+      <button class="view-btn" type="button" data-view="suegeum">💰 수금내역</button>
+      <button class="view-btn" type="button" data-view="cost">🧾 비용내역</button>
     </div>
+    <div class="stats" id="statsRow"></div>
   </div>
 
-  <div class="toolbar">
+  <div class="toolbar" id="toolbar">
     <div class="tabs">
       <button class="tab-btn active" data-tab="daily">날짜별 내역</button>
       <button class="tab-btn" data-tab="client">거래처별</button>
@@ -453,6 +517,219 @@ function dayOf(dateStr) {
 }
 
 // 개별 데이터 카드의 시간 표시: '1일 1시간', '12일 2시간' 처럼 해당 일을 함께 적는다
+/* ── 수금내역 · 비용내역 자료 ──────────────────────────────────
+   출처: 구글 드라이브 사무업무 › 수금 › 월별수금내역 '12월 수금내역',
+        사무업무 › 비용 › '12월 비용내역' (2026-12-12 로더.3톤지입료 11,12월분 160,000 반영본).
+   위쪽 수금내역表的 3인 배분·수금미입금, 아래 비용표의 행별 지출자 금액을 그대로 옮겼다. */
+const SUEGEUM_ROWS = [
+  { d: '12-01', co: '대영유리', mon: '10월', by: '권철오', amt: 80000, a: 29290, b: 26866, c: 23844, note: '' },
+  { d: '12-01', co: '대영유리', mon: '11월', by: '권철오', amt: 240000, a: 82740, b: 80856, c: 76404, note: '' },
+  { d: '12-01', co: '유광토건', mon: '7월', by: '김차현', amt: 160000, a: 54909, b: 55854, c: 49237, note: '' },
+  { d: '12-01', co: '탑이엔씨', mon: '10월', by: '권철오', amt: 560000, a: 205032, b: 188062, c: 166906, note: '' },
+  { d: '12-01', co: '넥스로지텍', mon: '11월', by: '김영건', amt: 500000, a: 172375, b: 168450, c: 159175, note: '분할 수금' },
+  { d: '12-01', co: '동화케이팅', mon: '11월', by: '김영건', amt: 160000, a: 55160, b: 53904, c: 50936, note: '' },
+  { d: '12-02', co: '와이에스테크', mon: '10월', by: '권철오', amt: 240000, a: 87871, b: 80598, c: 71531, note: '' },
+  { d: '12-02', co: '와이에스테크', mon: '11월', by: '권철오', amt: 80000, a: 27580, b: 26952, c: 25468, note: '분할 수금' },
+  { d: '12-03', co: '신의실업', mon: '11월', by: '김차현', amt: 960000, a: 330960, b: 323425, c: 305615, note: '' },
+  { d: '12-10', co: '신승에프앤티', mon: '11월', by: '김차현', amt: 240000, a: 82740, b: 80856, c: 76404, note: '' },
+  { d: '12-10', co: '지티일렉콘', mon: '10월', by: '김차현', amt: 80000, a: 29290, b: 26866, c: 23844, note: '' },
+  { d: '12-11', co: '영이엔씨', mon: '12월', by: '김영건', amt: 80000, a: 28778, b: 26531, c: 24691, note: '' },
+  { d: '12-11', co: '더원종합건설', mon: '11월', by: '김차현', amt: 240000, a: 82740, b: 80856, c: 76404, note: '' },
+  { d: '12-11', co: '더원종합건설', mon: '12월', by: '김차현', amt: 160000, a: 57556, b: 53062, c: 49382, note: '15번지' }
+];
+
+const COST_ROWS = [
+  { d: '12-01', desc: '삼보 3시간 싸인분', amt: 240000, a: 0, b: 240000, c: 0, note: '' },
+  { d: '12-01', desc: '삼보 축의금', amt: 200000, a: 0, b: 200000, c: 0, note: '' },
+  { d: '12-02', desc: '오학지게차-서한디앤씨, 천년건설', amt: 160000, a: 160000, b: 0, c: 0, note: '지출메모' },
+  { d: '12-03', desc: '터미널주유소 경유', amt: 170000, a: 170000, b: 0, c: 0, note: '영수증 1' },
+  { d: '12-03', desc: '터미널주유소 경유', amt: 185739, a: 185739, b: 0, c: 0, note: '영수증 2' },
+  { d: '12-04', desc: '터미널주유소 경유', amt: 149000, a: 0, b: 0, c: 149000, note: '영수증 3' },
+  { d: '12-04', desc: '오학지게차-금강', amt: 240000, a: 240000, b: 0, c: 0, note: '지출메모' },
+  { d: '12-11', desc: 'HD현대오일뱅크 주유', amt: 196791, a: 196791, b: 0, c: 0, note: '영수증 4' },
+  { d: '12-12', desc: '오학지게차-지오건설 지급', amt: 160000, a: 160000, b: 0, c: 0, note: '지출메모' },
+  { d: '12-31', desc: '로더 3톤지입료 (11,12월분)', amt: 160000, a: 80000, b: 0, c: 80000, note: '' },
+  { d: '12-31', desc: '관리비', amt: 600000, a: 600000, b: 0, c: 0, note: '' },
+  { d: '12-31', desc: '건강보험료', amt: null, a: 0, b: 0, c: 0, note: '' },
+  { d: '12-31', desc: '지입사기장료', amt: null, a: 0, b: 0, c: 0, note: '' },
+  { d: '12-31', desc: '종합소득세', amt: null, a: 0, b: 0, c: 0, note: '' }
+];
+
+const PEOPLE = ['김차현', '권철오', '김영건'];
+
+function num(v) { return Number(v).toLocaleString('ko-KR'); }
+function signed(v) { return v < 0 ? '(' + num(-v) + ')' : num(v); }
+
+/* 비용표의 지출합계·균등분할·정산금액 (나머지 1원은 김차현 몫에 붙여 합계가 0이 되게) */
+function costTotals() {
+  const total = COST_ROWS.reduce(function (s, r) { return s + (r.amt || 0); }, 0);
+  const per = { '김차현': 0, '권철오': 0, '김영건': 0 };
+  COST_ROWS.forEach(function (r) {
+    per['김차현'] += r.a || 0; per['권철오'] += r.b || 0; per['김영건'] += r.c || 0;
+  });
+  const base = Math.floor(total / 3), rem = total - base * 3;
+  const share = { '김차현': base + rem, '권철오': base, '김영건': base };
+  const settle = {};
+  PEOPLE.forEach(function (p) { settle[p] = per[p] - share[p]; });
+  return { total: total, per: per, share: share, settle: settle,
+    count: COST_ROWS.filter(function (r) { return r.amt; }).length };
+}
+
+/* 수금표의 합계·수금미입금·비용 정산금액·정산 후 합계 */
+function suegeumTotals() {
+  const cost = costTotals();
+  const total = SUEGEUM_ROWS.reduce(function (s, r) { return s + r.amt; }, 0);
+  const per = { '김차현': 0, '권철오': 0, '김영건': 0 };
+  const unpaid = { '김차현': 0, '권철오': 0, '김영건': 0 };
+  SUEGEUM_ROWS.forEach(function (r) {
+    per['김차현'] += r.a; per['권철오'] += r.b; per['김영건'] += r.c;
+    if (unpaid[r.by] !== undefined) unpaid[r.by] -= r.amt;
+  });
+  const after = {};
+  PEOPLE.forEach(function (p) { after[p] = per[p] + unpaid[p] + cost.settle[p]; });
+  return { total: total, per: per, unpaid: unpaid, cost: cost.settle, after: after };
+}
+
+function settleRow(label, vals, strong) {
+  return '<tr' + (strong ? ' class="strong"' : '') + '><td>' + label + '</td>'
+    + vals.map(function (v) {
+      return '<td' + (v < 0 ? ' class="neg"' : '') + '>' + signed(v) + '</td>';
+    }).join('') + '</tr>';
+}
+
+function settleHead() {
+  return '<thead><tr><th></th>'
+    + PEOPLE.map(function (p) { return '<th>' + p + '</th>'; }).join('')
+    + '</tr></thead>';
+}
+
+function splitCell(name, v) {
+  return '<div class="split-cell"><div class="split-name">' + name + '</div>'
+    + '<div class="split-amt">' + num(v) + '</div></div>';
+}
+
+/* ── 수금내역 보기 ───────────────────────────────────────────── */
+function renderSuegeum() {
+  const t = suegeumTotals();
+  const kim = t.after['김차현'];
+  document.getElementById('statsRow').innerHTML =
+    statCard('수금 건수', SUEGEUM_ROWS.length + '건', '12월 수금일 기준')
+    + statCard('수금 합계', (t.total / 10000).toLocaleString('ko-KR') + '만원', num(t.total) + '원')
+    + statCard('정산 후 김차현', (kim > 0 ? '+' : '') + signed(kim),
+      '권철오 ' + signed(t.after['권철오']) + ' · 김영건 ' + signed(t.after['김영건']), 'sm');
+
+  const box = '<div class="settle-box">'
+    + '<div class="settle-head"><div class="settle-title">3인 정산</div>'
+    + '<div class="settle-total">수금 합계 ' + num(t.total) + '원</div></div>'
+    + '<table class="settle">' + settleHead() + '<tbody>'
+    + settleRow('합계', PEOPLE.map(function (p) { return t.per[p]; }))
+    + settleRow('수금미입금', PEOPLE.map(function (p) { return t.unpaid[p]; }))
+    + settleRow('비용 정산금액', PEOPLE.map(function (p) { return t.cost[p]; }))
+    + settleRow('정산 후 합계', PEOPLE.map(function (p) { return t.after[p]; }), true)
+    + '</tbody></table>'
+    + '<div class="settle-foot">괄호 안 금액은 낼 금액이에요 (수금미입금 · 비용 정산 포함)</div></div>';
+
+  const cards = SUEGEUM_ROWS.map(function (r) {
+    return '<div class="card">'
+      + '<div class="card-top"><div class="client-name">' + esc(r.co) + '</div>'
+      + '<span class="worker-pill">' + esc(r.by) + '</span></div>'
+      + '<div class="meta-row"><span>' + r.d + ' · ' + esc(r.mon) + '분'
+      + (r.note ? ' <span class="note-tag">' + esc(r.note) + '</span>' : '') + '</span>'
+      + '<span class="amt">' + num(r.amt) + '원</span></div>'
+      + '<div class="split-row">' + splitCell('김차현', r.a) + splitCell('권철오', r.b) + splitCell('김영건', r.c) + '</div>'
+      + '</div>';
+  }).join('');
+
+  document.getElementById('contentArea').innerHTML = box
+    + '<div class="list-head"><span>수금 내역 ' + SUEGEUM_ROWS.length + '건</span>'
+    + '<span>' + num(t.total) + '원</span></div>'
+    + '<div>' + cards + '</div>';
+}
+
+/* ── 비용내역 보기 ───────────────────────────────────────────── */
+function renderCost() {
+  const c = costTotals();
+  const kim = c.settle['김차현'];
+  document.getElementById('statsRow').innerHTML =
+    statCard('지출 합계', num(c.total) + '원', '12월 지출 내역', 'sm')
+    + statCard('1인 균등', num(c.share['김차현']) + '원', '3인 균등분할', 'sm')
+    + statCard('김차현 정산', (kim > 0 ? '+' : '') + signed(kim),
+      '권철오 ' + signed(c.settle['권철오']) + ' · 김영건 ' + signed(c.settle['김영건']), 'sm');
+
+  const box = '<div class="settle-box">'
+    + '<div class="settle-head"><div class="settle-title">3인 정산</div>'
+    + '<div class="settle-total">지출 합계 ' + num(c.total) + '원</div></div>'
+    + '<table class="settle">' + settleHead() + '<tbody>'
+    + settleRow('지출합계', PEOPLE.map(function (p) { return c.per[p]; }))
+    + settleRow('균등분할', PEOPLE.map(function (p) { return c.share[p]; }))
+    + settleRow('정산금액', PEOPLE.map(function (p) { return c.settle[p]; }), true)
+    + '</tbody></table>'
+    + '<div class="settle-foot">괄호 안 금액은 낼 금액이에요</div></div>';
+
+  const cards = COST_ROWS.map(function (r) {
+    const who = [['김차현', r.a], ['권철오', r.b], ['김영건', r.c]]
+      .filter(function (x) { return x[1] > 0; }).map(function (x) { return x[0]; });
+    return '<div class="card">'
+      + '<div class="card-top"><div class="client-name">' + esc(r.desc) + '</div>'
+      + (r.amt === null
+        ? '<span class="amt none">금액 미기재</span>'
+        : '<span class="amt">' + num(r.amt) + '원</span>') + '</div>'
+      + '<div class="card-bot"><span>' + r.d + (who.length ? ' · 지출 ' + who.join('·') : '') + '</span>'
+      + '<span>' + (r.note ? esc(r.note) : '') + '</span></div>'
+      + '</div>';
+  }).join('');
+
+  document.getElementById('contentArea').innerHTML = box
+    + '<div class="list-head"><span>지출 내역 ' + COST_ROWS.length + '건 (금액 ' + c.count + '건)</span>'
+    + '<span>' + num(c.total) + '원</span></div>'
+    + '<div>' + cards + '</div>';
+}
+
+/* ── 선택 단추(배차일보 · 수금내역 · 비용내역) ───────────────── */
+const VIEW_TITLE = {
+  dispatch: '📋 12월 배차일보',
+  suegeum: '💰 12월 수금내역',
+  cost: '🧾 12월 비용내역'
+};
+let currentView = 'dispatch';
+
+function updateSyncBar() {
+  const info = document.getElementById('syncInfo');
+  const hint = document.getElementById('syncHint');
+  const link = document.getElementById('syncLink');
+  if (currentView === 'dispatch') {
+    const addedCount = getAllRows().filter(function (x) { return x.isAdded; }).length;
+    const syncedOut = syncedOutCount();
+    info.textContent = addedCount > 0
+      ? `직접 추가한 ${addedCount}건이 있어요`
+      : (syncedOut > 0
+        ? `드라이브 배차일보.xlsx 기준 (12/12) · 추가분 ${syncedOut}건 반영됨`
+        : '드라이브 배차일보.xlsx 기준 (12/12)');
+    if (hint) hint.textContent = '추가하면 드라이브로도 보내 5분 안에 반영돼요';
+    if (link) link.hidden = false;
+  } else if (currentView === 'suegeum') {
+    info.textContent = '12월 수금내역 기준 (12/12) · ' + SUEGEUM_ROWS.length + '건';
+    if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
+    if (link) link.hidden = true;
+  } else {
+    info.textContent = '12월 비용내역 기준 (12/12)';
+    if (hint) hint.textContent = '드라이브 비용내역 표 그대로예요';
+    if (link) link.hidden = true;
+  }
+}
+
+function render() {
+  document.querySelectorAll('.view-btn').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.view === currentView);
+  });
+  document.getElementById('headerTitle').textContent = VIEW_TITLE[currentView];
+  document.getElementById('toolbar').hidden = currentView !== 'dispatch';
+  if (currentView === 'suegeum') renderSuegeum();
+  else if (currentView === 'cost') renderCost();
+  else renderDispatch();
+  updateSyncBar();
+}
+
 function hoursLabel(r) {
   const d = dayOf(r.date);
   const head = d > 0 ? d + '일 ' : '';
@@ -465,7 +742,14 @@ function fmtMoney(n) {
   return Number(n).toLocaleString('ko-KR') + '원';
 }
 
-function render() {
+function statCard(label, val, sub, cls) {
+  return '<div class="stat"><div class="stat-label">' + label + '</div>'
+    + '<div class="stat-val' + (cls ? ' ' + cls : '') + '">' + val + '</div>'
+    + '<div class="stat-sub">' + sub + '</div></div>';
+}
+
+/* ── 배차일보 보기 ───────────────────────────────────────────── */
+function renderDispatch() {
   const all = getAllRows();
   const addedCount = all.filter(x => x.isAdded).length;
 
@@ -504,20 +788,14 @@ function render() {
   const totalHours = filtered.reduce((s, r) => s + (Number(r.hours) || 0), 0);
   const totalAmount = filtered.reduce((s, r) => s + (Number(r.amount) || 0), 0);
 
-  document.getElementById('statCount').textContent = filtered.length + '건';
-  document.getElementById('statAdded').textContent = addedCount > 0 ? `+직접추가 ${addedCount}건` : '엑셀 동기화';
-  document.getElementById('statHours').textContent = totalHours + '시간';
-  document.getElementById('statAmount').textContent = (totalAmount / 10000).toLocaleString('ko-KR') + '만원';
   const allDays = all.map(r => dayOf(r.date)).filter(d => d > 0);
-  document.getElementById('statAmountSub').textContent = allDays.length
+  const rangeLabel = allDays.length
     ? `12월 ${Math.min.apply(null, allDays)}~${Math.max.apply(null, allDays)}일 합계`
     : '기재 금액 합계';
-  const syncedOut = syncedOutCount();
-  document.getElementById('syncInfo').textContent = addedCount > 0
-    ? `직접 추가한 ${addedCount}건이 있어요`
-    : (syncedOut > 0
-      ? `드라이브 배차일보.xlsx 기준 (12/12) · 추가분 ${syncedOut}건 반영됨`
-      : '드라이브 배차일보.xlsx 기준 (12/12)');
+  document.getElementById('statsRow').innerHTML =
+    statCard('작업 건수', filtered.length + '건', addedCount > 0 ? `+직접추가 ${addedCount}건` : '엑셀 동기화')
+    + statCard('작업 시간', totalHours + '시간', '시간 합계')
+    + statCard('기재 금액', (totalAmount / 10000).toLocaleString('ko-KR') + '만원', rangeLabel);
 
   const area = document.getElementById('contentArea');
   if (filtered.length === 0) {
@@ -622,6 +900,16 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     currentTab = btn.dataset.tab;
     render();
+  };
+});
+
+/* 배차일보 · 수금내역 · 비용내역 선택 단추 */
+document.querySelectorAll('.view-btn').forEach(btn => {
+  btn.onclick = () => {
+    if (currentView === btn.dataset.view) return;
+    currentView = btn.dataset.view;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 });
 

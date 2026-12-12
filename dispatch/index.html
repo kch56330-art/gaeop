@@ -312,27 +312,36 @@
   }
   .settle-title { font-size: 14px; font-weight: 800; }
   .settle-total { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  table.settle { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  /* v24: 괄호 () 대신 - 로 적고, 칸마다 가로·세로 선을 그어 한눈에 들어오는 표로 만든다 */
+  table.settle {
+    width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed;
+    border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  }
   table.settle th, table.settle td {
-    padding: 5px 2px; text-align: right; white-space: nowrap;
+    padding: 6px 4px; text-align: right; white-space: nowrap;
     font-size: 11.5px; font-variant-numeric: tabular-nums;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
+  table.settle th:last-child, table.settle td:last-child { border-right: 0; }
+  table.settle tbody tr:last-child td { border-bottom: 0; }
   table.settle th:first-child, table.settle td:first-child {
-    width: 68px; text-align: left; font-family: inherit;
-    color: var(--muted); font-weight: 700; font-size: 11.5px;
+    width: 76px; text-align: left; font-family: inherit;
+    color: var(--muted); font-weight: 700; font-size: 11px;
   }
-  table.settle th {
+  table.settle thead th {
     color: var(--muted); font-weight: 800; font-size: 11px;
-    border-bottom: 1px solid var(--line);
+    background: var(--navy-soft);
   }
   table.settle td { font-family: 'JetBrains Mono', monospace; color: var(--ink); }
-  table.settle tr.strong td { font-weight: 800; border-top: 1px solid var(--line); }
+  table.settle tr.strong td { font-weight: 800; background: var(--surface-2); }
   table.settle tr.strong td:first-child { color: var(--ink); }
   table.settle td.neg { color: #d92d20; }
   @media (prefers-color-scheme: dark) {
     table.settle td.neg { color: #f87171; }
   }
   .settle-foot { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .settle-foot .minus { color: #d92d20; font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .settle-foot .minus { color: #f87171; } }
 
   .meta-row {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -558,7 +567,7 @@ const COST_ROWS = [
 const PEOPLE = ['김차현', '권철오', '김영건'];
 
 function num(v) { return Number(v).toLocaleString('ko-KR'); }
-function signed(v) { return v < 0 ? '(' + num(-v) + ')' : num(v); }
+function signed(v) { return v < 0 ? '-' + num(-v) : num(v); }
 
 /* 비용표의 지출합계·균등분할·정산금액 (나머지 1원은 김차현 몫에 붙여 합계가 0이 되게) */
 function costTotals() {
@@ -627,7 +636,7 @@ function renderSuegeum() {
     + settleRow('비용 정산금액', PEOPLE.map(function (p) { return t.cost[p]; }))
     + settleRow('정산 후 합계', PEOPLE.map(function (p) { return t.after[p]; }), true)
     + '</tbody></table>'
-    + '<div class="settle-foot">괄호 안 금액은 낼 금액이에요 (수금미입금 · 비용 정산 포함)</div></div>';
+    + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요 (수금미입금 · 비용 정산 포함)</div></div>';
 
   const cards = SUEGEUM_ROWS.map(function (r) {
     return '<div class="card">'
@@ -664,7 +673,7 @@ function renderCost() {
     + settleRow('균등분할', PEOPLE.map(function (p) { return c.share[p]; }))
     + settleRow('정산금액', PEOPLE.map(function (p) { return c.settle[p]; }), true)
     + '</tbody></table>'
-    + '<div class="settle-foot">괄호 안 금액은 낼 금액이에요</div></div>';
+    + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요</div></div>';
 
   const cards = COST_ROWS.map(function (r) {
     const who = [['김차현', r.a], ['권철오', r.b], ['김영건', r.c]]

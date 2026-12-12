@@ -1133,7 +1133,7 @@
             }
 
             cell.addEventListener('click', function () {
-              openSheet(y, m, day);
+              openSheet({ y: y, m: m, d: day });
             });
             grid.appendChild(cell);
           })(d);

@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v32">
+<meta name="gaeop-version" content="v33">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 배차일보</title>
 <link rel="icon" href="../logo.png">
@@ -323,6 +323,15 @@
     border: 0; background: transparent; color: #ef4444; font-size: 11px;
     font-weight: 700; padding: 2px 6px; cursor: pointer;
   }
+  /* v33: 편집자(8019)가 검토 대기 건을 확정 목록으로 옮기는 '반영' 단추 — 삭제 단추 옆 */
+  .pending-card .card-bot { flex-wrap: wrap; gap: 6px; }
+  .pending-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; margin-left: auto; }
+  .approve-btn {
+    border: 0; border-radius: 6px; background: #1d4ed8; color: #fff;
+    font-size: 11px; font-weight: 800; padding: 4px 9px; cursor: pointer; white-space: nowrap;
+  }
+  .approve-btn:active { transform: scale(0.98); }
+  .approve-btn:disabled { opacity: 0.6; }
 
   /* 확대 방지: 손가락으로 입력칸·단추를 누를 때 브라우저가 두 번 탭 확대를 하지 않게 하고,
      휴대폰 글자 크기 설정 때문에 글자가 임의로 커지는 것도 막는다 */
@@ -940,13 +949,15 @@ function renderPendingBlock() {
       const noAmt = r.amount === null || r.amount === undefined || isNaN(r.amount);
       const amtCls = noAmt ? 'amt none' : 'amt';
       const amtTxt = noAmt ? '금액 미기재' : esc(fmtMoney(r.amount));
+      const editor = isEditor();
       return '<div class="card user-added pending-card">'
         + '<div class="card-top"><div class="client-name">' + esc(r.client || '거래처 미기재') + '</div>'
         + '<span class="pending-badge">⏳ 검토 대기</span></div>'
         + '<div class="work-desc">' + esc(r.work || '-') + '</div>'
         + '<div class="card-bot"><span>' + esc(r.worker || '-') + ' · ' + esc(hoursLabel(r))
         + (r.note ? ' · ' + esc(r.note) : '') + '</span>'
-        + '<span><span class="' + amtCls + '">' + amtTxt + '</span>'
+        + '<span class="pending-actions"><span class="' + amtCls + '">' + amtTxt + '</span>'
+        + (editor ? '<button class="approve-btn" onclick="approvePending(\'' + r.id + '\')">반영</button>' : '')
         + '<button class="del-btn" onclick="delPending(\'' + r.id + '\')">삭제</button></span></div>'
         + '</div>';
     }).join('')
@@ -1147,6 +1158,23 @@ window.delAdded = function(id) {
 window.delPending = function(id) {
   localStorage.removeItem(PENDING_PREFIX + id);
   render();
+};
+
+/* v33: 편집자가 '반영'을 누르면 대기 건을 확정 목록(ADDED_PREFIX)으로 옮기고,
+   [검토대기]·'상태: 편집자검토대기' 없이 정식 배차추가로 다시 보내 5분 감시가 반영하게 한다.
+   옮기는 순간 합계·시간·건수가 다시 계산된다. */
+window.approvePending = function(id) {
+  if (!isEditor()) return;
+  const raw = localStorage.getItem(PENDING_PREFIX + id);
+  if (!raw) { render(); return; }
+  let item;
+  try { item = JSON.parse(raw); } catch (e) { return; }
+  delete item.pending;
+  localStorage.setItem(ADDED_PREFIX + id, JSON.stringify(item));
+  localStorage.removeItem(PENDING_PREFIX + id);
+  render();
+  sendDispatchToDrive(item, false);
+  showToast('✅ 반영했어 · 합계에 들어갔고 5분 안에 드라이브에도 반영돼');
 };
 
 document.querySelectorAll('.tab-btn').forEach(btn => {

@@ -479,6 +479,12 @@
     .entry-mini-btn { background: #f1f5f9; color: #1e293b; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .entry-del { background: #f3f4f6; color: #6b7280; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
     .entry-del.confirming { background: #dc2626; color: #fff; }
+    /* v33: 편집자(8019)가 검토 대기 건을 정식으로 반영하는 단추 — 삭제 단추 옆에 나란히 */
+    .entry-approve { background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    .entry-approve:active { transform: scale(0.98); }
+    .entry-approve.done { background: #dcfce7; color: #166534; }
+    .entry-approve:disabled { opacity: 0.6; }
+    .entry-badge.approved { background: #dcfce7; color: #166534; }
     .empty-state { text-align: center; padding: 28px 16px; color: #6b7280; font-size: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -626,7 +632,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 32">v32</span>
+        <span class="staff-ver" aria-label="화면 버전 33">v33</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -647,7 +653,7 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
-        <a class="staff-action-btn" href="./dispatch/?v=32">
+        <a class="staff-action-btn" href="./dispatch/?v=33">
           <span class="staff-action-icon">📑</span>
           <span class="staff-action-label">배차일보</span>
           <span class="staff-action-sub">12월 내역</span>
@@ -994,7 +1000,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=32'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=33'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -2323,9 +2329,10 @@
       el.textContent = text;
     }
 
-    function sendEntryToDrive(entry) {
+    function sendEntryToDrive(entry, onDone) {
       if (!DRIVE_WEBHOOK_URL) {
         setDriveStatus('fail', '⚠️ 구글 드라이브 주소가 없어 이 기기에만 저장했습니다.');
+        if (onDone) onDone(false);
         return;
       }
       setDriveStatus('sending', entry.pending ? '⏳ 편집자 검토 대기로 보내는 중...' : '☁️ 구글 드라이브로 보내는 중...');
@@ -2348,11 +2355,14 @@
           setDriveStatus('ok', (entry.pending
             ? '⏳ 편집자 검토 대기로 보냈어요 · 확인 후 반영됩니다 · '
             : '☁️ 구글 드라이브 자동 저장 요청됨 · ') + entry.created_at);
+          if (onDone) onDone(true);
         }).catch(function () {
           setDriveStatus('fail', '⚠️ 구글 드라이브 저장 실패 · 이 기기에는 저장됨');
+          if (onDone) onDone(false);
         });
       } catch (e) {
         setDriveStatus('fail', '⚠️ 구글 드라이브 저장 실패 · 이 기기에는 저장됨');
+        if (onDone) onDone(false);
       }
     }
 
@@ -2364,19 +2374,67 @@
       list.innerHTML = items.map(function (item) {
         var meta = kindMap[item.kind] || { label: item.kind, cls: '' };
         var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : '';
-        var actionBtns = item.image
-          ? '<div class="entry-btns"><a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a></div>'
-          : '';
-        var delBtn = currentRole === 'editor'
-          ? '<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>'
-          : '';
+        /* v33: 편집자에게는 저장(있을 때) · 반영 · 삭제 단추를 한 줄에 보여 준다 */
+        var btnParts = [];
+        if (item.image) btnParts.push('<a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a>');
+        var delBtn = '';
+        if (currentRole === 'editor') {
+          btnParts.push('<button type="button" class="entry-approve' + (item.approved ? ' done' : '') + '" onclick="approveEntry(this, ' + item.id + ')">' + (item.approved ? '✅ 반영됨' : '반영') + '</button>');
+          delBtn = '<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>';
+          btnParts.push(delBtn);
+          delBtn = '';
+        }
+        var actionBtns = btnParts.length ? '<div class="entry-btns">' + btnParts.join('') + '</div>' : '';
         var catBadge = '';
         if (item.category === '수입') catBadge = '<span class="entry-badge income">수입</span>';
         else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
         else if (item.category === '기타') catBadge = '<span class="entry-badge etc">기타</span>';
-        var pendingBadge = item.pending ? '<span class="entry-badge pending">⏳ 편집자 검토 대기</span>' : '';
+        var pendingBadge = item.pending
+          ? '<span class="entry-badge pending">⏳ 편집자 검토 대기</span>'
+          : (item.approved ? '<span class="entry-badge approved">✅ 반영 요청됨</span>' : '');
         return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + pendingBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
       }).join('');
+    }
+
+    /* v33: 편집자가 '반영'을 누르면 [검토대기] 표시를 떼고 정식으로 다시 보낸다.
+       전송이 되면 pending 플래그를 끄고 제목·내용을 정리해 이 기기에도 반영됨으로 남긴다. */
+    function stripReviewMarks(item) {
+      var title = String(item.title || '').replace(/^\[검토대기\]_\s*/, '');
+      var note = String(item.note || '').replace(/\[편집자검토대기\]/g, '').replace(/^[\s\n]+/, '');
+      return { title: title, note: note };
+    }
+
+    function approveEntry(btn, id) {
+      if (currentRole !== 'editor') return;
+      var item = null;
+      getEntries().forEach(function (x) { if (x.id === id) item = x; });
+      if (!item) { renderEntries(); return; }
+      var clean = stripReviewMarks(item);
+      var sendEntry = {
+        id: item.id, kind: item.kind, category: item.category || '',
+        title: clean.title, note: clean.note, image: item.image || '', created_at: item.created_at
+      };
+      btn.disabled = true;
+      btn.textContent = '보내는 중...';
+      sendEntryToDrive(sendEntry, function (ok) {
+        if (!ok) {
+          btn.disabled = false;
+          btn.textContent = item.approved ? '✅ 반영됨' : '반영';
+          setDriveStatus('fail', '⚠️ 반영 전송 실패 · 잠시 뒤 다시 눌러 주세요');
+          return;
+        }
+        var items = getEntries();
+        items.forEach(function (x) {
+          if (x.id !== id) return;
+          delete x.pending;
+          x.approved = true;
+          x.title = clean.title;
+          x.note = clean.note;
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+        renderEntries();
+        setDriveStatus('ok', '✅ 반영 요청됨 · 5분 안에 구글 드라이브에 정식으로 반영돼요 · ' + item.created_at);
+      });
     }
 
     function deleteEntry(btn, id) {

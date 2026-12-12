@@ -418,6 +418,12 @@
     .entry-badge.income { background: #dbeafe; color: #1d4ed8; }
     .entry-badge.expense { background: #fee2e2; color: #b91c1c; }
     .entry-badge.etc { background: #ede9fe; color: #5b21b6; }
+    /* v29: 편집자(8019)가 아닌 직원이 쓴 메모는 바로 반영되지 않고 편집자 검토를 거친다 */
+    .entry-badge.pending { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
+    .memo-review-banner { display: none; flex-direction: column; gap: 3px; background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 9px; padding: 10px 12px; }
+    .memo-review-banner.show { display: flex; }
+    .memo-review-banner strong { font-size: 13.5px; font-weight: 800; color: #9a3412; }
+    .memo-review-banner span { font-size: 12px; font-weight: 700; color: #b45309; line-height: 1.4; word-break: keep-all; }
     /* v24: 메모 구분을 '기타'(사업자등록증 등)로 골랐을 때만 나오는 간편 보조줄 */
     .memo-etc-tools { display: none; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px; padding: 9px; }
     .memo-etc-tools.show { display: flex; }
@@ -600,7 +606,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 28">v28</span>
+        <span class="staff-ver" aria-label="화면 버전 29">v29</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -621,7 +627,7 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
-        <a class="staff-action-btn" href="./dispatch/?v=31">
+        <a class="staff-action-btn" href="./dispatch/?v=32">
           <span class="staff-action-icon">📑</span>
           <span class="staff-action-label">배차일보</span>
           <span class="staff-action-sub">12월 내역</span>
@@ -632,6 +638,10 @@
         <div class="composer-head">
           <span class="composer-head-left"><span id="composerTitle">메모 작성</span><span id="multiProgress" class="multi-progress"></span></span>
           <button type="button" class="btn-cancel" style="padding:6px 12px;font-size:12px;" onclick="closeComposer()">닫기</button>
+        </div>
+        <div id="memoReviewBanner" class="memo-review-banner" role="status">
+          <strong>⏳ 직원 입력은 편집자 검토 후 반영됩니다</strong>
+          <span>보내면 편집자가 확인한 뒤에 배차일보·매출에 들어갑니다. 작업확인서·영수증 스캔은 그대로 바로 저장됩니다.</span>
         </div>
         <img id="composerPreview" class="composer-preview" alt="미리보기" />
         <div id="scanFlatNote" class="scan-flat-note">
@@ -685,7 +695,7 @@
         </div>
         <input id="entryTitle" type="text" placeholder="제목 (예: 오학동 현장 / 주유비 50,000원)" />
         <textarea id="entryNote" placeholder="상세 내용을 입력하세요 (선택)" oninput="onMemoNoteInput()"></textarea>
-        <button type="button" class="btn-submit" onclick="saveEntry()">저장하기</button>
+        <button type="button" class="btn-submit" id="saveEntryBtn" onclick="saveEntry()">저장하기</button>
         <button type="button" id="saveAllBtn" class="btn-save-all" onclick="saveAllAtOnce()">한번에 모두 저장</button>
       </div>
 
@@ -996,7 +1006,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=28'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=29'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -1159,6 +1169,7 @@
       document.getElementById('composerCard').classList.add('open');
       autoResizeNote();
       updateMultiBadge();
+      applyPendingReviewUI();
       document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
@@ -1872,6 +1883,22 @@
       if (state) state.classList.remove('show');
     }
 
+    /* v29: 메모는 편집자(8019)가 아니면 바로 저장하지 않고 '편집자 검토 대기'로 보낸다.
+       작업확인서·영수증 스캔은 직원·편집자 모두 지금처럼 바로 저장한다. */
+    function memoNeedsReview() {
+      return activeKind === 'memo' && currentRole !== 'editor';
+    }
+    /* 지금 열린 입력 화면이 검토 대기 대상(직원 메모)이면 안내 띠를 켜고 저장 단추 이름을 바꾼다 */
+    function applyPendingReviewUI() {
+      var pending = memoNeedsReview();
+      var banner = document.getElementById('memoReviewBanner');
+      if (banner) banner.classList.toggle('show', pending);
+      var btn = document.getElementById('saveEntryBtn');
+      if (btn) btn.textContent = pending ? '⏳ 편집자 검토 요청' : '저장하기';
+      var allBtn = document.getElementById('saveAllBtn');
+      if (allBtn && pending) allBtn.classList.remove('show');
+    }
+
     function openMemoComposer() {
       activeKind = 'memo';
       pendingImageData = '';
@@ -1897,6 +1924,7 @@
       if (pasteInput) pasteInput.value = '';
       baseCanvasData = null; autoQuad = null; perspectiveApplied = false;
       updateScanFlatNote();
+      applyPendingReviewUI();
       document.getElementById('composerCard').classList.add('open');
       document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -2090,6 +2118,7 @@
       activeKind = ''; pendingImageData = ''; rawCanvasData = null; scanMode = 'scan_color';
       baseCanvasData = null; autoQuad = null; perspectiveApplied = false; cornerPoints = [];
       updateScanFlatNote();
+      applyPendingReviewUI();
     }
 
     function getEntries() {
@@ -2129,7 +2158,15 @@
       var defaultTitle = (category === '수입' || category === '지출' || category === '기타') ? category + ' 메모' : labels[kind];
       var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
       var note = document.getElementById('entryNote').value.trim();
+      /* v29: 직원이 쓴 메모는 [검토대기] 표시를 붙여 보낸다 — 5분 자동 감시가 바로 반영하지 않고
+         편집자 검토 단계에서 멈춘다. 편집자(8019)가 쓴 메모는 예전처럼 그대로 보낸다. */
+      var needsReview = memoNeedsReview();
+      if (needsReview) {
+        title = '[검토대기]_' + title;
+        note = '[편집자검토대기]' + (note ? '\n' + note : '');
+      }
       var entry = makeEntry(kind, pendingImageData, title, note, category);
+      if (needsReview) entry.pending = true;
       var saved = storeEntry(entry);
       /* 다음 사진이 남아 있으면 화면만 초기화하고 그 사진의 미리보기를 이어서 연다 */
       var next = multiFileQueue.length ? multiFileQueue.shift() : null;
@@ -2223,7 +2260,7 @@
         setDriveStatus('fail', '⚠️ 구글 드라이브 주소가 없어 이 기기에만 저장했습니다.');
         return;
       }
-      setDriveStatus('sending', '☁️ 구글 드라이브로 보내는 중...');
+      setDriveStatus('sending', entry.pending ? '⏳ 편집자 검토 대기로 보내는 중...' : '☁️ 구글 드라이브로 보내는 중...');
       var payload = {
         token: DRIVE_TOKEN,
         kind: entry.kind,
@@ -2240,7 +2277,9 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         }).then(function () {
-          setDriveStatus('ok', '☁️ 구글 드라이브 자동 저장 요청됨 · ' + entry.created_at);
+          setDriveStatus('ok', (entry.pending
+            ? '⏳ 편집자 검토 대기로 보냈어요 · 확인 후 반영됩니다 · '
+            : '☁️ 구글 드라이브 자동 저장 요청됨 · ') + entry.created_at);
         }).catch(function () {
           setDriveStatus('fail', '⚠️ 구글 드라이브 저장 실패 · 이 기기에는 저장됨');
         });
@@ -2267,7 +2306,8 @@
         if (item.category === '수입') catBadge = '<span class="entry-badge income">수입</span>';
         else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
         else if (item.category === '기타') catBadge = '<span class="entry-badge etc">기타</span>';
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
+        var pendingBadge = item.pending ? '<span class="entry-badge pending">⏳ 편집자 검토 대기</span>' : '';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + pendingBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
       }).join('');
     }
 

@@ -648,7 +648,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 36">v36</span>
+        <span class="staff-ver" aria-label="화면 버전 37">v37</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -669,7 +669,7 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
-        <a class="staff-action-btn" href="./dispatch/?v=36">
+        <a class="staff-action-btn" href="./dispatch/?v=37">
           <span class="staff-action-icon">📑</span>
           <span class="staff-action-label">배차일보</span>
           <span class="staff-action-sub">12월 내역</span>
@@ -764,7 +764,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=36">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=37">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -1024,7 +1024,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=36'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=37'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -1143,7 +1143,7 @@
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=36' : './records/receipt.html?v=36';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=37' : './records/receipt.html?v=37';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');
@@ -2116,6 +2116,12 @@
       var hint = document.getElementById('smsPasteHint');
       var incoming = (rawText || '').replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '');
       if (!incoming) return false;
+      /* v37: 다시 넣은 문자는 '지운 문자'에서 풀고, × 로 지울 때 쓸 수 있게 조각을 적어 둔다 */
+      forgetDismissedSms(incoming);
+      if (importedSmsPieces.indexOf(incoming) === -1) {
+        importedSmsPieces.push(incoming);
+        if (importedSmsPieces.length > SMS_DISMISS_MAX) importedSmsPieces = importedSmsPieces.slice(-SMS_DISMISS_MAX);
+      }
       /* v32: 처음 가져올 때의 메모 구분을 적어 두었다가, × 로 지울 때 그 구분으로 되돌린다 */
       var catEl0 = document.getElementById('memoCategory');
       if (!smsImportCategoryBefore && catEl0) smsImportCategoryBefore = catEl0.value;
@@ -2141,6 +2147,66 @@
 
     /* ---------- v32: 가져온 문자 × 지우기 ---------- */
     var smsImportCategoryBefore = '';   /* 문자를 가져오기 전의 메모 구분(수입/지출/기타) */
+
+    /* ---------- v37: × 로 지운 문자는 다시 자동으로 들어오지 않는다 ----------
+       폰 클립보드에는 지운 문자가 그대로 남아 있어서, 그냥 + 문자 가져오기를 누르면
+       방금 지운 문자가 또 들어왔다. 지운 문자를 이 기기에 기억해 두고, 클립보드에서
+       같은 문자가 나오면 자동으로 넣지 않고 붙여넣기 상자로 안내한다. */
+    var dismissedSmsTexts = [];   /* × 로 지운 문자 원문(줄바꿈·앞뒤 공백만 정리) */
+    var importedSmsPieces = [];   /* 이번에 + 로 가져온 문자 조각들 */
+    var SMS_DISMISS_KEY = 'gaeop_sms_dismissed_v37';
+    var SMS_DISMISS_MAX = 10;
+
+    /* 클립보드 글자와 견주려고 줄바꿈만 통일하고 앞뒤 공백을 뺀다(문자 내용은 그대로) */
+    function normalizeSmsText(rawText) {
+      return (rawText || '').replace(/\r\n?/g, '\n').replace(/^\s+/, '').replace(/\s+$/, '');
+    }
+
+    function loadDismissedSms() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(SMS_DISMISS_KEY) || '[]');
+        if (Object.prototype.toString.call(saved) === '[object Array]') {
+          dismissedSmsTexts = saved.filter(function (t) { return typeof t === 'string' && t; }).slice(-SMS_DISMISS_MAX);
+        }
+      } catch (e) { dismissedSmsTexts = []; }
+    }
+
+    function saveDismissedSms() {
+      try { localStorage.setItem(SMS_DISMISS_KEY, JSON.stringify(dismissedSmsTexts.slice(-SMS_DISMISS_MAX))); } catch (e) {}
+    }
+
+    function rememberDismissedSms(text) {
+      var norm = normalizeSmsText(text);
+      if (!norm) return;
+      if (dismissedSmsTexts.indexOf(norm) !== -1) return;
+      dismissedSmsTexts.push(norm);
+      if (dismissedSmsTexts.length > SMS_DISMISS_MAX) dismissedSmsTexts = dismissedSmsTexts.slice(-SMS_DISMISS_MAX);
+      saveDismissedSms();
+    }
+
+    /* 이 글자가 방금 × 로 지운 문자인지. 완전히 같거나, 지운 문자가 통째로 들어 있으면(앞뒤에 안내 문구가 붙어 복사된 경우) 지운 것으로 본다. */
+    function isDismissedSms(text) {
+      var norm = normalizeSmsText(text);
+      if (!norm) return false;
+      for (var i = 0; i < dismissedSmsTexts.length; i++) {
+        var d = dismissedSmsTexts[i];
+        if (!d) continue;
+        if (d === norm) return true;
+        /* 앞뒤에 짧은 안내 문구만 붙어 복사된 경우까지 지운 문자로 본다(내용이 더 붙은 새 문자는 통과) */
+        if (d.length >= 12 && norm.indexOf(d) !== -1 && (norm.length - d.length) <= 30) return true;
+      }
+      return false;
+    }
+
+    /* 다시 가져온(수동으로 붙여넣은) 문자는 '지운 문자' 목록에서 뺀다 */
+    function forgetDismissedSms(text) {
+      var norm = normalizeSmsText(text);
+      if (!norm) return;
+      var next = dismissedSmsTexts.filter(function (d) { return d !== norm; });
+      if (next.length !== dismissedSmsTexts.length) { dismissedSmsTexts = next; saveDismissedSms(); }
+    }
+
+    loadDismissedSms();
 
     /* 입력칸에 내용이 있을 때만 그 칸 오른쪽 위의 × 를 보여 준다 */
     function updateFieldClearButtons() {
@@ -2170,6 +2236,10 @@
       var pasteInput = document.getElementById('smsPasteInput');
       var catEl = document.getElementById('memoCategory');
       var hadContent = !!((t && t.value.trim()) || (n && n.value.trim()));
+      /* v37: 지금 지우는 문자를 기억해 둔다 — 클립보드에 그대로 남아 있어도 다시 자동으로 들어오지 않게 */
+      rememberDismissedSms(n ? n.value : '');
+      importedSmsPieces.forEach(function (piece) { rememberDismissedSms(piece); });
+      importedSmsPieces = [];
       if (t) t.value = '';
       if (n) n.value = '';
       if (pasteInput) pasteInput.value = '';
@@ -2266,6 +2336,13 @@
         navigator.clipboard.readText().then(function (txt) {
           clearTimeout(timer);
           if (txt && txt.trim()) {
+            if (isDismissedSms(txt)) {
+              /* v37: 방금 × 로 지운 문자가 클립보드에 그대로 남아 있으면 자동으로 넣지 않는다 */
+              done = true;
+              if (noteEl) noteEl.placeholder = '상세 내용을 입력하세요 (선택)';
+              openSmsPasteBox('방금 × 로 지운 문자가 클립보드에 그대로 남아 있어요. 같은 문자는 다시 넣지 않았어요. 새 문자를 복사한 뒤 다시 누르거나, 아래 상자에 붙여넣고 [추가]를 눌러 주세요.');
+              return;
+            }
             done = true;
             closeSmsPasteBox();
             appendSmsToNote(txt);

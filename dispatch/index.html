@@ -191,16 +191,43 @@
   }
   .amt.none { color: var(--muted); font-weight: 600; font-size: 12px; }
 
+  /* v30: 거래처별·작업자별 합계 카드를 누르면 그 안의 세부 작업이 아래로 펼쳐진다 (다시 누르면 접힘) */
   .summary-card {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 12px 14px; display: flex;
-    justify-content: space-between; align-items: center; gap: 10px;
-    box-shadow: var(--shadow);
+    border-radius: 12px; box-shadow: var(--shadow); overflow: hidden;
   }
+  .summary-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    width: 100%; padding: 12px 14px; border: 0; background: transparent;
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+  }
+  .summary-head:active { background: var(--surface-2); }
+  .summary-card.open .summary-head { background: var(--surface-2); }
   .summary-left { min-width: 0; }
-  .summary-title { font-size: 15px; font-weight: 800; }
+  .summary-title { font-size: 15px; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
   .summary-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .summary-right { text-align: right; white-space: nowrap; }
+  .summary-right { text-align: right; white-space: nowrap; flex-shrink: 0; }
+  .summary-caret { font-size: 11px; font-weight: 800; color: var(--muted); margin-top: 2px; }
+  .summary-card.open .summary-caret { color: var(--accent); }
+  .summary-body { display: none; border-top: 1px solid var(--line); background: var(--surface-2); }
+  .summary-card.open .summary-body { display: block; }
+  .ex-row { padding: 8px 12px; border-bottom: 1px dashed var(--line); }
+  .ex-row:last-child { border-bottom: 0; }
+  .ex-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+  .ex-date { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .ex-amt {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 12.5px; font-weight: 800; color: var(--ink);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .ex-amt.none { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  .ex-desc {
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    margin-top: 2px; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ex-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px; min-width: 0; }
+  .ex-foot .worker-pill { flex-shrink: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .ex-note { font-size: 11px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 
   .sync-bar {
     position: fixed; left: 0; right: 0; bottom: 0;
@@ -500,6 +527,9 @@ let currentTab = 'daily';
 let selectedWorker = '전체';
 let selectedDate = '전체';
 let searchQuery = '';
+/* v30: 거래처별·작업자별 탭에서 펼쳐 둔 합계 카드 (이름으로 기억해 다시 그려도 펼친 채로 둔다) */
+const expandedClients = new Set();
+const expandedWorkers = new Set();
 
 function getAddedRows() {
   const out = [];
@@ -943,48 +973,71 @@ function renderDispatch() {
         </div>
       `;
     }).join('');
-  } else if (currentTab === 'client') {
+  } else if (currentTab === 'client' || currentTab === 'worker') {
+    /* v30: 합계 카드를 누르면 그 거래처(작업자)의 작업 내역이 카드 아래로 펼쳐진다 */
+    const byClient = currentTab === 'client';
     const map = {};
     filtered.forEach(r => {
-      const k = r.client || '미기재';
-      if (!map[k]) map[k] = { name: k, count: 0, hours: 0, amount: 0 };
+      const k = (byClient ? r.client : r.worker) || '미기재';
+      if (!map[k]) map[k] = { name: k, count: 0, hours: 0, amount: 0, rows: [] };
       map[k].count++;
       map[k].hours += Number(r.hours) || 0;
       map[k].amount += Number(r.amount) || 0;
+      map[k].rows.push(r);
     });
     const arr = Object.values(map).sort((a, b) => b.hours - a.hours || b.count - a.count);
-    area.innerHTML = arr.map(c => `
-      <div class="summary-card">
-        <div class="summary-left">
-          <div class="summary-title">${esc(c.name)}</div>
-          <div class="summary-sub">${c.count}건 · ${c.hours}시간</div>
-        </div>
-        <div class="summary-right">
-          <div class="amt">${c.amount > 0 ? c.amount.toLocaleString('ko-KR') + '원' : '금액 미기재'}</div>
-        </div>
+    const expanded = byClient ? expandedClients : expandedWorkers;
+
+    area.innerHTML = arr.map(g => {
+      const open = expanded.has(g.name);
+      const rows = g.rows.map(r => {
+        /* 거래처별에서는 작업자를, 작업자별에서는 거래처를 알약으로 보여 준다 */
+        const pill = byClient ? (r.worker || '-') : (r.client || '거래처 미기재');
+        const noAmt = r.amount === null || r.amount === undefined || isNaN(r.amount);
+        return `
+        <div class="ex-row">
+          <div class="ex-top">
+            <span class="ex-date">${esc(hoursLabel(r))}</span>
+            <span class="ex-amt${noAmt ? ' none' : ''}">${esc(fmtMoney(r.amount))}</span>
+          </div>
+          <div class="ex-desc">${esc(r.work || '-')}</div>
+          <div class="ex-foot">
+            <span class="worker-pill">${esc(pill)}</span>
+            ${r.note ? `<span class="ex-note">${esc(r.note)}</span>` : ''}
+            ${r.isAdded ? `<button class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+      return `
+      <div class="summary-card${open ? ' open' : ''}" data-key="${esc(g.name)}">
+        <button type="button" class="summary-head" aria-expanded="${open ? 'true' : 'false'}">
+          <div class="summary-left">
+            <div class="summary-title">${esc(g.name)}</div>
+            <div class="summary-sub">${g.count}건 · ${g.hours}시간</div>
+          </div>
+          <div class="summary-right">
+            <div class="amt">${g.amount > 0 ? g.amount.toLocaleString('ko-KR') + '원' : '금액 미기재'}</div>
+            <div class="summary-caret">${open ? '▴ 접기' : '▾ 내역'}</div>
+          </div>
+        </button>
+        <div class="summary-body">${rows}</div>
       </div>
-    `).join('');
-  } else {
-    const map = {};
-    filtered.forEach(r => {
-      const k = r.worker || '미기재';
-      if (!map[k]) map[k] = { name: k, count: 0, hours: 0, amount: 0 };
-      map[k].count++;
-      map[k].hours += Number(r.hours) || 0;
-      map[k].amount += Number(r.amount) || 0;
+    `;
+    }).join('');
+
+    area.querySelectorAll('.summary-card').forEach(card => {
+      const head = card.querySelector('.summary-head');
+      if (!head) return;
+      head.onclick = () => {
+        const key = card.dataset.key;
+        if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+        const nowOpen = expanded.has(key);
+        card.classList.toggle('open', nowOpen);
+        head.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+        const caret = card.querySelector('.summary-caret');
+        if (caret) caret.textContent = nowOpen ? '▴ 접기' : '▾ 내역';
+      };
     });
-    const arr = Object.values(map).sort((a, b) => b.hours - a.hours);
-    area.innerHTML = arr.map(w => `
-      <div class="summary-card">
-        <div class="summary-left">
-          <div class="summary-title">${esc(w.name)}</div>
-          <div class="summary-sub">${w.count}건 · ${w.hours}시간</div>
-        </div>
-        <div class="summary-right">
-          <div class="amt">${w.amount > 0 ? w.amount.toLocaleString('ko-KR') + '원' : '금액 미기재'}</div>
-        </div>
-      </div>
-    `).join('');
   }
 }
 

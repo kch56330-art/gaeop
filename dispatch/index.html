@@ -345,6 +345,25 @@
   .settle-foot { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
   .settle-foot .minus { color: #d92d20; font-weight: 800; }
   @media (prefers-color-scheme: dark) { .settle-foot .minus { color: #f87171; } }
+  /* v27: 3인 정산 표 머리글 안의 이름을 누르면 그 사람 내역만 (배차일보 칩처럼 둥근 알약 단추) */
+  .settle-name {
+    display: inline-block; max-width: 100%; margin: 0; padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    color: var(--muted); font: inherit; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer;
+  }
+  .settle-name.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (max-width: 340px) { .settle-name { padding: 3px 5px; } }
+  table.settle thead th.sel { background: var(--accent-soft); }
+  table.settle tr td.sel, table.settle tr.strong td.sel { background: var(--accent-soft); }
+  .list-head.is-filter { color: var(--accent); }
+  .all-btn {
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    font-family: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+  .mine { color: var(--accent); font-weight: 800; }
+  .split-cell.sel { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
 
   .meta-row {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -568,6 +587,12 @@ const COST_ROWS = [
 ];
 
 const PEOPLE = ['김차현', '권철오', '김영건'];
+/* 수금내역·비용내역: 표 머리글 이름이나 필터 칩을 눌러 고른 사람 (null 이면 전체) */
+let selectedSettlePerson = null;
+
+function personAmt(r, p) {
+  return p === '김차현' ? (r.a || 0) : p === '권철오' ? (r.b || 0) : (r.c || 0);
+}
 
 function num(v) { return Number(v).toLocaleString('ko-KR'); }
 function signed(v) { return v < 0 ? '-' + num(-v) : num(v); }
@@ -602,22 +627,48 @@ function suegeumTotals() {
   return { total: total, per: per, unpaid: unpaid, cost: cost.settle, after: after };
 }
 
+function settleSel(p) { return selectedSettlePerson === p; }
+
 function settleRow(label, vals, strong) {
   return '<tr' + (strong ? ' class="strong"' : '') + '><td>' + label + '</td>'
-    + vals.map(function (v) {
-      return '<td' + (v < 0 ? ' class="neg"' : '') + '>' + signed(v) + '</td>';
+    + vals.map(function (v, i) {
+      const cls = [];
+      if (v < 0) cls.push('neg');
+      if (settleSel(PEOPLE[i])) cls.push('sel');
+      return '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + signed(v) + '</td>';
     }).join('') + '</tr>';
 }
 
+/* 표 머리글의 이름(김차현·권철오·김영건)은 눌러서 그 사람 내역만 보는 알약 단추.
+   맨 왼쪽 칸의 '전체' 단추를 누르면 전체로 돌아간다. */
 function settleHead() {
-  return '<thead><tr><th></th>'
-    + PEOPLE.map(function (p) { return '<th>' + p + '</th>'; }).join('')
+  return '<thead><tr>'
+    + '<th>'
+    + '<button type="button" class="settle-name' + (selectedSettlePerson ? '' : ' active') + '" data-person="전체">전체</button>'
+    + '</th>'
+    + PEOPLE.map(function (p) {
+      return '<th' + (settleSel(p) ? ' class="sel"' : '') + '>'
+        + '<button type="button" class="settle-name' + (settleSel(p) ? ' active' : '') + '" data-person="' + p + '">' + p + '</button>'
+        + '</th>';
+    }).join('')
     + '</tr></thead>';
 }
 
 function splitCell(name, v) {
-  return '<div class="split-cell"><div class="split-name">' + name + '</div>'
+  return '<div class="split-cell' + (settleSel(name) ? ' sel' : '') + '">'
+    + '<div class="split-name">' + name + '</div>'
     + '<div class="split-amt">' + num(v) + '</div></div>';
+}
+
+/* 표 머리글 이름·전체 단추를 같은 동작에 묶는다: 같은 이름을 다시 누르면 전체로 돌아간다 */
+function bindSettlePerson() {
+  document.querySelectorAll('#contentArea [data-person]').forEach(function (el) {
+    el.onclick = function () {
+      const p = el.getAttribute('data-person');
+      selectedSettlePerson = (p === '전체' || selectedSettlePerson === p) ? null : p;
+      render();
+    };
+  });
 }
 
 /* ── 수금내역 보기 ───────────────────────────────────────────── */
@@ -641,7 +692,13 @@ function renderSuegeum() {
     + '</tbody></table>'
     + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요 (수금미입금 · 비용 정산 포함)</div></div>';
 
-  const cards = SUEGEUM_ROWS.map(function (r) {
+  /* 이름을 골랐으면 그 사람이 수금한 건만 */
+  const shown = selectedSettlePerson
+    ? SUEGEUM_ROWS.filter(function (r) { return r.by === selectedSettlePerson; })
+    : SUEGEUM_ROWS;
+  const shownTotal = shown.reduce(function (s, r) { return s + r.amt; }, 0);
+
+  const cards = shown.map(function (r) {
     return '<div class="card">'
       + '<div class="card-top"><div class="client-name">' + esc(r.co) + '</div>'
       + '<span class="worker-pill">' + esc(r.by) + '</span></div>'
@@ -652,10 +709,18 @@ function renderSuegeum() {
       + '</div>';
   }).join('');
 
-  document.getElementById('contentArea').innerHTML = box
-    + '<div class="list-head"><span>수금 내역 ' + SUEGEUM_ROWS.length + '건</span>'
-    + '<span>' + num(t.total) + '원</span></div>'
-    + '<div>' + cards + '</div>';
+  const listHead = selectedSettlePerson
+    ? '<div class="list-head is-filter"><span>' + esc(selectedSettlePerson) + ' 수금 내역 '
+      + shown.length + '건 · ' + num(shownTotal) + '원</span>'
+      + '<button type="button" class="all-btn" data-person="전체">전체 보기</button></div>'
+    : '<div class="list-head"><span>수금 내역 ' + SUEGEUM_ROWS.length + '건</span>'
+      + '<span>' + num(t.total) + '원</span></div>';
+
+  document.getElementById('contentArea').innerHTML = box + listHead
+    + '<div>' + (cards || '<div class="card" style="text-align:center;color:var(--muted);padding:22px;">'
+      + (selectedSettlePerson ? esc(selectedSettlePerson) + '님이 수금한 내역이 없어요.' : '수금 내역이 없어요.')
+      + '</div>') + '</div>';
+  bindSettlePerson();
 }
 
 /* ── 비용내역 보기 ───────────────────────────────────────────── */
@@ -678,23 +743,41 @@ function renderCost() {
     + '</tbody></table>'
     + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요</div></div>';
 
-  const cards = COST_ROWS.map(function (r) {
+  /* 이름을 골랐으면 그 사람이 지출한 건(그 사람 금액이 0보다 큰 건)만 */
+  const shown = selectedSettlePerson
+    ? COST_ROWS.filter(function (r) { return personAmt(r, selectedSettlePerson) > 0; })
+    : COST_ROWS;
+  const shownTotal = selectedSettlePerson
+    ? shown.reduce(function (s, r) { return s + personAmt(r, selectedSettlePerson); }, 0)
+    : c.total;
+
+  const cards = shown.map(function (r) {
     const who = [['김차현', r.a], ['권철오', r.b], ['김영건', r.c]]
       .filter(function (x) { return x[1] > 0; }).map(function (x) { return x[0]; });
+    const mine = selectedSettlePerson ? personAmt(r, selectedSettlePerson) : 0;
     return '<div class="card">'
       + '<div class="card-top"><div class="client-name">' + esc(r.desc) + '</div>'
       + (r.amt === null
         ? '<span class="amt none">금액 미기재</span>'
         : '<span class="amt">' + num(r.amt) + '원</span>') + '</div>'
       + '<div class="card-bot"><span>' + r.d + (who.length ? ' · 지출 ' + who.join('·') : '') + '</span>'
-      + '<span>' + (r.note ? esc(r.note) : '') + '</span></div>'
+      + '<span>' + (mine > 0 ? '<b class="mine">' + esc(selectedSettlePerson) + ' ' + num(mine) + '원</b>' + (r.note ? ' · ' : '') : '')
+      + (r.note ? esc(r.note) : '') + '</span></div>'
       + '</div>';
   }).join('');
 
-  document.getElementById('contentArea').innerHTML = box
-    + '<div class="list-head"><span>지출 내역 ' + COST_ROWS.length + '건 (금액 ' + c.count + '건)</span>'
-    + '<span>' + num(c.total) + '원</span></div>'
-    + '<div>' + cards + '</div>';
+  const listHead = selectedSettlePerson
+    ? '<div class="list-head is-filter"><span>' + esc(selectedSettlePerson) + ' 지출 내역 '
+      + shown.length + '건 · ' + num(shownTotal) + '원</span>'
+      + '<button type="button" class="all-btn" data-person="전체">전체 보기</button></div>'
+    : '<div class="list-head"><span>지출 내역 ' + COST_ROWS.length + '건 (금액 ' + c.count + '건)</span>'
+      + '<span>' + num(c.total) + '원</span></div>';
+
+  document.getElementById('contentArea').innerHTML = box + listHead
+    + '<div>' + (cards || '<div class="card" style="text-align:center;color:var(--muted);padding:22px;">'
+      + (selectedSettlePerson ? esc(selectedSettlePerson) + '님이 지출한 내역이 없어요.' : '지출 내역이 없어요.')
+      + '</div>') + '</div>';
+  bindSettlePerson();
 }
 
 /* ── 선택 단추(배차일보 · 수금내역 · 비용내역) ───────────────── */

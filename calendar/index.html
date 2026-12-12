@@ -627,11 +627,6 @@
       overflow: hidden;
     }
 
-    input[type="time"].ev-input {
-      min-height: 48px;
-      color-scheme: light dark;
-    }
-
     .add-btn {
       flex: none;
       min-height: 48px;
@@ -827,7 +822,7 @@
           <input class="ev-input js-title" type="text" placeholder="일정 제목" maxlength="120" enterkeyhint="done" />
           <button type="submit" class="add-btn">추가</button>
         </div>
-        <input class="ev-input js-time" type="time" aria-label="시간 (선택)" />
+        <input class="ev-input js-time" type="text" placeholder="시간 (선택 · 예: 10시)" maxlength="20" enterkeyhint="next" />
         <textarea class="ev-input js-memo" rows="2" placeholder="세부 메모 (선택)" maxlength="500"></textarea>
         <div class="add-actions">
           <button type="button" class="btn" id="dayCancelBtn">닫기</button>
@@ -858,7 +853,7 @@
         <input class="ev-input js-title" type="text" placeholder="일정 제목" maxlength="120" enterkeyhint="done" />
         <button type="submit" class="add-btn">추가</button>
       </div>
-      <input class="ev-input js-time" type="time" aria-label="시간 (선택)" />
+      <input class="ev-input js-time" type="text" placeholder="시간 (선택 · 예: 10시)" maxlength="20" enterkeyhint="next" />
       <textarea class="ev-input js-memo" rows="2" placeholder="세부 메모 (선택)" maxlength="500"></textarea>
     </form>
   </section>
@@ -961,10 +956,16 @@
       function timeKey(dateKey, id) { return TIME_PREFIX + dateKey + '_' + id; }
       function memoKey(dateKey, id) { return MEMO_PREFIX + dateKey + '_' + id; }
 
+      function timeMinutes(v) {
+        var m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '').trim());
+        if (!m) return null;
+        return (+m[1]) * 60 + (+m[2]);
+      }
+
       function cmpEvent(a, b) {
-        if (a.time && b.time) return a.time < b.time ? -1 : a.time > b.time ? 1 : 0;
-        if (a.time) return -1;
-        if (b.time) return 1;
+        var ta = timeMinutes(a.time);
+        var tb = timeMinutes(b.time);
+        if (ta !== null && tb !== null && ta !== tb) return ta - tb;
         return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
       }
 

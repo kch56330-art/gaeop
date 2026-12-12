@@ -313,23 +313,26 @@
   .settle-title { font-size: 14px; font-weight: 800; }
   .settle-total { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   /* v24: 괄호 () 대신 - 로 적고, 칸마다 가로·세로 선을 그어 한눈에 들어오는 표로 만든다 */
+  /* v26: 칸 너비를 비율로 못 박고 글자를 화면 폭에 맞춰 줄여, 좁은 폰에서도 금액이 세로선 밖으로 나가지 않게 한다. 표 전체 가운데 정렬 */
   table.settle {
     width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed;
     border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
   }
   table.settle th, table.settle td {
-    padding: 6px 4px; text-align: right; white-space: nowrap;
-    font-size: 11.5px; font-variant-numeric: tabular-nums;
+    padding: 6px 2px; white-space: nowrap; text-align: center !important;
+    font-size: clamp(10px, 3.1vw, 12.5px); font-variant-numeric: tabular-nums;
+    overflow: hidden; text-overflow: clip;
     border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
   table.settle th:last-child, table.settle td:last-child { border-right: 0; }
   table.settle tbody tr:last-child td { border-bottom: 0; }
   table.settle th:first-child, table.settle td:first-child {
-    width: 76px; text-align: left; font-family: inherit;
-    color: var(--muted); font-weight: 700; font-size: 11px;
+    width: 27%; text-align: center !important; font-family: inherit;
+    color: var(--muted); font-weight: 700; font-size: clamp(10px, 2.95vw, 11.5px);
   }
+  table.settle th:not(:first-child), table.settle td:not(:first-child) { width: 24.333%; }
   table.settle thead th {
-    color: var(--muted); font-weight: 800; font-size: 11px;
+    color: var(--muted); font-weight: 800; font-size: clamp(10px, 2.95vw, 11.5px);
     background: var(--navy-soft);
   }
   table.settle td { font-family: 'JetBrains Mono', monospace; color: var(--ink); }

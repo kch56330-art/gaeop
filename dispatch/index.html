@@ -420,11 +420,17 @@ function getAddedRows() {
 function normWork(s) { return String(s || '').replace(/\s+/g, '').replace(/[·,ㆍ.]/g, '').toLowerCase(); }
 function isSameDispatch(a, b) {
   if (a.date !== b.date) return false;
-  if (String(a.client || '') !== String(b.client || '')) return false;
   if (String(a.worker || '') !== String(b.worker || '')) return false;
-  if (Number(a.amount || 0) !== Number(b.amount || 0)) return false;
+  /* 금액은 보지 않는다: 청우개발처럼 확인서에 80,000원으로 적혀도 70,000원으로 바로잡혀 들어오는 건이 있다 */
+  const ca = normName(a.client), cb = normName(b.client);
+  if (!ca || !cb) return false;
+  if (!(ca === cb || ca.includes(cb) || cb.includes(ca))) return false;
   const wa = normWork(a.work), wb = normWork(b.work);
-  return wa === wb || wa.includes(wb) || wb.includes(wa);
+  if (!wa || !wb) return false;
+  if (wa === wb) return true;
+  /* 한쪽이 다른 쪽을 조금 줄여 적은 정도만 같은 건으로 본다('철근 하차' vs '철근 하차, 자재 운반'은 다른 건) */
+  const shorter = Math.min(wa.length, wb.length), longer = Math.max(wa.length, wb.length);
+  return shorter / longer >= 0.6 && (wa.includes(wb) || wb.includes(wa));
 }
 function pendingAddedRows() {
   return getAddedRows().filter(x => !BASE_ROWS.some(b => isSameDispatch(b, x)));

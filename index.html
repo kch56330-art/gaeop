@@ -243,6 +243,10 @@
     .staff-action-icon { font-size: 28px; line-height: 1; }
     .staff-action-label { font-size: 15px; font-weight: 800; color: var(--navy); }
     .staff-action-sub { font-size: 11px; color: var(--muted); }
+    /* v28: 이 폰에 비밀번호를 저장한다는 안내와, 다른 비밀번호로 들어가는 '계정 전환' 작은 단추 */
+    .modal-card p.pin-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+    .staff-switch-row { text-align: center; }
+    .staff-switch-btn { background: none; border: none; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
     /* Live Camera Overlay */
     .camera-overlay {
@@ -583,6 +587,7 @@
       <p>직원 비밀번호를 입력해 주세요.</p>
       <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') submitPin()" />
       <div id="pinError" class="pin-error"></div>
+      <p class="pin-note">✅ 이 폰에서는 다음부터 비밀번호를 묻지 않고 바로 들어갑니다.</p>
       <div class="modal-btns">
         <button type="button" class="btn-cancel" onclick="closePinModal()">취소</button>
         <button type="button" class="btn-submit" onclick="submitPin()">입장하기</button>
@@ -595,7 +600,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 27">v27</span>
+        <span class="staff-ver" aria-label="화면 버전 28">v28</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -689,6 +694,10 @@
         <div id="entryList" class="entry-list"><div class="empty-state">등록된 내역이 아직 없습니다.</div></div>
         <div id="driveStatus" class="drive-status"></div>
       </div>
+
+      <div class="staff-switch-row">
+        <button type="button" class="staff-switch-btn" onclick="switchStaffAccount()">🔄 다른 비밀번호로 입장 (계정 전환)</button>
+      </div>
     </div>
   </div>
 
@@ -769,7 +778,46 @@
     var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
     var DRIVE_TOKEN = 'gaeop-1258-8003';
     var STORAGE_KEY = 'gaeop_staff_entries_v1';
-    var currentRole = sessionStorage.getItem('gaeop_staff_role') || '';
+    /* v28: 한 번 맞힌 비밀번호는 이 폰(localStorage)에 남겨 두어, 다음에 '직원 입장'을 누르면 묻지 않고 바로 들어간다.
+       역할 대신 비밀번호 자체를 저장하므로, 나중에 비밀번호가 바뀌면 옛 값은 자동으로 무효가 되어 다시 묻는다. */
+    var PIN_STORE_KEY = 'gaeop_staff_pin';
+
+    function roleForPin(pin) {
+      if (pin === EDITOR_PIN) return 'editor';
+      if (pin === STAFF_PIN) return 'staff';
+      return '';
+    }
+    /* 이 폰에 저장된 비밀번호가 지금 쓰는 비밀번호와 같을 때만 역할을 돌려주고, 옛 비밀번호(8003 등)면 지운다 */
+    function readStoredRole() {
+      try {
+        var saved = localStorage.getItem(PIN_STORE_KEY);
+        if (!saved) return '';
+        var role = roleForPin(saved);
+        if (!role) { localStorage.removeItem(PIN_STORE_KEY); return ''; }
+        return role;
+      } catch (e) { return ''; }
+    }
+    function saveStoredRole(role) {
+      try {
+        if (role === 'editor') localStorage.setItem(PIN_STORE_KEY, EDITOR_PIN);
+        else if (role === 'staff') localStorage.setItem(PIN_STORE_KEY, STAFF_PIN);
+        else localStorage.removeItem(PIN_STORE_KEY);
+      } catch (e) {}
+    }
+    function forgetStoredRole() {
+      try { localStorage.removeItem(PIN_STORE_KEY); } catch (e) {}
+    }
+    function rememberRole(role) {
+      currentRole = role;
+      if (role) { try { sessionStorage.setItem('gaeop_staff_role', role); } catch (e) {} }
+      else { try { sessionStorage.removeItem('gaeop_staff_role'); } catch (e) {} }
+    }
+
+    var currentRole = '';
+    try { currentRole = sessionStorage.getItem('gaeop_staff_role') || ''; } catch (e) {}
+    /* 이 폰에 저장된 비밀번호가 있으면 처음부터 로그인된 상태로 시작한다(옛 비밀번호는 readStoredRole 이 지운다) */
+    var storedRole = readStoredRole();
+    if (!currentRole && storedRole) rememberRole(storedRole);
     var cameraStream = null;
     var activeKind = '';
     var pendingImageData = '';
@@ -888,6 +936,11 @@
     }
 
     function openPinModal() {
+      if (!currentRole) {
+        /* v28: 이 폰에 저장된 비밀번호가 지금 비밀번호와 맞으면 입력창 없이 바로 연다 */
+        var savedRole = readStoredRole();
+        if (savedRole) rememberRole(savedRole);
+      }
       if (currentRole) { openStaffPortal(); return; }
       document.getElementById('pinError').textContent = '';
       document.getElementById('pinInput').value = '';
@@ -905,7 +958,8 @@
         document.getElementById('pinError').textContent = '비밀번호가 맞지 않습니다.';
         return;
       }
-      sessionStorage.setItem('gaeop_staff_role', currentRole);
+      rememberRole(currentRole);
+      saveStoredRole(currentRole);   /* v28: 이 폰에 저장 — 다음부터는 비밀번호를 묻지 않는다 */
       closePinModal();
       openStaffPortal();
     }
@@ -922,9 +976,16 @@
     function closeStaffPortal() {
       closeCamera();
       closeComposer();
-      currentRole = '';
-      sessionStorage.removeItem('gaeop_staff_role');
+      /* v28: '나가기'는 공개 첫 화면으로 돌아갈 뿐, 이 폰에 저장한 비밀번호(localStorage)는 지우지 않는다.
+         다시 '직원 입장'을 누르면 바로 들어온다. 비밀번호를 바꿔 들어가려면 메뉴 아래 '계정 전환'을 쓴다. */
+      rememberRole('');
       document.getElementById('staffPortal').classList.remove('open');
+    }
+    /* v28: 이 폰에 저장된 비밀번호를 지우고 비밀번호 입력창을 다시 띄운다(직원↔편집자 전환용) */
+    function switchStaffAccount() {
+      forgetStoredRole();
+      closeStaffPortal();
+      openPinModal();
     }
 
     /* ---------- v26: 하위 화면(배차일보·정리)의 '← 직원화면'으로 돌아왔을 때 직원 메뉴를 바로 연다 ---------- */
@@ -935,7 +996,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=27'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=28'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {

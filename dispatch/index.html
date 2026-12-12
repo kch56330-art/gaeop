@@ -347,13 +347,14 @@
   @media (prefers-color-scheme: dark) { .settle-foot .minus { color: #f87171; } }
   /* v27: 3인 정산 표 머리글 안의 이름을 누르면 그 사람 내역만 (배차일보 칩처럼 둥근 알약 단추) */
   .settle-name {
-    display: inline-block; max-width: 100%; margin: 0; padding: 3px 9px;
+    display: inline-block; max-width: 100%; margin: 0; padding: 4px 9px;
     border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
     color: var(--muted); font: inherit; font-weight: 800; letter-spacing: -0.02em;
     white-space: nowrap; cursor: pointer;
   }
   .settle-name.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   @media (max-width: 340px) { .settle-name { padding: 3px 5px; } }
+  table.settle thead th[data-person] { cursor: pointer; }
   table.settle thead th.sel { background: var(--accent-soft); }
   table.settle tr td.sel, table.settle tr.strong td.sel { background: var(--accent-soft); }
   .list-head.is-filter { color: var(--accent); }
@@ -640,15 +641,15 @@ function settleRow(label, vals, strong) {
 }
 
 /* 표 머리글의 이름(김차현·권철오·김영건)은 눌러서 그 사람 내역만 보는 알약 단추.
-   맨 왼쪽 칸의 '전체' 단추를 누르면 전체로 돌아간다. */
+   칸 전체를 눌러도 되게 data-person 은 칸(th)에 둔다. 맨 왼쪽 '전체' 는 전체로 돌아가기. */
 function settleHead() {
   return '<thead><tr>'
-    + '<th>'
-    + '<button type="button" class="settle-name' + (selectedSettlePerson ? '' : ' active') + '" data-person="전체">전체</button>'
+    + '<th data-person="전체">'
+    + '<button type="button" class="settle-name' + (selectedSettlePerson ? '' : ' active') + '">전체</button>'
     + '</th>'
     + PEOPLE.map(function (p) {
-      return '<th' + (settleSel(p) ? ' class="sel"' : '') + '>'
-        + '<button type="button" class="settle-name' + (settleSel(p) ? ' active' : '') + '" data-person="' + p + '">' + p + '</button>'
+      return '<th data-person="' + p + '"' + (settleSel(p) ? ' class="sel"' : '') + '>'
+        + '<button type="button" class="settle-name' + (settleSel(p) ? ' active' : '') + '">' + p + '</button>'
         + '</th>';
     }).join('')
     + '</tr></thead>';

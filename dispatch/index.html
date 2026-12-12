@@ -59,10 +59,11 @@
     max-width: 960px; margin: 0 auto;
     padding: 14px 14px calc(104px + env(safe-area-inset-bottom));
   }
-  /* 직원 화면으로 돌아가기 (v16) */
-  .topnav { display: flex; margin-bottom: 8px; }
+  /* 직원 화면으로 돌아가기 (v16) — v29: 작업확인서·영수증 정리 화면 링크 추가 */
+  .topnav { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .topnav::-webkit-scrollbar { display: none; }
   .back-home {
-    display: inline-flex; align-items: center; gap: 4px;
+    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
     font-size: 12px; font-weight: 700; color: var(--ink);
     background: var(--surface); border: 1px solid var(--line);
     padding: 6px 12px; border-radius: 999px; text-decoration: none;
@@ -393,6 +394,8 @@
 <div class="wrap">
   <div class="topnav">
     <a class="back-home" href="../index.html">← 직원화면</a>
+    <a class="back-home" href="../records/?v=1&tab=work">📂 작업확인서 정리</a>
+    <a class="back-home" href="../records/?v=1&tab=receipt">🧾 영수증 정리</a>
   </div>
   <div class="header">
     <div class="header-top">
@@ -850,7 +853,8 @@ function renderDispatch() {
   const all = getAllRows();
   const addedCount = all.filter(x => x.isAdded).length;
 
-  const workers = ['전체', '김차현', '권철오', '김영건', '오학지게차'];
+  /* v29: 마지막 칩은 '기타' — 김차현·권철오·김영건이 아닌 작업자(오학지게차 등 외부) 건을 모아 본다 */
+  const workers = ['전체', '김차현', '권철오', '김영건', '기타'];
   const chipsEl = document.getElementById('workerChips');
   chipsEl.innerHTML = workers.map(w =>
     `<button class="chip ${selectedWorker === w ? 'active' : ''}" data-worker="${w}">${w}</button>`
@@ -873,7 +877,9 @@ function renderDispatch() {
   const q = searchQuery.trim().toLowerCase();
   const filtered = all.filter(r => {
     const w = r.worker;
-    if (selectedWorker !== '전체' && w !== selectedWorker) return false;
+    if (selectedWorker === '기타') {
+      if (PEOPLE.indexOf(w) !== -1) return false;
+    } else if (selectedWorker !== '전체' && w !== selectedWorker) return false;
     if (selectedDate !== '전체' && r.date !== selectedDate) return false;
     if (q) {
       const hay = `${r.client} ${r.work} ${r.worker} ${r.note} ${r.date}`.toLowerCase();

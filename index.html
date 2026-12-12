@@ -595,7 +595,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 26">v26</span>
+        <span class="staff-ver" aria-label="화면 버전 27">v27</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -765,7 +765,7 @@
 
   <script>
     var STAFF_PIN = '1258';
-    var EDITOR_PIN = '8003';
+    var EDITOR_PIN = '8019';   /* v27: 편집자 비밀번호 8003 → 8019 (직원 1258 그대로) */
     var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
     var DRIVE_TOKEN = 'gaeop-1258-8003';
     var STORAGE_KEY = 'gaeop_staff_entries_v1';
@@ -935,7 +935,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=26'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=27'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {

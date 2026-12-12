@@ -403,6 +403,19 @@
     .sms-paste-box-btns .sms-close { background: #e2e8f0; color: #334155; border: 0; border-radius: 7px; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
     .entry-badge.income { background: #dbeafe; color: #1d4ed8; }
     .entry-badge.expense { background: #fee2e2; color: #b91c1c; }
+    .entry-badge.etc { background: #ede9fe; color: #5b21b6; }
+    /* v24: 메모 구분을 '기타'(사업자등록증 등)로 골랐을 때만 나오는 간편 보조줄 */
+    .memo-etc-tools { display: none; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px; padding: 9px; }
+    .memo-etc-tools.show { display: flex; }
+    .memo-etc-label { font-size: 12px; font-weight: 700; color: #475569; }
+    .memo-chip-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .memo-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; background: #fff; color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 9px 13px; font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.25; cursor: pointer; }
+    .memo-chip.active { border-color: #3b6ef5; background: #eef2ff; color: #1d4ed8; }
+    .memo-chip:active { transform: scale(0.98); }
+    .memo-photo-btn { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff7ed; color: #9a3412; border: 1.5px solid #fdba74; border-radius: 9px; padding: 11px 14px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .memo-photo-state { display: none; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: #166534; }
+    .memo-photo-state.show { display: flex; }
+    .memo-photo-state button { flex-shrink: 0; background: #f1f5f9; color: #334155; border: 0; border-radius: 7px; padding: 8px 11px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
     .staff-list-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
     .entry-list { display: flex; flex-direction: column; gap: 10px; }
@@ -550,6 +563,8 @@
   <!-- v20: 사진 선택은 카메라가 아니라 갤러리(사진첩)가 열리도록 capture 속성 없는 입력을 따로 둔다 -->
   <!-- v21: 갤러리에서 사진을 여러 장 한 번에 고를 수 있게 multiple 을 붙인다(여러 장이면 차례로 등록) -->
   <input id="galleryFileInput" type="file" accept="image/*" multiple style="display:none" onchange="handleFallbackFile(this)" />
+  <!-- v24: 메모(기타)에 사업자등록증 사진 1장을 붙일 때 쓰는 입력(갤러리/파일에서 고른다) -->
+  <input id="memoPhotoInput" type="file" accept="image/*" style="display:none" onchange="handleMemoPhoto(this)" />
 
   <!-- PIN Modal -->
   <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closePinModal()">
@@ -570,7 +585,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 23">v23</span>
+        <span class="staff-ver" aria-label="화면 버전 24">v24</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -623,11 +638,27 @@
             <label for="memoCategory">메모 구분</label>
             <button type="button" class="btn-paste-sms" onclick="pasteSmsMemo()"><span class="plus-badge" aria-hidden="true">+</span> 문자 가져오기</button>
           </div>
-          <select id="memoCategory">
+          <select id="memoCategory" onchange="onMemoCategoryChange()">
             <option value="수입">수입</option>
             <option value="지출">지출</option>
-            <option value="일반">일반 메모</option>
+            <option value="기타">기타 (사업자등록증 등)</option>
           </select>
+          <div id="memoEtcTools" class="memo-etc-tools">
+            <div class="memo-etc-label">사업자등록증 쓸 때 (제목·공급자·사진)</div>
+            <div class="memo-chip-row">
+              <button type="button" class="memo-chip" onclick="setMemoTitle('사업자등록증', this)">🏢 사업자등록증</button>
+            </div>
+            <div class="memo-chip-row">
+              <button type="button" class="memo-chip memo-supplier" onclick="applySupplierChip('김차현', this)">김차현</button>
+              <button type="button" class="memo-chip memo-supplier" onclick="applySupplierChip('권철오', this)">권철오</button>
+              <button type="button" class="memo-chip memo-supplier" onclick="applySupplierChip('김영건', this)">김영건</button>
+            </div>
+            <label for="memoPhotoInput" class="memo-photo-btn">📷 사진 붙이기 (사업자등록증 1장)</label>
+            <div id="memoPhotoState" class="memo-photo-state">
+              <span id="memoPhotoStateText">📷 사진 1장이 함께 저장됩니다</span>
+              <button type="button" onclick="removeMemoPhoto()">사진 빼기</button>
+            </div>
+          </div>
           <div id="smsPasteHint" class="sms-paste-hint"></div>
           <div id="smsPasteBox" class="sms-paste-box">
             <textarea id="smsPasteInput" placeholder="복사한 문자를 여기에 길게 눌러 붙여넣기 하세요" aria-label="복사한 문자 붙여넣기"></textarea>
@@ -1650,6 +1681,98 @@
       return H;
     }
 
+    /* ---------- v24: 메모 '기타'(사업자등록증 등) 간편 보조줄 ---------- */
+    /* 구분을 기타로 골랐을 때만 제목·공급자 칩과 사진 붙이기줄을 보여 준다 */
+    function syncMemoEtcTools() {
+      var tools = document.getElementById('memoEtcTools');
+      var catEl = document.getElementById('memoCategory');
+      if (!tools || !catEl) return;
+      tools.classList.toggle('show', catEl.value === '기타');
+    }
+
+    function onMemoCategoryChange() {
+      syncMemoEtcTools();
+      var titleEl = document.getElementById('entryTitle');
+      if (!titleEl) return;
+      if (document.getElementById('memoCategory').value === '기타') {
+        titleEl.placeholder = '제목 (예: 사업자등록증 / 김차현)';
+      } else {
+        titleEl.placeholder = '메모 제목 (예: 내일 오전 배차 일정)';
+      }
+    }
+
+    /* 보조줄을 처음 상태로 돌린다(메모를 새로 열거나 닫을 때) */
+    function resetMemoEtcUI() {
+      document.getElementById('memoCategory').value = '수입';
+      var tools = document.getElementById('memoEtcTools');
+      if (tools) tools.classList.remove('show');
+      var prev = document.getElementById('composerPreview');
+      if (prev && activeKind === 'memo') { prev.src = ''; prev.classList.remove('show'); }
+      var state = document.getElementById('memoPhotoState');
+      if (state) state.classList.remove('show');
+      document.querySelectorAll('.memo-chip.active').forEach(function (el) { el.classList.remove('active'); });
+    }
+
+    /* 🏢 사업자등록증 칩: 제목을 바로 채운다 */
+    function setMemoTitle(title, btn) {
+      var titleEl = document.getElementById('entryTitle');
+      if (!titleEl) return;
+      titleEl.value = title;
+      if (btn) {
+        btn.classList.add('active');
+        setTimeout(function () { btn.classList.remove('active'); }, 900);
+      }
+    }
+
+    /* 공급자 칩: 내용 칸에 '공급자: 이름' 한 줄을 넣고, 이미 있으면 그 줄만 바꾼다 */
+    function applySupplierChip(name, btn) {
+      var noteEl = document.getElementById('entryNote');
+      if (!noteEl) return;
+      var line = '공급자: ' + name;
+      var cur = (noteEl.value || '').replace(/\r\n/g, '\n');
+      var re = /^[ \t]*공급자[ \t]*:.*$/m;
+      if (re.test(cur)) {
+        noteEl.value = cur.replace(re, line);
+      } else {
+        noteEl.value = cur.trim() ? cur.replace(/\s+$/, '') + '\n' + line : line;
+      }
+      autoResizeNote();
+      noteEl.scrollTop = noteEl.scrollHeight;
+      document.querySelectorAll('.memo-supplier').forEach(function (el) { el.classList.toggle('active', el === btn); });
+    }
+
+    /* 📷 사진 붙이기: 메모 작성 중에도 사업자등록증 사진 1장을 미리보기에 올리고 함께 보낸다 */
+    function handleMemoPhoto(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      var file = input.files[0];
+      fileToCanvas(file, function (c) {
+        input.value = '';
+        if (!c) {
+          setDriveStatus('fail', '⚠️ 사진을 열지 못했어요. 갤러리에서 다시 골라 주세요.');
+          return;
+        }
+        var data = '';
+        try { data = makeFlatScanData(c); } catch (e) { data = ''; }
+        if (!data) data = c.toDataURL('image/jpeg', 0.76);
+        pendingImageData = data;
+        var prev = document.getElementById('composerPreview');
+        if (prev) { prev.src = data; prev.classList.add('show'); }
+        var state = document.getElementById('memoPhotoState');
+        var text = document.getElementById('memoPhotoStateText');
+        if (text) text.textContent = '📷 사진 1장이 함께 저장됩니다';
+        if (state) state.classList.add('show');
+        setDriveStatus('ok', '📷 사진을 메모에 붙였어요. 저장하면 사진도 함께 보내집니다.');
+      });
+    }
+
+    function removeMemoPhoto() {
+      pendingImageData = '';
+      var prev = document.getElementById('composerPreview');
+      if (prev) { prev.src = ''; prev.classList.remove('show'); }
+      var state = document.getElementById('memoPhotoState');
+      if (state) state.classList.remove('show');
+    }
+
     function openMemoComposer() {
       activeKind = 'memo';
       pendingImageData = '';
@@ -1659,7 +1782,7 @@
       document.getElementById('scanModes').classList.remove('show');
       document.getElementById('scanTools').classList.remove('show');
       document.getElementById('memoTypeRow').classList.add('show');
-      document.getElementById('memoCategory').value = '수입';
+      resetMemoEtcUI();
       document.getElementById('composerTitle').textContent = '📝 메모 작성';
       var prev = document.getElementById('composerPreview');
       prev.src = ''; prev.classList.remove('show');
@@ -1695,14 +1818,25 @@
       var catEl = document.getElementById('memoCategory');
       var titleEl = document.getElementById('entryTitle');
       var detected = '';
-      if (/(입금|수금|송금받|입금완료)/.test(text) && !/(출금|승인|결제|지출)/.test(text)) {
+      /* v24: 사업자등록증 문자(사업자등록번호·상호·업태·종목·대표자)는 구분을 '기타'로 자동 선택한다 */
+      var isBiz = /\d{3}-\d{2}-\d{5}/.test(text) || /(사업자등록증|사업자\s*등록증|사업자\s*번호|사업자등록번호|상호|업태|종목|대표자)/.test(text);
+      if (isBiz) {
+        detected = '기타';
+      } else if (/(입금|수금|송금받|입금완료)/.test(text) && !/(출금|승인|결제|지출)/.test(text)) {
         detected = '수입';
       } else if (/(출금|승인|결제|지출|체크|신용|사용)/.test(text)) {
         detected = '지출';
       } else if (/(입금|수금)/.test(text)) {
         detected = '수입';
       }
-      if (detected) catEl.value = detected;
+      if (detected) {
+        catEl.value = detected;
+        syncMemoEtcTools();
+      }
+      /* 사업자등록증 문자인데 제목이 비어 있으면 제목을 '사업자등록증'으로 채운다 */
+      if (catEl.value === '기타' && !titleEl.value.trim()) {
+        titleEl.value = '사업자등록증';
+      }
       if (!titleEl.value.trim()) {
         var amtMatch = text.match(/([0-9][0-9,]*)\s*원/);
         var prefix = detected || catEl.value || '메모';
@@ -1714,7 +1848,11 @@
         }
       }
       if (detected) {
-        hint.textContent = '문자를 인식해서 "' + detected + '"으로 자동 선택했어요. 확인 후 저장해 주세요.';
+        var josa = detected === '기타' ? '로' : '으로';
+        hint.textContent = '문자를 인식해서 "' + detected + '"' + josa + ' 자동 선택했어요. 확인 후 저장해 주세요.';
+        if (detected === '기타' && titleEl.value.trim() === '사업자등록증') {
+          hint.textContent += ' 제목도 사업자등록증으로 넣었어요.';
+        }
         hint.classList.add('show');
       }
     }
@@ -1823,7 +1961,7 @@
       autoResizeNote();
       if (activeKind !== 'memo') return;
       var txt = document.getElementById('entryNote').value;
-      if (txt.length >= 8 && /[0-9,]+원|입금|출금|승인|결제/.test(txt)) {
+      if (txt.length >= 8 && /[0-9,]+원|입금|출금|승인|결제|사업자등록증|사업자번호/.test(txt)) {
         applySmsText(txt);
       }
     }
@@ -1839,6 +1977,11 @@
     function resetComposerUI() {
       document.getElementById('composerCard').classList.remove('open');
       document.getElementById('memoTypeRow').classList.remove('show');
+      var etcTools = document.getElementById('memoEtcTools');
+      if (etcTools) etcTools.classList.remove('show');
+      var photoState = document.getElementById('memoPhotoState');
+      if (photoState) photoState.classList.remove('show');
+      document.querySelectorAll('.memo-chip.active').forEach(function (el) { el.classList.remove('active'); });
       document.getElementById('scanModes').classList.remove('show');
       document.getElementById('scanTools').classList.remove('show');
       closeCornerModal();
@@ -1884,7 +2027,7 @@
       var kind = activeKind;
       var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
       var category = kind === 'memo' ? document.getElementById('memoCategory').value : '';
-      var defaultTitle = (category === '수입' || category === '지출') ? category + ' 메모' : labels[kind];
+      var defaultTitle = (category === '수입' || category === '지출' || category === '기타') ? category + ' 메모' : labels[kind];
       var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
       var note = document.getElementById('entryNote').value.trim();
       var entry = makeEntry(kind, pendingImageData, title, note, category);
@@ -2024,6 +2167,7 @@
         var catBadge = '';
         if (item.category === '수입') catBadge = '<span class="entry-badge income">수입</span>';
         else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
+        else if (item.category === '기타') catBadge = '<span class="entry-badge etc">기타</span>';
         return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + delBtn + '</div>';
       }).join('');
     }

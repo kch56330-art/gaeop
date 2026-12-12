@@ -2,68 +2,43 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<title>작업확인서·영수증 정리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>작업확인서 정리 · 가업지게차</title>
 <link rel="icon" href="../logo.png">
 <link rel="apple-touch-icon" href="../logo.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-2: #f8fafc;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --navy: #0f2544;
-    --navy-soft: #e8eef7;
-    --accent: #f97316;
-    --accent-soft: #fff7ed;
-    --green: #059669;
-    --green-soft: #ecfdf5;
+    --bg: #f4f6f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --ink: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --navy: #0f2544; --navy-soft: #e8eef7;
+    --accent: #f97316; --accent-soft: #fff7ed;
     --shadow: 0 2px 8px rgba(15, 37, 68, 0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1a253d;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --line: #24324d;
-      --navy: #1e3a6d;
-      --navy-soft: #1a2c4e;
-      --accent: #fb923c;
-      --accent-soft: #2a1c12;
-      --green: #34d399;
-      --green-soft: #0c2920;
+      --bg: #0b1120; --surface: #131c31; --surface-2: #1a253d;
+      --ink: #f1f5f9; --muted: #94a3b8; --line: #24324d;
+      --navy: #1e3a6d; --navy-soft: #1a2c4e;
+      --accent: #fb923c; --accent-soft: #2a1c12;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0;
-    width: 100%; max-width: 100%; overflow-x: clip;
+    margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip;
     background: var(--bg); color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.45;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  /* 입력칸 글자가 16px 아래면 휴대폰이 커서를 넣을 때 화면을 확대한다 */
   input, select, textarea, button { font-size: 16px; line-height: 1.45; touch-action: manipulation; }
   input { font-family: inherit; }
-  .wrap {
-    max-width: 960px; margin: 0 auto;
-    padding: 14px 14px calc(96px + env(safe-area-inset-bottom));
-  }
-  .topnav {
-    display: flex; gap: 6px; margin-bottom: 8px;
-    overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
-  }
-  .topnav::-webkit-scrollbar { display: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
+  .topnav { display: flex; gap: 6px; margin-bottom: 8px; }
   .back-home {
-    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 4px;
     font-size: 12px; font-weight: 700; color: var(--ink);
     background: var(--surface); border: 1px solid var(--line);
     padding: 6px 12px; border-radius: 999px; text-decoration: none;
@@ -71,13 +46,10 @@
   }
   .back-home:active { background: var(--surface-2); }
   .header {
-    background: var(--navy); color: #fff;
-    border-radius: 16px; padding: 16px 18px;
-    box-shadow: var(--shadow); margin-bottom: 12px;
+    background: var(--navy); color: #fff; border-radius: 16px;
+    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 12px;
   }
-  .header-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .header h1 {
     margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
@@ -85,28 +57,10 @@
   }
   .badge-date {
     font-size: 12px; background: rgba(255,255,255,0.16);
-    padding: 4px 10px; border-radius: 999px; font-weight: 600;
-    white-space: nowrap; flex-shrink: 0;
+    padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
   }
-  .view-tabs {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-    margin-top: 14px; background: rgba(255,255,255,0.12);
-    padding: 4px; border-radius: 12px;
-  }
-  .view-btn {
-    border: 0; background: transparent; color: rgba(255,255,255,0.78);
-    padding: 9px 4px; border-radius: 9px; font-size: 13px; font-weight: 800;
-    cursor: pointer; white-space: nowrap;
-  }
-  .view-btn.active { background: #fff; color: var(--navy); }
-  .stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
-  }
-  .stats.two { grid-template-columns: repeat(2, 1fr); }
-  .stat {
-    background: rgba(255,255,255,0.1); border-radius: 12px; padding: 10px;
-    min-width: 0;
-  }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .stat { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 10px; min-width: 0; }
   .stat-label { font-size: 11px; color: rgba(255,255,255,0.75); }
   .stat-val {
     font-size: 17px; font-weight: 800; margin-top: 2px;
@@ -116,17 +70,11 @@
   .stat-sub { font-size: 10px; color: rgba(255,255,255,0.65); margin-top: 1px; }
 
   .toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
-  .search-row { display: flex; gap: 8px; align-items: center; }
   .search-input {
-    flex: 1; min-width: 0; height: 44px; padding: 0 12px;
-    border-radius: 10px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink);
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   }
-  .filter-block { min-width: 0; }
-  .filter-label {
-    font-size: 11px; font-weight: 800; color: var(--muted);
-    margin: 0 0 3px 2px; letter-spacing: -0.01em;
-  }
+  .filter-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 0 0 3px 2px; }
   .chips {
     display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
     min-width: 0; white-space: nowrap; -webkit-overflow-scrolling: touch;
@@ -137,81 +85,77 @@
     padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
     white-space: nowrap; cursor: pointer; flex-shrink: 0;
   }
-  .chip.active {
-    background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
-  }
+  .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
   .list { display: flex; flex-direction: column; gap: 8px; }
-  .day-group { margin-bottom: 6px; }
+  .day-group { margin-bottom: 10px; }
   .day-head {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 6px 4px; font-size: 12px; font-weight: 800; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 8px 4px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted);
   }
-  .day-head .dh-sub { font-weight: 700; white-space: nowrap; }
-  /* 날짜별로 드라이브에 올라온 파일들 — 가로 스크롤 */
-  .doc-chips {
-    display: flex; gap: 5px; overflow-x: auto; padding: 0 0 6px 2px;
-    min-width: 0; white-space: nowrap; -webkit-overflow-scrolling: touch;
-  }
-  .doc-chips::-webkit-scrollbar { display: none; }
-  .doc-chip {
-    display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
-    font-size: 11px; font-weight: 700; text-decoration: none;
-    color: var(--navy); background: var(--navy-soft);
-    border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px;
-  }
-  @media (prefers-color-scheme: dark) { .doc-chip { color: #93c5fd; } }
-  .doc-chip.pdf { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .day-head .dh-sub { font-weight: 700; white-space: nowrap; font-size: 11.5px; }
 
   .card {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 11px 13px; box-shadow: var(--shadow);
-    margin-bottom: 6px;
+    border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 8px;
   }
-  .card-top {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  /* 직접 올린 작업확인서 스캔 — 누르면 크게 */
+  .shot {
+    display: block; width: 100%; padding: 0; margin: 0; border: 0;
+    background: #dfe5ee; position: relative; cursor: zoom-in; line-height: 0;
   }
-  .client-name { font-size: 15px; font-weight: 800; color: var(--ink); min-width: 0; }
+  @media (prefers-color-scheme: dark) { .shot { background: #0a1424; } }
+  .shot img { width: 100%; height: 250px; object-fit: cover; object-position: top center; display: block; }
+  .shot .zoom {
+    position: absolute; right: 8px; bottom: 8px;
+    background: rgba(15,37,68,0.82); color: #fff; font-size: 11px; font-weight: 800;
+    padding: 5px 9px; border-radius: 999px; line-height: 1.2;
+  }
+  .card-body { padding: 10px 13px 11px; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .client-name { font-size: 15.5px; font-weight: 800; color: var(--ink); min-width: 0; }
   .worker-pill {
     font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     background: var(--navy-soft); color: var(--navy); white-space: nowrap; flex-shrink: 0;
   }
   @media (prefers-color-scheme: dark) { .worker-pill { color: #93c5fd; } }
-  .work-desc {
-    font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 4px; word-break: keep-all;
-  }
+  .work-desc { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 4px; word-break: keep-all; }
+  .note-line { font-size: 11.5px; color: var(--accent); font-weight: 700; margin-top: 3px; }
   .card-bot {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line);
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
     font-size: 12px; color: var(--muted);
   }
-  .card-bot .left { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .amt {
-    font-family: 'JetBrains Mono', 'Pretendard', monospace;
-    font-weight: 800; font-size: 14px; color: var(--ink);
-  }
+  .amt { font-family: 'JetBrains Mono', 'Pretendard', monospace; font-weight: 800; font-size: 14px; color: var(--ink); }
   .doc-btn {
     display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
     text-decoration: none; font-size: 12px; font-weight: 800;
     color: #fff; background: var(--navy); padding: 7px 11px; border-radius: 9px;
   }
   .doc-btn:active { opacity: 0.8; }
-  .doc-none { font-size: 11px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+
+  .extra-box { margin-top: 4px; }
+  .extra-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 2px 0 5px 2px; }
+  .thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumb {
+    flex: 0 0 auto; width: 72px; height: 96px; border-radius: 9px; overflow: hidden;
+    border: 1px solid var(--line); padding: 0; background: #dfe5ee; cursor: zoom-in; line-height: 0;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
   .empty {
     background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
     padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700;
   }
-  .note-line { font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 2px; }
-
   .sync-bar {
     position: fixed; left: 0; right: 0; bottom: 0;
     background: var(--surface); border-top: 1px solid var(--line);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    z-index: 20;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 20;
   }
   .sync-info {
-    font-size: 11.5px; line-height: 1.35; color: var(--muted); min-width: 0;
+    font-size: 11.5px; color: var(--muted); min-width: 0;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .sync-links { display: flex; gap: 6px; flex-shrink: 0; }
@@ -221,37 +165,57 @@
     padding: 9px 12px; border-radius: 10px; white-space: nowrap;
   }
   .sync-link.alt { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+
+  /* 크게 보기 */
+  .lb {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: #060c18;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  .lb.on { display: flex; }
+  .lb img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; display: block; padding: 46px 6px 58px;
+  }
+  .lb-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    color: #fff; font-size: 12.5px; font-weight: 700; text-align: center;
+    background: linear-gradient(transparent, rgba(6,12,24,0.9) 40%);
+  }
+  .lb-btn {
+    position: absolute; background: rgba(255,255,255,0.16); color: #fff; border: 0;
+    border-radius: 999px; font-weight: 800; cursor: pointer;
+  }
+  .lb-close { top: 10px; right: 10px; width: 44px; height: 44px; font-size: 20px; }
+  .lb-prev, .lb-next { top: 50%; width: 42px; height: 42px; font-size: 20px; margin-top: -21px; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topnav">
     <a class="back-home" href="../index.html">← 직원화면</a>
-    <a class="back-home" href="../dispatch/index.html">📋 배차일보</a>
+    <a class="back-home" href="../index.html">📷 스캔으로</a>
   </div>
 
   <div class="header">
     <div class="header-top">
-      <h1 id="headerTitle">📂 작업확인서 정리</h1>
+      <h1>📂 작업확인서 정리</h1>
       <span class="badge-date">2026.12 · 가업지게차</span>
-    </div>
-    <div class="view-tabs" id="viewTabs">
-      <button class="view-btn active" type="button" data-mode="work">📂 작업확인서 정리</button>
-      <button class="view-btn" type="button" data-mode="receipt">🧾 영수증 정리</button>
     </div>
     <div class="stats" id="statsRow"></div>
   </div>
 
   <div class="toolbar">
-    <div class="search-row">
-      <input type="search" id="searchInput" class="search-input" placeholder="거래처, 작업내용 검색...">
-    </div>
-    <div class="filter-block">
-      <div class="filter-label" id="dateLabel">날짜</div>
+    <input type="search" id="searchInput" class="search-input" placeholder="거래처, 작업내용 검색...">
+    <div>
+      <div class="filter-label">날짜</div>
       <div class="chips" id="dateChips"></div>
     </div>
-    <div class="filter-block">
-      <div class="filter-label" id="whoLabel">거래처</div>
+    <div>
+      <div class="filter-label">거래처</div>
       <div class="chips" id="whoChips"></div>
     </div>
   </div>
@@ -260,212 +224,197 @@
 </div>
 
 <div class="sync-bar">
-  <div class="sync-info" id="syncInfo">드라이브 사무업무 › 매출 › 작업확인서 기준</div>
+  <div class="sync-info" id="syncInfo">사무업무 › 작업확인서 › 월별 정리</div>
   <div class="sync-links">
-    <a class="sync-link alt" id="scanLink" href="../index.html">스캔</a>
+    <a class="sync-link alt" href="../index.html">스캔</a>
     <a class="sync-link" id="folderLink" href="#" target="_blank" rel="noopener">드라이브 폴더</a>
   </div>
 </div>
 
+<div class="lb" id="lb">
+  <button class="lb-btn lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="이전">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="다음">›</button>
+  <img id="lbImg" alt="작업확인서 크게 보기">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <script>
-const DATA = {"work":[{"d":"2026-12-01","c":"오엔건설","w":"1동렌탈운반 3,4동 자재 정리·운반, 폐기물 정리","h":3.0,"a":240000,"p":"권철오","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-01","c":"오엔건설","w":"시스템 하차 및 각동 운반 4동자재운반","h":2.0,"a":160000,"p":"권철오","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-01","c":"서한산업","w":"자재 및 폐기물 정리","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1oIu78WPVrTlEIvEWoAfvcEtuMbjGHQBQ","t":"12월 1일 확인서 PDF"}},{"d":"2026-12-01","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","l":{"id":"1oIu78WPVrTlEIvEWoAfvcEtuMbjGHQBQ","t":"12월 1일 확인서 PDF"}},{"d":"2026-12-01","c":"오엔건설","w":"철근 하차 및 운반","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-01","c":"현금","w":"자재상차","h":1.0,"a":80000,"p":"김영건","n":"열라동 오륙사","l":{"id":"1oIu78WPVrTlEIvEWoAfvcEtuMbjGHQBQ","t":"12월 1일 확인서 PDF"}},{"d":"2026-12-02","c":"청우개발","w":"각재류 상차","h":1.0,"a":70000,"p":"권철오","n":"","l":{"id":"1ZNOV7ZG6Fac1MBdi-0AzsvJRfDhM0LPF","t":"청우개발 확인서 모음"}},{"d":"2026-12-02","c":"오엔건설","w":"유로폼 하차, 철근 하차, 6동 자재 정리","h":6.0,"a":480000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-02","c":"오엔건설","w":"6동 자재 정리 및 이동","h":4.0,"a":320000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-02","c":"와이에스테크","w":"환기 자재 하차 및 지하 운반","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"신아산업개발","w":"파이프 하차 및 지하 운반","h":3.0,"a":240000,"p":"김영건","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"오엔건설","w":"시스템하차 및 철근 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-02","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"다온산업","w":"안전시설물 자재 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"천년건설","w":"벽돌 및 레미탈 하차","h":3.0,"a":240000,"p":"권철오","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"대광건영","w":"컨테이너 운반","h":1.0,"a":50000,"p":"권철오","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"서한산업","w":"방수 자재 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"서한디앤씨","w":"자재 정리","h":1.0,"a":80000,"p":"오학지게차","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"천년건설","w":"레미탈 하차 및 정리","h":1.0,"a":80000,"p":"오학지게차","n":"","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"현금","w":"폐기물 상차","h":1.0,"a":80000,"p":"김영건","n":"나래자동차","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-02","c":"현금","w":"환기자재 상차","h":1.0,"a":80000,"p":"김영건","n":"여주남로 184-5","l":{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","t":"12월 2일 확인서 PDF"}},{"d":"2026-12-03","c":"서한디앤씨","w":"레미탈 하차","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"오엔건설","w":"목재 하차, 펌프카 작업, 6동~1동 자재 이동","h":3.0,"a":240000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-03","c":"천년건설","w":"벽돌 하차 및 운반","h":2.0,"a":160000,"p":"김영건","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"천년건설","w":"벽돌 운반","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"오엔건설","w":"펌프카 자리 작업 및 철물 하차, 6동~2동자재 이동","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-03","c":"오엔건설","w":"세륜장 슬러지마대 교체, 1동자재 하차·1~6동자재이동정리","h":4.0,"a":320000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-03","c":"더원종합건설(15번지)","w":"간이화장실 하차","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"삼보이엔씨","w":"단열재 3동 운반","h":2.0,"a":160000,"p":"권철오","n":"","l":{"id":"1CykDF3872Q5CYT2QRQ5FhdSpPsXppzbh","t":"삼보이엔씨 확인서 모음"}},{"d":"2026-12-03","c":"에이치케이","w":"안전 자재 하차 및 운반","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"더원종합건설(15번지)","w":"15번지 컨테이너 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"가온이엔씨","w":"빔 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"서한디앤씨","w":"레미탈 하차","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"현금","w":"주유기 하차 교체","h":2.0,"a":160000,"p":"김영건","n":"남여주 주유소","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-03","c":"현금","w":"지게차 구난","h":null,"a":100000,"p":"권철오","n":"경수환경","l":{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","t":"12월 3일 확인서 PDF"}},{"d":"2026-12-04","c":"덕산피씨","w":"렌탈 장비 및 빔 운반","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1AkAzeHnpedQ0wQtMhguD9dUhB2WQnz2L","t":"덕산피씨 확인서 모음"}},{"d":"2026-12-04","c":"오엔건설","w":"PC 자재 하차 및 철판 이동","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-04","c":"오엔건설","w":"철근 하차·운반, 5동 앞 자재 운반","h":3.0,"a":240000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-04","c":"삼보이엔씨","w":"단열재 하차 및 102·103동 운반","h":2.0,"a":160000,"p":"권철오","n":"","l":{"id":"1CykDF3872Q5CYT2QRQ5FhdSpPsXppzbh","t":"삼보이엔씨 확인서 모음"}},{"d":"2026-12-04","c":"가온이엔씨","w":"발전기 작업","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1nCxUk3KPJfFpp1bZKPFrmFANnxa2Lpcj","t":"12월 4일 확인서 PDF"}},{"d":"2026-12-04","c":"디에스씨대성","w":"방통기계하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"14MbM5jqdWATg017OS7_AjMsiB8Jj8WOO","t":"디에스씨대성 확인서 모음"}},{"d":"2026-12-04","c":"서한산업","w":"폐기물 정리","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1nCxUk3KPJfFpp1bZKPFrmFANnxa2Lpcj","t":"12월 4일 확인서 PDF"}},{"d":"2026-12-04","c":"오엔건설","w":"써포트 각파이프 데크,십자조인트하차 6동자재및 유로폼 이동","h":6.0,"a":480000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-04","c":"금강호이스트","w":"호이스트 자재 이동 및 하차","h":3.0,"a":240000,"p":"오학지게차","n":"","l":{"id":"1nCxUk3KPJfFpp1bZKPFrmFANnxa2Lpcj","t":"12월 4일 확인서 PDF"}},{"d":"2026-12-05","c":"오엔건설","w":"철판·렌탈 이동, 1·5·6동 자재 이동","h":5.0,"a":400000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-05","c":"덕산피씨","w":"렌탈 운반","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1AkAzeHnpedQ0wQtMhguD9dUhB2WQnz2L","t":"덕산피씨 확인서 모음"}},{"d":"2026-12-05","c":"오엔건설","w":"지게차 운반","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-07","c":"넥스로지텍","w":"자재 상차","h":1.0,"a":100000,"p":"김영건","n":"","l":{"id":"1BCtdAGjzWNX1x4k9iQ7yu1WddPgZ8b1p","t":"12월 7일 확인서 PDF"}},{"d":"2026-12-07","c":"포스코이앤씨","w":"물통 운반, 이미지휀스 운반","h":1.0,"a":50000,"p":"김차현","n":"","l":{"id":"1BCtdAGjzWNX1x4k9iQ7yu1WddPgZ8b1p","t":"12월 7일 확인서 PDF"}},{"d":"2026-12-07","c":"삼보이엔씨","w":"단열재 하차 및 운반","h":2.0,"a":160000,"p":"권철오","n":"","l":{"id":"1CykDF3872Q5CYT2QRQ5FhdSpPsXppzbh","t":"삼보이엔씨 확인서 모음"}},{"d":"2026-12-07","c":"삼보이엔씨","w":"폐기물 정리, 자재 운반","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1CykDF3872Q5CYT2QRQ5FhdSpPsXppzbh","t":"삼보이엔씨 확인서 모음"}},{"d":"2026-12-07","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","l":{"id":"1BCtdAGjzWNX1x4k9iQ7yu1WddPgZ8b1p","t":"12월 7일 확인서 PDF"}},{"d":"2026-12-08","c":"오엔건설","w":"톤백 자재, 파이프 하차","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-08","c":"영이엔씨","w":"소방자재 1층 운반","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1ECvvbmyCIN9Un8atdBQUNt-trUKnt8e9","t":"12월 8일 확인서 PDF"}},{"d":"2026-12-08","c":"스마일테크","w":"각파이프 1층 양중","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"1ECvvbmyCIN9Un8atdBQUNt-trUKnt8e9","t":"12월 8일 확인서 PDF"}},{"d":"2026-12-08","c":"현금","w":"컨테이너 작업(7톤)","h":null,"a":120000,"p":"권철오","n":"","l":{"id":"1ECvvbmyCIN9Un8atdBQUNt-trUKnt8e9","t":"12월 8일 확인서 PDF"}},{"d":"2026-12-08","c":"오엔건설","w":"4·5동 자재 이동, 렌탈 하차","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-08","c":"서한산업","w":"방수자재 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1ECvvbmyCIN9Un8atdBQUNt-trUKnt8e9","t":"12월 8일 확인서 PDF"}},{"d":"2026-12-09","c":"오엔건설","w":"6동 자재 정리 및 보데크 하차","h":2.0,"a":160000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-09","c":"오엔건설","w":"목재 하차 및 자재 1동으로 이동","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-09","c":"오엔건설","w":"6동·1동 자재 이동","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-10","c":"오엔건설","w":"파이프 하차, 자재 운반, 컨테이너 하차","h":2.0,"a":160000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-10","c":"오엔건설","w":"합판 하차, 렌탈, 철판 운반, 6층 자재 이동","h":3.0,"a":240000,"p":"김차현","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-10","c":"삼보이엔씨","w":"단열재 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1CykDF3872Q5CYT2QRQ5FhdSpPsXppzbh","t":"삼보이엔씨 확인서 모음"}},{"d":"2026-12-11","c":"덕산피씨","w":"렌탈 운반","h":1.0,"a":80000,"p":"김차현","n":"","l":{"id":"1AkAzeHnpedQ0wQtMhguD9dUhB2WQnz2L","t":"덕산피씨 확인서 모음"}},{"d":"2026-12-11","c":"오엔건설","w":"6동 자재 이동, 펌프카 작업, 야적장 단열재·폼판넬 운반","h":2.0,"a":160000,"p":"김차현","n":"07:30~09:30","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-11","c":"오엔건설","w":"6동 앞 자재 이동","h":1.0,"a":80000,"p":"김차현","n":"09:40~10:30","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-11","c":"오엔건설","w":"5동 자재 이동, 열풍기 석유 운반","h":2.0,"a":160000,"p":"김차현","n":"13:30~15:00","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-11","c":"오엔건설","w":"야적장~5동 자재 운반, 5동 자재 운반","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","t":"오엔건설 확인서 모음"}},{"d":"2026-12-11","c":"디에스씨대성","w":"벽돌 하차","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"14MbM5jqdWATg017OS7_AjMsiB8Jj8WOO","t":"디에스씨대성 확인서 모음"}},{"d":"2026-12-11","c":"아주스틸","w":"자재 운반","h":1.0,"a":80000,"p":"권철오","n":"","l":{"id":"1Hugt8YaEH3H6mgbuehO_Sdo5qzRp0pRt","t":"아주스틸 확인서 모음"}},{"d":"2026-12-11","c":"청우개발","w":"현장 자재 정리","h":1.0,"a":70000,"p":"김영건","n":"","l":{"id":"1ZNOV7ZG6Fac1MBdi-0AzsvJRfDhM0LPF","t":"청우개발 확인서 모음"}},{"d":"2026-12-11","c":"아주스틸","w":"방화문 하차 운반","h":2.0,"a":160000,"p":"김영건","n":"대광 · 세금계산서","l":{"id":"1ydDF8abv-V2v01RoMMkKFyETHJ6xlLGr","t":"12월 11일 확인서 원본"}},{"d":"2026-12-12","c":"오엔건설","w":"철근, 폼 하차, 야적장 자재운반, 폐기물 운반","h":3.0,"a":240000,"p":"김차현","n":"07:10~09:30","l":{"id":"1kvOYIftYwTb4ktvU0kZQGdu_PQdL9zPG","t":"12월 12일 확인서 원본"}},{"d":"2026-12-12","c":"오엔건설","w":"써포트 하차 및 6동 자재이동","h":1.0,"a":80000,"p":"김영건","n":"07:40~08:30","l":{"id":"1ciMlTik-OeAHqCHOG7mSJhUUHgzfWmw-","t":"12월 12일 확인서 원본"}},{"d":"2026-12-12","c":"신의실업","w":"샷시 운반","h":1.0,"a":80000,"p":"김영건","n":"","l":{"id":"17y4d35UiwDjeQMs_rjAxO89yGoZv8xAH","t":"12월 12일 확인서 원본"}},{"d":"2026-12-12","c":"지오건설","w":"철근 하차","h":2.0,"a":140000,"p":"오학지게차","n":"","l":null}],"receipt":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 92.442L","a":170000,"p":"김차현","f":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2","n":"KB국민카드"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 101L","a":185739,"p":"김차현","f":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w","n":"KB국민카드"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 81.023L","a":149000,"p":"김영건","f":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4","n":"KB국민카드"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","f":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9","n":"현대오일뱅크"}],"docs":[{"id":"1efY0wivsCiMmr-Uft8Axz1bspyPSkmBX","d":"2026-12","n":"12월.pdf","k":"pdf","w":"root"},{"id":"1oIu78WPVrTlEIvEWoAfvcEtuMbjGHQBQ","d":"2026-12-01","n":"12월 01일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"1g2MyAqHUESLJGyQLdS8_GGeZLUWaKlf0","d":"2026-12-02","n":"12월 02일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"1xHteXzG9bIPpdSv3AaCsdGuaUKe4o-82","d":"2026-12-03","n":"12월 03일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"1nCxUk3KPJfFpp1bZKPFrmFANnxa2Lpcj","d":"2026-12-04","n":"12월 04일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"1urHPjQA2cpFuhdkRH3IuD_2GkntGsZOH","d":"2026-12-05","n":"12월 05일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"1BCtdAGjzWNX1x4k9iQ7yu1WddPgZ8b1p","d":"2026-12-07","n":"12월 07일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"1ECvvbmyCIN9Un8atdBQUNt-trUKnt8e9","d":"2026-12-08","n":"12월 08일_날짜별_작업확인서.pdf","k":"pdf","w":"datepdf"},{"id":"15BdNrNIbn5EJhC3CQl25xPmyDS-7t2zi","d":"2026-12-01","n":"12-01_1","k":"img","w":"dateimg"},{"id":"18Y6MerTdqH2NHemvCelnCRpvp9CX5H6U","d":"2026-12-01","n":"12-01_2","k":"img","w":"dateimg"},{"id":"1_fzhKX4odm5C73Mcwk71QNe4zwHJT2fH","d":"2026-12-01","n":"12-01_3","k":"img","w":"dateimg"},{"id":"1e1FhuUBAeL2pSlNTEETuhoMPfdMHh4Of","d":"2026-12-01","n":"12-01_4","k":"img","w":"dateimg"},{"id":"1V5VO63g6iAfPIk62YNNBVleBN1xlaZL5","d":"2026-12-01","n":"12-01_5","k":"img","w":"dateimg"},{"id":"1sQI8yrbz29ZW8G8MufzbwZF9TASo_v6o","d":"2026-12-02","n":"12-02_8","k":"img","w":"dateimg"},{"id":"1Z4qlof4zbM5FCyKBSTSp6Nza23poo-q2","d":"2026-12-02","n":"12-02_7","k":"img","w":"dateimg"},{"id":"1zwzSDTsWzfBTgVB5BHMt5cIdWoAJIFYn","d":"2026-12-02","n":"12-02_6","k":"img","w":"dateimg"},{"id":"1lxXjSDb8NVAvwYBAtGZJ-yrENd-4pLRg","d":"2026-12-02","n":"12-02_5","k":"img","w":"dateimg"},{"id":"1DkdwrZJUqWpMCNAujJEbAQ9TFkaq35ba","d":"2026-12-02","n":"12-02_4","k":"img","w":"dateimg"},{"id":"1EETeGf8yB8Sw6zBWb_4G_CV5tdWhxc7i","d":"2026-12-02","n":"12-02_3","k":"img","w":"dateimg"},{"id":"1IfrlS3JbzlwHxfGO9-QVsen-cxaATLzz","d":"2026-12-02","n":"12-02_2","k":"img","w":"dateimg"},{"id":"1tOeA2vNbGikVBLy8v9cMGNncv7w6t-R0","d":"2026-12-02","n":"12-02_11","k":"img","w":"dateimg"},{"id":"1YVNagQmRayivk979BrAfcXXnvqk0xKnf","d":"2026-12-02","n":"12-02_10","k":"img","w":"dateimg"},{"id":"1xxr39-blMhXc1bSJsElJZLZFiJskyA0y","d":"2026-12-02","n":"12-02_1","k":"img","w":"dateimg"},{"id":"1pBRPd2dBGEyl8hL1Z1c-6JiGcznI_yRA","d":"2026-12-02","n":"12-02_9","k":"img","w":"dateimg"},{"id":"1c87h1VEIrreVwrs-WNs-2AFF9opSUKl9","d":"2026-12-03","n":"12-03_9","k":"img","w":"dateimg"},{"id":"1VmC40EIBTn69PniU8e4z3Ihfr5uwGrf4","d":"2026-12-03","n":"12-03_8","k":"img","w":"dateimg"},{"id":"16h1XTDDirtJNQQR1QEhKAAagWCAJsqLK","d":"2026-12-03","n":"12-03_7","k":"img","w":"dateimg"},{"id":"1LlZ3kddhCuZMRbSseIT0g-HCCoYpVSbH","d":"2026-12-03","n":"12-03_6","k":"img","w":"dateimg"},{"id":"16RvTe5ITkfrOX9-IRPTRDIQ31i_D_IaU","d":"2026-12-03","n":"12-03_5","k":"img","w":"dateimg"},{"id":"13Wg1LAi91dhancif-YC8DhZVJmORbOIA","d":"2026-12-03","n":"12-03_4","k":"img","w":"dateimg"},{"id":"15y0gh4-TAKlbzX9bABw5_Q6rdCUR5dRA","d":"2026-12-03","n":"12-03_3","k":"img","w":"dateimg"},{"id":"1_gXVLMOzUhN4SZ9qbIW1Psw4MVSwfx70","d":"2026-12-03","n":"12-03_2","k":"img","w":"dateimg"},{"id":"1br-6mN4ZLc8u_iiSCa3CetFkFkj4PSKY","d":"2026-12-03","n":"12-03_13","k":"img","w":"dateimg"},{"id":"1JgXb8iXulfrD6qRUeqOIdVJzwuD7Nfa-","d":"2026-12-03","n":"12-03_12","k":"img","w":"dateimg"},{"id":"14qcAE7Ypal1zIH57EbWBO-4i9nAfsXOV","d":"2026-12-03","n":"12-03_11","k":"img","w":"dateimg"},{"id":"11S_nrj96G65xIJED2BE9XbdZ_Yqxa4B5","d":"2026-12-03","n":"12-03_10","k":"img","w":"dateimg"},{"id":"1VfMpQ4WXeX6tMAoGd_tXuZFPt-MCpcLm","d":"2026-12-03","n":"12-03_1","k":"img","w":"dateimg"},{"id":"1YHrZxwuf4j900PRgQpmeCer2JWarurQD","d":"2026-12-04","n":"12-04_8","k":"img","w":"dateimg"},{"id":"1O2S1Ut5dvPIm6l3dxunE_lX0rFfS9s7t","d":"2026-12-04","n":"12-04_7","k":"img","w":"dateimg"},{"id":"1-JUgsr_u7vqd_kYSm8AmMv4TJccjLa_p","d":"2026-12-04","n":"12-04_6","k":"img","w":"dateimg"},{"id":"1pzo4j9qnj-6AWg0ULxHMagg_p0XjQE_K","d":"2026-12-04","n":"12-04_5","k":"img","w":"dateimg"},{"id":"1-zfqY-xAQUQQgjzDY4RIg7q7B-ry-CZH","d":"2026-12-04","n":"12-04_4","k":"img","w":"dateimg"},{"id":"1kwvQkOq-yPlm849NPkzPCU3Q0_AszfEM","d":"2026-12-04","n":"12-04_3","k":"img","w":"dateimg"},{"id":"1bV_8pFPIDQssMvG3HYyfVGDAxGX_RRcD","d":"2026-12-04","n":"12-04_2","k":"img","w":"dateimg"},{"id":"1FB40caogFWmYIWW1B8lcqCAp2QFkbIzg","d":"2026-12-04","n":"12-04_1","k":"img","w":"dateimg"},{"id":"1Lh23c4YQ2JIPGi0NaMGlgI6I8xiwfu0f","d":"2026-12-05","n":"12-05_3","k":"img","w":"dateimg"},{"id":"1sPCa1ibaRzWkl0-9CP-0aHT6XUdhWKcy","d":"2026-12-05","n":"12-05_2","k":"img","w":"dateimg"},{"id":"1doacn8TNBC4vS_GVg2HC9WQdMOw2NnYC","d":"2026-12-05","n":"12-05_1","k":"img","w":"dateimg"},{"id":"1jhF5fgRSw_87LETQC6rC0dQnrmBMiMfq","d":"2026-12-07","n":"12-07_5","k":"img","w":"dateimg"},{"id":"1_Vmd5Y2i3YxwEbb8IkEZwoFpudlvKO2d","d":"2026-12-07","n":"12-07_4","k":"img","w":"dateimg"},{"id":"1ChX_iH1w-Oj7mP9FEF8nHSnUoJ20gc0s","d":"2026-12-07","n":"12-07_3","k":"img","w":"dateimg"},{"id":"1AYkKHnsMX6BGLOL5MS55s2ugnT-Dzwtl","d":"2026-12-07","n":"12-07_2","k":"img","w":"dateimg"},{"id":"1UL05QBExkr02Dcr7PwF8j7VJTm83f0b7","d":"2026-12-07","n":"12-07_1","k":"img","w":"dateimg"},{"id":"1_ogHDhogmivJEjBgevxfNdfGiNXOWrps","d":"2026-12-08","n":"12-08_6","k":"img","w":"dateimg"},{"id":"1x3jcxDDQfwXAzP8url3fH7l0sjbMQQfC","d":"2026-12-08","n":"12-08_5","k":"img","w":"dateimg"},{"id":"1grfOfV3hDslWu4VPF-do7Zumb8JhnzMK","d":"2026-12-08","n":"12-08_4","k":"img","w":"dateimg"},{"id":"1SOgJBGulrGp0jMpCe3NKsyyhViwVYXaA","d":"2026-12-08","n":"12-08_3","k":"img","w":"dateimg"},{"id":"1LAtNrFZISs8umbMtZWA2PGpRl5VKvSTa","d":"2026-12-08","n":"12-08_2","k":"img","w":"dateimg"},{"id":"1UwOPwgCR2JMgUj7oo-LUD0H4Dp-LqwTb","d":"2026-12-08","n":"12-08_1","k":"img","w":"dateimg"},{"id":"1tO9rdwMId6OxovIt_jSqe9p1CSZB3mzR","d":"2026-12-10","n":"12-10_1","k":"img","w":"dateimg"},{"id":"14ApKS8LBQ8KVayqYpRM93E2RHfAN9P7K","d":"2026-12-10","n":"12-10_2","k":"img","w":"dateimg"},{"id":"1LetcXSy3xZl1FIuD5AK8icUlmIKRfL-6","d":"2026-12-11","n":"12-11_1","k":"img","w":"dateimg"},{"id":"1nDzW1YP66biMqgMUbl-ffaCdTK_GY8cN","d":"2026-12-11","n":"12-11_2","k":"img","w":"dateimg"},{"id":"1xVPvttJpRmJ6Iv0Sz4pH8zCKClyRV3kG","d":"2026-12-11","n":"12-11_3","k":"img","w":"dateimg"},{"id":"1pCZPL36gFTt6ijnSmFGcuyOK3dbLC3BH","d":"2026-12-11","n":"12-11_4","k":"img","w":"dateimg"},{"id":"1dyhh2OnM7lROOw5lTS-1tgKekdGyjMoL","d":"2026-12-11","n":"12-11_5","k":"img","w":"dateimg"},{"id":"1fdHxfiBe9yYgXVPYdCU5rAe4fXZNb-rq","d":"2026-12-11","n":"12-11_6","k":"img","w":"dateimg"},{"id":"1luUoD0ssZCz0OWvbo3VnsHsoMmZ2p7FA","d":"2026-12-11","n":"12-11_7","k":"img","w":"dateimg"},{"id":"1aio5grqfamHFbNEAtbwB8oXhmLXe_UyR","d":"2026-12-11","n":"12-11_8","k":"img","w":"dateimg"},{"id":"1_IlqPXxx97rql3lOZHVoQyWkpkpvDdKu","d":"2026-12-11","n":"12-11_9","k":"img","w":"dateimg"},{"id":"1kvOYIftYwTb4ktvU0kZQGdu_PQdL9zPG","d":"2026-12-12","n":"12-12_1","k":"img","w":"dateimg"},{"id":"1ciMlTik-OeAHqCHOG7mSJhUUHgzfWmw-","d":"2026-12-12","n":"12-12_2","k":"img","w":"dateimg"},{"id":"17y4d35UiwDjeQMs_rjAxO89yGoZv8xAH","d":"2026-12-12","n":"12-12_3","k":"img","w":"dateimg"},{"id":"1ydDF8abv-V2v01RoMMkKFyETHJ6xlLGr","d":"2026-12-11","n":"2026-12-11_작업확인서.jpg (아주스틸)","k":"img","w":"rowfile"}],"clientPdf":{"오엔건설":{"id":"1lQlgacRNoCW9Fn5MtEgI2os9tVxKkTem","n":"오엔건설_작업확인서.pdf"},"아주스틸":{"id":"1Hugt8YaEH3H6mgbuehO_Sdo5qzRp0pRt","n":"아주스틸_작업확인서.pdf"},"신의실업":{"id":"12b9fVVqnnbGFBiwU1OpX0VMl6S6WbVfs","n":"신의실업_작업확인서.pdf"},"삼보이엔씨":{"id":"1CykDF3872Q5CYT2QRQ5FhdSpPsXppzbh","n":"삼보이엔씨_작업확인서.pdf"},"청우개발":{"id":"1ZNOV7ZG6Fac1MBdi-0AzsvJRfDhM0LPF","n":"청우개발_작업확인서.pdf"},"디에스씨대성":{"id":"14MbM5jqdWATg017OS7_AjMsiB8Jj8WOO","n":"디에스씨대성_작업확인서.pdf"},"덕산피씨":{"id":"1AkAzeHnpedQ0wQtMhguD9dUhB2WQnz2L","n":"덕산피씨_작업확인서.pdf"}},"folders":{"work":"1zld4ESSdTeWGy9U7M_ojvuhIROuH0qsB","receipt":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn"}};
+const DATA = {"rows":[{"d":"2026-12-01","c":"오엔건설","w":"1동렌탈운반 3,4동 자재 정리·운반, 폐기물 정리","h":3.0,"a":240000,"p":"권철오","n":"","img":["w1201_05.jpg"]},{"d":"2026-12-01","c":"오엔건설","w":"시스템 하차 및 각동 운반 4동자재운반","h":2.0,"a":160000,"p":"권철오","n":"","img":["w1201_04.jpg"]},{"d":"2026-12-01","c":"서한산업","w":"자재 및 폐기물 정리","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1201_01.jpg"]},{"d":"2026-12-01","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","img":["w1201_02.jpg"]},{"d":"2026-12-01","c":"오엔건설","w":"철근 하차 및 운반","h":1.0,"a":80000,"p":"김차현","n":"","img":["w1201_03.jpg"]},{"d":"2026-12-01","c":"현금","w":"자재상차","h":1.0,"a":80000,"p":"김영건","n":"열라동 오륙사","img":[]},{"d":"2026-12-02","c":"청우개발","w":"각재류 상차","h":1.0,"a":70000,"p":"권철오","n":"","img":["w1202_11.jpg"]},{"d":"2026-12-02","c":"오엔건설","w":"유로폼 하차, 철근 하차, 6동 자재 정리","h":6.0,"a":480000,"p":"김차현","n":"","img":["w1202_09.jpg"]},{"d":"2026-12-02","c":"오엔건설","w":"6동 자재 정리 및 이동","h":4.0,"a":320000,"p":"김차현","n":"","img":["w1202_10.jpg"]},{"d":"2026-12-02","c":"와이에스테크","w":"환기 자재 하차 및 지하 운반","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1202_03.jpg"]},{"d":"2026-12-02","c":"신아산업개발","w":"파이프 하차 및 지하 운반","h":3.0,"a":240000,"p":"김영건","n":"","img":["w1202_04.jpg"]},{"d":"2026-12-02","c":"오엔건설","w":"시스템하차 및 철근 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1202_08.jpg"]},{"d":"2026-12-02","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","img":["w1202_02.jpg"]},{"d":"2026-12-02","c":"다온산업","w":"안전시설물 자재 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":[]},{"d":"2026-12-02","c":"천년건설","w":"벽돌 및 레미탈 하차","h":3.0,"a":240000,"p":"권철오","n":"","img":["w1202_05.jpg"]},{"d":"2026-12-02","c":"대광건영","w":"컨테이너 운반","h":1.0,"a":50000,"p":"권철오","n":"","img":["w1202_07.jpg"]},{"d":"2026-12-02","c":"서한산업","w":"방수 자재 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1202_01.jpg"]},{"d":"2026-12-02","c":"서한디앤씨","w":"자재 정리","h":1.0,"a":80000,"p":"오학지게차","n":"","img":[]},{"d":"2026-12-02","c":"천년건설","w":"레미탈 하차 및 정리","h":1.0,"a":80000,"p":"오학지게차","n":"","img":[]},{"d":"2026-12-02","c":"현금","w":"폐기물 상차","h":1.0,"a":80000,"p":"김영건","n":"나래자동차","img":[]},{"d":"2026-12-02","c":"현금","w":"환기자재 상차","h":1.0,"a":80000,"p":"김영건","n":"여주남로 184-5","img":[]},{"d":"2026-12-03","c":"서한디앤씨","w":"레미탈 하차","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1203_04.jpg"]},{"d":"2026-12-03","c":"오엔건설","w":"목재 하차, 펌프카 작업, 6동~1동 자재 이동","h":3.0,"a":240000,"p":"김차현","n":"","img":["w1203_11.jpg"]},{"d":"2026-12-03","c":"천년건설","w":"벽돌 하차 및 운반","h":2.0,"a":160000,"p":"김영건","n":"","img":["w1203_02.jpg"]},{"d":"2026-12-03","c":"천년건설","w":"벽돌 운반","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1203_03.jpg"]},{"d":"2026-12-03","c":"오엔건설","w":"펌프카 자리 작업 및 철물 하차, 6동~2동자재 이동","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1203_12.jpg"]},{"d":"2026-12-03","c":"오엔건설","w":"세륜장 슬러지마대 교체, 1동자재 하차·1~6동자재이동정리","h":4.0,"a":320000,"p":"김차현","n":"","img":["w1203_13.jpg"]},{"d":"2026-12-03","c":"더원종합건설(15번지)","w":"간이화장실 하차","h":1.0,"a":80000,"p":"김차현","n":"","img":["w1203_06.jpg"]},{"d":"2026-12-03","c":"삼보이엔씨","w":"단열재 3동 운반","h":2.0,"a":160000,"p":"권철오","n":"","img":["w1203_08.jpg"]},{"d":"2026-12-03","c":"에이치케이","w":"안전 자재 하차 및 운반","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1203_09.jpg"]},{"d":"2026-12-03","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","img":["w1203_01.jpg"]},{"d":"2026-12-03","c":"더원종합건설(15번지)","w":"15번지 컨테이너 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1203_07.jpg"]},{"d":"2026-12-03","c":"가온이엔씨","w":"빔 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1203_10.jpg"]},{"d":"2026-12-03","c":"서한디앤씨","w":"레미탈 하차","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1203_05.jpg"]},{"d":"2026-12-03","c":"현금","w":"주유기 하차 교체","h":2.0,"a":160000,"p":"김영건","n":"남여주 주유소","img":[]},{"d":"2026-12-03","c":"현금","w":"지게차 구난","h":null,"a":100000,"p":"권철오","n":"경수환경","img":[]},{"d":"2026-12-04","c":"덕산피씨","w":"렌탈 장비 및 빔 운반","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1204_02.jpg"]},{"d":"2026-12-04","c":"오엔건설","w":"PC 자재 하차 및 철판 이동","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1204_03.jpg"]},{"d":"2026-12-04","c":"오엔건설","w":"철근 하차·운반, 5동 앞 자재 운반","h":3.0,"a":240000,"p":"김차현","n":"","img":["w1204_08.jpg"]},{"d":"2026-12-04","c":"삼보이엔씨","w":"단열재 하차 및 102·103동 운반","h":2.0,"a":160000,"p":"권철오","n":"","img":["w1204_04.jpg"]},{"d":"2026-12-04","c":"가온이엔씨","w":"발전기 작업","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1204_05.jpg"]},{"d":"2026-12-04","c":"디에스씨대성","w":"방통기계하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1204_06.jpg"]},{"d":"2026-12-04","c":"서한산업","w":"폐기물 정리","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1204_01.jpg"]},{"d":"2026-12-04","c":"오엔건설","w":"써포트 각파이프 데크,십자조인트하차 6동자재및 유로폼 이동","h":6.0,"a":480000,"p":"김차현","n":"","img":["w1204_07.jpg"]},{"d":"2026-12-04","c":"금강호이스트","w":"호이스트 자재 이동 및 하차","h":3.0,"a":240000,"p":"오학지게차","n":"","img":[]},{"d":"2026-12-05","c":"오엔건설","w":"철판·렌탈 이동, 1·5·6동 자재 이동","h":5.0,"a":400000,"p":"김차현","n":"","img":["w1205_01.jpg"]},{"d":"2026-12-05","c":"덕산피씨","w":"렌탈 운반","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1205_02.jpg"]},{"d":"2026-12-05","c":"오엔건설","w":"지게차 운반","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1205_03.jpg"]},{"d":"2026-12-07","c":"넥스로지텍","w":"자재 상차","h":1.0,"a":100000,"p":"김영건","n":"","img":["w1207_01.jpg"]},{"d":"2026-12-07","c":"포스코이앤씨","w":"물통 운반, 이미지휀스 운반","h":1.0,"a":50000,"p":"김차현","n":"","img":["w1207_02.jpg"]},{"d":"2026-12-07","c":"삼보이엔씨","w":"단열재 하차 및 운반","h":2.0,"a":160000,"p":"권철오","n":"","img":["w1207_03.jpg"]},{"d":"2026-12-07","c":"삼보이엔씨","w":"폐기물 정리, 자재 운반","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1207_04.jpg"]},{"d":"2026-12-07","c":"지오건설","w":"철근 하차","h":1.0,"a":70000,"p":"권철오","n":"","img":["w1207_05.jpg"]},{"d":"2026-12-08","c":"오엔건설","w":"톤백 자재, 파이프 하차","h":1.0,"a":80000,"p":"김차현","n":"","img":["w1208_01.jpg"]},{"d":"2026-12-08","c":"영이엔씨","w":"소방자재 1층 운반","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1208_03.jpg"]},{"d":"2026-12-08","c":"스마일테크","w":"각파이프 1층 양중","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1208_04.jpg"]},{"d":"2026-12-08","c":"현금","w":"컨테이너 작업(7톤)","h":null,"a":120000,"p":"권철오","n":"","img":["w1208_05.jpg"]},{"d":"2026-12-08","c":"오엔건설","w":"4·5동 자재 이동, 렌탈 하차","h":1.0,"a":80000,"p":"김차현","n":"","img":["w1208_02.jpg"]},{"d":"2026-12-08","c":"서한산업","w":"방수자재 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1208_06.jpg"]},{"d":"2026-12-09","c":"오엔건설","w":"6동 자재 정리 및 보데크 하차","h":2.0,"a":160000,"p":"김차현","n":"","img":[]},{"d":"2026-12-09","c":"오엔건설","w":"목재 하차 및 자재 1동으로 이동","h":1.0,"a":80000,"p":"김차현","n":"","img":[]},{"d":"2026-12-09","c":"오엔건설","w":"6동·1동 자재 이동","h":1.0,"a":80000,"p":"김차현","n":"","img":[]},{"d":"2026-12-10","c":"오엔건설","w":"파이프 하차, 자재 운반, 컨테이너 하차","h":2.0,"a":160000,"p":"김차현","n":"","img":[]},{"d":"2026-12-10","c":"오엔건설","w":"합판 하차, 렌탈, 철판 운반, 6층 자재 이동","h":3.0,"a":240000,"p":"김차현","n":"","img":["w1210_01.jpg","w1210_02.jpg"]},{"d":"2026-12-10","c":"삼보이엔씨","w":"단열재 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1211_05.jpg"]},{"d":"2026-12-11","c":"덕산피씨","w":"렌탈 운반","h":1.0,"a":80000,"p":"김차현","n":"","img":["w1211_01.jpg"]},{"d":"2026-12-11","c":"오엔건설","w":"6동 자재 이동, 펌프카 작업, 야적장 단열재·폼판넬 운반","h":2.0,"a":160000,"p":"김차현","n":"07:30~09:30","img":["w1211_03.jpg"]},{"d":"2026-12-11","c":"오엔건설","w":"6동 앞 자재 이동","h":1.0,"a":80000,"p":"김차현","n":"09:40~10:30","img":["w1211_02.jpg"]},{"d":"2026-12-11","c":"오엔건설","w":"5동 자재 이동, 열풍기 석유 운반","h":2.0,"a":160000,"p":"김차현","n":"13:30~15:00","img":["w1211_04.jpg"]},{"d":"2026-12-11","c":"오엔건설","w":"야적장~5동 자재 운반, 5동 자재 운반","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1211_08.jpg"]},{"d":"2026-12-11","c":"디에스씨대성","w":"벽돌 하차","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1211_07.jpg"]},{"d":"2026-12-11","c":"아주스틸","w":"자재 운반","h":1.0,"a":80000,"p":"권철오","n":"","img":["w1211_06.jpg"]},{"d":"2026-12-11","c":"청우개발","w":"현장 자재 정리","h":1.0,"a":70000,"p":"김영건","n":"","img":["w1211_09.jpg"]},{"d":"2026-12-11","c":"아주스틸","w":"방화문 하차 운반","h":2.0,"a":160000,"p":"김영건","n":"대광 · 세금계산서","img":["w1211_10.jpg"]},{"d":"2026-12-12","c":"오엔건설","w":"철근, 폼 하차, 야적장 자재운반, 폐기물 운반","h":3.0,"a":240000,"p":"김차현","n":"07:10~09:30","img":["w1212_01.jpg"]},{"d":"2026-12-12","c":"오엔건설","w":"써포트 하차 및 6동 자재이동","h":1.0,"a":80000,"p":"김영건","n":"07:40~08:30","img":["w1212_02.jpg"]},{"d":"2026-12-12","c":"신의실업","w":"샷시 운반","h":1.0,"a":80000,"p":"김영건","n":"","img":["w1212_03.jpg"]},{"d":"2026-12-12","c":"지오건설","w":"철근 하차","h":2.0,"a":140000,"p":"오학지게차","n":"","img":[]}],"extras":{"2026-12-02":["w1202_06.jpg"]},"folder":"1zld4ESSdTeWGy9U7M_ojvuhIROuH0qsB"};
+/* 예전 tab=receipt 주소는 receipt.html 로 넘긴다 */
+if (new URLSearchParams(location.search).get('tab') === 'receipt') {
+  location.replace('receipt.html' + (location.search ? location.search.replace(/([?&])tab=receipt&?/, '$1').replace(/[?&]$/, '') : ''));
+}
+const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
-const PEOPLE = ['김차현', '권철오', '김영건'];
 
-let mode = 'work';
-let selDate = '전체';
-let selWho = '전체';
-let q = '';
-
+let selDate = '전체', selWho = '전체', q = '';
 const $ = id => document.getElementById(id);
 const num = v => Number(v || 0).toLocaleString('ko-KR');
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dayOf = d => parseInt(String(d).slice(8, 10), 10);
+const dateLabel = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + dayOf(d) + '일';
+const hoursLabel = h => (h == null || h === '') ? '시간 미기재' : Number(h) + '시간';
+
+/* 크게 보기 목록 (지금 화면에 보이는 이미지 순서) */
+let shots = [], shotIdx = -1;
+function openShot(src, cap) {
+  shotIdx = shots.findIndex(s => s.src === src);
+  if (shotIdx < 0) { shots.push({src, cap}); shotIdx = shots.length - 1; }
+  $('lbImg').src = src;
+  $('lbCap').textContent = (shots[shotIdx].cap || '') + '  (' + (shotIdx + 1) + '/' + shots.length + ')';
+  $('lb').classList.add('on');
+  document.body.style.overflow = 'hidden';
 }
-function dayOf(d) { return parseInt(String(d).slice(8, 10), 10); }
-function dateLabel(d) {
-  const m = parseInt(String(d).slice(5, 7), 10), dd = dayOf(d);
-  return m + '월 ' + dd + '일';
+function closeShot() {
+  $('lb').classList.remove('on');
+  $('lbImg').removeAttribute('src');
+  document.body.style.overflow = '';
 }
-function dateChipLabel(d) { return dayOf(d) + '일'; }
-function hoursLabel(h) {
-  if (h == null || h === '') return '시간 미기재';
-  return Number(h) + '시간';
-}
-function sortDocs(a, b) {
-  const ka = (a.k === 'pdf' ? '0' : '1') + a.n.padStart(40, '0');
-  const kb = (b.k === 'pdf' ? '0' : '1') + b.n.padStart(40, '0');
-  return ka.localeCompare(kb, 'ko');
-}
-function docsOf(date, source) {
-  return DATA.docs.filter(x => x.d === date).sort(sortDocs);
+function stepShot(d) {
+  if (!shots.length) return;
+  shotIdx = (shotIdx + d + shots.length) % shots.length;
+  const s = shots[shotIdx];
+  $('lbImg').src = s.src;
+  $('lbCap').textContent = (s.cap || '') + '  (' + (shotIdx + 1) + '/' + shots.length + ')';
 }
 
-/* ── 화면 그리기 ─────────────────────────────────────────────── */
-function render() {
-  const isWork = mode === 'work';
-  const rows = DATA[mode];
+function stat(label, val, sub) {
+  return '<div class="stat"><div class="stat-label">' + label + '</div>'
+    + '<div class="stat-val">' + val + '</div><div class="stat-sub">' + sub + '</div></div>';
+}
 
-  document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-  $('headerTitle').textContent = isWork ? '📂 작업확인서 정리' : '🧾 영수증 정리';
-  $('whoLabel').textContent = isWork ? '거래처' : '지출자';
-  $('searchInput').placeholder = isWork ? '거래처, 작업내용 검색...' : '가맹점, 지출자 검색...';
-  $('syncInfo').textContent = isWork ? '사무업무 › 작업확인서' : '사무업무 › 지출영수증';
-  $('folderLink').href = 'https://drive.google.com/drive/folders/' + DATA.folders[mode];
-  document.body.dataset.mode = mode;
+/* 첫 그리기는 html 문자열을 그대로 넣는다 */
+function paint() {
+  const area = $('contentArea');
+  area.innerHTML = '';
+  const rows = DATA.rows;
+  $('folderLink').href = FOLDER;
 
-  /* 날짜 단추 */
   const dates = Array.from(new Set(rows.map(r => r.d))).sort((a, b) => b.localeCompare(a));
   if (selDate !== '전체' && dates.indexOf(selDate) === -1) selDate = '전체';
-  const dateChips = $('dateChips');
-  dateChips.innerHTML = ['전체'].concat(dates).map(d =>
-    '<button class="chip ' + (selDate === d ? 'active' : '') + '" data-date="' + d + '">'
-    + (d === '전체' ? '전체 날짜' : dateChipLabel(d)) + '</button>'
-  ).join('');
-  dateChips.querySelectorAll('.chip').forEach(btn => {
-    btn.onclick = () => { selDate = btn.dataset.date; render(); };
-  });
+  $('dateChips').innerHTML = ['전체'].concat(dates).map(d =>
+    '<button class="chip ' + (selDate === d ? 'active' : '') + '" type="button" data-date="' + d + '">'
+    + (d === '전체' ? '전체 날짜' : dayOf(d) + '일') + '</button>').join('');
 
-  /* 거래처(작업확인서) / 지출자(영수증) 단추 */
-  let whoList;
-  if (isWork) {
-    const cnt = {};
-    rows.forEach(r => { cnt[r.c] = (cnt[r.c] || 0) + 1; });
-    whoList = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b, 'ko'));
-  } else {
-    whoList = PEOPLE;
-  }
+  const cnt = {};
+  rows.forEach(r => { cnt[r.c] = (cnt[r.c] || 0) + 1; });
+  const whoList = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b, 'ko'));
   if (selWho !== '전체' && whoList.indexOf(selWho) === -1) selWho = '전체';
-  const whoChips = $('whoChips');
-  whoChips.innerHTML = ['전체'].concat(whoList).map(w =>
-    '<button class="chip ' + (selWho === w ? 'active' : '') + '" data-who="' + esc(w) + '">'
-    + (w === '전체' ? (isWork ? '전체 거래처' : '전체') : esc(w)) + '</button>'
-  ).join('');
-  whoChips.querySelectorAll('.chip').forEach(btn => {
-    btn.onclick = () => { selWho = btn.dataset.who; render(); };
-  });
+  $('whoChips').innerHTML = ['전체'].concat(whoList).map(w =>
+    '<button class="chip ' + (selWho === w ? 'active' : '') + '" type="button" data-who="' + esc(w) + '">'
+    + (w === '전체' ? '전체 거래처' : esc(w)) + '</button>').join('');
 
-  /* 거르기 */
   const key = q.trim().toLowerCase();
   const filtered = rows.filter(r => {
     if (selDate !== '전체' && r.d !== selDate) return false;
-    if (selWho !== '전체' && (isWork ? r.c : r.p) !== selWho) return false;
+    if (selWho !== '전체' && r.c !== selWho) return false;
     if (key) {
-      const hay = isWork
-        ? [r.c, r.w, r.p, r.n, dateLabel(r.d)].join(' ').toLowerCase()
-        : [r.m, r.x, r.p, r.n, dateLabel(r.d)].join(' ').toLowerCase();
+      const hay = [r.c, r.w, r.p, r.n, dateLabel(r.d)].join(' ').toLowerCase();
       if (!hay.includes(key)) return false;
     }
     return true;
   });
 
-  /* 위쪽 숫자 */
-  const area = $('contentArea');
-  if (isWork) {
-    const hours = filtered.reduce((s, r) => s + (Number(r.h) || 0), 0);
-    const amount = filtered.reduce((s, r) => s + (Number(r.a) || 0), 0);
-    $('statsRow').className = 'stats';
-    $('statsRow').innerHTML = stat('작업 건수', filtered.length + '건', '확인서 ' + filtered.filter(r => r.l).length + '건 연결')
-      + stat('작업 시간', hours + '시간', '시간 합계')
-      + stat('기재 금액', Math.round(amount / 10000).toLocaleString('ko-KR') + '만원', '12월 누계');
-  } else {
-    const amount = filtered.reduce((s, r) => s + (Number(r.a) || 0), 0);
-    $('statsRow').className = 'stats two';
-    $('statsRow').innerHTML = stat('영수증', filtered.length + '장', '드라이브 원본')
-      + stat('합계 금액', num(amount) + '원', '지출 합계');
-  }
+  const shotsN = filtered.reduce((s, r) => s + r.img.length, 0);
+  const hours = filtered.reduce((s, r) => s + (Number(r.h) || 0), 0);
+  const amount = filtered.reduce((s, r) => s + (Number(r.a) || 0), 0);
+  $('statsRow').innerHTML =
+      stat('올린 확인서', shotsN + '장', '실제 스캔 이미지')
+    + stat('작업 건수', filtered.length + '건', '이미지 연결 ' + filtered.filter(r => r.img.length).length + '건')
+    + stat('기재 금액', Math.round(amount / 10000).toLocaleString('ko-KR') + '만원', hours + '시간');
 
   if (!filtered.length) {
-    area.innerHTML = '<div class="empty">' + (isWork ? '조건에 맞는 작업확인서가 없어요.' : '조건에 맞는 영수증이 없어요.') + '</div>';
+    area.innerHTML = '<div class="empty">조건에 맞는 작업확인서가 없어요.</div>';
+    shots = [];
     return;
   }
 
-  /* 날짜별 묶음 */
   const byDate = {};
   filtered.forEach(r => { (byDate[r.d] = byDate[r.d] || []).push(r); });
   const dkeys = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
 
-  const monthDoc = isWork ? DATA.docs.filter(x => x.d === '2026-12') : [];
-  const monthRow = monthDoc.length
-    ? '<div class="doc-chips" style="padding:0 0 8px 2px;">' + monthDoc.map(x =>
-        '<a class="doc-chip pdf" href="' + FILE_URL(x.id) + '" target="_blank" rel="noopener">📄 12월 전체 확인서 PDF</a>'
-      ).join('') + '</div>'
-    : '';
-
-  area.innerHTML = monthRow + dkeys.map(d => {
+  shots = [];
+  let html = '';
+  dkeys.forEach(d => {
     const list = byDate[d];
-    let head, docsRow = '';
-    if (isWork) {
-      const hrs = list.reduce((s, r) => s + (Number(r.h) || 0), 0);
-      const amt = list.reduce((s, r) => s + (Number(r.a) || 0), 0);
-      head = '<div class="day-head"><span>' + dateLabel(d) + ' (' + list.length + '건)</span>'
-        + '<span class="dh-sub">' + hrs + '시간 · ' + num(amt) + '원</span></div>';
-      const docs = docsOf(d, 'work');
-      if (docs.length) {
-        docsRow = '<div class="doc-chips">' + docs.map(x =>
-          '<a class="doc-chip ' + (x.k === 'pdf' ? 'pdf' : '') + '" href="' + FILE_URL(x.id) + '" target="_blank" rel="noopener">'
-          + (x.k === 'pdf' ? '📄 확인서 PDF' : '🖼 스캔 ' + esc(x.n.split('_').pop())) + '</a>'
-        ).join('') + '</div>';
+    const hrs = list.reduce((s, r) => s + (Number(r.h) || 0), 0);
+    const amt = list.reduce((s, r) => s + (Number(r.a) || 0), 0);
+    const nImg = list.reduce((s, r) => s + r.img.length, 0);
+    html += '<div class="day-group"><div class="day-head"><span>' + dateLabel(d) + ' · ' + list.length + '건'
+      + (nImg ? ' · 사진 ' + nImg + '장' : '') + '</span>'
+      + '<span class="dh-sub">' + hrs + '시간 · ' + num(amt) + '원</span></div>';
+
+    list.forEach(r => {
+      const cap = dateLabel(r.d) + ' ' + r.c + ' / ' + hoursLabel(r.h) + ' / ' + num(r.a) + '원';
+      html += '<article class="card">';
+      if (r.img.length) {
+        const src = 'imgs/' + r.img[0];
+        shots.push({src, cap});
+        html += '<button class="shot" type="button" data-src="' + src + '" data-cap="' + esc(cap) + '">'
+          + '<img src="' + src + '" alt="' + esc(r.c) + ' 작업확인서" loading="lazy">'
+          + '<span class="zoom">🔍 크게 보기</span></button>';
       }
-    } else {
-      head = '<div class="day-head"><span>' + dateLabel(d) + ' (' + list.length + '장)</span>'
-        + '<span class="dh-sub">' + num(list.reduce((s, r) => s + r.a, 0)) + '원</span></div>';
+      html += '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(r.c) + '</div>'
+        + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
+        + '<div class="work-desc">' + esc(r.w) + '</div>'
+        + (r.n ? '<div class="note-line">' + esc(r.n) + '</div>' : '')
+        + '<div class="card-bot"><span>' + hoursLabel(r.h) + ' · <span class="amt">' + num(r.a) + '원</span></span>'
+        + '<a class="doc-btn" href="' + FOLDER + '" target="_blank" rel="noopener">📁 원본 폴더</a></div>';
+      if (r.img.length > 1) {
+        html += '<div class="extra-label" style="margin-top:8px">이 건 스캔 ' + r.img.length + '장</div><div class="thumbs">';
+        r.img.slice(1).forEach(f => {
+          const s2 = 'imgs/' + f;
+          shots.push({src: s2, cap});
+          html += '<button class="thumb" type="button" data-src="' + s2 + '" data-cap="' + esc(cap) + '">'
+            + '<img src="' + s2 + '" alt="작업확인서" loading="lazy"></button>';
+        });
+        html += '</div>';
+      }
+      html += '</div></article>';
+    });
+
+    const extras = (DATA.extras[d] || []);
+    if (extras.length) {
+      html += '<div class="extra-box"><div class="extra-label">📎 이 날 올린 스캔 ' + extras.length + '장 (배차 건에 붙지 않은 것)</div><div class="thumbs">';
+      extras.forEach(f => {
+        const src = 'imgs/' + f;
+        shots.push({src, cap: dateLabel(d) + ' 스캔'});
+        html += '<button class="thumb" type="button" data-src="' + src + '" data-cap="' + esc(dateLabel(d) + ' 스캔') + '">'
+          + '<img src="' + src + '" alt="작업확인서 스캔" loading="lazy"></button>';
+      });
+      html += '</div></div>';
     }
-
-    const cards = list.map(r => isWork ? workCard(r) : receiptCard(r)).join('');
-    return '<div class="day-group">' + head + docsRow + cards + '</div>';
-  }).join('');
+    html += '</div>';
+  });
+  area.innerHTML = html;
 }
 
-function stat(label, val, sub) {
-  return '<div class="stat"><div class="stat-label">' + label + '</div>'
-    + '<div class="stat-val">' + val + '</div>'
-    + '<div class="stat-sub">' + sub + '</div></div>';
-}
-
-function workCard(r) {
-  const link = r.l
-    ? '<a class="doc-btn" href="' + FILE_URL(r.l.id) + '" target="_blank" rel="noopener">📄 원본 보기</a>'
-    : '<span class="doc-none">스캔 전</span>';
-  return '<div class="card">'
-    + '<div class="card-top"><div class="client-name">' + esc(r.c) + '</div>'
-    + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
-    + '<div class="work-desc">' + esc(r.w) + '</div>'
-    + (r.n ? '<div class="note-line">' + esc(r.n) + '</div>' : '')
-    + '<div class="card-bot"><span class="left">' + hoursLabel(r.h) + ' · <span class="amt">' + num(r.a) + '원</span></span>'
-    + link + '</div></div>';
-}
-
-function receiptCard(r) {
-  return '<div class="card">'
-    + '<div class="card-top"><div class="client-name">' + esc(r.m) + '</div>'
-    + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
-    + '<div class="work-desc">' + esc(r.x) + (r.n ? ' · ' + esc(r.n) : '') + '</div>'
-    + '<div class="card-bot"><span class="left">'
-    + (r.t ? esc(r.t) + ' 결제 · ' : '') + '<span class="amt">' + num(r.a) + '원</span></span>'
-    + '<a class="doc-btn" href="' + FILE_URL(r.f) + '" target="_blank" rel="noopener">🧾 영수증 보기</a>'
-    + '</div></div>';
-}
-
-/* ── 조작 ───────────────────────────────────────────────────── */
-document.querySelectorAll('.view-btn').forEach(btn => {
-  btn.onclick = () => {
-    mode = btn.dataset.mode;
-    selDate = '전체'; selWho = '전체'; q = '';
-    $('searchInput').value = '';
-    try { history.replaceState(null, '', '?v=1&tab=' + mode); } catch (e) {}
-    render();
-  };
+/* 조작 */
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) {
+    if (chip.dataset.date) selDate = chip.dataset.date;
+    if (chip.dataset.who) selWho = chip.dataset.who;
+    paint();
+    return;
+  }
+  const shot = e.target.closest('[data-src]');
+  if (shot) { openShot(shot.dataset.src, shot.dataset.cap); return; }
 });
-$('searchInput').addEventListener('input', e => { q = e.target.value; render(); });
-
-/* 주소에 tab=receipt 로 들어오면 영수증 정리부터 연다 */
-(function initFromUrl() {
-  const tab = new URLSearchParams(location.search).get('tab');
-  mode = tab === 'receipt' ? 'receipt' : 'work';
-  $('scanLink').href = '../index.html';
-  render();
-})();
+$('searchInput').addEventListener('input', e => { q = e.target.value; paint(); });
+$('lb').addEventListener('click', e => {
+  if (e.target.closest('.lb-close') || e.target === $('lb') || e.target === $('lbImg')) { closeShot(); return; }
+  if (e.target.closest('.lb-prev')) stepShot(-1);
+  if (e.target.closest('.lb-next')) stepShot(1);
+});
+document.addEventListener('keydown', e => {
+  if (!$('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') closeShot();
+  if (e.key === 'ArrowLeft') stepShot(-1);
+  if (e.key === 'ArrowRight') stepShot(1);
+});
+paint();
 </script>
 </body>
 </html>

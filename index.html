@@ -698,7 +698,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=1&tab=work">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=2">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -941,7 +941,7 @@
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=1&tab=work' : './records/?v=1&tab=receipt';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=2' : './records/receipt.html?v=2';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');

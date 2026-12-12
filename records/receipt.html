@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>영수증 정리 · 가업지게차</title>
+<link rel="icon" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root {
+    --bg: #f4f6f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --ink: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --navy: #0f2544; --navy-soft: #e8eef7;
+    --accent: #0d9488; --accent-soft: #ecfdf9;
+    --shadow: 0 2px 8px rgba(15, 37, 68, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120; --surface: #131c31; --surface-2: #1a253d;
+      --ink: #f1f5f9; --muted: #94a3b8; --line: #24324d;
+      --navy: #1e3a6d; --navy-soft: #1a2c4e;
+      --accent: #2dd4bf; --accent-soft: #0d2925;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  input, select, textarea, button { font-size: 16px; line-height: 1.45; touch-action: manipulation; }
+  input { font-family: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
+  .topnav { display: flex; gap: 6px; margin-bottom: 8px; }
+  .back-home {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .back-home:active { background: var(--surface-2); }
+  .header {
+    background: var(--navy); color: #fff; border-radius: 16px;
+    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .header h1 {
+    margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .badge-date {
+    font-size: 12px; background: rgba(255,255,255,0.16);
+    padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+  .stat { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 10px; min-width: 0; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.75); }
+  .stat-val {
+    font-size: 17px; font-weight: 800; margin-top: 2px;
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stat-sub { font-size: 10px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+
+  .toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .search-input {
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .filter-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 0 0 3px 2px; }
+  .chips {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    min-width: 0; white-space: nowrap; -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .day-group { margin-bottom: 10px; }
+  .day-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 8px 4px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted);
+  }
+  .day-head .dh-sub { font-weight: 700; white-space: nowrap; font-size: 11.5px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 8px;
+  }
+  .shot {
+    display: block; width: 100%; padding: 0; margin: 0; border: 0;
+    background: #e6ecef; position: relative; cursor: zoom-in; line-height: 0;
+  }
+  @media (prefers-color-scheme: dark) { .shot { background: #0a1424; } }
+  .shot img { width: 100%; height: auto; display: block; }
+  .shot .zoom {
+    position: absolute; right: 8px; bottom: 8px;
+    background: rgba(15,37,68,0.82); color: #fff; font-size: 11px; font-weight: 800;
+    padding: 5px 9px; border-radius: 999px; line-height: 1.2;
+  }
+  .card-body { padding: 10px 13px 11px; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .client-name { font-size: 15.5px; font-weight: 800; color: var(--ink); min-width: 0; }
+  .worker-pill {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--navy-soft); color: var(--navy); white-space: nowrap; flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) { .worker-pill { color: #93c5fd; } }
+  .work-desc { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 4px; word-break: keep-all; }
+  .card-bot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: 12px; color: var(--muted);
+  }
+  .amt { font-family: 'JetBrains Mono', 'Pretendard', monospace; font-weight: 800; font-size: 15px; color: var(--ink); }
+  .doc-btn {
+    display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+    text-decoration: none; font-size: 12px; font-weight: 800;
+    color: #fff; background: var(--navy); padding: 7px 11px; border-radius: 9px;
+  }
+  .doc-btn:active { opacity: 0.8; }
+  .empty {
+    background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
+    padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700;
+  }
+  .sync-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--surface); border-top: 1px solid var(--line);
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 20;
+  }
+  .sync-info {
+    font-size: 11.5px; color: var(--muted); min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .sync-links { display: flex; gap: 6px; flex-shrink: 0; }
+  .sync-link {
+    display: inline-block; background: var(--navy); color: #fff;
+    text-decoration: none; font-size: 12px; font-weight: 700;
+    padding: 9px 12px; border-radius: 10px; white-space: nowrap;
+  }
+  .sync-link.alt { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+
+  .lb {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: #060c18;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  .lb.on { display: flex; }
+  .lb img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; display: block; padding: 46px 6px 58px;
+  }
+  .lb-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    color: #fff; font-size: 12.5px; font-weight: 700; text-align: center;
+    background: linear-gradient(transparent, rgba(6,12,24,0.9) 40%);
+  }
+  .lb-btn {
+    position: absolute; background: rgba(255,255,255,0.16); color: #fff; border: 0;
+    border-radius: 999px; font-weight: 800; cursor: pointer;
+  }
+  .lb-close { top: 10px; right: 10px; width: 44px; height: 44px; font-size: 20px; }
+  .lb-prev, .lb-next { top: 50%; width: 42px; height: 42px; font-size: 20px; margin-top: -21px; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnav">
+    <a class="back-home" href="../index.html">← 직원화면</a>
+    <a class="back-home" href="../index.html">📷 스캔으로</a>
+  </div>
+
+  <div class="header">
+    <div class="header-top">
+      <h1>🧾 영수증 정리</h1>
+      <span class="badge-date">2026.12 · 가업지게차</span>
+    </div>
+    <div class="stats" id="statsRow"></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="searchInput" class="search-input" placeholder="가맹점, 지출자 검색...">
+    <div>
+      <div class="filter-label">날짜</div>
+      <div class="chips" id="dateChips"></div>
+    </div>
+    <div>
+      <div class="filter-label">지출자</div>
+      <div class="chips" id="whoChips"></div>
+    </div>
+  </div>
+
+  <div id="contentArea" class="list"></div>
+</div>
+
+<div class="sync-bar">
+  <div class="sync-info">사무업무 › 비용 › 지출영수증</div>
+  <div class="sync-links">
+    <a class="sync-link alt" href="../index.html">스캔</a>
+    <a class="sync-link" id="folderLink" href="#" target="_blank" rel="noopener">드라이브 폴더</a>
+  </div>
+</div>
+
+<div class="lb" id="lb">
+  <button class="lb-btn lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="이전">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="다음">›</button>
+  <img id="lbImg" alt="영수증 크게 보기">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn"};
+const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
+const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
+
+let selDate = '전체', selWho = '전체', q = '';
+const $ = id => document.getElementById(id);
+const num = v => Number(v || 0).toLocaleString('ko-KR');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dayOf = d => parseInt(String(d).slice(8, 10), 10);
+const dateLabel = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + dayOf(d) + '일';
+
+let shots = [], shotIdx = -1;
+function openShot(src, cap) {
+  shotIdx = shots.findIndex(s => s.src === src);
+  if (shotIdx < 0) { shots.push({src, cap}); shotIdx = shots.length - 1; }
+  $('lbImg').src = src;
+  $('lbCap').textContent = (shots[shotIdx].cap || '') + '  (' + (shotIdx + 1) + '/' + shots.length + ')';
+  $('lb').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeShot() {
+  $('lb').classList.remove('on');
+  $('lbImg').removeAttribute('src');
+  document.body.style.overflow = '';
+}
+function stepShot(d) {
+  if (!shots.length) return;
+  shotIdx = (shotIdx + d + shots.length) % shots.length;
+  const s = shots[shotIdx];
+  $('lbImg').src = s.src;
+  $('lbCap').textContent = (s.cap || '') + '  (' + (shotIdx + 1) + '/' + shots.length + ')';
+}
+
+function paint() {
+  const rows = DATA.rows;
+  $('folderLink').href = FOLDER;
+
+  const dates = Array.from(new Set(rows.map(r => r.d))).sort((a, b) => b.localeCompare(a));
+  if (selDate !== '전체' && dates.indexOf(selDate) === -1) selDate = '전체';
+  $('dateChips').innerHTML = ['전체'].concat(dates).map(d =>
+    '<button class="chip ' + (selDate === d ? 'active' : '') + '" type="button" data-date="' + d + '">'
+    + (d === '전체' ? '전체 날짜' : dayOf(d) + '일') + '</button>').join('');
+
+  const whoList = DATA.people.slice();
+  if (selWho !== '전체' && whoList.indexOf(selWho) === -1) selWho = '전체';
+  $('whoChips').innerHTML = ['전체'].concat(whoList).map(w =>
+    '<button class="chip ' + (selWho === w ? 'active' : '') + '" type="button" data-who="' + esc(w) + '">'
+    + (w === '전체' ? '전체 지출자' : esc(w)) + '</button>').join('');
+
+  const key = q.trim().toLowerCase();
+  const filtered = rows.filter(r => {
+    if (selDate !== '전체' && r.d !== selDate) return false;
+    if (selWho !== '전체' && r.p !== selWho) return false;
+    if (key) {
+      const hay = [r.m, r.x, r.p, r.n, dateLabel(r.d)].join(' ').toLowerCase();
+      if (!hay.includes(key)) return false;
+    }
+    return true;
+  });
+
+  const amount = filtered.reduce((s, r) => s + (Number(r.a) || 0), 0);
+  const people = Array.from(new Set(filtered.map(r => r.p)));
+  $('statsRow').innerHTML =
+      stat('올린 영수증', filtered.length + '장', '실제 사진')
+    + stat('합계 금액', num(amount) + '원', people.length ? people.join(' · ') : '—');
+
+  const area = $('contentArea');
+  if (!filtered.length) {
+    area.innerHTML = '<div class="empty">조건에 맞는 영수증이 없어요.</div>';
+    shots = [];
+    return;
+  }
+
+  const byDate = {};
+  filtered.forEach(r => { (byDate[r.d] = byDate[r.d] || []).push(r); });
+  const dkeys = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
+
+  shots = [];
+  let html = '';
+  dkeys.forEach(d => {
+    const list = byDate[d];
+    const amt = list.reduce((s, r) => s + (Number(r.a) || 0), 0);
+    html += '<div class="day-group"><div class="day-head"><span>' + dateLabel(d) + ' · ' + list.length + '장</span>'
+      + '<span class="dh-sub">' + num(amt) + '원</span></div>';
+    list.forEach(r => {
+      const src = 'imgs/' + r.img;
+      const cap = dateLabel(r.d) + ' ' + r.m + ' / ' + r.p + ' / ' + num(r.a) + '원';
+      shots.push({src, cap});
+      html += '<article class="card">'
+        + '<button class="shot" type="button" data-src="' + src + '" data-cap="' + esc(cap) + '">'
+        + '<img src="' + src + '" alt="' + esc(r.m) + ' 영수증" loading="lazy">'
+        + '<span class="zoom">🔍 크게 보기</span></button>'
+        + '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(r.m) + '</div>'
+        + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
+        + '<div class="work-desc">' + esc(r.x) + (r.n ? ' · ' + esc(r.n) : '') + '</div>'
+        + '<div class="card-bot"><span>' + (r.t ? esc(r.t) + ' 결제 · ' : '') + '<span class="amt">' + num(r.a) + '원</span></span>'
+        + '<a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a></div>'
+        + '</div></article>';
+    });
+    html += '</div>';
+  });
+  area.innerHTML = html;
+}
+function stat(label, val, sub) {
+  return '<div class="stat"><div class="stat-label">' + label + '</div>'
+    + '<div class="stat-val">' + val + '</div><div class="stat-sub">' + sub + '</div></div>';
+}
+
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) {
+    if (chip.dataset.date) selDate = chip.dataset.date;
+    if (chip.dataset.who) selWho = chip.dataset.who;
+    paint();
+    return;
+  }
+  const shot = e.target.closest('[data-src]');
+  if (shot) { openShot(shot.dataset.src, shot.dataset.cap); return; }
+});
+$('searchInput').addEventListener('input', e => { q = e.target.value; paint(); });
+$('lb').addEventListener('click', e => {
+  if (e.target.closest('.lb-close') || e.target === $('lb') || e.target === $('lbImg')) { closeShot(); return; }
+  if (e.target.closest('.lb-prev')) stepShot(-1);
+  if (e.target.closest('.lb-next')) stepShot(1);
+});
+document.addEventListener('keydown', e => {
+  if (!$('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') closeShot();
+  if (e.key === 'ArrowLeft') stepShot(-1);
+  if (e.key === 'ArrowRight') stepShot(1);
+});
+paint();
+</script>
+</body>
+</html>

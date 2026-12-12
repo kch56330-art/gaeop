@@ -168,9 +168,9 @@
     .btn:active { opacity: 0.7; }
     .btn-today {
       flex: none;
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--text);
     }
     .nav-btn {
       flex: none;
@@ -411,11 +411,17 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
+      gap: 5px;
       min-width: 0;
     }
+    .hero-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .hero-dow {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -806,9 +812,11 @@
       <div class="day-hero" id="dayHero">
         <div class="hero-num" id="dayNum">1</div>
         <div class="hero-meta">
-          <div class="hero-dow" id="dayDow">월요일</div>
+          <div class="hero-line">
+            <span class="hero-dow" id="dayDow">월요일</span>
+            <span class="badge" id="dayBadge">빨강 1일차</span>
+          </div>
           <div class="hero-month" id="dayMonth">2026년 12월</div>
-          <span class="badge" id="dayBadge">빨강 1일차</span>
         </div>
       </div>
 

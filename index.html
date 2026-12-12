@@ -76,7 +76,8 @@
       color: #0b1324;
       flex-shrink: 0;
     }
-    .brand img { width: 42px; height: 42px; object-fit: contain; display: block; }
+    /* v36: 로고를 두 배로 (42px → 84px, 좁은 화면 32px → 64px) */
+    .brand img { width: 84px; height: 84px; object-fit: contain; display: block; }
     .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; color: #1f2937; }
     .nav a:hover { color: var(--orange); }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -147,14 +148,15 @@
     @media (max-width: 540px) {
       .nav { display: none; }
       .header-inner { padding: 10px 12px; gap: 6px; }
-      .brand { font-size: 16px; gap: 6px; min-width: 0; }
-      .brand img { width: 32px; height: 32px; }
+      /* v36: 두 배로 커진 로고(64px)에 맞춰 이름·단추를 조금 줄여 한 줄에 가지런히 둔다 */
+      .brand { font-size: 15px; gap: 8px; min-width: 0; }
+      .brand img { width: 64px; height: 64px; }
       .brand span { white-space: nowrap; }
       .header-actions { gap: 5px; min-width: 0; flex-shrink: 1; }
-      .btn-staff, .btn-header { font-size: 11.5px; padding: 9px 8px; }
+      .btn-staff, .btn-header { font-size: 11px; padding: 8px 7px; }
     }
-    /* 아주 좁은 화면(320~344px): 로고만 남기고 버튼 3개는 그대로 한 줄 유지 */
-    @media (max-width: 344px) {
+    /* 아주 좁은 화면(320~400px): 커진 로고만 남기고 버튼 3개는 그대로 한 줄 유지 */
+    @media (max-width: 400px) {
       .brand span { display: none; }
     }
 
@@ -646,7 +648,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 35">v35</span>
+        <span class="staff-ver" aria-label="화면 버전 36">v36</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -667,7 +669,7 @@
           <span class="staff-action-label">메모</span>
           <span class="staff-action-sub">내용 입력</span>
         </button>
-        <a class="staff-action-btn" href="./dispatch/?v=35">
+        <a class="staff-action-btn" href="./dispatch/?v=36">
           <span class="staff-action-icon">📑</span>
           <span class="staff-action-label">배차일보</span>
           <span class="staff-action-sub">12월 내역</span>
@@ -762,7 +764,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=35">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=36">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -1022,7 +1024,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=35'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=36'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -1141,7 +1143,7 @@
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=35' : './records/receipt.html?v=35';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=36' : './records/receipt.html?v=36';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');

@@ -558,7 +558,7 @@
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" id="cancelAddBtn">취소</button>
-      <button class="btn-save" id="saveAddBtn">저장</button>
+      <button class="btn-save" id="saveAddBtn">반영</button>
     </div>
   </div>
 </div>
@@ -1233,7 +1233,7 @@ function applyAddReviewUI() {
   const banner = document.getElementById('addReviewBanner');
   if (banner) banner.classList.toggle('show', !editor);
   const btn = document.getElementById('saveAddBtn');
-  if (btn) btn.textContent = editor ? '저장' : '⏳ 편집자 검토 요청';
+  if (btn) btn.textContent = editor ? '반영' : '⏳ 편집자 검토 요청';
 }
 
 document.getElementById('openAddBtn').onclick = () => {

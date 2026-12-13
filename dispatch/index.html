@@ -499,7 +499,7 @@
 </div>
 
 <div class="sync-bar">
-  <div class="sync-info" id="syncInfo">드라이브 배차일보.xlsx 기준 (12/12)</div>
+  <div class="sync-info" id="syncInfo">드라이브 배차일보.xlsx 기준 (12/13)</div>
   <div class="sync-hint" id="syncHint">추가하면 드라이브로도 보내 5분 안에 반영돼요</div>
 </div>
 
@@ -907,8 +907,8 @@ function updateSyncBar() {
       : (addedCount > 0
         ? `직접 추가한 ${addedCount}건이 있어요`
         : (syncedOut > 0
-          ? `드라이브 배차일보.xlsx 기준 (12/12) · 추가분 ${syncedOut}건 반영됨`
-          : '드라이브 배차일보.xlsx 기준 (12/12)'));
+          ? `드라이브 배차일보.xlsx 기준 (12/13) · 추가분 ${syncedOut}건 반영됨`
+          : '드라이브 배차일보.xlsx 기준 (12/13)'));
     if (hint) hint.textContent = pendCount > 0
       ? '편집자 확인 뒤에 합계에 들어가요'
       : '추가하면 드라이브로도 보내 5분 안에 반영돼요';

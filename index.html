@@ -416,12 +416,7 @@
     .entry-badge.income { background: #dbeafe; color: #1d4ed8; }
     .entry-badge.expense { background: #fee2e2; color: #b91c1c; }
     .entry-badge.etc { background: #ede9fe; color: #5b21b6; }
-    /* v29: 편집자(8019)가 아닌 직원이 쓴 메모는 바로 반영되지 않고 편집자 검토를 거친다 */
-    .entry-badge.pending { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
-    .memo-review-banner { display: none; flex-direction: column; gap: 3px; background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 9px; padding: 10px 12px; }
-    .memo-review-banner.show { display: flex; }
-    .memo-review-banner strong { font-size: 13.5px; font-weight: 800; color: #9a3412; }
-    .memo-review-banner span { font-size: 12px; font-weight: 700; color: #b45309; line-height: 1.4; word-break: keep-all; }
+    /* v38: 편집자 검토·반영 단추를 없앴다. 작업확인서·영수증·메모 모두 누구든 올리면 바로 구글 드라이브로 간다. */
     /* v24: 메모 구분을 '기타'(사업자등록증 등)로 골랐을 때만 나오는 간편 보조줄 */
     .memo-etc-tools { display: none; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px; padding: 9px; }
     .memo-etc-tools.show { display: flex; }
@@ -481,12 +476,6 @@
     .entry-mini-btn { background: #f1f5f9; color: #1e293b; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .entry-del { background: #f3f4f6; color: #6b7280; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
     .entry-del.confirming { background: #dc2626; color: #fff; }
-    /* v33: 편집자(8019)가 검토 대기 건을 정식으로 반영하는 단추 — 삭제 단추 옆에 나란히 (v34: 반영 끝난 건은 단추 숨김) */
-    .entry-approve { background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-    .entry-approve:active { transform: scale(0.98); }
-    .entry-approve.done { background: #dcfce7; color: #166534; }
-    .entry-approve:disabled { opacity: 0.6; }
-    .entry-badge.approved { background: #dcfce7; color: #166534; }
     .empty-state { text-align: center; padding: 28px 16px; color: #6b7280; font-size: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -648,7 +637,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 37">v37</span>
+        <span class="staff-ver" aria-label="화면 버전 38">v38</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -680,10 +669,6 @@
         <div class="composer-head">
           <span class="composer-head-left"><span id="composerTitle">메모 작성</span><span id="multiProgress" class="multi-progress"></span></span>
           <button type="button" class="btn-cancel" style="padding:6px 12px;font-size:12px;" onclick="closeComposer()">닫기</button>
-        </div>
-        <div id="memoReviewBanner" class="memo-review-banner" role="status">
-          <strong>⏳ 직원 입력은 편집자 검토 후 반영됩니다</strong>
-          <span>보내면 편집자가 확인한 뒤에 배차일보·매출에 들어갑니다. 작업확인서·영수증 스캔은 그대로 바로 저장됩니다.</span>
         </div>
         <img id="composerPreview" class="composer-preview" alt="미리보기" />
         <div id="scanFlatNote" class="scan-flat-note">
@@ -1024,7 +1009,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=37'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=38'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -2003,22 +1988,6 @@
       if (state) state.classList.remove('show');
     }
 
-    /* v29: 메모는 편집자(8019)가 아니면 바로 저장하지 않고 '편집자 검토 대기'로 보낸다.
-       작업확인서·영수증 스캔은 직원·편집자 모두 지금처럼 바로 저장한다. */
-    function memoNeedsReview() {
-      return activeKind === 'memo' && currentRole !== 'editor';
-    }
-    /* 지금 열린 입력 화면이 검토 대기 대상(직원 메모)이면 안내 띠를 켜고 저장 단추 이름을 바꾼다 */
-    function applyPendingReviewUI() {
-      var pending = memoNeedsReview();
-      var banner = document.getElementById('memoReviewBanner');
-      if (banner) banner.classList.toggle('show', pending);
-      var btn = document.getElementById('saveEntryBtn');
-      if (btn) btn.textContent = pending ? '⏳ 편집자 검토 요청' : '저장하기';
-      var allBtn = document.getElementById('saveAllBtn');
-      if (allBtn && pending) allBtn.classList.remove('show');
-    }
-
     function openMemoComposer() {
       activeKind = 'memo';
       pendingImageData = '';
@@ -2047,7 +2016,6 @@
       updateFieldClearButtons();
       baseCanvasData = null; autoQuad = null; perspectiveApplied = false;
       updateScanFlatNote();
-      applyPendingReviewUI();
       document.getElementById('composerCard').classList.add('open');
       document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       if (window.GaeopBack) GaeopBack.sync();
@@ -2397,7 +2365,6 @@
       activeKind = ''; pendingImageData = ''; rawCanvasData = null; scanMode = 'scan_color';
       baseCanvasData = null; autoQuad = null; perspectiveApplied = false; cornerPoints = [];
       updateScanFlatNote();
-      applyPendingReviewUI();
     }
 
     function getEntries() {
@@ -2437,15 +2404,8 @@
       var defaultTitle = (category === '수입' || category === '지출' || category === '기타') ? category + ' 메모' : labels[kind];
       var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
       var note = document.getElementById('entryNote').value.trim();
-      /* v29: 직원이 쓴 메모는 [검토대기] 표시를 붙여 보낸다 — 5분 자동 감시가 바로 반영하지 않고
-         편집자 검토 단계에서 멈춘다. 편집자(8019)가 쓴 메모는 예전처럼 그대로 보낸다. */
-      var needsReview = memoNeedsReview();
-      if (needsReview) {
-        title = '[검토대기]_' + title;
-        note = '[편집자검토대기]' + (note ? '\n' + note : '');
-      }
+      /* v38: 편집자·직원 구분 없이 그대로 보낸다 — 사월이가 5분 안에 자동으로 반영한다 */
       var entry = makeEntry(kind, pendingImageData, title, note, category);
-      if (needsReview) entry.pending = true;
       var saved = storeEntry(entry);
       /* 다음 사진이 남아 있으면 화면만 초기화하고 그 사진의 미리보기를 이어서 연다 */
       var next = multiFileQueue.length ? multiFileQueue.shift() : null;
@@ -2540,7 +2500,7 @@
         if (onDone) onDone(false);
         return;
       }
-      setDriveStatus('sending', entry.pending ? '⏳ 편집자 검토 대기로 보내는 중...' : '☁️ 구글 드라이브로 보내는 중...');
+      setDriveStatus('sending', '☁️ 구글 드라이브로 보내는 중...');
       var payload = {
         token: DRIVE_TOKEN,
         kind: entry.kind,
@@ -2557,9 +2517,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         }).then(function () {
-          setDriveStatus('ok', (entry.pending
-            ? '⏳ 편집자 검토 대기로 보냈어요 · 확인 후 반영됩니다 · '
-            : '☁️ 구글 드라이브 자동 저장 요청됨 · ') + entry.created_at);
+          setDriveStatus('ok', '☁️ 구글 드라이브로 보냈어요 · 사월이가 5분 안에 자동으로 반영해요 · ' + entry.created_at);
           if (onDone) onDone(true);
         }).catch(function () {
           setDriveStatus('fail', '⚠️ 구글 드라이브 저장 실패 · 이 기기에는 저장됨');
@@ -2579,12 +2537,11 @@
       list.innerHTML = items.map(function (item) {
         var meta = kindMap[item.kind] || { label: item.kind, cls: '' };
         var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : '';
-        /* v34: 편집자에게는 저장(있을 때) · 반영 · 삭제 단추를 한 줄에 보여 준다.
-           한 번 반영이 끝난 건(approved)은 반영·삭제 단추를 아예 그리지 않고 ✅ 반영 요청됨 배지만 남긴다. */
+        /* v38: 이미지 카드의 ⬇️ 저장(거래처 분실 때 폰 갤러리에 내려받아 다시 보내는 용도)은 그대로 두고,
+           삭제는 편집자(8019)에게만 보여 준다. 반영 단추는 없앴다. */
         var btnParts = [];
         if (item.image) btnParts.push('<a class="entry-mini-btn" download="gaeop_' + item.id + '.jpg" href="' + item.image + '">⬇️ 저장</a>');
-        if (currentRole === 'editor' && !item.approved) {
-          btnParts.push('<button type="button" class="entry-approve" onclick="approveEntry(this, ' + item.id + ')">반영</button>');
+        if (currentRole === 'editor') {
           btnParts.push('<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>');
         }
         var actionBtns = btnParts.length ? '<div class="entry-btns">' + btnParts.join('') + '</div>' : '';
@@ -2592,53 +2549,29 @@
         if (item.category === '수입') catBadge = '<span class="entry-badge income">수입</span>';
         else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
         else if (item.category === '기타') catBadge = '<span class="entry-badge etc">기타</span>';
-        var pendingBadge = item.pending
-          ? '<span class="entry-badge pending">⏳ 편집자 검토 대기</span>'
-          : (item.approved ? '<span class="entry-badge approved">✅ 반영 요청됨</span>' : '');
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + pendingBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
       }).join('');
     }
 
-    /* v33~v34: 편집자가 '반영'을 누르면 [검토대기] 표시를 떼고 정식으로 다시 보낸다.
-       전송이 되면 pending 플래그를 끄고 제목·내용을 정리해 이 기기에도 반영됨으로 남긴다.
-       approved가 되면 renderEntries가 반영·삭제 단추를 그리지 않는다. */
-    function stripReviewMarks(item) {
-      var title = String(item.title || '').replace(/^\[검토대기\]_\s*/, '');
-      var note = String(item.note || '').replace(/\[편집자검토대기\]/g, '').replace(/^[\s\n]+/, '');
-      return { title: title, note: note };
-    }
-
-    function approveEntry(btn, id) {
-      if (currentRole !== 'editor') return;
-      var item = null;
-      getEntries().forEach(function (x) { if (x.id === id) item = x; });
-      if (!item) { renderEntries(); return; }
-      var clean = stripReviewMarks(item);
-      var sendEntry = {
-        id: item.id, kind: item.kind, category: item.category || '',
-        title: clean.title, note: clean.note, image: item.image || '', created_at: item.created_at
-      };
-      btn.disabled = true;
-      btn.textContent = '보내는 중...';
-      sendEntryToDrive(sendEntry, function (ok) {
-        if (!ok) {
-          btn.disabled = false;
-          btn.textContent = '반영';
-          setDriveStatus('fail', '⚠️ 반영 전송 실패 · 잠시 뒤 다시 눌러 주세요');
-          return;
-        }
-        var items = getEntries();
-        items.forEach(function (x) {
-          if (x.id !== id) return;
-          delete x.pending;
-          x.approved = true;
-          x.title = clean.title;
-          x.note = clean.note;
-        });
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
-        renderEntries();
-        setDriveStatus('ok', '✅ 반영 요청됨 · 5분 안에 구글 드라이브에 정식으로 반영돼요 · ' + item.created_at);
+    /* v38: 예전 화면(v29~v37)이 이 기기에 남긴 '검토 대기' 메모를 일반 항목으로 정리한다.
+       - 화면에는 [검토대기] 표시·반영 단추 없이 보통 메모로 보이게 제목·내용의 표시를 뗀다.
+       - 이미 드라이브로 보내 둔 건은 그대로 두고(같은 사진이 두 번 들어가지 않게),
+         이 기기 기록에만 남은 검토 표식을 지운다. */
+    function migrateLegacyEntries() {
+      var items = getEntries();
+      if (!items.length) return;
+      var changed = false;
+      items.forEach(function (x) {
+        var marked = x.pending === true || x.approved === true
+          || /\[검토대기\]/.test(String(x.title || '')) || /\[편집자검토대기\]/.test(String(x.note || ''));
+        if (!marked) return;
+        x.title = String(x.title || '').replace(/^\[검토대기\]_\s*/, '');
+        x.note = String(x.note || '').replace(/\[\s*편집자\s*검토\s*대기\s*\]/g, '').replace(/^[\s\n]+/, '');
+        delete x.pending;
+        delete x.approved;
+        changed = true;
       });
+      if (changed) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {} }
     }
 
     function deleteEntry(btn, id) {
@@ -2698,6 +2631,9 @@
       }
     });
     bindCornerHandles();
+
+    /* v38: 기기에 남아 있던 예전 [검토대기] 항목을 보통 항목으로 정리한 뒤 화면을 연다 */
+    migrateLegacyEntries();
 
     /* v26: ?staff=1(또는 #staff)로 들어오면 공개 첫 화면 대신 직원 메뉴(또는 비밀번호 입력)를 바로 연다 */
     enterStaffFromUrl();

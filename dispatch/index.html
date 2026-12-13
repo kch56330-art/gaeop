@@ -913,11 +913,11 @@ function updateSyncBar() {
       : '추가하면 드라이브로도 보내 5분 안에 반영돼요';
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
-    info.textContent = '12월 수금내역 기준 (12/12) · ' + SUEGEUM_ROWS.length + '건';
+    info.textContent = '12월 수금내역 기준 (12/13) · ' + SUEGEUM_ROWS.length + '건';
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else {
-    info.textContent = '12월 비용내역 기준 (12/12)';
+    info.textContent = '12월 비용내역 기준 (12/13)';
     if (hint) hint.textContent = '드라이브 비용내역 표 그대로예요';
     if (link) link.hidden = true;
   }

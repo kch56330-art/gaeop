@@ -419,6 +419,9 @@
     .entry-badge.income { background: #dbeafe; color: #1d4ed8; }
     .entry-badge.expense { background: #fee2e2; color: #b91c1c; }
     .entry-badge.etc { background: #ede9fe; color: #5b21b6; }
+    /* v40: 메모 구분에 '매출'·'예약'을 더한다 */
+    .entry-badge.sales { background: #dcfce7; color: #15803d; }
+    .entry-badge.booking { background: #ffedd5; color: #c2410c; }
     /* v38: 편집자 검토·반영 단추를 없앴다. 작업확인서·영수증·메모 모두 누구든 올리면 바로 구글 드라이브로 간다. */
     /* v24: 메모 구분을 '기타'(사업자등록증 등)로 골랐을 때만 나오는 간편 보조줄 */
     .memo-etc-tools { display: none; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px; padding: 9px; }
@@ -640,7 +643,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 39">v39</span>
+        <span class="staff-ver" aria-label="화면 버전 40">v40</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -703,6 +706,8 @@
           <select id="memoCategory" onchange="onMemoCategoryChange()">
             <option value="수입">수입</option>
             <option value="지출">지출</option>
+            <option value="매출">매출</option>
+            <option value="예약">예약</option>
             <option value="기타">기타 (사업자등록증 등)</option>
           </select>
           <div id="memoEtcTools" class="memo-etc-tools">
@@ -1923,8 +1928,13 @@
       syncMemoEtcTools();
       var titleEl = document.getElementById('entryTitle');
       if (!titleEl) return;
-      if (document.getElementById('memoCategory').value === '기타') {
+      var cat = document.getElementById('memoCategory').value;
+      if (cat === '기타') {
         titleEl.placeholder = '제목 (예: 사업자등록증 / 김차현)';
+      } else if (cat === '예약') {
+        titleEl.placeholder = '제목 (예: 15일 07:00 신아 파이프)';
+      } else if (cat === '매출') {
+        titleEl.placeholder = '제목 (예: 오엔건설 작업 / 2시간 16만원)';
       } else {
         titleEl.placeholder = '메모 제목 (예: 내일 오전 배차 일정)';
       }
@@ -2420,7 +2430,8 @@
       var kind = activeKind;
       var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
       var category = kind === 'memo' ? document.getElementById('memoCategory').value : '';
-      var defaultTitle = (category === '수입' || category === '지출' || category === '기타') ? category + ' 메모' : labels[kind];
+      /* v40: 빈 제목이면 고른 구분 이름으로 ('매출 메모'·'예약 메모' 포함) */
+      var defaultTitle = category ? category + ' 메모' : labels[kind];
       var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
       var note = document.getElementById('entryNote').value.trim();
       /* v38: 편집자·직원 구분 없이 그대로 보낸다 — 사월이가 5분 안에 자동으로 반영한다 */
@@ -2564,10 +2575,10 @@
           btnParts.push('<button type="button" class="entry-del" onclick="deleteEntry(this, ' + item.id + ')">삭제</button>');
         }
         var actionBtns = btnParts.length ? '<div class="entry-btns">' + btnParts.join('') + '</div>' : '';
-        var catBadge = '';
-        if (item.category === '수입') catBadge = '<span class="entry-badge income">수입</span>';
-        else if (item.category === '지출') catBadge = '<span class="entry-badge expense">지출</span>';
-        else if (item.category === '기타') catBadge = '<span class="entry-badge etc">기타</span>';
+        /* v40: 메모 구분 배지 — 수입·지출·매출·예약·기타 */
+        var catMap = { '수입': 'income', '지출': 'expense', '매출': 'sales', '예약': 'booking', '기타': 'etc' };
+        var catBadge = catMap[item.category]
+          ? '<span class="entry-badge ' + catMap[item.category] + '">' + item.category + '</span>' : '';
         return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
       }).join('');
     }

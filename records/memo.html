@@ -16,6 +16,8 @@
     --accent: #0d9488; --accent-soft: #ecfdf9;
     --in-bg: #dbeafe; --in-fg: #1d4ed8;
     --out-bg: #fee2e2; --out-fg: #b91c1c;
+    --sales-bg: #dcfce7; --sales-fg: #15803d;
+    --book-bg: #ffedd5; --book-fg: #c2410c;
     --etc-bg: #ede9fe; --etc-fg: #5b21b6;
     --shadow: 0 2px 8px rgba(15, 37, 68, 0.06);
   }
@@ -27,6 +29,8 @@
       --accent: #2dd4bf; --accent-soft: #0d2925;
       --in-bg: #14284d; --in-fg: #93c5fd;
       --out-bg: #3b1620; --out-fg: #fca5a5;
+      --sales-bg: #14331f; --sales-fg: #86efac;
+      --book-bg: #3b2412; --book-fg: #fdba74;
       --etc-bg: #2a1f4d; --etc-fg: #c4b5fd;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
@@ -112,6 +116,8 @@
   }
   .card.in { border-left-color: var(--in-fg); }
   .card.out { border-left-color: var(--out-fg); }
+  .card.sales { border-left-color: var(--sales-fg); }
+  .card.booking { border-left-color: var(--book-fg); }
   .card.etc { border-left-color: var(--etc-fg); }
   .card-body { padding: 11px 13px 12px; }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -120,6 +126,8 @@
   }
   .entry-badge.in { background: var(--in-bg); color: var(--in-fg); }
   .entry-badge.out { background: var(--out-bg); color: var(--out-fg); }
+  .entry-badge.sales { background: var(--sales-bg); color: var(--sales-fg); }
+  .entry-badge.booking { background: var(--book-bg); color: var(--book-fg); }
   .entry-badge.etc { background: var(--etc-bg); color: var(--etc-fg); }
   .memo-time {
     font-size: 11.5px; font-weight: 700; color: var(--muted);
@@ -206,7 +214,7 @@ const DATA = {"asOf":"2026-12-14 13:58","folders":{"수금메모":"1U0EYkkech1ZR
 const FD = DATA.folders || {};
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 const FOLDER_URL = id => 'https://drive.google.com/drive/folders/' + id;
-const CAT = { '수입': { cls: 'in', label: '수입' }, '지출': { cls: 'out', label: '지출' }, '기타': { cls: 'etc', label: '기타' } };
+const CAT = { '수입': { cls: 'in', label: '수입' }, '지출': { cls: 'out', label: '지출' }, '매출': { cls: 'sales', label: '매출' }, '예약': { cls: 'booking', label: '예약' }, '기타': { cls: 'etc', label: '기타' } };
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 let selCat = '전체', q = '';
@@ -221,9 +229,9 @@ function paint() {
   const rows = DATA.memos || [];
   $('folderLink').href = FD['수금메모'] ? FOLDER_URL(FD['수금메모']) : '#';
 
-  const counts = { '전체': rows.length, '수입': 0, '지출': 0, '기타': 0 };
+  const counts = { '전체': rows.length, '수입': 0, '지출': 0, '매출': 0, '예약': 0, '기타': 0 };
   rows.forEach(r => { const k = r.cat in counts ? r.cat : '기타'; counts[k] += 1; });
-  $('catChips').innerHTML = ['전체', '수입', '지출', '기타'].map(c =>
+  $('catChips').innerHTML = ['전체', '수입', '지출', '매출', '예약', '기타'].map(c =>
     '<button class="chip ' + (selCat === c ? 'active' : '') + '" type="button" data-cat="' + c + '">'
     + (c === '전체' ? '전체' : c) + '<span class="cnt">' + counts[c] + '</span></button>').join('');
 
@@ -239,7 +247,7 @@ function paint() {
 
   $('statsRow').innerHTML =
       stat('메모', filtered.length + '건', selCat === '전체' && !key ? '드라이브 저장 기준' : '고른 조건')
-    + stat('마지막 등록', DATA.asOf ? md(DATA.asOf) + ' ' + hm(DATA.asOf) : '—', '수입 ' + counts['수입'] + ' · 지출 ' + counts['지출'] + ' · 기타 ' + counts['기타']);
+    + stat('마지막 등록', DATA.asOf ? md(DATA.asOf) + ' ' + hm(DATA.asOf) : '—', '수입 ' + counts['수입'] + ' · 지출 ' + counts['지출'] + ' · 매출 ' + counts['매출'] + ' · 예약 ' + counts['예약'] + ' · 기타 ' + counts['기타']);
 
   const area = $('contentArea');
   if (!filtered.length) {

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>메모 정리 · 가업지게차</title>
+<link rel="icon" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root {
+    --bg: #f4f6f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --ink: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --navy: #0f2544; --navy-soft: #e8eef7;
+    --accent: #0d9488; --accent-soft: #ecfdf9;
+    --in-bg: #dbeafe; --in-fg: #1d4ed8;
+    --out-bg: #fee2e2; --out-fg: #b91c1c;
+    --etc-bg: #ede9fe; --etc-fg: #5b21b6;
+    --shadow: 0 2px 8px rgba(15, 37, 68, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120; --surface: #131c31; --surface-2: #1a253d;
+      --ink: #f1f5f9; --muted: #94a3b8; --line: #24324d;
+      --navy: #1e3a6d; --navy-soft: #1a2c4e;
+      --accent: #2dd4bf; --accent-soft: #0d2925;
+      --in-bg: #14284d; --in-fg: #93c5fd;
+      --out-bg: #3b1620; --out-fg: #fca5a5;
+      --etc-bg: #2a1f4d; --etc-fg: #c4b5fd;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  input, select, textarea, button { font-size: 16px; line-height: 1.45; touch-action: manipulation; }
+  input { font-family: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
+  .topnav { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .back-home {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .back-home:active { background: var(--surface-2); }
+  .header {
+    background: var(--navy); color: #fff; border-radius: 16px;
+    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .header h1 {
+    margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .badge-date {
+    font-size: 12px; background: rgba(255,255,255,0.16);
+    padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+  .stat { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 10px; min-width: 0; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.75); }
+  .stat-val {
+    font-size: 17px; font-weight: 800; margin-top: 2px;
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stat-sub { font-size: 10px; color: rgba(255,255,255,0.65); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .search-input {
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .filter-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 0 0 3px 2px; }
+  .chips {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    min-width: 0; white-space: nowrap; -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .chip .cnt {
+    display: inline-block; margin-left: 4px; font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11px; opacity: 0.8;
+  }
+  .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .day-group { margin-bottom: 10px; }
+  .day-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 8px 4px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted);
+  }
+  .day-head .dh-sub { font-weight: 700; white-space: nowrap; font-size: 11.5px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 8px;
+    border-left: 4px solid var(--line);
+  }
+  .card.in { border-left-color: var(--in-fg); }
+  .card.out { border-left-color: var(--out-fg); }
+  .card.etc { border-left-color: var(--etc-fg); }
+  .card-body { padding: 11px 13px 12px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .entry-badge {
+    font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .entry-badge.in { background: var(--in-bg); color: var(--in-fg); }
+  .entry-badge.out { background: var(--out-bg); color: var(--out-fg); }
+  .entry-badge.etc { background: var(--etc-bg); color: var(--etc-fg); }
+  .memo-time {
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+    font-family: 'JetBrains Mono', 'Pretendard', monospace; white-space: nowrap; flex-shrink: 0;
+  }
+  .memo-title { font-size: 15.5px; font-weight: 800; color: var(--ink); margin-top: 7px; word-break: keep-all; overflow-wrap: anywhere; }
+  .memo-text {
+    margin: 6px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink);
+    white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .card-bot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: 11.5px; color: var(--muted);
+  }
+  .card-bot .src { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc-btn {
+    display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+    text-decoration: none; font-size: 12px; font-weight: 800;
+    color: #fff; background: var(--navy); padding: 7px 11px; border-radius: 9px;
+  }
+  .doc-btn:active { opacity: 0.8; }
+  .empty {
+    background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
+    padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700;
+  }
+  .sync-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--surface); border-top: 1px solid var(--line);
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 20;
+  }
+  .sync-info {
+    font-size: 11.5px; color: var(--muted); min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .sync-links { display: flex; gap: 6px; flex-shrink: 0; }
+  .sync-link {
+    display: inline-block; background: var(--navy); color: #fff;
+    text-decoration: none; font-size: 12px; font-weight: 700;
+    padding: 9px 12px; border-radius: 10px; white-space: nowrap;
+  }
+  .sync-link.alt { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnav">
+    <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
+    <a class="back-home" href="./?v=40">📋 작업확인서</a>
+    <a class="back-home" href="./receipt.html?v=40">🧾 영수증</a>
+    <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
+  </div>
+
+  <div class="header">
+    <div class="header-top">
+      <h1>📝 메모 정리</h1>
+      <span class="badge-date">2026.12 · 가업지게차</span>
+    </div>
+    <div class="stats" id="statsRow"></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="searchInput" class="search-input" placeholder="거래처, 금액, 내용으로 검색...">
+    <div>
+      <div class="filter-label">구분</div>
+      <div class="chips" id="catChips"></div>
+    </div>
+  </div>
+
+  <div id="contentArea" class="list"></div>
+</div>
+
+<div class="sync-bar">
+  <div class="sync-info" id="syncInfo">사무업무 › 수금메모 · 지출메모</div>
+  <div class="sync-links">
+    <a class="sync-link alt" href="../index.html?staff=1">메모 쓰기</a>
+    <a class="sync-link" id="folderLink" href="#" target="_blank" rel="noopener">드라이브 폴더</a>
+  </div>
+</div>
+
+<script>
+const DATA = {"asOf":"2026-12-14 13:58","folders":{"수금메모":"1U0EYkkech1ZREOYsI8rAWPISpXIJje3r","지출메모":"1bloXeitZXUcP7iY0yU4IZvMi8HUNeurz","월별정리":"1zld4ESSdTeWGy9U7M_ojvuhIROuH0qsB"},"memos":[{"cat":"수입","title":"15일 07_00신아 파이프","body":"","at":"2026-12-14 13:58","file":"2026-12-14_15일 07_00신아 파이프.txt","fid":"1BWMLxuyA0ZePSKzJyYtOpCiXufSnQZ7n","folder":"수금메모"},{"cat":"기타","title":"연라동300","body":"13시 태양광자재하차","at":"2026-12-14 13:20","file":"2026-12-14_연라동300_메모.txt","fid":"1pT_sJSIlALSYA-SlxDXKgqMYC74dCPxX","folder":"월별정리"},{"cat":"수입","title":"선광이엔지 8만원 김차현 카드입금","body":"선광이엔지 8만원 김차현 카드입금","at":"2026-12-13 21:30","file":"2026-12-13_수금.txt","fid":"1GpoLJw9-GyHEAKedm8SHKLuXLyq2Y9i5","folder":"수금메모"},{"cat":"지출","title":"오학지게차-지오건설-김차현","body":"오학지게차-지오건설-김차현","at":"2026-12-12 19:18","file":"2026-12-12_지급.txt","fid":"16FgGrLXl_F_JoLeZpQfssIxEG6DdzMgU","folder":"지출메모"},{"cat":"수입","title":"더원종합건설 16만원","body":"12/11\n더원종합건설 16만원\n김차현","at":"2026-12-12 14:21","file":"2026-12-12_수금.txt","fid":"1EtMVCH969t3OUUS16yeO527PJzhm8jtj","folder":"수금메모"},{"cat":"수입","title":"더원종합건설 24만원","body":"12/11\n더원종합건설 24만원\n김차현","at":"2026-12-12 14:20","file":"2026-12-12_수금.txt","fid":"1YkbJ1jggcPDNzBMMfVG5s82g0RP-VJUs","folder":"수금메모"},{"cat":"수입","title":"수금","body":"[Web발신]\n2026/12/11 15:51\n입금 264,000원\n잔액 1,349,102원\n(주)더원종합건설\n077***80904015\n기업","at":"2026-12-12 14:18","file":"2026-12-12_수금.txt","fid":"1iZ8MSK3tBIswoN7qtMaPtS-LrTvmsuFt","folder":"수금메모"},{"cat":"수입","title":"12.11 수금 영이엔씨 8만원","body":"","at":"2026-12-11 20:03","file":"2026-12-11_12.11 수금 영이엔씨 8만원.txt","fid":"1h0svE7ZgzpAkwSHz1DuS7X1TmCMRCG7S","folder":"수금메모"},{"cat":"수입","title":"12월 10일 지티일레콘 8만원 김차현","body":"12월 10일 지티일레콘 8만원 김차현","at":"2026-12-11 06:08","file":"2026-12-11_수금.txt","fid":"18KzhSXgFbO24d2YQfKN5_X6Jz_hKfO6j","folder":"수금메모"},{"cat":"수입","title":"12월 10일 신승에프앤티 24만원김차현","body":"12월 10일 신승에프앤티 24만원김차현","at":"2026-12-11 05:38","file":"2026-12-11_수금.txt","fid":"1hEqSAU-Z5lY5dKPrmzGG-aG9_p4Hl79D","folder":"수금메모"},{"cat":"수입","title":"12.9 영이엔씨 8만원","body":"12.9 영이엔씨 8만원","at":"2026-12-09 13:09","file":"12.9 영이엔씨 8만원.txt","fid":"1poU6ZFqKdy7ET6hoSLfTAHIvDNaecRK4","folder":"수금메모"},{"cat":"지출","title":"비용 12/4일","body":"비용\n12/4일 오학지게차-금강 24만원 김차현","at":"2026-12-04 13:26","file":"비용 12/4일.txt","fid":"1D9bfkJUoVZ6Nc09XHhBtVaHMyn_XzcWM","folder":"지출메모"},{"cat":"지출","title":"비용 12월2일","body":"비용\n12월2일 오학지게차-서한디앤씨,천년건설 16만원 김차현","at":"2026-12-02 13:25","file":"비용 12월2일.txt","fid":"1v-Baq99-dy3NnWvw6D-vW9-7UhPzAmsb","folder":"지출메모"},{"cat":"지출","title":"지출 12/1","body":"지출\n12/1 삼보3시간싸인분\n240,000\n삼보 축의금\n200,000\n권철오","at":"2026-12-01 21:00","file":"지출 12/1.txt","fid":"1m01_uVoexU0dEpi195nvWLRR19L8Zxr0","folder":"지출메모"},{"cat":"수입","title":"12/1 탑이엔씨","body":"12/1 탑이엔씨 560,000권철오\n\n넥스로지텍\n500,000 김영건","at":"2026-12-01 20:57","file":"12/1 탑이엔씨.txt","fid":"1s8rCZBmHVvTPB7eIKM4TVvXn8WQ9rUvi","folder":"수금메모"},{"cat":"수입","title":"12월 1일 유광토건","body":"12월 1일 유광토건 160,000 김차현 \n12월 3일 신의실업 960,000 김차현","at":"2026-12-01 11:32","file":"12월 1일 유광토건.txt","fid":"1uZvV7LS8-PW-YB6_A_tLXVgGPOxAwkHt","folder":"수금메모"},{"cat":"수입","title":"수금 12/1동화케이팅","body":"수금\n12/1동화케이팅 16만원 김영건\n\n12/2 와이에스테크\n32만원 권철오","at":"2026-12-01 01:27","file":"수금 12/1동화케이팅.txt","fid":"1odzggDszzg4tUiVzY2wX4DuzuogiZ5tR","folder":"수금메모"}]};
+const FD = DATA.folders || {};
+const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
+const FOLDER_URL = id => 'https://drive.google.com/drive/folders/' + id;
+const CAT = { '수입': { cls: 'in', label: '수입' }, '지출': { cls: 'out', label: '지출' }, '기타': { cls: 'etc', label: '기타' } };
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+let selCat = '전체', q = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const md = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + parseInt(String(d).slice(8, 10), 10) + '일';
+const hm = d => String(d).slice(11, 16);
+const wdOf = d => WD[new Date(String(d).slice(0, 10) + 'T00:00:00').getDay()];
+const catOf = c => CAT[c] || CAT['기타'];
+
+function paint() {
+  const rows = DATA.memos || [];
+  $('folderLink').href = FD['수금메모'] ? FOLDER_URL(FD['수금메모']) : '#';
+
+  const counts = { '전체': rows.length, '수입': 0, '지출': 0, '기타': 0 };
+  rows.forEach(r => { const k = r.cat in counts ? r.cat : '기타'; counts[k] += 1; });
+  $('catChips').innerHTML = ['전체', '수입', '지출', '기타'].map(c =>
+    '<button class="chip ' + (selCat === c ? 'active' : '') + '" type="button" data-cat="' + c + '">'
+    + (c === '전체' ? '전체' : c) + '<span class="cnt">' + counts[c] + '</span></button>').join('');
+
+  const key = q.trim().toLowerCase();
+  const filtered = rows.filter(r => {
+    if (selCat !== '전체' && (r.cat || '기타') !== selCat) return false;
+    if (key) {
+      const hay = [r.title, r.body, r.cat, md(r.at)].join(' ').toLowerCase();
+      if (!hay.includes(key)) return false;
+    }
+    return true;
+  });
+
+  $('statsRow').innerHTML =
+      stat('메모', filtered.length + '건', selCat === '전체' && !key ? '드라이브 저장 기준' : '고른 조건')
+    + stat('마지막 등록', DATA.asOf ? md(DATA.asOf) + ' ' + hm(DATA.asOf) : '—', '수입 ' + counts['수입'] + ' · 지출 ' + counts['지출'] + ' · 기타 ' + counts['기타']);
+
+  const area = $('contentArea');
+  if (!filtered.length) {
+    area.innerHTML = '<div class="empty">조건에 맞는 메모가 없어요.</div>';
+    return;
+  }
+
+  const byDate = {};
+  filtered.forEach(r => { const d = String(r.at).slice(0, 10); (byDate[d] = byDate[d] || []).push(r); });
+  const dkeys = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
+
+  let html = '';
+  dkeys.forEach(d => {
+    const list = byDate[d].slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    html += '<div class="day-group"><div class="day-head"><span>' + md(d) + ' (' + wdOf(d) + ') · ' + list.length + '건</span>'
+      + '<span class="dh-sub">' + list.map(r => r.cat || '기타').filter((v, i, a) => a.indexOf(v) === i).join(' · ') + '</span></div>';
+    list.forEach(r => {
+      const c = catOf(r.cat);
+      const body = (r.body || '').trim();
+      const showBody = body && body.replace(/\s+/g, ' ').trim() !== (r.title || '').replace(/\s+/g, ' ').trim();
+      html += '<article class="card ' + c.cls + '"><div class="card-body">'
+        + '<div class="card-top"><span class="entry-badge ' + c.cls + '">' + c.label + '</span>'
+        + '<span class="memo-time">' + hm(r.at) + '</span></div>'
+        + '<div class="memo-title">' + esc(r.title || '메모') + '</div>'
+        + (showBody ? '<p class="memo-text">' + esc(body) + '</p>' : '')
+        + '<div class="card-bot"><span class="src">' + esc(r.folder || '') + ' · ' + esc(r.file || '') + '</span>'
+        + (r.fid ? '<a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' : '')
+        + '</div></div></article>';
+    });
+    html += '</div>';
+  });
+  area.innerHTML = html;
+}
+function stat(label, val, sub) {
+  return '<div class="stat"><div class="stat-label">' + label + '</div>'
+    + '<div class="stat-val">' + val + '</div><div class="stat-sub">' + sub + '</div></div>';
+}
+
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip && chip.dataset.cat) { selCat = chip.dataset.cat; paint(); }
+});
+$('searchInput').addEventListener('input', e => { q = e.target.value; paint(); });
+paint();
+
+/* v35: 폰의 되돌리기를 한 번 누르면 바탕화면으로 나가지 않고 직원 메뉴로 돌아간다.
+   홈 화면 아이콘·새 탭으로 바로 들어와 이전 기록이 없을 때도 한 번은 메뉴로 돌아가게,
+   화면을 열 때 보호용 히스토리 한 칸을 세워 둔다. */
+(function () {
+  if (!(window.history && history.pushState && history.back)) return;
+  var armed = false;
+  function arm() {
+    if (armed) return;
+    try { history.pushState({ gaeopSubGuard: true }, ''); armed = true; } catch (e) {}
+  }
+  function toMenu() { location.replace('../index.html?staff=1'); }
+  window.addEventListener('popstate', function () {
+    armed = false;
+    toMenu();
+  });
+  arm();
+})();
+</script>
+</body>
+</html>

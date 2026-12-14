@@ -36,7 +36,7 @@
   input, select, textarea, button { font-size: 16px; line-height: 1.45; touch-action: manipulation; }
   input { font-family: inherit; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
-  .topnav { display: flex; gap: 6px; margin-bottom: 8px; }
+  .topnav { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
   .back-home {
     display: inline-flex; align-items: center; gap: 4px;
     font-size: 12px; font-weight: 700; color: var(--ink);
@@ -184,6 +184,9 @@
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
     <a class="back-home" href="../index.html?staff=1">📷 스캔으로</a>
+    <a class="back-home" href="./?v=40">📋 작업확인서</a>
+    <a class="back-home" href="./memo.html?v=40">📝 메모</a>
+    <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
   </div>
 
   <div class="header">

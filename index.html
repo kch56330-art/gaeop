@@ -322,6 +322,9 @@
     }
     .cam-organize-btn .arrow { margin-left: auto; flex-shrink: 0; font-weight: 900; }
     .cam-organize-btn:active { background: rgba(249, 115, 22, 1); }
+    /* v39: 메모 작성 칸 맨 위에도 같은 '정리' 단추 — 메모를 쓰기 전·후에 지난 메모를 찾아본다 */
+    .cam-organize-btn.in-composer { margin: 0; display: none; }
+    .cam-organize-btn.in-composer.show { display: flex; }
 
     .composer-card { background: #fff; border: 1.5px solid var(--navy); border-radius: 12px; padding: 18px; display: none; flex-direction: column; gap: 12px; }
     .composer-card.open { display: flex; }
@@ -637,7 +640,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 38">v38</span>
+        <span class="staff-ver" aria-label="화면 버전 39">v39</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -670,6 +673,10 @@
           <span class="composer-head-left"><span id="composerTitle">메모 작성</span><span id="multiProgress" class="multi-progress"></span></span>
           <button type="button" class="btn-cancel" style="padding:6px 12px;font-size:12px;" onclick="closeComposer()">닫기</button>
         </div>
+        <a id="memoOrganizeLink" class="cam-organize-btn in-composer" href="./records/memo.html?v=40">
+          <span>📝 메모 정리</span>
+          <span class="arrow">›</span>
+        </a>
         <img id="composerPreview" class="composer-preview" alt="미리보기" />
         <div id="scanFlatNote" class="scan-flat-note">
           <span id="scanFlatText">✅ 문서를 자동으로 찾아 반듯하게 폈어요.</span>
@@ -749,7 +756,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=37">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=40">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -1009,7 +1016,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=38'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=39'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -1122,13 +1129,22 @@
     var perspectiveApplied = false; /* 쫙 펴기(원근 보정) 적용됨 */
     var autoQuad = null;            /* 자동으로 찾은 문서 네 꼭짓점 (0~1) */
 
+    /* v39: 메모 작성 칸 위의 '📝 메모 정리' 단추를 보이거나 감춘다 (메모일 때만 보인다) */
+    function setMemoOrganizeLink(show) {
+      var el = document.getElementById('memoOrganizeLink');
+      if (!el) return;
+      if (show) el.classList.add('show'); else el.classList.remove('show');
+    }
+
     function openCamera(kind) {
       activeKind = kind;
+      /* v39: 스캔 화면으로 가면 메모 전용 '메모 정리' 단추는 감춘다 */
+      setMemoOrganizeLink(false);
       document.getElementById('cameraLabel').textContent = kind === 'work_sheet' ? '📋 작업확인서 스캔' : '🧾 영수증 스캔';
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=37' : './records/receipt.html?v=37';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=40' : './records/receipt.html?v=40';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');
@@ -1992,6 +2008,8 @@
       activeKind = 'memo';
       pendingImageData = '';
       rawCanvasData = null;
+      /* v39: 메모를 쓸 때만 맨 위에 '📝 메모 정리' 단추를 보여 준다 */
+      setMemoOrganizeLink(true);
       /* 메모를 쓰기 시작하면 사진 대기열은 끝난 것으로 본다 */
       clearMultiQueue();
       document.getElementById('scanModes').classList.remove('show');
@@ -2350,6 +2368,7 @@
     /* 입력·미리보기 상태만 처음으로 돌린다(대기열은 건드리지 않는다) */
     function resetComposerUI() {
       document.getElementById('composerCard').classList.remove('open');
+      setMemoOrganizeLink(false);
       document.getElementById('memoTypeRow').classList.remove('show');
       var etcTools = document.getElementById('memoEtcTools');
       if (etcTools) etcTools.classList.remove('show');

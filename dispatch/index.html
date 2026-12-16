@@ -626,6 +626,7 @@ const COST_ROWS = [
   { d: '12-15', desc: '터미널주유소 요소수 6386', amt: 13000, a: 13000, b: 0, c: 0, note: '영수증 5' },
   { d: '12-15', desc: '터미널주유소 경유 6386', amt: 180000, a: 180000, b: 0, c: 0, note: '영수증 6' },
   { d: '12-15', desc: '터미널주유소 경유 7115', amt: 150000, a: 0, b: 0, c: 150000, note: '영수증 7' },
+  { d: '12-16', desc: '오학지게차-대영유리 지급', amt: 160000, a: 160000, b: 0, c: 0, note: '지출메모' },
   { d: '12-31', desc: '로더 지입료 (11,12월분)', amt: 80000, a: 80000, b: 0, c: 0, note: '' },
   { d: '12-31', desc: '3톤 지입료 (11,12월분)', amt: 80000, a: 0, b: 0, c: 80000, note: '' },
   { d: '12-31', desc: '관리비', amt: 600000, a: 600000, b: 0, c: 0, note: '' },
@@ -858,11 +859,11 @@ function updateSyncBar() {
         : '추가하면 사월이가 5분 안에 자동으로 반영해요');
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
-    info.textContent = '12월 수금내역 기준 (12/13) · ' + SUEGEUM_ROWS.length + '건';
+    info.textContent = '12월 수금내역 기준 (12/16) · ' + SUEGEUM_ROWS.length + '건';
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else {
-    info.textContent = '12월 비용내역 기준 (12/13)';
+    info.textContent = '12월 비용내역 기준 (12/16)';
     if (hint) hint.textContent = '드라이브 비용내역 표 그대로예요';
     if (link) link.hidden = true;
   }

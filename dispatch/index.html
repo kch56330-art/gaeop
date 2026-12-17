@@ -627,6 +627,7 @@ const COST_ROWS = [
   { d: '12-15', desc: '터미널주유소 경유 6386', amt: 180000, a: 180000, b: 0, c: 0, note: '영수증 6' },
   { d: '12-15', desc: '터미널주유소 경유 7115', amt: 150000, a: 0, b: 0, c: 150000, note: '영수증 7' },
   { d: '12-16', desc: '오학지게차-대영유리 지급', amt: 160000, a: 160000, b: 0, c: 0, note: '지출메모' },
+  { d: '12-17', desc: '오학지게차-서한디앤씨 지급', amt: 160000, a: 160000, b: 0, c: 0, note: '지출메모' },
   { d: '12-31', desc: '로더 지입료 (11,12월분)', amt: 80000, a: 80000, b: 0, c: 0, note: '' },
   { d: '12-31', desc: '3톤 지입료 (11,12월분)', amt: 80000, a: 0, b: 0, c: 80000, note: '' },
   { d: '12-31', desc: '관리비', amt: 600000, a: 600000, b: 0, c: 0, note: '' },
@@ -646,7 +647,7 @@ function personAmt(r, p) {
 function num(v) { return Number(v).toLocaleString('ko-KR'); }
 function signed(v) { return v < 0 ? '-' + num(-v) : num(v); }
 
-/* 비용표의 지출합계·균등분할·정산금액 (나머지 1원은 김차현 몫에 붙여 합계가 0이 되게) */
+/* 비용표의 지출합계·균등분할·정산금액 (나머지 1~2원은 김차현 → 권철오 순으로 붙여 합계가 0이 되게) */
 function costTotals() {
   const total = COST_ROWS.reduce(function (s, r) { return s + (r.amt || 0); }, 0);
   const per = { '김차현': 0, '권철오': 0, '김영건': 0 };
@@ -654,7 +655,8 @@ function costTotals() {
     per['김차현'] += r.a || 0; per['권철오'] += r.b || 0; per['김영건'] += r.c || 0;
   });
   const base = Math.floor(total / 3), rem = total - base * 3;
-  const share = { '김차현': base + rem, '권철오': base, '김영건': base };
+  const share = {};
+  PEOPLE.forEach(function (p, i) { share[p] = base + (i < rem ? 1 : 0); });
   const settle = {};
   PEOPLE.forEach(function (p) { settle[p] = per[p] - share[p]; });
   return { total: total, per: per, share: share, settle: settle,
@@ -859,11 +861,11 @@ function updateSyncBar() {
         : '추가하면 사월이가 5분 안에 자동으로 반영해요');
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
-    info.textContent = '12월 수금내역 기준 (12/16) · ' + SUEGEUM_ROWS.length + '건';
+    info.textContent = '12월 수금내역 기준 (12/17) · ' + SUEGEUM_ROWS.length + '건';
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else {
-    info.textContent = '12월 비용내역 기준 (12/16)';
+    info.textContent = '12월 비용내역 기준 (12/17)';
     if (hint) hint.textContent = '드라이브 비용내역 표 그대로예요';
     if (link) link.hidden = true;
   }

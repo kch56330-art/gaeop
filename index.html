@@ -525,23 +525,26 @@
   }
   .back-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* v41: 작업확인서·영수증 스캔 저장을 누르면 스캔 카메라(미리보기) 화면 안쪽 가운데에 '저장됨' 풍선을 3초 띄운다 */
+  /* v41: 작업확인서·영수증 스캔 저장을 누르면 '저장됨' 풍선을 3초 띄운다 */
   .composer-preview-wrap { position: relative; display: none; border-radius: 8px; overflow: hidden; }
   .composer-preview-wrap.show { display: block; }
+  /* v43: 풍선을 미리보기(스캔 화면) 안에 넣지 않고 늘 화면(뷰포트) 정중앙에 고정한다.
+     세로로 긴 A4 작업확인서를 아래 [저장하기]까지 스크롤한 상태에서 눌러도
+     풍선이 화면 밖으로 밀려나지 않고 지금 보고 있는 화면 한가운데에 선명하게 뜬다. */
   .saved-toast {
-    position: absolute; left: 50%; top: 50%;
-    width: max-content; white-space: nowrap; max-width: calc(100% - 24px);
+    position: fixed; left: 50%; top: 50%;
+    width: max-content; white-space: nowrap; max-width: calc(100vw - 32px);
     transform: translate(-50%, calc(-50% - 8px)) scale(0.96);
     background: #15803d; color: #fff; text-align: center;
-    font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -0.2px;
-    padding: 12px 24px; border-radius: 999px;
-    box-shadow: 0 10px 24px rgba(21, 128, 61, 0.42);
-    opacity: 0; pointer-events: none; z-index: 20;
+    font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.2px;
+    padding: 14px 28px; border-radius: 999px;
+    box-shadow: 0 14px 32px rgba(21, 128, 61, 0.48);
+    opacity: 0; pointer-events: none; z-index: 9500;
     transition: opacity 0.22s ease, transform 0.22s ease;
   }
   .saved-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  /* 미리보기(스캔 화면)가 없을 때 — 메모 저장 등 — 화면 가운데 위쪽에 띄운다 */
-  .saved-toast.float { position: fixed; top: 30vh; max-width: calc(100vw - 32px); z-index: 9500; }
+  /* v43: 예전 화면과의 호환용 — 불러도 위치가 그대로 화면 정중앙이다 */
+  .saved-toast.float { position: fixed; top: 50%; max-width: calc(100vw - 32px); z-index: 9500; }
   /* 저장 풍선이 떠 있는 3초 동안은 화면을 잠가 두 번 저장·다른 조작을 막는다 */
   .composer-card.saved-waiting > *:not(.composer-preview-wrap) { pointer-events: none; opacity: 0.55; }
   .composer-card.saved-waiting .composer-preview-wrap { pointer-events: none; }
@@ -671,7 +674,7 @@
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
         <span id="staffNameBadge" class="staff-name-badge" aria-label="지금 로그인한 직원"></span>
-        <span class="staff-ver" aria-label="화면 버전 42">v42</span>
+        <span class="staff-ver" aria-label="화면 버전 43">v43</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -710,7 +713,6 @@
         </a>
         <div id="composerPreviewWrap" class="composer-preview-wrap">
           <img id="composerPreview" class="composer-preview" alt="미리보기" />
-          <div id="savedToast" class="saved-toast" role="status" aria-live="polite"></div>
         </div>
         <div id="scanFlatNote" class="scan-flat-note">
           <span id="scanFlatText">✅ 문서를 자동으로 찾아 반듯하게 폈어요.</span>
@@ -1082,7 +1084,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=42'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=43'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -2609,8 +2611,9 @@
       step();
     }
 
-    /* v41: 저장 완료 풍선 — 스캔 카메라(미리보기) 안쪽 위에 3초(3000ms) 떴다가 자연스럽게 사라진다.
-       미리보기가 없는 화면(메모 저장 등)에서는 화면 위쪽 가운데에 띄운다. */
+    /* v41: 저장 완료 풍선 — 3초(3000ms) 떴다가 자연스럽게 사라진다.
+       v43: 어디에 넣지 않고 늘 document.body 에 두어 화면(뷰포트) 정중앙 고정으로 띄운다.
+       (미리보기 안에 두면 세로로 긴 문서를 스크롤했을 때 화면 밖으로 밀려나 안 보였다) */
     var savedToastTimer = null;
     var SAVED_TOAST_MS = 3000;
     var postSaveTimer = null, postSaveWaiting = false;
@@ -2618,15 +2621,9 @@
     function showSavedToast(msg) {
       var el = document.getElementById('savedToast');
       if (!el) return;
-      var wrap = document.getElementById('composerPreviewWrap');
-      var inPreview = !!(wrap && wrap.classList.contains('show'));
-      if (inPreview) {
-        if (el.parentNode !== wrap) wrap.appendChild(el);
-        el.classList.remove('float');
-      } else {
-        if (el.parentNode !== document.body) document.body.appendChild(el);
-        el.classList.add('float');
-      }
+      /* v43: 미리보기 유무·스크롤 위치와 상관없이 늘 body 아래 → 화면 정중앙 */
+      if (el.parentNode !== document.body) document.body.appendChild(el);
+      el.classList.add('float');
       el.textContent = msg || '✅ 저장됨';
       /* 연달아 저장할 때도 처음부터 다시 나타나도록 한 번 내렸다가 올린다 */
       el.classList.remove('show');
@@ -2843,5 +2840,7 @@
     enterStaffFromUrl();
 
   </script>
+  <!-- v43: '저장됨' 풍선은 body 맨 끝에 두고 CSS 로 화면(뷰포트) 정중앙에 고정한다 -->
+  <div id="savedToast" class="saved-toast" role="status" aria-live="polite"></div>
 </body>
 </html>

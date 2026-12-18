@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛒 어머나 추천 상품 모음 | 쿠팡 꿀템·세상만물</title>
+<meta name="description" content="어머나(@chahyun_pick26)가 직접 골라 소개하는 가성비 생활 꿀템 모음. 쿠팡 파트너스 추천 상품과 세상만물 직접 판매 상품을 한눈에 보세요.">
+<meta name="theme-color" content="#e8452c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🛒 어머나 추천 상품 모음">
+<meta property="og:description" content="매일 아침·저녁, 가성비 좋은 생활 꿀템만 골라 담았어요.">
+<meta property="og:url" content="https://kch56330-art.github.io/gaeop/picks/">
+<meta property="og:image" content="https://kch56330-art.github.io/gaeop/picks/img/pillow.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kch56330-art.github.io/gaeop/picks/">
+<style>
+:root{
+  --accent:#e8452c; --accent-d:#c7341d; --ink:#16181d; --sub:#6b7280;
+  --line:#e6e8ee; --bg:#f3f5f8; --card:#ffffff; --rocket:#1d6ff2; --gold:#ffd43b;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  background:var(--bg); color:var(--ink); line-height:1.45;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+  word-break:keep-all; -webkit-text-size-adjust:100%;
+}
+a{color:inherit; text-decoration:none}
+img{display:block; max-width:100%}
+.wrap{max-width:1120px; margin:0 auto; padding:0 12px}
+
+/* 헤더 */
+.hero{background:linear-gradient(155deg,#ff6a3d 0%,#e8452c 55%,#c7341d 100%); color:#fff; padding:26px 0 22px}
+.hero h1{margin:0; font-size:26px; font-weight:900; letter-spacing:-.5px; display:flex; align-items:center; gap:8px}
+.hero p{margin:8px 0 0; font-size:14.5px; opacity:.95; line-height:1.55}
+.hero .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.hero .links a{display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+  color:#fff; font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px}
+.hero .links a:active{background:rgba(255,255,255,.3)}
+.notice{margin:14px 0 0; background:rgba(0,0,0,.16); border-radius:10px; padding:9px 12px; font-size:12.5px; line-height:1.5}
+
+/* 카테고리 칩 */
+.chips{position:sticky; top:0; z-index:20; background:rgba(243,245,248,.94); backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#39404d; font-size:14px; font-weight:700;
+  padding:8px 14px; border-radius:999px; cursor:pointer; font-family:inherit}
+.chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+
+/* 섹션 */
+section{padding:20px 0 4px}
+.sec-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 4px}
+.sec-head h2{margin:0; font-size:20px; font-weight:900; letter-spacing:-.4px}
+.sec-head .cnt{font-size:13px; color:var(--sub); font-weight:700}
+.sec-desc{margin:0 0 12px; font-size:13.5px; color:var(--sub); line-height:1.55}
+.sec-own .sec-head h2 .tag{display:inline-block; background:var(--gold); color:#3a2b00; font-size:12px; font-weight:900;
+  padding:3px 8px; border-radius:6px; vertical-align:middle; margin-right:6px}
+
+/* 상품 그리드 */
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}}
+.card{background:var(--card); border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.06)}
+.card.hide{display:none}
+.thumb{position:relative; display:block; aspect-ratio:1/1; background:#fff; overflow:hidden}
+.thumb img{width:100%; height:100%; object-fit:cover}
+.badge{position:absolute; font-weight:900; letter-spacing:-.3px; white-space:nowrap}
+.badge.disc{top:8px; left:8px; background:var(--accent); color:#fff; font-size:20px; line-height:1;
+  padding:6px 9px 6px 10px; border-radius:10px; box-shadow:0 2px 6px rgba(200,40,20,.35)}
+.badge.disc small{font-size:11.5px; font-weight:800; margin-left:1px}
+.badge.disc.low{font-size:14px; padding:7px 10px}
+.badge.ship{bottom:8px; left:8px; background:#111827; color:#fff; font-size:11.5px; padding:4px 8px; border-radius:999px}
+.badge.ship.rocket{background:var(--rocket)}
+.badge.own{top:8px; left:8px; background:var(--gold); color:#3a2b00; font-size:11.5px; padding:5px 8px; border-radius:8px}
+
+.body{display:flex; flex-direction:column; flex:1; padding:10px 10px 12px; gap:2px}
+.cat{margin:0; font-size:11px; font-weight:800; color:var(--accent); letter-spacing:-.1px}
+.name{margin:0; font-size:14px; font-weight:700; line-height:1.38; letter-spacing:-.2px;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:2.76em}
+.price{margin:6px 0 0; display:flex; align-items:baseline; gap:3px; flex-wrap:wrap}
+.price .pct{color:var(--accent); font-weight:900; font-size:16px; margin-right:2px}
+.price strong{font-size:21px; font-weight:900; letter-spacing:-.6px}
+.price .won{font-size:14px; font-weight:800}
+.orig{margin:0 0 8px; font-size:12px; color:var(--sub); min-height:1.2em}
+.orig s{text-decoration-thickness:1px}
+.btn{margin-top:auto; display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
+  background:var(--accent); color:#fff; font-weight:900; font-size:15px; padding:12px 8px; border-radius:12px;
+  box-shadow:0 2px 0 var(--accent-d); letter-spacing:-.2px}
+.btn:active{transform:translateY(1px); box-shadow:0 1px 0 var(--accent-d)}
+
+/* 안내 */
+.note{margin:8px 0 0; font-size:12.5px; color:#4b5563; line-height:1.6; background:#fff; border:1px solid var(--line);
+  border-radius:12px; padding:12px 14px}
+footer{margin:26px 0 0; padding:22px 0 40px; background:#16181d; color:#c7ccd6; font-size:12.5px; line-height:1.65}
+footer strong{color:#fff}
+footer .disc{color:#fff; font-weight:700}
+footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
+.top-link{display:inline-block; margin-top:10px; font-size:12.5px; color:#ffb4a3}
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <h1>🛒 어머나 추천 상품 모음</h1>
+    <p>매일 아침·저녁, 직접 써 보거나 입소문 난 <strong>가성비 생활 꿀템</strong>만 골라 담았어요.<br>마음에 드는 상품을 누르면 쿠팡에서 바로 확인할 수 있어요.</p>
+    <div class="links">
+      <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 어머나</a>
+      <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
+    </div>
+    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 19일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
+  </div>
+</header>
+
+<nav class="chips" aria-label="카테고리">
+<button type="button" class="chip on" data-cat="전체">전체</button><button type="button" class="chip" data-cat="겨울·패션">겨울·패션</button><button type="button" class="chip" data-cat="생활·주방">생활·주방</button><button type="button" class="chip" data-cat="뷰티·건강">뷰티·건강</button><button type="button" class="chip" data-cat="먹거리">먹거리</button><button type="button" class="chip" data-cat="디지털·가전">디지털·가전</button>
+</nav>
+
+<main class="wrap">
+
+  <section id="cu">
+    <div class="sec-head"><h2>쿠팡 추천 상품</h2><span class="cnt">32개 · 최신순</span></div>
+    <p class="sec-desc">어머나가 소개한 상품이에요. <strong>[쿠팡에서 보기]</strong>를 누르면 쿠팡 상품 페이지로 이동합니다.</p>
+    <div class="grid">
+<article class="card" data-cat="생활·주방" id="pillow">
+  <a class="thumb" href="https://link.coupang.com/a/jAOJJAUm2S" target="_blank" rel="sponsored noopener" aria-label="숙면예감 대형 메밀 사각배개, 회색, 1개 쿠팡에서 보기">
+    <img src="img/pillow.jpg" alt="숙면예감 대형 메밀 사각배개, 회색, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">53%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">숙면예감 대형 메밀 사각배개, 회색, 1개</h3>
+    <p class="price"><span class="pct">53%</span><strong>15,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>33,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jAOJJAUm2S" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="먹거리" id="tangerine">
+  <a class="thumb" href="https://link.coupang.com/a/jAEZiS14jA" target="_blank" rel="sponsored noopener" aria-label="산지직송 제주 고당도 조생귤 감귤, 갓따온 로얄과 3kg (내외) 쿠팡에서 보기">
+    <img src="img/tangerine.jpg" alt="산지직송 제주 고당도 조생귤 감귤, 갓따온 로얄과 3kg (내외)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">68%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">먹거리</p>
+    <h3 class="name">산지직송 제주 고당도 조생귤 감귤, 갓따온 로얄과 3kg (내외)</h3>
+    <p class="price"><span class="pct">68%</span><strong>8,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>28,500원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jAEZiS14jA" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="디지털·가전" id="privacyfilm">
+  <a class="thumb" href="https://link.coupang.com/a/jzQv3r5xG8" target="_blank" rel="sponsored noopener" aria-label="연화삼월 갤럭시 사생활보호 강화유리 액정보호필름 2개 (부착 가이드·지문방지) 쿠팡에서 보기">
+    <img src="img/privacyfilm.jpg" alt="연화삼월 갤럭시 사생활보호 강화유리 액정보호필름 2개 (부착 가이드·지문방지)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">70%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">디지털·가전</p>
+    <h3 class="name">연화삼월 갤럭시 사생활보호 강화유리 액정보호필름 2개 (부착 가이드·지문방지)</h3>
+    <p class="price"><span class="pct">70%</span><strong>12,800</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>42,800원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzQv3r5xG8" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="sanitizer">
+  <a class="thumb" href="https://link.coupang.com/a/jzQye84gsm" target="_blank" rel="sponsored noopener" aria-label="랩신 V3 손소독 티슈 캡형, 60개입, 6개 쿠팡에서 보기">
+    <img src="img/sanitizer.jpg" alt="랩신 V3 손소독 티슈 캡형, 60개입, 6개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">69%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">랩신 V3 손소독 티슈 캡형, 60개입, 6개</h3>
+    <p class="price"><span class="pct">69%</span><strong>23,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>77,400원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzQye84gsm" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="waterprooftape">
+  <a class="thumb" href="https://link.coupang.com/a/jzQy19yQdU" target="_blank" rel="sponsored noopener" aria-label="맥티온 누수 보수 초강력 방수 테이프, 투명, 1개 쿠팡에서 보기">
+    <img src="img/waterprooftape.jpg" alt="맥티온 누수 보수 초강력 방수 테이프, 투명, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">69%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">맥티온 누수 보수 초강력 방수 테이프, 투명, 1개</h3>
+    <p class="price"><span class="pct">69%</span><strong>7,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>25,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzQy19yQdU" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="neckwarmer">
+  <a class="thumb" href="https://link.coupang.com/a/jzQzRo9XVc" target="_blank" rel="sponsored noopener" aria-label="디발라 겨울 니트 넥워머 (여성·남자 목토시) 쿠팡에서 보기">
+    <img src="img/neckwarmer.jpg" alt="디발라 겨울 니트 넥워머 (여성·남자 목토시)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">68%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">디발라 겨울 니트 넥워머 (여성·남자 목토시)</h3>
+    <p class="price"><span class="pct">68%</span><strong>8,050</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>25,800원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzQzRo9XVc" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="spoon">
+  <a class="thumb" href="https://link.coupang.com/a/jzQAR7zmCa" target="_blank" rel="sponsored noopener" aria-label="휘슬러 에센 레드 실리콘 볶음스푼, 혼합 색상, 1개 쿠팡에서 보기">
+    <img src="img/spoon.jpg" alt="휘슬러 에센 레드 실리콘 볶음스푼, 혼합 색상, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">71%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">휘슬러 에센 레드 실리콘 볶음스푼, 혼합 색상, 1개</h3>
+    <p class="price"><span class="pct">71%</span><strong>15,990</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>56,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzQAR7zmCa" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="workpants">
+  <a class="thumb" href="https://link.coupang.com/a/jzb0Fe8bmu" target="_blank" rel="sponsored noopener" aria-label="프라임스톤 남자 기모 작업복 바지 (겨울 카고 조거팬츠) 쿠팡에서 보기">
+    <img src="img/workpants.jpg" alt="프라임스톤 남자 기모 작업복 바지 (겨울 카고 조거팬츠)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">67%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">프라임스톤 남자 기모 작업복 바지 (겨울 카고 조거팬츠)</h3>
+    <p class="price"><span class="pct">67%</span><strong>13,270</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>40,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzb0Fe8bmu" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="디지털·가전" id="vacuum">
+  <a class="thumb" href="https://link.coupang.com/a/jzb12ddrR6" target="_blank" rel="sponsored noopener" aria-label="클래파 DC모터 다용도 미니 핸디형 무선청소기, 네이비 (BVC-H10) 쿠팡에서 보기">
+    <img src="img/vacuum.jpg" alt="클래파 DC모터 다용도 미니 핸디형 무선청소기, 네이비 (BVC-H10)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">50%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">디지털·가전</p>
+    <h3 class="name">클래파 DC모터 다용도 미니 핸디형 무선청소기, 네이비 (BVC-H10)</h3>
+    <p class="price"><span class="pct">50%</span><strong>29,500</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>59,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzb12ddrR6" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="뷰티·건강" id="razor">
+  <a class="thumb" href="https://link.coupang.com/a/jzb20BBIPY" target="_blank" rel="sponsored noopener" aria-label="쉬크 하이드로5 오리지널 면도기 핸들 + 날 13p + 커버 세트 쿠팡에서 보기">
+    <img src="img/razor.jpg" alt="쉬크 하이드로5 오리지널 면도기 핸들 + 날 13p + 커버 세트" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">26%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">뷰티·건강</p>
+    <h3 class="name">쉬크 하이드로5 오리지널 면도기 핸들 + 날 13p + 커버 세트</h3>
+    <p class="price"><span class="pct">26%</span><strong>19,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>26,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzb20BBIPY" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="softener">
+  <a class="thumb" href="https://link.coupang.com/a/jzb4rgTwMC" target="_blank" rel="sponsored noopener" aria-label="스너글 초고농축 섬유유연제 오리지널 허거블 코튼 리필, 2.6L, 1개 쿠팡에서 보기">
+    <img src="img/softener.jpg" alt="스너글 초고농축 섬유유연제 오리지널 허거블 코튼 리필, 2.6L, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">61%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">스너글 초고농축 섬유유연제 오리지널 허거블 코튼 리필, 2.6L, 1개</h3>
+    <p class="price"><span class="pct">61%</span><strong>8,990</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>23,400원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzb4rgTwMC" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="먹거리" id="soymilk">
+  <a class="thumb" href="https://link.coupang.com/a/jzb5zvZd0e" target="_blank" rel="sponsored noopener" aria-label="완전두유 검은콩 검은참깨 고칼슘, 190ml, 24개 쿠팡에서 보기">
+    <img src="img/soymilk.jpg" alt="완전두유 검은콩 검은참깨 고칼슘, 190ml, 24개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">49%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">먹거리</p>
+    <h3 class="name">완전두유 검은콩 검은참깨 고칼슘, 190ml, 24개</h3>
+    <p class="price"><span class="pct">49%</span><strong>7,800</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>15,360원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jzb5zvZd0e" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="windvinyl">
+  <a class="thumb" href="https://link.coupang.com/a/jyfM0NYK6e" target="_blank" rel="sponsored noopener" aria-label="핀즈 외풍차단 비닐 창문 방풍비닐 2M×2M, 1개 쿠팡에서 보기">
+    <img src="img/windvinyl.jpg" alt="핀즈 외풍차단 비닐 창문 방풍비닐 2M×2M, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">67%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">핀즈 외풍차단 비닐 창문 방풍비닐 2M×2M, 1개</h3>
+    <p class="price"><span class="pct">67%</span><strong>14,480</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>45,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jyfM0NYK6e" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="knifesharpener">
+  <a class="thumb" href="https://link.coupang.com/a/jyfNGYC0po" target="_blank" rel="sponsored noopener" aria-label="에이츠벨 칼갈이 업소용 가정용 칼가는 도구, 블랙, 1개 쿠팡에서 보기">
+    <img src="img/knifesharpener.jpg" alt="에이츠벨 칼갈이 업소용 가정용 칼가는 도구, 블랙, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">70%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">에이츠벨 칼갈이 업소용 가정용 칼가는 도구, 블랙, 1개</h3>
+    <p class="price"><span class="pct">70%</span><strong>5,600</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>18,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jyfNGYC0po" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="christmasballoon">
+  <a class="thumb" href="https://link.coupang.com/a/jyfOtEVqUu" target="_blank" rel="sponsored noopener" aria-label="러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트 쿠팡에서 보기">
+    <img src="img/christmasballoon.jpg" alt="러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">67%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트</h3>
+    <p class="price"><span class="pct">67%</span><strong>23,370</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>71,820원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jyfOtEVqUu" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="nitrilegloves">
+  <a class="thumb" href="https://link.coupang.com/a/jyfPjmW4D6" target="_blank" rel="sponsored noopener" aria-label="코멧 니트릴장갑 블랙, L, 1개 쿠팡에서 보기">
+    <img src="img/nitrilegloves.jpg" alt="코멧 니트릴장갑 블랙, L, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">67%<small> 할인</small></span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">코멧 니트릴장갑 블랙, L, 1개</h3>
+    <p class="price"><span class="pct">67%</span><strong>25,990</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>79,800원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jyfPjmW4D6" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="뷰티·건강" id="backbrace">
+  <a class="thumb" href="https://link.coupang.com/a/jyfQf5JPoG" target="_blank" rel="sponsored noopener" aria-label="크로스메디컬 의료용 1등급 허리보호대, 1개 쿠팡에서 보기">
+    <img src="img/backbrace.jpg" alt="크로스메디컬 의료용 1등급 허리보호대, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">66%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">뷰티·건강</p>
+    <h3 class="name">크로스메디컬 의료용 1등급 허리보호대, 1개</h3>
+    <p class="price"><span class="pct">66%</span><strong>19,800</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>58,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jyfQf5JPoG" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="뷰티·건강" id="ahc">
+  <a class="thumb" href="https://link.coupang.com/a/jwBC0AfIPs" target="_blank" rel="sponsored noopener" aria-label="AHC 리뉴에이지 토탈 4종 + 아이크림 20ml 기프트 세트 쿠팡에서 보기">
+    <img src="img/ahc.jpg" alt="AHC 리뉴에이지 토탈 4종 + 아이크림 20ml 기프트 세트" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">79%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">뷰티·건강</p>
+    <h3 class="name">AHC 리뉴에이지 토탈 4종 + 아이크림 20ml 기프트 세트</h3>
+    <p class="price"><span class="pct">79%</span><strong>33,400</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>160,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jwBC0AfIPs" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="knit">
+  <a class="thumb" href="https://link.coupang.com/a/jwBEgfWTa8" target="_blank" rel="sponsored noopener" aria-label="아이미리 베라 하프지퍼 페어아일 패턴 여성 니트 쿠팡에서 보기">
+    <img src="img/knit.jpg" alt="아이미리 베라 하프지퍼 페어아일 패턴 여성 니트" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">69%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">아이미리 베라 하프지퍼 페어아일 패턴 여성 니트</h3>
+    <p class="price"><span class="pct">69%</span><strong>17,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>57,800원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jwBEgfWTa8" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="band">
+  <a class="thumb" href="https://link.coupang.com/a/jwBFElFYPs" target="_blank" rel="sponsored noopener" aria-label="대일밴드 아쿠아뉴 방수형 밴드, 80개입, 2개 쿠팡에서 보기">
+    <img src="img/band.jpg" alt="대일밴드 아쿠아뉴 방수형 밴드, 80개입, 2개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">65%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">대일밴드 아쿠아뉴 방수형 밴드, 80개입, 2개</h3>
+    <p class="price"><span class="pct">65%</span><strong>10,940</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>31,800원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jwBFElFYPs" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="뷰티·건강" id="newcare">
+  <a class="thumb" href="https://link.coupang.com/a/jxyWQ90l1o" target="_blank" rel="sponsored noopener" aria-label="뉴케어 올프로틴 고소한맛, 245ml, 24개 쿠팡에서 보기">
+    <img src="img/newcare.jpg" alt="뉴케어 올프로틴 고소한맛, 245ml, 24개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">56%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">뷰티·건강</p>
+    <h3 class="name">뉴케어 올프로틴 고소한맛, 245ml, 24개</h3>
+    <p class="price"><span class="pct">56%</span><strong>34,650</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>79,200원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jxyWQ90l1o" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="footwarmer">
+  <a class="thumb" href="https://link.coupang.com/a/jxyYaBKh08" target="_blank" rel="sponsored noopener" aria-label="리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p, 30개 쿠팡에서 보기">
+    <img src="img/footwarmer.jpg" alt="리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p, 30개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">61%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p, 30개</h3>
+    <p class="price"><span class="pct">61%</span><strong>9,690</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>25,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jxyYaBKh08" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="먹거리" id="gomtang">
+  <a class="thumb" href="https://link.coupang.com/a/jwBAmwwrkG" target="_blank" rel="sponsored noopener" aria-label="비비고 한우사골곰탕, 500g, 20개 쿠팡에서 보기">
+    <img src="img/gomtang.jpg" alt="비비고 한우사골곰탕, 500g, 20개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">68%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">먹거리</p>
+    <h3 class="name">비비고 한우사골곰탕, 500g, 20개</h3>
+    <p class="price"><span class="pct">68%</span><strong>22,100</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>70,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jwBAmwwrkG" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="먹거리" id="coke">
+  <a class="thumb" href="https://link.coupang.com/a/jwBBMablEy" target="_blank" rel="sponsored noopener" aria-label="코카콜라 오리지널, 190ml, 30개 쿠팡에서 보기">
+    <img src="img/coke.jpg" alt="코카콜라 오리지널, 190ml, 30개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">38%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">먹거리</p>
+    <h3 class="name">코카콜라 오리지널, 190ml, 30개</h3>
+    <p class="price"><span class="pct">38%</span><strong>13,480</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>21,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jwBBMablEy" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="electricblanket">
+  <a class="thumb" href="https://link.coupang.com/a/jvTT7vqxgb" target="_blank" rel="sponsored noopener" aria-label="한일의료기 탄소열선 고급 전기요 HL-D205(25), 북극곰, M (100×180cm) 쿠팡에서 보기">
+    <img src="img/electricblanket.jpg" alt="한일의료기 탄소열선 고급 전기요 HL-D205(25), 북극곰, M (100×180cm)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">64%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">한일의료기 탄소열선 고급 전기요 HL-D205(25), 북극곰, M (100×180cm)</h3>
+    <p class="price"><span class="pct">64%</span><strong>27,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>79,500원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jvTT7vqxgb" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="laundry">
+  <a class="thumb" href="https://link.coupang.com/a/jvTVy015jw" target="_blank" rel="sponsored noopener" aria-label="액츠 퍼펙트 실내건조 액상세제 프레시 플로럴향, 3.2L, 1개 쿠팡에서 보기">
+    <img src="img/laundry.jpg" alt="액츠 퍼펙트 실내건조 액상세제 프레시 플로럴향, 3.2L, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">55%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">액츠 퍼펙트 실내건조 액상세제 프레시 플로럴향, 3.2L, 1개</h3>
+    <p class="price"><span class="pct">55%</span><strong>7,950</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>17,900원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jvTVy015jw" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="뷰티·건강" id="handcream">
+  <a class="thumb" href="https://link.coupang.com/a/jvTX4fxAUC" target="_blank" rel="sponsored noopener" aria-label="카밀 핸드 앤 네일 크림 클래식, 100ml, 3개 쿠팡에서 보기">
+    <img src="img/handcream.jpg" alt="카밀 핸드 앤 네일 크림 클래식, 100ml, 3개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">64%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">뷰티·건강</p>
+    <h3 class="name">카밀 핸드 앤 네일 크림 클래식, 100ml, 3개</h3>
+    <p class="price"><span class="pct">64%</span><strong>7,740</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>21,600원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jvTX4fxAUC" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="gloves">
+  <a class="thumb" href="https://link.coupang.com/a/jvT1hRu0Ie" target="_blank" rel="sponsored noopener" aria-label="이지하임 남녀공용 겨울 니트 털 방한 장갑 2켤레 세트 쿠팡에서 보기">
+    <img src="img/gloves.jpg" alt="이지하임 남녀공용 겨울 니트 털 방한 장갑 2켤레 세트" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">74%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">이지하임 남녀공용 겨울 니트 털 방한 장갑 2켤레 세트</h3>
+    <p class="price"><span class="pct">74%</span><strong>10,000</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>39,800원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jvT1hRu0Ie" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="lunchbox">
+  <a class="thumb" href="https://link.coupang.com/a/jvT3jY59kO" target="_blank" rel="sponsored noopener" aria-label="피크르 304 스테인리스 보온도시락통 (1,100ml, 가방 포함) 쿠팡에서 보기">
+    <img src="img/lunchbox.jpg" alt="피크르 304 스테인리스 보온도시락통 (1,100ml, 가방 포함)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">74%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">피크르 304 스테인리스 보온도시락통 (1,100ml, 가방 포함)</h3>
+    <p class="price"><span class="pct">74%</span><strong>17,800</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>70,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jvT3jY59kO" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="febreze">
+  <a class="thumb" href="https://link.coupang.com/a/ju4LheCPRY" target="_blank" rel="sponsored noopener" aria-label="페브리즈 항균플러스 섬유탈취제 깨끗한향 본품, 360ml, 3개 쿠팡에서 보기">
+    <img src="img/febreze.jpg" alt="페브리즈 항균플러스 섬유탈취제 깨끗한향 본품, 360ml, 3개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">37%<small> 할인</small></span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">페브리즈 항균플러스 섬유탈취제 깨끗한향 본품, 360ml, 3개</h3>
+    <p class="price"><span class="pct">37%</span><strong>11,990</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>19,100원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/ju4LheCPRY" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="sinkshelf">
+  <a class="thumb" href="https://link.coupang.com/a/jufqTqAyFo" target="_blank" rel="sponsored noopener" aria-label="키루에 싱크대 하부장 2단 슬라이딩 수납선반, 블랙, 1개 쿠팡에서 보기">
+    <img src="img/sinkshelf.jpg" alt="키루에 싱크대 하부장 2단 슬라이딩 수납선반, 블랙, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc">73%<small> 할인</small></span>
+    <span class="badge ship">일반배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">키루에 싱크대 하부장 2단 슬라이딩 수납선반, 블랙, 1개</h3>
+    <p class="price"><span class="pct">73%</span><strong>15,900</strong><span class="won">원</span></p>
+    <p class="orig">정가 <s>60,000원</s></p>
+    <a class="btn" href="https://link.coupang.com/a/jufqTqAyFo" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="뷰티·건강" id="grayhair">
+  <a class="thumb" href="https://link.coupang.com/a/jwRCuoS8s0" target="_blank" rel="sponsored noopener" aria-label="모에타 흰머리닷컴 새치 커버 스틱 3.5g, 흑색, 1개 쿠팡에서 보기">
+    <img src="img/grayhair.jpg" alt="모에타 흰머리닷컴 새치 커버 스틱 3.5g, 흑색, 1개" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge disc low">역대최저</span>
+    <span class="badge ship rocket">🚀 로켓배송</span>
+  </a>
+  <div class="body">
+    <p class="cat">뷰티·건강</p>
+    <h3 class="name">모에타 흰머리닷컴 새치 커버 스틱 3.5g, 흑색, 1개</h3>
+    <p class="price"><strong>5,720</strong><span class="won">원</span></p>
+    <p class="orig">&nbsp;</p>
+    <a class="btn" href="https://link.coupang.com/a/jwRCuoS8s0" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section id="ssmw" class="sec-own">
+    <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">8개</span></div>
+    <p class="sec-desc">어머나가 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
+    <div class="grid">
+<article class="card" data-cat="생활·주방" id="ssmw-01">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9879273009?itemId=29598922172&amp;vendorItemId=96502308061" target="_blank" rel="sponsored noopener" aria-label="무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7) 쿠팡에서 보기">
+    <img src="img/ssmw-01.jpg" alt="무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)</h3>
+    <p class="price"><strong>37,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9879273009?itemId=29598922172&amp;vendorItemId=96502308061" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="ssmw-02">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9812357762?itemId=29386467245&amp;vendorItemId=96502300119" target="_blank" rel="sponsored noopener" aria-label="USB 온열 방석 38×38cm (4색) 쿠팡에서 보기">
+    <img src="img/ssmw-02.jpg" alt="USB 온열 방석 38×38cm (4색)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">USB 온열 방석 38×38cm (4색)</h3>
+    <p class="price"><strong>29,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9812357762?itemId=29386467245&amp;vendorItemId=96502300119" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="디지털·가전" id="ssmw-03">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9879641688?itemId=29600132167&amp;vendorItemId=96503436720" target="_blank" rel="sponsored noopener" aria-label="무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45kHz) 쿠팡에서 보기">
+    <img src="img/ssmw-03.jpg" alt="무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45kHz)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">디지털·가전</p>
+    <h3 class="name">무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45kHz)</h3>
+    <p class="price"><strong>27,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9879641688?itemId=29600132167&amp;vendorItemId=96503436720" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="디지털·가전" id="ssmw-04">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9440121606?itemId=28076771784&amp;vendorItemId=96503504850" target="_blank" rel="sponsored noopener" aria-label="차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1) 쿠팡에서 보기">
+    <img src="img/ssmw-04.jpg" alt="차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">디지털·가전</p>
+    <h3 class="name">차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1)</h3>
+    <p class="price"><strong>39,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9440121606?itemId=28076771784&amp;vendorItemId=96503504850" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="ssmw-05">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9558901301?itemId=28524498823&amp;vendorItemId=96504226162" target="_blank" rel="sponsored noopener" aria-label="미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color) 쿠팡에서 보기">
+    <img src="img/ssmw-05.jpg" alt="미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color)</h3>
+    <p class="price"><strong>20,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9558901301?itemId=28524498823&amp;vendorItemId=96504226162" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="ssmw-06">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9597679863?itemId=28651379545&amp;vendorItemId=96504234411" target="_blank" rel="sponsored noopener" aria-label="높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color) 쿠팡에서 보기">
+    <img src="img/ssmw-06.jpg" alt="높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color)</h3>
+    <p class="price"><strong>23,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9597679863?itemId=28651379545&amp;vendorItemId=96504234411" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="생활·주방" id="ssmw-07">
+  <a class="thumb" href="https://www.coupang.com/vp/products/8727613744?itemId=25624608340&amp;vendorItemId=96504246857" target="_blank" rel="sponsored noopener" aria-label="1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color) 쿠팡에서 보기">
+    <img src="img/ssmw-07.jpg" alt="1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">생활·주방</p>
+    <h3 class="name">1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color)</h3>
+    <p class="price"><strong>16,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/8727613744?itemId=25624608340&amp;vendorItemId=96504246857" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card" data-cat="겨울·패션" id="ssmw-08">
+  <a class="thumb" href="https://www.coupang.com/vp/products/9879912813?itemId=29600990929&amp;vendorItemId=96504257972" target="_blank" rel="sponsored noopener" aria-label="남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color) 쿠팡에서 보기">
+    <img src="img/ssmw-08.jpg" alt="남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color)" width="500" height="500" loading="lazy" decoding="async">
+    <span class="badge own">세상만물 직접 판매</span>
+  </a>
+  <div class="body">
+    <p class="cat">겨울·패션</p>
+    <h3 class="name">남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color)</h3>
+    <p class="price"><strong>14,900</strong><span class="won">원</span></p>
+    <p class="orig">무료배송</p>
+    <a class="btn" href="https://www.coupang.com/vp/products/9879912813?itemId=29600990929&amp;vendorItemId=96504257972" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+    </div>
+    <p class="note">세상만물 스토어 상품은 쿠팡 윙 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 쿠팡 상품 페이지의 안내를 따라 주세요.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>가격·할인율·배송 정보는 작성 시점(2026.12.19) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
+    <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">어머나 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
+    <p>© 어머나</p>
+    <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var secs = document.querySelectorAll('section');
+  function apply(cat){
+    for (var i=0;i<cards.length;i++){
+      var c = cards[i].getAttribute('data-cat');
+      cards[i].classList.toggle('hide', !(cat === '전체' || c === cat));
+    }
+    for (var j=0;j<chips.length;j++){
+      chips[j].classList.toggle('on', chips[j].getAttribute('data-cat') === cat);
+    }
+    for (var s=0;s<secs.length;s++){
+      secs[s].style.display = secs[s].querySelectorAll('.card:not(.hide)').length ? '' : 'none';
+    }
+  }
+  for (var k=0;k<chips.length;k++){
+    chips[k].addEventListener('click', function(){ apply(this.getAttribute('data-cat')); });
+  }
+})();
+</script>
+</body>
+</html>

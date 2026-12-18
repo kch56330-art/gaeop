@@ -519,6 +519,28 @@
     transition: opacity 0.18s ease, transform 0.18s ease;
   }
   .back-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* v41: 작업확인서·영수증 스캔 저장을 누르면 스캔 카메라(미리보기) 화면 안쪽 가운데에 '저장됨' 풍선을 3초 띄운다 */
+  .composer-preview-wrap { position: relative; display: none; border-radius: 8px; overflow: hidden; }
+  .composer-preview-wrap.show { display: block; }
+  .saved-toast {
+    position: absolute; left: 50%; top: 50%;
+    width: max-content; white-space: nowrap; max-width: calc(100% - 24px);
+    transform: translate(-50%, calc(-50% - 8px)) scale(0.96);
+    background: #15803d; color: #fff; text-align: center;
+    font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -0.2px;
+    padding: 12px 24px; border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(21, 128, 61, 0.42);
+    opacity: 0; pointer-events: none; z-index: 20;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .saved-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  /* 미리보기(스캔 화면)가 없을 때 — 메모 저장 등 — 화면 가운데 위쪽에 띄운다 */
+  .saved-toast.float { position: fixed; top: 30vh; max-width: calc(100vw - 32px); z-index: 9500; }
+  /* 저장 풍선이 떠 있는 3초 동안은 화면을 잠가 두 번 저장·다른 조작을 막는다 */
+  .composer-card.saved-waiting > *:not(.composer-preview-wrap) { pointer-events: none; opacity: 0.55; }
+  .composer-card.saved-waiting .composer-preview-wrap { pointer-events: none; }
+  .btn-submit:disabled, .btn-save-all:disabled { opacity: 0.6; cursor: default; }
 </style>
 </head>
 <body>
@@ -643,7 +665,7 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 40">v40</span>
+        <span class="staff-ver" aria-label="화면 버전 41">v41</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -680,7 +702,10 @@
           <span>📝 메모 정리</span>
           <span class="arrow">›</span>
         </a>
-        <img id="composerPreview" class="composer-preview" alt="미리보기" />
+        <div id="composerPreviewWrap" class="composer-preview-wrap">
+          <img id="composerPreview" class="composer-preview" alt="미리보기" />
+          <div id="savedToast" class="saved-toast" role="status" aria-live="polite"></div>
+        </div>
         <div id="scanFlatNote" class="scan-flat-note">
           <span id="scanFlatText">✅ 문서를 자동으로 찾아 반듯하게 폈어요.</span>
           <button type="button" class="scan-flat-undo" onclick="undoPerspective()">되돌리기</button>
@@ -1021,7 +1046,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=39'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=41'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -1290,7 +1315,6 @@
       document.getElementById('composerCard').classList.add('open');
       autoResizeNote();
       updateMultiBadge();
-      applyPendingReviewUI();
       document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       if (window.GaeopBack) GaeopBack.sync();
     }
@@ -1379,6 +1403,8 @@
       var prev = document.getElementById('composerPreview');
       prev.src = pendingImageData;
       prev.classList.add('show');
+      var prevWrap = document.getElementById('composerPreviewWrap');
+      if (prevWrap) prevWrap.classList.add('show');
     }
 
     /* ---------- 문서 스캔 보정 ---------- */
@@ -1947,6 +1973,8 @@
       if (tools) tools.classList.remove('show');
       var prev = document.getElementById('composerPreview');
       if (prev && activeKind === 'memo') { prev.src = ''; prev.classList.remove('show'); }
+      var prevWrap = document.getElementById('composerPreviewWrap');
+      if (prevWrap && activeKind === 'memo') prevWrap.classList.remove('show');
       var state = document.getElementById('memoPhotoState');
       if (state) state.classList.remove('show');
       document.querySelectorAll('.memo-chip.active').forEach(function (el) { el.classList.remove('active'); });
@@ -1998,6 +2026,8 @@
         pendingImageData = data;
         var prev = document.getElementById('composerPreview');
         if (prev) { prev.src = data; prev.classList.add('show'); }
+        var prevWrap = document.getElementById('composerPreviewWrap');
+        if (prevWrap) prevWrap.classList.add('show');
         var state = document.getElementById('memoPhotoState');
         var text = document.getElementById('memoPhotoStateText');
         if (text) text.textContent = '📷 사진 1장이 함께 저장됩니다';
@@ -2010,6 +2040,8 @@
       pendingImageData = '';
       var prev = document.getElementById('composerPreview');
       if (prev) { prev.src = ''; prev.classList.remove('show'); }
+      var prevWrap = document.getElementById('composerPreviewWrap');
+      if (prevWrap) prevWrap.classList.remove('show');
       var state = document.getElementById('memoPhotoState');
       if (state) state.classList.remove('show');
     }
@@ -2029,6 +2061,8 @@
       document.getElementById('composerTitle').textContent = '📝 메모 작성';
       var prev = document.getElementById('composerPreview');
       prev.src = ''; prev.classList.remove('show');
+      var prevWrap = document.getElementById('composerPreviewWrap');
+      if (prevWrap) prevWrap.classList.remove('show');
       document.getElementById('entryTitle').value = '';
       document.getElementById('entryTitle').placeholder = '메모 제목 (예: 내일 오전 배차 일정)';
       document.getElementById('entryNote').value = '';
@@ -2368,6 +2402,7 @@
     }
 
     function closeComposer() {
+      cancelPostSaveWait();   /* v41: 저장 풍선을 기다리는 중에 닫으면 카메라를 다시 열지 않는다 */
       resetComposerUI();
       /* 닫기·취소를 누르면 이어서 등록할 사진 대기열도 비운다 */
       batchSaving = false;
@@ -2377,7 +2412,18 @@
 
     /* 입력·미리보기 상태만 처음으로 돌린다(대기열은 건드리지 않는다) */
     function resetComposerUI() {
-      document.getElementById('composerCard').classList.remove('open');
+      var cardEl = document.getElementById('composerCard');
+      cardEl.classList.remove('open');
+      cardEl.classList.remove('saved-waiting');
+      var saveBtnEl = document.getElementById('saveEntryBtn');
+      if (saveBtnEl) saveBtnEl.disabled = false;
+      var saveAllEl = document.getElementById('saveAllBtn');
+      if (saveAllEl) saveAllEl.disabled = false;
+      var prevEl = document.getElementById('composerPreview');
+      if (prevEl) { prevEl.removeAttribute('src'); prevEl.classList.remove('show'); }
+      var prevWrapEl = document.getElementById('composerPreviewWrap');
+      if (prevWrapEl) prevWrapEl.classList.remove('show');
+      hideSavedToast();
       setMemoOrganizeLink(false);
       document.getElementById('memoTypeRow').classList.remove('show');
       var etcTools = document.getElementById('memoEtcTools');
@@ -2425,8 +2471,11 @@
       }
     }
 
+    var saveClickLock = false;   /* v41: 저장 단추가 두 번 눌려 같은 사진이 두 번 저장되지 않게 잠깐 잠근다 */
     function saveEntry() {
-      if (!activeKind) return;
+      if (!activeKind || saveClickLock || postSaveWaiting || batchSaving) return;
+      saveClickLock = true;
+      setTimeout(function () { saveClickLock = false; }, 600);
       var kind = activeKind;
       var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
       var category = kind === 'memo' ? document.getElementById('memoCategory').value : '';
@@ -2437,26 +2486,27 @@
       /* v38: 편집자·직원 구분 없이 그대로 보낸다 — 사월이가 5분 안에 자동으로 반영한다 */
       var entry = makeEntry(kind, pendingImageData, title, note, category);
       var saved = storeEntry(entry);
-      /* 다음 사진이 남아 있으면 화면만 초기화하고 그 사진의 미리보기를 이어서 연다 */
-      var next = multiFileQueue.length ? multiFileQueue.shift() : null;
+      /* 다음 사진이 남아 있으면 풍선이 사라진 뒤 그 사진의 미리보기를 이어서 연다 */
+      var next = (kind !== 'memo' && multiFileQueue.length) ? multiFileQueue.shift() : null;
       var nextIndex = multiFileTotal - multiFileQueue.length;
-      resetComposerUI();
       renderEntries();
       if (!saved) setDriveStatus('fail', '⚠️ 이 기기 저장 공간이 부족합니다. 구글 드라이브로만 보냈습니다.');
       sendEntryToDrive(entry);
-      if (next) {
-        multiFileIndex = nextIndex;
-        updateMultiBadge();
-        openFileInComposer(next, kind);
-      } else {
-        clearMultiQueue();
+      if (kind === 'memo') {
+        /* 메모는 스캔 화면이 없으므로 바로 접고 화면 위쪽 가운데에 풍선을 띄운다 */
+        resetComposerUI();
+        showSavedToast('✅ 저장됨');
+        return;
       }
+      if (!next) clearMultiQueue();
+      /* v41: 스캔 화면(미리보기) 안에 '저장됨' 풍선을 3초 띄우고, 사라지면 바로 다음 스캔 준비 */
+      beginPostSaveWait(kind, next, nextIndex, '✅ 저장됨');
     }
 
     /* 여러 장을 고른 뒤 저장하기를 여러 번 누르지 않고, 지금 사진부터 남은 사진까지
        자동 쫙 펴기·스캔 보정을 거쳐 차례로 저장한다 */
     function saveAllAtOnce() {
-      if (!activeKind || batchSaving) return;
+      if (!activeKind || batchSaving || postSaveWaiting) return;
       var kind = activeKind;
       var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
       var baseTitle = labels[kind] || '사진';
@@ -2475,12 +2525,16 @@
       renderEntries();
       sendEntryToDrive(entry0);
 
-      /* 대기열을 비우고 화면을 접은 뒤 남은 사진을 한 장씩 처리한다 */
+      /* v41: 미리보기는 그대로 둔 채(풍선이 그 안에 뜬다) 남은 사진을 한 장씩 처리하고,
+         다 저장하면 3초 풍선 뒤에 카메라로 돌아간다 */
       multiFileQueue = [];
       multiFileTotal = 0;
       multiFileIndex = 0;
       batchSaving = true;
-      resetComposerUI();
+      var cardEl = document.getElementById('composerCard');
+      if (cardEl) cardEl.classList.add('saved-waiting');
+      var saveBtnEl = document.getElementById('saveEntryBtn');
+      if (saveBtnEl) saveBtnEl.disabled = true;
       updateMultiBadge();
       if (!saved0) setDriveStatus('fail', '⚠️ 이 기기 저장 공간이 부족합니다. 구글 드라이브로만 보냈습니다.');
 
@@ -2490,11 +2544,13 @@
 
       function step() {
         if (done >= files.length) {
+          if (!batchSaving) return;   /* 도중에 닫기로 취소된 경우 */
           batchSaving = false;
           renderEntries();
           setDriveStatus(storeFail ? 'fail' : 'ok', storeFail
             ? '⚠️ ' + total + '장을 저장했지만 이 기기 저장 공간이 부족해 일부만 기기에 남았습니다.'
             : '☁️ ' + total + '장을 차례로 저장했어요 · ' + entry0.created_at);
+          beginPostSaveWait(kind, null, 0, '✅ ' + total + '장 저장됨');
           return;
         }
         var f = files[done];
@@ -2515,6 +2571,76 @@
         });
       }
       step();
+    }
+
+    /* v41: 저장 완료 풍선 — 스캔 카메라(미리보기) 안쪽 위에 3초(3000ms) 떴다가 자연스럽게 사라진다.
+       미리보기가 없는 화면(메모 저장 등)에서는 화면 위쪽 가운데에 띄운다. */
+    var savedToastTimer = null;
+    var SAVED_TOAST_MS = 3000;
+    var postSaveTimer = null, postSaveWaiting = false;
+
+    function showSavedToast(msg) {
+      var el = document.getElementById('savedToast');
+      if (!el) return;
+      var wrap = document.getElementById('composerPreviewWrap');
+      var inPreview = !!(wrap && wrap.classList.contains('show'));
+      if (inPreview) {
+        if (el.parentNode !== wrap) wrap.appendChild(el);
+        el.classList.remove('float');
+      } else {
+        if (el.parentNode !== document.body) document.body.appendChild(el);
+        el.classList.add('float');
+      }
+      el.textContent = msg || '✅ 저장됨';
+      /* 연달아 저장할 때도 처음부터 다시 나타나도록 한 번 내렸다가 올린다 */
+      el.classList.remove('show');
+      void el.offsetWidth;
+      el.classList.add('show');
+      clearTimeout(savedToastTimer);
+      savedToastTimer = setTimeout(function () { el.classList.remove('show'); }, SAVED_TOAST_MS);
+    }
+
+    function hideSavedToast() {
+      clearTimeout(savedToastTimer);
+      var el = document.getElementById('savedToast');
+      if (el) { el.classList.remove('show'); el.classList.remove('float'); }
+    }
+
+    /* v41: 저장을 누른 뒤 스캔 화면(미리보기)을 그대로 둔 채 '저장됨' 풍선을 3초 띄우고,
+       풍선이 사라지면 미리보기·캡처 상태를 깔끔히 비워
+       다음 사진(대기열)이나 라이브 스캔 카메라로 바로 이어 간다 */
+    function beginPostSaveWait(kind, next, nextIndex, msg) {
+      postSaveWaiting = true;
+      clearTimeout(postSaveTimer);
+      var card = document.getElementById('composerCard');
+      if (card) card.classList.add('saved-waiting');
+      var btn = document.getElementById('saveEntryBtn');
+      if (btn) btn.disabled = true;
+      var allBtn = document.getElementById('saveAllBtn');
+      if (allBtn) allBtn.disabled = true;
+      showSavedToast(msg || '✅ 저장됨');
+      postSaveTimer = setTimeout(function () {
+        postSaveTimer = null;
+        postSaveWaiting = false;
+        hideSavedToast();
+        resetComposerUI();
+        if (kind === 'memo') return;
+        if (next) {
+          multiFileIndex = nextIndex;
+          updateMultiBadge();
+          openFileInComposer(next, kind);
+        } else {
+          /* 바로 다음 작업확인서·영수증을 연속으로 스캔할 수 있게 라이브 카메라로 복귀 */
+          openCamera(kind);
+        }
+      }, SAVED_TOAST_MS);
+    }
+
+    function cancelPostSaveWait() {
+      if (postSaveTimer) clearTimeout(postSaveTimer);
+      postSaveTimer = null;
+      postSaveWaiting = false;
+      hideSavedToast();
     }
 
     function setDriveStatus(cls, text) {

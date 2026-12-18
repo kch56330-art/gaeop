@@ -230,7 +230,10 @@
     .staff-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
     .staff-topbar-left .staff-topbar-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .staff-ver { flex-shrink: 0; font-size: 11px; font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; letter-spacing: 0.02em; }
-    @media (max-width: 420px) { .staff-topbar { padding: 12px 14px; gap: 8px; } .staff-topbar .staff-topbar-title { font-size: 15px; } .staff-topbar .btn-exit { padding: 8px 10px; font-size: 12px; } }
+    /* v42: 지금 로그인한 직원 이름(👤 김차현) — 누가 어느 폰에서 올렸는지 바로 보이게 */
+    .staff-name-badge { display: none; flex-shrink: 0; font-size: 12px; font-weight: 800; line-height: 1; padding: 5px 9px; border-radius: 999px; background: var(--orange); color: #fff; white-space: nowrap; letter-spacing: -0.01em; }
+    .staff-name-badge.show { display: inline-flex; align-items: center; }
+    @media (max-width: 420px) { .staff-topbar { padding: 12px 14px; gap: 8px; } .staff-topbar .staff-topbar-title { font-size: 15px; } .staff-topbar .btn-exit { padding: 8px 10px; font-size: 12px; } .staff-name-badge { font-size: 11px; padding: 5px 7px; } }
     .btn-exit { background: rgba(255, 255, 255, 0.16); color: #fff; border: none; border-radius: 7px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .staff-body { max-width: 760px; width: 100%; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
     /* 단추 4개(v16 배차일보 추가): 휴대폰은 2×2 카드형으로 크게, 넓은 화면은 4열 한 줄 */
@@ -475,6 +478,8 @@
     .entry-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #e0e7ff; color: #1e3a8a; }
     .entry-badge.receipt { background: #ffedd5; color: #9a3412; }
     .entry-badge.memo { background: #dcfce7; color: #166534; }
+    /* v42: 올린 사람 이름 배지 (entry.staff) */
+    .entry-badge.staff { background: #e2e8f0; color: #334155; }
     .entry-time { font-size: 12px; color: #6b7280; }
     .entry-title { font-size: 15px; font-weight: 700; color: #111827; word-break: break-word; }
     .entry-note { font-size: 13px; color: #4b5563; margin-top: 3px; white-space: pre-line; word-break: break-word; }
@@ -650,7 +655,7 @@
   <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closePinModal()">
     <div class="modal-card">
       <h3>직원 입장</h3>
-      <p>직원 비밀번호를 입력해 주세요.</p>
+      <p>차량번호 4자리를 입력해 주세요.</p>
       <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') submitPin()" />
       <div id="pinError" class="pin-error"></div>
       <div class="modal-btns">
@@ -665,7 +670,8 @@
     <div class="staff-topbar">
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
-        <span class="staff-ver" aria-label="화면 버전 41">v41</span>
+        <span id="staffNameBadge" class="staff-name-badge" aria-label="지금 로그인한 직원"></span>
+        <span class="staff-ver" aria-label="화면 버전 42">v42</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -852,22 +858,44 @@
   </div>
 
   <script>
-    var STAFF_PIN = '1258';
-    var EDITOR_PIN = '8019';   /* v27: 편집자 비밀번호 8003 → 8019 (직원 1258 그대로) */
+    /* v42: 비밀번호를 차량번호 4자리 개인별로 나눈다 — 어느 폰(누가)에서 올렸는지 정확히 기록하기 위해.
+       김차현은 8019 하나로 편집자(삭제 가능) 모드다. 옛 공용 1258 은 받지 않는다. */
+    var STAFF_PINS = {
+      '8019': { role: 'editor', name: '김차현' },
+      '7115': { role: 'staff', name: '김영건' },
+      '6386': { role: 'staff', name: '권철오' }
+    };
     var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
     var DRIVE_TOKEN = 'gaeop-1258-8003';
     var STORAGE_KEY = 'gaeop_staff_entries_v1';
     var PIN_STORE_KEY = 'gaeop_staff_pin';   /* v31: 한 번 맞힌 비밀번호를 이 폰에 저장해 두는 자리 */
+    var NAME_STORE_KEY = 'gaeop_staff_name'; /* v42: 지금 로그인한 직원 이름을 세션에 기억해 두는 자리 */
     var currentRole = sessionStorage.getItem('gaeop_staff_role') || '';
-    /* v31: 이 폰에 저장해 둔 비밀번호를 읽는다. 지금 쓰는 비번(편집자 8019·직원 1258)과 같을 때만 돌려주고,
-       옛 비번(8003 등)이 남아 있으면 지우고 빈 값으로 돌려준다. */
+    var currentStaffName = sessionStorage.getItem(NAME_STORE_KEY) || '';
+    /* v42: 이 폰에 저장해 둔 비밀번호를 읽는다. 지금 쓰는 차량번호 4자리(8019·7115·6386) 목록에 있을 때만 돌려주고,
+       옛 공용 비번(1258·5910·8003 등)이 남아 있으면 지워서 각자 차량번호를 한 번만 입력하게 한다. */
     function readStoredPin() {
       var saved = '';
       try { saved = localStorage.getItem(PIN_STORE_KEY) || ''; } catch (e) { return ''; }
       if (!saved) return '';
-      if (saved === EDITOR_PIN || saved === STAFF_PIN) return saved;
+      if (STAFF_PINS[saved]) return saved;
       try { localStorage.removeItem(PIN_STORE_KEY); } catch (e) {}
       return '';
+    }
+    /* v42: 세션에 이름이 없으면(옛 화면에서 로그인해 둔 경우 등) 저장된 차량번호에서 이름을 되살린다.
+       옛 비번이라 되살릴 수 없으면 로그인 상태를 비워 차량번호를 새로 입력하게 한다. */
+    if (currentRole && !currentStaffName) {
+      var restoredInfo = STAFF_PINS[readStoredPin()];
+      if (restoredInfo) {
+        currentRole = restoredInfo.role;
+        currentStaffName = restoredInfo.name;
+        sessionStorage.setItem('gaeop_staff_role', currentRole);
+        sessionStorage.setItem(NAME_STORE_KEY, currentStaffName);
+      } else {
+        currentRole = '';
+        currentStaffName = '';
+        sessionStorage.removeItem('gaeop_staff_role');
+      }
     }
     var cameraStream = null;
     var activeKind = '';
@@ -1002,25 +1030,31 @@
     }
     function submitPin() {
       var pin = document.getElementById('pinInput').value.trim();
-      if (pin === EDITOR_PIN) {
-        currentRole = 'editor';
-      } else if (pin === STAFF_PIN) {
-        currentRole = 'staff';
-      } else {
-        document.getElementById('pinError').textContent = '비밀번호가 맞지 않습니다.';
+      var info = STAFF_PINS[pin];
+      if (!info) {
+        document.getElementById('pinError').textContent = '차량번호가 맞지 않습니다.';
         return;
       }
+      currentRole = info.role;
+      currentStaffName = info.name;
       sessionStorage.setItem('gaeop_staff_role', currentRole);
+      sessionStorage.setItem(NAME_STORE_KEY, currentStaffName);
       try { localStorage.setItem(PIN_STORE_KEY, pin); } catch (e) {}   /* v31: 다음 '직원 입장' 때 미리 채운다 */
       closePinModal();
       openStaffPortal();
     }
     function openStaffPortal() {
       var titleEl = document.querySelector('.staff-topbar-title');
+      var nameEl = document.getElementById('staffNameBadge');
       if (titleEl) {
         titleEl.textContent = currentRole === 'editor'
-          ? '🚜 가업지게차 · 편집자 모드'
-          : '🚜 가업지게차 · 직원 모드';
+          ? '🚜 가업지게차 · 편집자'
+          : '🚜 가업지게차 · 직원';
+      }
+      /* v42: 지금 로그인한 이름(👤 김차현)을 상단에 보여 준다 */
+      if (nameEl) {
+        nameEl.textContent = currentStaffName ? '👤 ' + currentStaffName : '';
+        nameEl.classList.toggle('show', !!currentStaffName);
       }
       document.getElementById('staffPortal').classList.add('open');
       /* v35: 메뉴 화면에서 되돌리기를 한 번 누르면 나가지 않고 메뉴에 머문다 */
@@ -1033,7 +1067,9 @@
       closeCamera();
       closeComposer();
       currentRole = '';
+      currentStaffName = '';
       sessionStorage.removeItem('gaeop_staff_role');
+      sessionStorage.removeItem(NAME_STORE_KEY);
       /* v31: 나가기는 세션(역할)만 비운다. localStorage 의 비밀번호는 그대로 두어 다음 입장 때 미리 채운다. */
       if (window.GaeopBack) GaeopBack.disarm();
     }
@@ -1046,7 +1082,7 @@
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=41'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=42'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {
@@ -2452,7 +2488,7 @@
       var now = new Date();
       var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       entryIdSeq += 1;
-      return { id: Date.now() * 100 + (entryIdSeq % 100), kind: kind, category: category || '', title: title, note: note, image: image, created_at: ts };
+      return { id: Date.now() * 100 + (entryIdSeq % 100), kind: kind, category: category || '', title: title, note: note, image: image, created_at: ts, staff: currentStaffName || '' };
     }
 
     /* 이 기기에 저장한다(공간이 부족하면 8건까지만 남기고 다시 시도) */
@@ -2657,14 +2693,23 @@
         return;
       }
       setDriveStatus('sending', '☁️ 구글 드라이브로 보내는 중...');
+      /* v42: 올린 사람 이름을 payload.staff 와 note 마지막 줄 [등록자: ...] 에 함께 실어 보낸다.
+         앱스 스크립트가 note 를 .txt 본문으로 저장하므로 드라이브 기록만 봐도 어느 폰(누구)에서 올렸는지 알 수 있다.
+         기존 '구분:/제목:/내용:' 머리글 구조는 그대로 두고 내용 맨 끝에 한 줄만 덧붙인다. */
+      var staffName = entry.staff || currentStaffName || '';
+      var noteForDrive = entry.note || '';
+      if (staffName) {
+        noteForDrive = noteForDrive ? (noteForDrive + '\n[등록자: ' + staffName + ']') : ('[등록자: ' + staffName + ']');
+      }
       var payload = {
         token: DRIVE_TOKEN,
         kind: entry.kind,
         category: entry.category || '',
         title: entry.title,
-        note: entry.note || '',
+        note: noteForDrive,
         image: entry.image || '',
-        created_at: entry.created_at
+        created_at: entry.created_at,
+        staff: staffName
       };
       try {
         fetch(DRIVE_WEBHOOK_URL, {
@@ -2705,7 +2750,10 @@
         var catMap = { '수입': 'income', '지출': 'expense', '매출': 'sales', '예약': 'booking', '기타': 'etc' };
         var catBadge = catMap[item.category]
           ? '<span class="entry-badge ' + catMap[item.category] + '">' + item.category + '</span>' : '';
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
+        /* v42: 올린 사람 이름 배지 — 예전 기기에 저장된 항목(staff 없음)은 표시하지 않는다 */
+        var staffBadge = item.staff
+          ? '<span class="entry-badge staff">👤 ' + escapeHtml(item.staff) + '</span>' : '';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + staffBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
       }).join('');
     }
 

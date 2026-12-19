@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("maskra", "달바 화이트 트러플 너리싱 트리트먼트 마스크 25ml, 5개입, 4개", "뷰티·건강", 70, 29900, 100000, None, "로켓배송",
+     "https://link.coupang.com/a/jBvH5YiKuy", "work/shorts-20261219-afternoon/coupang/1-maskra.png"),
+    ("mindknit", "마인드브릿지 남성용 하프터틀넥 니트 MAKT71C1", "겨울·패션", 68, 18700, 59900, None, "로켓배송",
+     "https://link.coupang.com/a/jBvI2j0ngO", "work/shorts-20261219-afternoon/coupang/2-knit.png"),
+    ("ginger", "이엔푸드 백초생강, 1.3kg, 6개", "먹거리", None, 12000, None, None, "로켓배송",
+     "https://link.coupang.com/a/jBvJPu3CdU", "work/shorts-20261219-afternoon/coupang/3-ginger.png"),
+    ("cushion", "조은마음 의자 등받이 쿠션 허리 받침대 사무실 차량용, 딥블랙 더블스트랩", "생활·주방", 66, 9980, 29800, None, "일반배송",
+     "https://link.coupang.com/a/jBvKHVXBCe", "work/shorts-20261219-afternoon/coupang/4-cushion.png"),
+    ("gatkimchi", "[원조 1위] 국내산 전라도 함평 전통 갓김치, 1박스, 1kg", "먹거리", 65, 9700, 28500, None, "일반배송",
+     "https://link.coupang.com/a/jBvLxJbD76", "work/shorts-20261219-afternoon/coupang/5-gatkimchi.png"),
     ("pillow", "숙면예감 대형 메밀 사각배개, 회색, 1개", "생활·주방", 53, 15900, 33900, None, "로켓배송",
      "https://link.coupang.com/a/jAOJJAUm2S", "work/shorts-20261219-morning/coupang/1-pillow.png"),
     ("tangerine", "산지직송 제주 고당도 조생귤 감귤, 갓따온 로얄과 3kg (내외)", "먹거리", 68, 8900, 28500, None, "로켓배송",
@@ -79,8 +89,17 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-19 04:45 기준 8개 상품 모두 판매중)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-19 16:00 기준 11개 상품 모두 판매중 — 신규 3종 맨 앞)
 SSMW = [
+    ("ssmw-09", "제주도 타이벡 감귤 5kg 대과 (제주산 노지 조생감귤)", "먹거리", 12900,
+     "https://www.coupang.com/vp/products/9880205037?itemId=29601899039&vendorItemId=96505121535",
+     "work/sesang-manmul/images/coupang/p11_main_1000.jpg"),
+    ("ssmw-10", "제주도 타이벡 감귤 10kg 대과 (제주산 노지 조생감귤)", "먹거리", 14900,
+     "https://www.coupang.com/vp/products/9880215404?itemId=29601923971&vendorItemId=96505144302",
+     "work/sesang-manmul/images/coupang/p12_main_1000.jpg"),
+    ("ssmw-11", "히트가드 기모 조거팬츠 남녀공용 겨울 방한 밴딩 작업복 트레이닝 바지 (6color, 12,900원~)", "겨울·패션", 12900,
+     "https://www.coupang.com/vp/products/9248486750?itemId=27353234395&vendorItemId=96505167399",
+     "work/sesang-manmul/images/coupang/p13_main_1000.jpg"),
     ("ssmw-01", "무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)", "생활·주방", 37900,
      "https://www.coupang.com/vp/products/9879273009?itemId=29598922172&vendorItemId=96502308061",
      "work/sesang-manmul/images/coupang/p1_main_1000.jpg"),
@@ -107,6 +126,14 @@ SSMW = [
      "work/sesang-manmul/images/coupang/p10_main_1000.jpg"),
 ]
 
+# 알리익스프레스 제휴 (2026-12-19 오후)
+ALI = [
+    ("ali-baseus", "Baseus 45W 미니 보조배터리 10,000mAh (일체형 USB-C 케이블)", "디지털·가전", None, 68300, 78189, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3oKtr9b", "work/shorts-20261219-afternoon/ali-baseus-pb.png"),
+    ("ali-x8", "X8 무선 터보 제트팬 에어블로어 150,000RPM (먼지 청소·차량용)", "디지털·가전", None, 11621, 13270, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4clEuKp", "work/shorts-20261219-afternoon/ali-x8-fan.png"),
+]
+
 CATS = ["전체", "겨울·패션", "생활·주방", "뷰티·건강", "먹거리", "디지털·가전"]
 
 
@@ -123,35 +150,33 @@ def save_jpg(src, slug, size=500):
 
 
 def card(p, kind):
-    if kind == "cu":
+    if kind in ("cu", "ali"):
         slug, name, cat, disc, price, orig, badge, ship, link, _img = p
     else:
         slug, name, cat, price, link, _img = p
         disc = orig = badge = ship = None
     e_name = html.escape(name)
     e_cat = html.escape(cat)
+    store = "알리에서 보기" if kind == "ali" else "쿠팡에서 보기"
     parts = []
     parts.append(f'<article class="card" data-cat="{e_cat}" id="{slug}">')
-    parts.append(f'  <a class="thumb" href="{html.escape(link)}" target="_blank" rel="sponsored noopener" aria-label="{e_name} 쿠팡에서 보기">')
+    parts.append(f'  <a class="thumb" href="{html.escape(link)}" target="_blank" rel="sponsored noopener" aria-label="{e_name} {store}">')
     parts.append(f'    <img src="img/{slug}.jpg" alt="{e_name}" width="500" height="500" loading="lazy" decoding="async">')
-    if kind == "cu" and disc:
+    if kind in ("cu", "ali") and disc:
         parts.append(f'    <span class="badge disc">{disc}%<small> 할인</small></span>')
     elif badge:
         parts.append(f'    <span class="badge disc low">{html.escape(badge)}</span>')
     if kind == "ssmw":
         parts.append('    <span class="badge own">세상만물 직접 판매</span>')
-    if ship and kind == "cu":
+    if ship and kind in ("cu", "ali"):
         cls = "ship rocket" if ship == "로켓배송" else "ship"
         icon = "🚀 " if ship == "로켓배송" else ""
         parts.append(f'    <span class="badge {cls}">{icon}{html.escape(ship)}</span>')
     parts.append('  </a>')
     parts.append('  <div class="body">')
-    if kind == "cu":
-        parts.append(f'    <p class="cat">{e_cat}</p>')
-    else:
-        parts.append(f'    <p class="cat">{e_cat}</p>')
+    parts.append(f'    <p class="cat">{e_cat}</p>')
     parts.append(f'    <h3 class="name">{e_name}</h3>')
-    if kind == "cu":
+    if kind in ("cu", "ali"):
         if disc:
             parts.append(f'    <p class="price"><span class="pct">{disc}%</span><strong>{won(price)}</strong><span class="won">원</span></p>')
         else:
@@ -160,11 +185,11 @@ def card(p, kind):
             parts.append(f'    <p class="orig">정가 <s>{won(orig)}원</s></p>')
         else:
             parts.append('    <p class="orig">&nbsp;</p>')
-        parts.append(f'    <a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>')
+        parts.append(f'    <a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored noopener">{store} <span aria-hidden="true">→</span></a>')
     else:
         parts.append(f'    <p class="price"><strong>{won(price)}</strong><span class="won">원</span></p>')
         parts.append('    <p class="orig">무료배송</p>')
-        parts.append(f'    <a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>')
+        parts.append(f'    <a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored noopener">{store} <span aria-hidden="true">→</span></a>')
     parts.append('  </div>')
     parts.append('</article>')
     return "\n".join(parts)
@@ -174,18 +199,21 @@ def main():
     total = 0
     for p in CU:
         total += save_jpg(p[9], p[0])
+    for p in ALI:
+        total += save_jpg(p[9], p[0])
     for p in SSMW:
         total += save_jpg(p[5], p[0], 600)
     print("images total KB", total // 1024, "count", len(os.listdir(IMG)))
 
     cu_cards = "\n".join(card(p, "cu") for p in CU)
+    ali_cards = "\n".join(card(p, "ali") for p in ALI)
     ssmw_cards = "\n".join(card(p, "ssmw") for p in SSMW)
     chips = "".join(
         f'<button type="button" class="chip{" on" if c == "전체" else ""}" data-cat="{html.escape(c)}">{html.escape(c)}</button>'
         for c in CATS
     )
 
-    page = TEMPLATE.replace("{{CHIPS}}", chips).replace("{{CU_CARDS}}", cu_cards).replace("{{SSMW_CARDS}}", ssmw_cards).replace("{{CU_COUNT}}", str(len(CU))).replace("{{SSMW_COUNT}}", str(len(SSMW)))
+    page = TEMPLATE.replace("{{CHIPS}}", chips).replace("{{CU_CARDS}}", cu_cards).replace("{{ALI_CARDS}}", ali_cards).replace("{{SSMW_CARDS}}", ssmw_cards).replace("{{CU_COUNT}}", str(len(CU))).replace("{{ALI_COUNT}}", str(len(ALI))).replace("{{SSMW_COUNT}}", str(len(SSMW)))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     # copy builder for the record
@@ -315,6 +343,15 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
 <main class="wrap">
 
+  <section id="ssmw" class="sec-own">
+    <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
+    <p class="sec-desc">꿀템이 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
+    <div class="grid">
+{{SSMW_CARDS}}
+    </div>
+    <p class="note">세상만물 스토어 상품은 쿠팡 윙 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 쿠팡 상품 페이지의 안내를 따라 주세요.</p>
+  </section>
+
   <section id="cu">
     <div class="sec-head"><h2>쿠팡 추천 상품</h2><span class="cnt">{{CU_COUNT}}개 · 최신순</span></div>
     <p class="sec-desc">꿀템이 소개한 상품이에요. <strong>[쿠팡에서 보기]</strong>를 누르면 쿠팡 상품 페이지로 이동합니다.</p>
@@ -323,13 +360,12 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     </div>
   </section>
 
-  <section id="ssmw" class="sec-own">
-    <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
-    <p class="sec-desc">꿀템이 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
+  <section id="ali">
+    <div class="sec-head"><h2>알리익스프레스 추천 상품</h2><span class="cnt">{{ALI_COUNT}}개 · 최신순</span></div>
+    <p class="sec-desc">알리익스프레스에서 잘 팔리는 가성비 아이템이에요. <strong>[알리에서 보기]</strong>를 누르면 상품 페이지로 이동합니다.</p>
     <div class="grid">
-{{SSMW_CARDS}}
+{{ALI_CARDS}}
     </div>
-    <p class="note">세상만물 스토어 상품은 쿠팡 윙 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 쿠팡 상품 페이지의 안내를 따라 주세요.</p>
   </section>
 
 </main>

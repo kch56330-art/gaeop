@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""어머나 추천 상품 모음 페이지 빌더 → gaeop-repo/picks/"""
+"""꿀템 추천 상품 모음 페이지 빌더 → gaeop-repo/picks/"""
 import html
 import os
 import shutil

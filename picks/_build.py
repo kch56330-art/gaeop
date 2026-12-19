@@ -198,11 +198,11 @@ TEMPLATE = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🛒 어머나 추천 상품 모음 | 쿠팡 꿀템·세상만물</title>
-<meta name="description" content="어머나(@chahyun_pick26)가 직접 골라 소개하는 가성비 생활 꿀템 모음. 쿠팡 파트너스 추천 상품과 세상만물 직접 판매 상품을 한눈에 보세요.">
+<title>🛒 꿀템 추천 상품 모음 | 쿠팡 꿀템·세상만물</title>
+<meta name="description" content="꿀템(@chahyun_pick26)이 직접 골라 소개하는 가성비 생활 꿀템 모음. 쿠팡 파트너스 추천 상품과 세상만물 직접 판매 상품을 한눈에 보세요.">
 <meta name="theme-color" content="#e8452c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="🛒 어머나 추천 상품 모음">
+<meta property="og:title" content="🛒 꿀템 추천 상품 모음">
 <meta property="og:description" content="매일 아침·저녁, 가성비 좋은 생활 꿀템만 골라 담았어요.">
 <meta property="og:url" content="https://kch56330-art.github.io/gaeop/picks/">
 <meta property="og:image" content="https://kch56330-art.github.io/gaeop/picks/img/pillow.jpg">
@@ -299,10 +299,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
 <header class="hero">
   <div class="wrap">
-    <h1>🛒 어머나 추천 상품 모음</h1>
+    <h1>🛒 꿀템 추천 상품 모음</h1>
     <p>매일 아침·저녁, 직접 써 보거나 입소문 난 <strong>가성비 생활 꿀템</strong>만 골라 담았어요.<br>마음에 드는 상품을 누르면 쿠팡에서 바로 확인할 수 있어요.</p>
     <div class="links">
-      <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 어머나</a>
+      <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 꿀템</a>
       <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
     </div>
     <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 19일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
@@ -317,7 +317,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
   <section id="cu">
     <div class="sec-head"><h2>쿠팡 추천 상품</h2><span class="cnt">{{CU_COUNT}}개 · 최신순</span></div>
-    <p class="sec-desc">어머나가 소개한 상품이에요. <strong>[쿠팡에서 보기]</strong>를 누르면 쿠팡 상품 페이지로 이동합니다.</p>
+    <p class="sec-desc">꿀템이 소개한 상품이에요. <strong>[쿠팡에서 보기]</strong>를 누르면 쿠팡 상품 페이지로 이동합니다.</p>
     <div class="grid">
 {{CU_CARDS}}
     </div>
@@ -325,7 +325,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
   <section id="ssmw" class="sec-own">
     <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
-    <p class="sec-desc">어머나가 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
+    <p class="sec-desc">꿀템이 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
     <div class="grid">
 {{SSMW_CARDS}}
     </div>
@@ -338,8 +338,8 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   <div class="wrap">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p>가격·할인율·배송 정보는 작성 시점(2026.12.19) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
-    <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">어머나 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
-    <p>© 어머나</p>
+    <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
+    <p>© 꿀템</p>
     <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
   </div>
 </footer>

@@ -610,7 +610,8 @@ const SUEGEUM_ROWS = [
   { d: '12-11', co: '더원종합건설', mon: '10월', by: '김차현', amt: 160000, a: 57556, b: 53062, c: 49382, note: '' },
   { d: '12-13', co: '선광이엔지', mon: '12월', by: '김차현', amt: 80000, a: 27580, b: 26952, c: 25468, note: '카드입금' },
   { d: '12-17', co: '성실철거', mon: '12월', by: '김영건', amt: 100000, a: 34899, b: 33807, c: 31294, note: '신세계아울렛' },
-  { d: '12-17', co: '월드스틸', mon: '12월', by: '김영건', amt: 80000, a: 27919, b: 27046, c: 25035, note: '현금' }
+  { d: '12-17', co: '월드스틸', mon: '12월', by: '김영건', amt: 80000, a: 27919, b: 27046, c: 25035, note: '현금' },
+  { d: '12-19', co: '쌍용건재', mon: '12월', by: '김영건', amt: 80000, a: 27843, b: 27023, c: 25134, note: '현금 · 벽돌레미탈 여주cc' }
 ];
 
 const COST_ROWS = [
@@ -866,7 +867,7 @@ function updateSyncBar() {
         : '추가하면 사월이가 5분 안에 자동으로 반영해요');
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
-    info.textContent = '12월 수금내역 기준 (12/18) · ' + SUEGEUM_ROWS.length + '건';
+    info.textContent = '12월 수금내역 기준 (12/19) · ' + SUEGEUM_ROWS.length + '건';
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else {

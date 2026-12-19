@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("unicore-cream", "뉴트리션 크림 유니앤코어 딥 리페어 액티베이팅 리프팅 미백 기능성 크림 30ml, 1개", "뷰티·건강", 70, 41810, 141000, None, "일반배송",
+     "https://link.coupang.com/a/jCtlo3tXl6", "work/shorts-20261220-morning/coupang/1-cream.png"),
+    ("fineart-padding", "FINE ART 남성용 슬림핏 경량 패딩 점퍼 심플한 스탠드 칼라 데일리 보온 자켓 아우터 3컬러", "겨울·패션", 69, 19800, 63900, None, "일반배송",
+     "https://link.coupang.com/a/jCthj3uGoS", "work/shorts-20261220-morning/coupang/2-padding.png"),
+    ("aimiri-dress", "아이미리 베라 가을겨울 이너용 슬림 니트 롱원피스", "겨울·패션", 67, 19855, 60800, None, "로켓직구",
+     "https://link.coupang.com/a/jCtj1JjMbI", "work/shorts-20261220-morning/coupang/3-dress.jpg"),
+    ("crinstick", "스카치브라이트 3M 스카치 브라이트 향기톡톡 크린스틱 라벤더 리필 5개입, 핑크, 4개", "생활·주방", 65, 12900, 37200, None, "로켓배송",
+     "https://link.coupang.com/a/jCtmpia1y8", "work/shorts-20261220-morning/coupang/4-crinstick.png"),
+    ("sesameoil", "오뚜기옛날 참기름, 500ml, 12개", "먹거리", None, 68910, None, None, "로켓배송",
+     "https://link.coupang.com/a/jCtnH76vL2", "work/shorts-20261220-morning/coupang/5-sesame.jpg"),
     ("maskra", "달바 화이트 트러플 너리싱 트리트먼트 마스크 25ml, 5개입, 4개", "뷰티·건강", 70, 29900, 100000, None, "로켓배송",
      "https://link.coupang.com/a/jBvH5YiKuy", "work/shorts-20261219-afternoon/coupang/1-maskra.png"),
     ("mindknit", "마인드브릿지 남성용 하프터틀넥 니트 MAKT71C1", "겨울·패션", 68, 18700, 59900, None, "로켓배송",
@@ -128,6 +138,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-ugreen", "UGREEN 무선 마우스 Bluetooth 5.0 (4000DPI·6버튼·저소음, 2.4G 겸용)", "디지털·가전", None, 13737, 15489, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3vl37iV", "work/shorts-20261220-morning/ali-ugreen-mouse.png"),
+    ("ali-handmassager", "Relaxerly 손 마사지기 (손가락 분리·온열 손목 찜질)", "뷰티·건강", None, 76834, None, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4WgnzxR", "work/shorts-20261220-morning/ali-handmassager.png"),
     ("ali-baseus", "Baseus 45W 미니 보조배터리 10,000mAh (일체형 USB-C 케이블)", "디지털·가전", None, 68300, 78189, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3oKtr9b", "work/shorts-20261219-afternoon/ali-baseus-pb.png"),
     ("ali-x8", "X8 무선 터보 제트팬 에어블로어 150,000RPM (먼지 청소·차량용)", "디지털·가전", None, 11621, 13270, "알리", "무료배송",
@@ -333,7 +347,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
       <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 꿀템</a>
       <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
     </div>
-    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 19일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
+    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 20일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
   </div>
 </header>
 
@@ -373,7 +387,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 <footer>
   <div class="wrap">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p>가격·할인율·배송 정보는 작성 시점(2026.12.19) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
+    <p>가격·할인율·배송 정보는 작성 시점(2026.12.20) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
     <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
     <p>© 꿀템</p>
     <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>

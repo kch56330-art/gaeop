@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("xmasball", "크리스마스 워터볼 스노우볼 산타 트리 무드등 (8.9 x 4.1 x 14.6 cm, 1개)", "겨울·패션", 69, 5690, 18900, None, "로켓배송",
+     "https://link.coupang.com/a/jD8rW2Q0GG", "work/shorts-20261221-morning/coupang/1-xmasball.png"),
+    ("velvetblanket", "MANTU 사계절용 밀크 벨벳 극세사 담요", "생활·주방", 68, 8500, 26730, None, "일반배송",
+     "https://link.coupang.com/a/jD8tEkd4Fw", "work/shorts-20261221-morning/coupang/2-blanket.png"),
+    ("acvsoda", "클룹 애사비소다 오리지널 탄산음료, 500ml, 12개", "먹거리", 68, 11200, 36000, None, "로켓배송",
+     "https://link.coupang.com/a/jD8uXci9rU", "work/shorts-20261221-morning/coupang/3-acv.png"),
+    ("illiyoon", "일리윤 세라마이드 아토 6.0 탑투토 바디워시 무향, 1L, 1개", "뷰티·건강", 50, 11940, 23900, None, "로켓배송",
+     "https://link.coupang.com/a/jD8vZ31OBU", "work/shorts-20261221-morning/coupang/4-illiyoon.png"),
+    ("wilco-stand", "윌코 2단 높이조절 360도 회전식 태블릿 거치대, 화이트, 1개, WS-1", "디지털·가전", 74, 8510, 33400, None, "로켓배송",
+     "https://link.coupang.com/a/jD8w4AMbmK", "work/shorts-20261221-morning/coupang/5-wilco.png"),
     ("petbath", "뽀송댕 강아지 목욕 거치대 접이식 반려동물 샤워 해먹 (드라이·발톱관리, 뽀송 그레이)", "생활·주방", 70, 19600, 67000, None, "일반배송",
      "https://link.coupang.com/a/jDaajPO6O4", "work/shorts-20261220-afternoon/coupang/1-petbath.png"),
     ("humidifier", "NICESUN 대용량 스마트 가습기 UV 살균 자동 습도 조절 2 in 1 디퓨저 겸용 8L, 화이트, H10", "디지털·가전", 78, 56900, 269900, None, "일반배송",
@@ -157,6 +167,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-doco-dryer", "DOCO 고속 헤어드라이어 75m/s·11만 RPM·2억 음이온 (화이트·다크그레이·핑크, EU 플러그)", "디지털·가전", None, 56700, 59541, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3v1Wsjx", "work/shorts-20261221-morning/ali/ali-doco-dryer.png"),
+    ("ali-tetricar-wiper", "TETRICAR 4X 하이브리드 와이퍼 2+2 세트 (운전석·조수석, 국내배송, 그랜저·아반떼·포터 등)", "생활·주방", None, 7524, None, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3A546pR", "work/shorts-20261221-morning/ali/ali-tetricar-wiper.png"),
     ("ali-baseus-mc2", "Baseus Bowie MC2 AIR 클립온 오픈형 블루투스 이어폰 (4-Mic ENC·IP67)", "디지털·가전", None, 46200, 51694, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4SMVFMp", "work/shorts-20261220-afternoon/ali/ali-baseus-mc2.png"),
     ("ali-miniheater", "미니 PTC 전기 히터 450W (저소음·화이트/다크그레이, 한국 배송)", "디지털·가전", None, 18848, 24800, "알리", "무료배송",
@@ -370,7 +384,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
       <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 꿀템</a>
       <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
     </div>
-    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 20일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
+    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 21일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
   </div>
 </header>
 
@@ -410,7 +424,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 <footer>
   <div class="wrap">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p>가격·할인율·배송 정보는 작성 시점(2026.12.20) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
+    <p>가격·할인율·배송 정보는 작성 시점(2026.12.21) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
     <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
     <p>© 꿀템</p>
     <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>

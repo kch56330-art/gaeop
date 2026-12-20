@@ -13,6 +13,8 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("closetbox", "아쿠아던 스틸프레임 패브릭 리빙박스 전면투명창 접이식 이불 옷 대용량 수납함, 그레이, 2개 (66L)", "생활·주방", 26, 10590, 14390, None, "무료배송",
+     "https://link.coupang.com/a/jEepgX9WPQ", "work/shorts-20261221-closet/product_imgs/p1.png"),
     ("xmasball", "크리스마스 워터볼 스노우볼 산타 트리 무드등 (8.9 x 4.1 x 14.6 cm, 1개)", "겨울·패션", 69, 5690, 18900, None, "로켓배송",
      "https://link.coupang.com/a/jD8rW2Q0GG", "work/shorts-20261221-morning/coupang/1-xmasball.png"),
     ("velvetblanket", "MANTU 사계절용 밀크 벨벳 극세사 담요", "생활·주방", 68, 8500, 26730, None, "일반배송",

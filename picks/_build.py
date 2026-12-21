@@ -13,11 +13,61 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
-    ("closetbox", "아쿠아던 스틸프레임 패브릭 리빙박스 전면투명창 접이식 이불 옷 대용량 수납함, 그레이, 2개 (66L)", "생활·주방", 26, 10590, 14390, None, "무료배송",
+    ("heatunderwear", "1+1 히트포뮬러 초극세 기모 발열 내복 세트 (정품)", "겨울·방한", 66, 25970, 78000, None, "일반배송",
+     "https://link.coupang.com/a/jEhbaNNM7M", "work/eomeona-picks/src/heatunderwear.png"),
+    ("wintercap", "KC인증받은 한겨울 한파에도 끄떡없는 올탐 남자 방한 마스크 귀달이 군밤 털 모자", "겨울·방한", 4, 7170, 7470, None, "로켓배송",
+     "https://link.coupang.com/a/jEima5L8BE", "work/eomeona-picks/src/wintercap.png"),
+    ("earmuff", "K2 Safety 듀얼 방한 귀마개, FREE, 블랙그레이, 1개", "겨울·방한", 48, 7750, 15000, None, "로켓배송",
+     "https://link.coupang.com/a/jEin10Lqy4", "work/eomeona-picks/src/earmuff.jpg"),
+    ("hotinsole", "불곰하사 깔창핫팩 260mm, 30개", "겨울·방한", 23, 18990, 24700, None, "로켓배송",
+     "https://link.coupang.com/a/jEipXfd0IC", "work/eomeona-picks/src/hotinsole.png"),
+    ("vacupack", "코멧 의류용 압축팩 50 x 60 cm, 12개입, 1개", "정리·수납", 79, 7080, 34800, None, "로켓배송",
+     "https://link.coupang.com/a/jEirsTlMGW", "work/eomeona-picks/src/vacupack.jpg"),
+    ("cosmeticturn", "구디푸디 화장품 다용도 360도 회전형 정리함, 화이트, 1개", "정리·수납", None, 6420, None, None, "로켓배송",
+     "https://link.coupang.com/a/jEisZeMTLM", "work/eomeona-picks/src/cosmeticturn.jpg"),
+    ("slimdrawer", "코멧 국내생산 모던 슬림서랍장, 화이트, 3단", "정리·수납", 46, 13970, 26000, None, "일반배송",
+     "https://link.coupang.com/a/jEiv8TIJ1E", "work/eomeona-picks/src/slimdrawer.jpg"),
+    ("multtabbox", "마켓플랜 심플 멀티탭 정리함, 1개, 우드화이트", "정리·수납", 5, 9590, 10100, None, "일반배송",
+     "https://link.coupang.com/a/jEixZtTtcq", "work/eomeona-picks/src/multtabbox.jpg"),
+    ("shopcart", "홈플래닛 접이식 다용도 쇼핑카트 대형, 블랙, 1개", "정리·수납", 21, 17990, 22900, None, "일반배송",
+     "https://link.coupang.com/a/jEizAkSmw8", "work/eomeona-picks/src/shopcart.jpg"),
+    ("fridgebox", "가쯔 손잡이 멀티 냉장고 정리함, 반투명, 10개", "주방·욕실", 22, 9990, 12900, None, "로켓배송",
+     "https://link.coupang.com/a/jEiuFBlPKS", "work/eomeona-picks/src/fridgebox.jpg"),
+    ("spongedry", "헤인느 올스텐 자동 물빠짐 수세미 거치대, 1개, 스텐", "주방·욕실", 85, 8800, 59900, None, "로켓배송",
+     "https://link.coupang.com/a/jEiA6nsKyG", "work/eomeona-picks/src/spongedry.png"),
+    ("cornerrack", "강화유리 코너선반, 투명 + 크롬, 1개", "주방·욕실", None, 6730, None, None, "로켓배송",
+     "https://link.coupang.com/a/jEi9JdHSjA", "work/eomeona-picks/src/cornerrack.jpg"),
+    ("showerfilter", "코멧 홈 파워수압 필터 샤워기 본품 + 필터 2개입, 1개, 실버", "주방·욕실", 43, 5690, 10000, None, "일반배송",
+     "https://link.coupang.com/a/jEiGxIR2Qu", "work/eomeona-picks/src/showerfilter.jpg"),
+    ("kitchenmat", "국민발매트 3세대 2종세트 빨아쓰는 소프트 규조토 주방매트, 03.모란디블루", "주방·욕실", 68, 12800, 40000, None, "로켓배송",
+     "https://link.coupang.com/a/jEiH4i98YC", "work/eomeona-picks/src/kitchenmat.png"),
+    ("drainkit", "코멧 싱크대 배수구 거름망, 500개", "주방·욕실", 68, 4990, 15700, None, "로켓배송",
+     "https://link.coupang.com/a/jEiJJq9bky", "work/eomeona-picks/src/drainkit.jpg"),
+    ("locknlock", "락앤락 비스프리 모듈러 정사각 밀폐용기, 1개입, 4개", "주방·욕실", 61, 15900, 41000, None, "로켓배송",
+     "https://link.coupang.com/a/jEiLd3zwm4", "work/eomeona-picks/src/locknlock.jpg"),
+    ("frostcover", "탐사 차량용 성에방지 커버 블랙박스 앞유리용 눈덮개 + 보관용 가방(블랙박스 녹화가능)", "차량·생활", 30, 7590, 10900, None, "로켓배송",
+     "https://link.coupang.com/a/jEiMSLFgoS", "work/eomeona-picks/src/frostcover.jpg"),
+    ("magsafe", "아이엠듀 차량용 맥세이프 대시보드 헤드 거치대, 1개, 블랙", "차량·생활", 56, 5900, 13500, None, "일반배송",
+     "https://link.coupang.com/a/jEiOxNlDAi", "work/eomeona-picks/src/magsafe.jpg"),
+    ("cartrash", "다용도 멀티 포켓/차량용 휴지통, 1개", "차량·생활", 26, 6430, 8700, None, "일반배송",
+     "https://link.coupang.com/a/jEiPZdnOc8", "work/eomeona-picks/src/cartrash.jpg"),
+    ("trunkbox", "메이튼 스탠다드M 트렁크 정리함, 블랙", "차량·생활", 48, 8500, 16400, None, "로켓배송",
+     "https://link.coupang.com/a/jEiRBoXYoC", "work/eomeona-picks/src/trunkbox.jpg"),
+    ("washtub", "생활공작소 세탁조 크리너, 450g, 10개", "차량·생활", 50, 17960, 36200, None, "로켓배송",
+     "https://link.coupang.com/a/jEiUHC9CfI", "work/eomeona-picks/src/washtub.jpg"),
+    ("lintroller", "코멧 사선컷팅 테이프 클리너 핸들 + 거치대 + 리필 10개 (16cm x 12m), 1개", "차량·생활", 20, 12670, 15900, None, "로켓배송",
+     "https://link.coupang.com/a/jEiWvYHuMe", "work/eomeona-picks/src/lintroller.jpg"),
+    ("footfile", "바렌 양면 스테인레스 발각질제거기, 1개입, 1개", "뷰티·건강", 28, 17900, 25000, None, "로켓배송",
+     "https://link.coupang.com/a/jEiXUPn6f6", "work/eomeona-picks/src/footfile.png"),
+    ("hotpack", "힐링팩토리 핫워터 충전식 온수찜질기, OR-50R1, 자주색", "뷰티·건강", 18, 13800, 16900, None, "일반배송",
+     "https://link.coupang.com/a/jEi51wk6AC", "work/eomeona-picks/src/hotpack.jpg"),
+    ("kneebrace", "삼후 무릎보호대, 2개, 블랙", "뷰티·건강", 45, 13600, 24900, None, "로켓배송",
+     "https://link.coupang.com/a/jEi7JUJuRE", "work/eomeona-picks/src/kneebrace.png"),
+    ("closetbox", "아쿠아던 스틸프레임 패브릭 리빙박스 전면투명창 접이식 이불 옷 대용량 수납함, 그레이, 2개 (66L)", "정리·수납", 26, 10590, 14390, None, "무료배송",
      "https://link.coupang.com/a/jEepgX9WPQ", "work/shorts-20261221-closet/product_imgs/p1.png"),
-    ("xmasball", "크리스마스 워터볼 스노우볼 산타 트리 무드등 (8.9 x 4.1 x 14.6 cm, 1개)", "겨울·패션", 69, 5690, 18900, None, "로켓배송",
+    ("xmasball", "크리스마스 워터볼 스노우볼 산타 트리 무드등 (8.9 x 4.1 x 14.6 cm, 1개)", "겨울·방한", 69, 5690, 18900, None, "로켓배송",
      "https://link.coupang.com/a/jD8rW2Q0GG", "work/shorts-20261221-morning/coupang/1-xmasball.png"),
-    ("velvetblanket", "MANTU 사계절용 밀크 벨벳 극세사 담요", "생활·주방", 68, 8500, 26730, None, "일반배송",
+    ("velvetblanket", "MANTU 사계절용 밀크 벨벳 극세사 담요", "겨울·방한", 68, 8500, 26730, None, "일반배송",
      "https://link.coupang.com/a/jD8tEkd4Fw", "work/shorts-20261221-morning/coupang/2-blanket.png"),
     ("acvsoda", "클룹 애사비소다 오리지널 탄산음료, 500ml, 12개", "먹거리", 68, 11200, 36000, None, "로켓배송",
      "https://link.coupang.com/a/jD8uXci9rU", "work/shorts-20261221-morning/coupang/3-acv.png"),
@@ -25,111 +75,114 @@ CU = [
      "https://link.coupang.com/a/jD8vZ31OBU", "work/shorts-20261221-morning/coupang/4-illiyoon.png"),
     ("wilco-stand", "윌코 2단 높이조절 360도 회전식 태블릿 거치대, 화이트, 1개, WS-1", "디지털·가전", 74, 8510, 33400, None, "로켓배송",
      "https://link.coupang.com/a/jD8w4AMbmK", "work/shorts-20261221-morning/coupang/5-wilco.png"),
-    ("petbath", "뽀송댕 강아지 목욕 거치대 접이식 반려동물 샤워 해먹 (드라이·발톱관리, 뽀송 그레이)", "생활·주방", 70, 19600, 67000, None, "일반배송",
+    ("petbath", "뽀송댕 강아지 목욕 거치대 접이식 반려동물 샤워 해먹 (드라이·발톱관리, 뽀송 그레이)", "차량·생활", 70, 19600, 67000, None, "일반배송",
      "https://link.coupang.com/a/jDaajPO6O4", "work/shorts-20261220-afternoon/coupang/1-petbath.png"),
     ("humidifier", "NICESUN 대용량 스마트 가습기 UV 살균 자동 습도 조절 2 in 1 디퓨저 겸용 8L, 화이트, H10", "디지털·가전", 78, 56900, 269900, None, "일반배송",
      "https://link.coupang.com/a/jDablV9v88", "work/shorts-20261220-afternoon/coupang/2-humidifier.png"),
     ("tsubaki", "츠바키 프리미엄 볼륨 앤 리페어 샴푸, 2개, 450ml", "뷰티·건강", 39, 13820, 23000, None, "일반배송",
      "https://link.coupang.com/a/jDacfs2hBk", "work/shorts-20261220-afternoon/coupang/3-tsubaki.png"),
-    ("rookiegloves", "르까프 겨울 스포츠 3M 터치 스키장갑 양손착용 세트 LE6O011BLK, 블랙, 1세트", "겨울·패션", 75, 6000, 24000, None, "로켓배송",
+    ("rookiegloves", "르까프 겨울 스포츠 3M 터치 스키장갑 양손착용 세트 LE6O011BLK, 블랙, 1세트", "겨울·방한", 75, 6000, 24000, None, "로켓배송",
      "https://link.coupang.com/a/jDadcvQTlI", "work/shorts-20261220-afternoon/coupang/4-gloves.png"),
-    ("homluxbox", "HOMLUX 홈 대용량 수납 완전 투명 방수 프리미엄 와이어 리빙박스, 1세트, 화이트", "생활·주방", 55, 26500, 59000, None, "일반배송",
+    ("homluxbox", "HOMLUX 홈 대용량 수납 완전 투명 방수 프리미엄 와이어 리빙박스, 1세트, 화이트", "정리·수납", 55, 26500, 59000, None, "일반배송",
      "https://link.coupang.com/a/jDad3hIuwC", "work/shorts-20261220-afternoon/coupang/5-storage.png"),
     ("unicore-cream", "뉴트리션 크림 유니앤코어 딥 리페어 액티베이팅 리프팅 미백 기능성 크림 30ml, 1개", "뷰티·건강", 70, 41810, 141000, None, "일반배송",
      "https://link.coupang.com/a/jCtlo3tXl6", "work/shorts-20261220-morning/coupang/1-cream.png"),
-    ("fineart-padding", "FINE ART 남성용 슬림핏 경량 패딩 점퍼 심플한 스탠드 칼라 데일리 보온 자켓 아우터 3컬러", "겨울·패션", 69, 19800, 63900, None, "일반배송",
+    ("fineart-padding", "FINE ART 남성용 슬림핏 경량 패딩 점퍼 심플한 스탠드 칼라 데일리 보온 자켓 아우터 3컬러", "겨울·방한", 69, 19800, 63900, None, "일반배송",
      "https://link.coupang.com/a/jCthj3uGoS", "work/shorts-20261220-morning/coupang/2-padding.png"),
-    ("aimiri-dress", "아이미리 베라 가을겨울 이너용 슬림 니트 롱원피스", "겨울·패션", 67, 19855, 60800, None, "로켓직구",
+    ("aimiri-dress", "아이미리 베라 가을겨울 이너용 슬림 니트 롱원피스", "겨울·방한", 67, 19855, 60800, None, "로켓직구",
      "https://link.coupang.com/a/jCtj1JjMbI", "work/shorts-20261220-morning/coupang/3-dress.jpg"),
-    ("crinstick", "스카치브라이트 3M 스카치 브라이트 향기톡톡 크린스틱 라벤더 리필 5개입, 핑크, 4개", "생활·주방", 65, 12900, 37200, None, "로켓배송",
+    ("crinstick", "스카치브라이트 3M 스카치 브라이트 향기톡톡 크린스틱 라벤더 리필 5개입, 핑크, 4개", "주방·욕실", 65, 12900, 37200, None, "로켓배송",
      "https://link.coupang.com/a/jCtmpia1y8", "work/shorts-20261220-morning/coupang/4-crinstick.png"),
     ("sesameoil", "오뚜기옛날 참기름, 500ml, 12개", "먹거리", None, 68910, None, None, "로켓배송",
      "https://link.coupang.com/a/jCtnH76vL2", "work/shorts-20261220-morning/coupang/5-sesame.jpg"),
     ("maskra", "달바 화이트 트러플 너리싱 트리트먼트 마스크 25ml, 5개입, 4개", "뷰티·건강", 70, 29900, 100000, None, "로켓배송",
      "https://link.coupang.com/a/jBvH5YiKuy", "work/shorts-20261219-afternoon/coupang/1-maskra.png"),
-    ("mindknit", "마인드브릿지 남성용 하프터틀넥 니트 MAKT71C1", "겨울·패션", 68, 18700, 59900, None, "로켓배송",
+    ("mindknit", "마인드브릿지 남성용 하프터틀넥 니트 MAKT71C1", "겨울·방한", 68, 18700, 59900, None, "로켓배송",
      "https://link.coupang.com/a/jBvI2j0ngO", "work/shorts-20261219-afternoon/coupang/2-knit.png"),
     ("ginger", "이엔푸드 백초생강, 1.3kg, 6개", "먹거리", None, 12000, None, None, "로켓배송",
      "https://link.coupang.com/a/jBvJPu3CdU", "work/shorts-20261219-afternoon/coupang/3-ginger.png"),
-    ("cushion", "조은마음 의자 등받이 쿠션 허리 받침대 사무실 차량용, 딥블랙 더블스트랩", "생활·주방", 66, 9980, 29800, None, "일반배송",
+    ("cushion", "조은마음 의자 등받이 쿠션 허리 받침대 사무실 차량용, 딥블랙 더블스트랩", "차량·생활", 66, 9980, 29800, None, "일반배송",
      "https://link.coupang.com/a/jBvKHVXBCe", "work/shorts-20261219-afternoon/coupang/4-cushion.png"),
     ("gatkimchi", "[원조 1위] 국내산 전라도 함평 전통 갓김치, 1박스, 1kg", "먹거리", 65, 9700, 28500, None, "일반배송",
      "https://link.coupang.com/a/jBvLxJbD76", "work/shorts-20261219-afternoon/coupang/5-gatkimchi.png"),
-    ("pillow", "숙면예감 대형 메밀 사각배개, 회색, 1개", "생활·주방", 53, 15900, 33900, None, "로켓배송",
+    ("pillow", "숙면예감 대형 메밀 사각배개, 회색, 1개", "차량·생활", 53, 15900, 33900, None, "로켓배송",
      "https://link.coupang.com/a/jAOJJAUm2S", "work/shorts-20261219-morning/coupang/1-pillow.png"),
     ("tangerine", "산지직송 제주 고당도 조생귤 감귤, 갓따온 로얄과 3kg (내외)", "먹거리", 68, 8900, 28500, None, "로켓배송",
      "https://link.coupang.com/a/jAEZiS14jA", "work/shorts-20261219-batch/product/tangerine.png"),
     ("privacyfilm", "연화삼월 갤럭시 사생활보호 강화유리 액정보호필름 2개 (부착 가이드·지문방지)", "디지털·가전", 70, 12800, 42800, None, "일반배송",
      "https://link.coupang.com/a/jzQv3r5xG8", "downloads/coupang-evening-20261218/1-privacyfilm.png"),
-    ("sanitizer", "랩신 V3 손소독 티슈 캡형, 60개입, 6개", "생활·주방", 69, 23900, 77400, None, "로켓배송",
+    ("sanitizer", "랩신 V3 손소독 티슈 캡형, 60개입, 6개", "차량·생활", 69, 23900, 77400, None, "로켓배송",
      "https://link.coupang.com/a/jzQye84gsm", "downloads/coupang-evening-20261218/2-sanitizer.png"),
-    ("waterprooftape", "맥티온 누수 보수 초강력 방수 테이프, 투명, 1개", "생활·주방", 69, 7900, 25900, None, "일반배송",
+    ("waterprooftape", "맥티온 누수 보수 초강력 방수 테이프, 투명, 1개", "차량·생활", 69, 7900, 25900, None, "일반배송",
      "https://link.coupang.com/a/jzQy19yQdU", "downloads/coupang-evening-20261218/3-waterprooftape.png"),
-    ("neckwarmer", "디발라 겨울 니트 넥워머 (여성·남자 목토시)", "겨울·패션", 68, 8050, 25800, None, "일반배송",
+    ("neckwarmer", "디발라 겨울 니트 넥워머 (여성·남자 목토시)", "겨울·방한", 68, 8050, 25800, None, "일반배송",
      "https://link.coupang.com/a/jzQzRo9XVc", "downloads/coupang-evening-20261218/4-neckwarmer.png"),
-    ("spoon", "휘슬러 에센 레드 실리콘 볶음스푼, 혼합 색상, 1개", "생활·주방", 71, 15990, 56000, None, "로켓배송",
+    ("spoon", "휘슬러 에센 레드 실리콘 볶음스푼, 혼합 색상, 1개", "주방·욕실", 71, 15990, 56000, None, "로켓배송",
      "https://link.coupang.com/a/jzQAR7zmCa", "downloads/coupang-evening-20261218/5-spoon.png"),
-    ("workpants", "프라임스톤 남자 기모 작업복 바지 (겨울 카고 조거팬츠)", "겨울·패션", 67, 13270, 40900, None, "로켓배송",
+    ("workpants", "프라임스톤 남자 기모 작업복 바지 (겨울 카고 조거팬츠)", "겨울·방한", 67, 13270, 40900, None, "로켓배송",
      "https://link.coupang.com/a/jzb0Fe8bmu", "downloads/coupang-morning-20261218/1-workpants.png"),
     ("vacuum", "클래파 DC모터 다용도 미니 핸디형 무선청소기, 네이비 (BVC-H10)", "디지털·가전", 50, 29500, 59900, None, "로켓배송",
      "https://link.coupang.com/a/jzb12ddrR6", "downloads/coupang-morning-20261218/2-vacuum.png"),
     ("razor", "쉬크 하이드로5 오리지널 면도기 핸들 + 날 13p + 커버 세트", "뷰티·건강", 26, 19900, 26900, None, "로켓배송",
      "https://link.coupang.com/a/jzb20BBIPY", "downloads/coupang-morning-20261218/3-razor.png"),
-    ("softener", "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 리필, 2.6L, 1개", "생활·주방", 61, 8990, 23400, None, "로켓배송",
+    ("softener", "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 리필, 2.6L, 1개", "차량·생활", 61, 8990, 23400, None, "로켓배송",
      "https://link.coupang.com/a/jzb4rgTwMC", "downloads/coupang-morning-20261218/4-softener.png"),
     ("soymilk", "완전두유 검은콩 검은참깨 고칼슘, 190ml, 24개", "먹거리", 49, 7800, 15360, None, "로켓배송",
      "https://link.coupang.com/a/jzb5zvZd0e", "downloads/coupang-morning-20261218/5-soymilk.png"),
-    ("windvinyl", "핀즈 외풍차단 비닐 창문 방풍비닐 2M×2M, 1개", "겨울·패션", 67, 14480, 45000, None, "일반배송",
+    ("windvinyl", "핀즈 외풍차단 비닐 창문 방풍비닐 2M×2M, 1개", "겨울·방한", 67, 14480, 45000, None, "일반배송",
      "https://link.coupang.com/a/jyfM0NYK6e", "downloads/coupang-evening-20261217/1-windvinyl.png"),
-    ("knifesharpener", "에이츠벨 칼갈이 업소용 가정용 칼가는 도구, 블랙, 1개", "생활·주방", 70, 5600, 18900, None, "일반배송",
+    ("knifesharpener", "에이츠벨 칼갈이 업소용 가정용 칼가는 도구, 블랙, 1개", "주방·욕실", 70, 5600, 18900, None, "일반배송",
      "https://link.coupang.com/a/jyfNGYC0po", "downloads/coupang-evening-20261217/2-knifesharpener.png"),
-    ("christmasballoon", "러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트", "겨울·패션", 67, 23370, 71820, None, "로켓배송",
+    ("christmasballoon", "러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트", "겨울·방한", 67, 23370, 71820, None, "로켓배송",
      "https://link.coupang.com/a/jyfOtEVqUu", "downloads/coupang-evening-20261217/3-christmasballoon.png"),
-    ("nitrilegloves", "코멧 니트릴장갑 블랙, L, 1개", "생활·주방", 67, 25990, 79800, None, None,
+    ("nitrilegloves", "코멧 니트릴장갑 블랙, L, 1개", "차량·생활", 67, 25990, 79800, None, None,
      "https://link.coupang.com/a/jyfPjmW4D6", "downloads/coupang-evening-20261217/4-nitrilegloves.png"),
     ("backbrace", "크로스메디컬 의료용 1등급 허리보호대, 1개", "뷰티·건강", 66, 19800, 58900, None, "일반배송",
      "https://link.coupang.com/a/jyfQf5JPoG", "downloads/coupang-evening-20261217/5-backbrace.png"),
     ("ahc", "AHC 리뉴에이지 토탈 4종 + 아이크림 20ml 기프트 세트", "뷰티·건강", 79, 33400, 160000, None, "로켓배송",
      "https://link.coupang.com/a/jwBC0AfIPs", "downloads/coupang-evening-20261216-3.png"),
-    ("knit", "아이미리 베라 하프지퍼 페어아일 패턴 여성 니트", "겨울·패션", 69, 17900, 57800, None, "일반배송",
+    ("knit", "아이미리 베라 하프지퍼 페어아일 패턴 여성 니트", "겨울·방한", 69, 17900, 57800, None, "일반배송",
      "https://link.coupang.com/a/jwBEgfWTa8", "downloads/coupang-evening-20261216-4.png"),
-    ("band", "대일밴드 아쿠아뉴 방수형 밴드, 80개입, 2개", "생활·주방", 65, 10940, 31800, None, "로켓배송",
+    ("band", "대일밴드 아쿠아뉴 방수형 밴드, 80개입, 2개", "차량·생활", 65, 10940, 31800, None, "로켓배송",
      "https://link.coupang.com/a/jwBFElFYPs", "downloads/coupang-evening-20261216-5.png"),
     ("newcare", "뉴케어 올프로틴 고소한맛, 245ml, 24개", "뷰티·건강", 56, 34650, 79200, None, "로켓배송",
      "https://link.coupang.com/a/jxyWQ90l1o", "downloads/coupang-morning-20261217-4.png"),
-    ("footwarmer", "리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p, 30개", "겨울·패션", 61, 9690, 25000, None, "로켓배송",
+    ("footwarmer", "리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p, 30개", "겨울·방한", 61, 9690, 25000, None, "로켓배송",
      "https://link.coupang.com/a/jxyYaBKh08", "downloads/coupang-morning-20261217-5.png"),
     ("gomtang", "비비고 한우사골곰탕, 500g, 20개", "먹거리", 68, 22100, 70000, None, "로켓배송",
      "https://link.coupang.com/a/jwBAmwwrkG", "downloads/coupang-evening-20261216-1.png"),
     ("coke", "코카콜라 오리지널, 190ml, 30개", "먹거리", 38, 13480, 21900, None, "로켓배송",
      "https://link.coupang.com/a/jwBBMablEy", "downloads/coupang-evening-20261216-2.png"),
-    ("electricblanket", "한일의료기 탄소열선 고급 전기요 HL-D205(25), 북극곰, M (100×180cm)", "겨울·패션", 64, 27900, 79500, None, "로켓배송",
+    ("electricblanket", "한일의료기 탄소열선 고급 전기요 HL-D205(25), 북극곰, M (100×180cm)", "겨울·방한", 64, 27900, 79500, None, "로켓배송",
      "https://link.coupang.com/a/jvTT7vqxgb", "downloads/coupang-20261216/1-electric-blanket.png"),
-    ("laundry", "액츠 퍼펙트 실내건조 액상세제 프레시 플로럴향, 3.2L, 1개", "생활·주방", 55, 7950, 17900, None, "로켓배송",
+    ("laundry", "액츠 퍼펙트 실내건조 액상세제 프레시 플로럴향, 3.2L, 1개", "차량·생활", 55, 7950, 17900, None, "로켓배송",
      "https://link.coupang.com/a/jvTVy015jw", "downloads/coupang-20261216/2-laundry.png"),
     ("handcream", "카밀 핸드 앤 네일 크림 클래식, 100ml, 3개", "뷰티·건강", 64, 7740, 21600, None, "로켓배송",
      "https://link.coupang.com/a/jvTX4fxAUC", "downloads/coupang-20261216/3-handcream.png"),
-    ("gloves", "이지하임 남녀공용 겨울 니트 털 방한 장갑 2켤레 세트", "겨울·패션", 74, 10000, 39800, None, "일반배송",
+    ("gloves", "이지하임 남녀공용 겨울 니트 털 방한 장갑 2켤레 세트", "겨울·방한", 74, 10000, 39800, None, "일반배송",
      "https://link.coupang.com/a/jvT1hRu0Ie", "downloads/coupang-20261216/4-gloves.png"),
-    ("lunchbox", "피크르 304 스테인리스 보온도시락통 (1,100ml, 가방 포함)", "생활·주방", 74, 17800, 70000, None, "일반배송",
+    ("lunchbox", "피크르 304 스테인리스 보온도시락통 (1,100ml, 가방 포함)", "주방·욕실", 74, 17800, 70000, None, "일반배송",
      "https://link.coupang.com/a/jvT3jY59kO", "downloads/coupang-20261216/5-lunchbox.png"),
-    ("febreze", "페브리즈 항균플러스 섬유탈취제 깨끗한향 본품, 360ml, 3개", "생활·주방", 37, 11990, 19100, None, "로켓배송",
+    ("febreze", "페브리즈 항균플러스 섬유탈취제 깨끗한향 본품, 360ml, 3개", "차량·생활", 37, 11990, 19100, None, "로켓배송",
      "https://link.coupang.com/a/ju4LheCPRY", "downloads/coupang-febreze-20261215.png"),
-    ("sinkshelf", "키루에 싱크대 하부장 2단 슬라이딩 수납선반, 블랙, 1개", "생활·주방", 73, 15900, 60000, None, "일반배송",
+    ("sinkshelf", "키루에 싱크대 하부장 2단 슬라이딩 수납선반, 블랙, 1개", "정리·수납", 73, 15900, 60000, None, "일반배송",
      "https://link.coupang.com/a/jufqTqAyFo", "downloads/coupang-daily-20261215-4.png"),
     ("grayhair", "모에타 흰머리닷컴 새치 커버 스틱 3.5g, 흑색, 1개", "뷰티·건강", None, 5720, None, "역대최저", "로켓배송",
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-20 16:00 기준 14개 상품 모두 판매중 — 신규 3종 맨 앞, 자동가격조정 반영가)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-21 07:15 기준 15개 상품 모두 판매중 — 신규 SSMW-017 맨 앞, 자동가격조정 반영가)
 SSMW = [
-    ("ssmw-014", "겨울 꽈배기 극세사 수면잠옷 남녀공용 상하세트 홈웨어 파자마 3color (핑크·그레이·화이트)", "겨울·패션", 17900,
+    ("ssmw-017", "포근한 밍크 극세사 수면바지 2장 세트 남녀공용 겨울 홈웨어 파자마 6color", "겨울·방한", 12900,
+     "https://www.coupang.com/vp/products/9881468551?itemId=29605778729&vendorItemId=96508744065",
+     "work/sesang-manmul/images/coupang/p19_main_1000.jpg"),
+    ("ssmw-014", "겨울 꽈배기 극세사 수면잠옷 남녀공용 상하세트 홈웨어 파자마 3color (핑크·그레이·화이트)", "겨울·방한", 17900,
      "https://www.coupang.com/vp/products/9880721676?itemId=29603474923&vendorItemId=96506591699",
      "work/sesang-manmul/images/coupang/p17_main_1000.jpg"),
-    ("ssmw-015", "이동식 수납 트롤리 3단 4단 바퀴 달린 선반 카트 (화이트·블랙, 19,900원~)", "생활·주방", 19900,
+    ("ssmw-015", "이동식 수납 트롤리 3단 4단 바퀴 달린 선반 카트 (화이트·블랙, 19,900원~)", "정리·수납", 19900,
      "https://www.coupang.com/vp/products/9880727537?itemId=29603491264&vendorItemId=96506606572",
      "work/sesang-manmul/images/coupang/p16_main_1000.jpg"),
-    ("ssmw-016", "실리콘 싱크대 물빠짐 식기건조매트 주방 드라잉매트 42x31cm (그레이, 대형)", "생활·주방", 16900,
+    ("ssmw-016", "실리콘 싱크대 물빠짐 식기건조매트 주방 드라잉매트 42x31cm (그레이, 대형)", "주방·욕실", 16900,
      "https://www.coupang.com/vp/products/9880735035?itemId=29603512277&vendorItemId=96506625709",
      "work/sesang-manmul/images/coupang/p18_main_1000.jpg"),
     ("ssmw-09", "제주도 타이벡 감귤 5kg 대과 (제주산 노지 조생감귤)", "먹거리", 12900,
@@ -138,31 +191,31 @@ SSMW = [
     ("ssmw-10", "제주도 타이벡 감귤 10kg 대과 (제주산 노지 조생감귤)", "먹거리", 14900,
      "https://www.coupang.com/vp/products/9880215404?itemId=29601923971&vendorItemId=96505144302",
      "work/sesang-manmul/images/coupang/p12_main_1000.jpg"),
-    ("ssmw-11", "히트가드 기모 조거팬츠 남녀공용 겨울 방한 밴딩 작업복 트레이닝 바지 (6color, 11,020원~)", "겨울·패션", 11020,
+    ("ssmw-11", "히트가드 기모 조거팬츠 남녀공용 겨울 방한 밴딩 작업복 트레이닝 바지 (6color, 11,020원~)", "겨울·방한", 11020,
      "https://www.coupang.com/vp/products/9248486750?itemId=27353234395&vendorItemId=96505167399",
      "work/sesang-manmul/images/coupang/p13_main_1000.jpg"),
-    ("ssmw-01", "무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)", "생활·주방", 37900,
+    ("ssmw-01", "무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)", "차량·생활", 37900,
      "https://www.coupang.com/vp/products/9879273009?itemId=29598922172&vendorItemId=96502308061",
      "work/sesang-manmul/images/coupang/p1_main_1000.jpg"),
-    ("ssmw-02", "USB 온열 방석 38×38cm (4색, 22,250원~)", "겨울·패션", 22250,
+    ("ssmw-02", "USB 온열 방석 38×38cm (4색, 22,250원~)", "겨울·방한", 22250,
      "https://www.coupang.com/vp/products/9812357762?itemId=29386467245&vendorItemId=96502300119",
      "work/sesang-manmul/images/coupang/p2_main_1000.jpg"),
     ("ssmw-03", "무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45kHz, 22,050원~)", "디지털·가전", 22050,
      "https://www.coupang.com/vp/products/9879641688?itemId=29600132167&vendorItemId=96503436720",
      "work/sesang-manmul/images/coupang/p4_main_1000.jpg"),
-    ("ssmw-04", "차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1, 27,390원~)", "디지털·가전", 27390,
+    ("ssmw-04", "차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1, 27,390원~)", "차량·생활", 27390,
      "https://www.coupang.com/vp/products/9440121606?itemId=28076771784&vendorItemId=96503504850",
      "work/sesang-manmul/images/coupang/p6_main_1000.jpg"),
-    ("ssmw-05", "미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color, 15,700원~)", "생활·주방", 15700,
+    ("ssmw-05", "미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color, 15,700원~)", "정리·수납", 15700,
      "https://www.coupang.com/vp/products/9558901301?itemId=28524498823&vendorItemId=96504226162",
      "work/sesang-manmul/images/coupang/p7_main_1000.jpg"),
-    ("ssmw-06", "높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color, 17,800원~)", "생활·주방", 17800,
+    ("ssmw-06", "높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color, 17,800원~)", "정리·수납", 17800,
      "https://www.coupang.com/vp/products/9597679863?itemId=28651379545&vendorItemId=96504234411",
      "work/sesang-manmul/images/coupang/p8_main_1000.jpg"),
-    ("ssmw-07", "1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color, 11,900원~)", "생활·주방", 11900,
+    ("ssmw-07", "1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color, 11,900원~)", "주방·욕실", 11900,
      "https://www.coupang.com/vp/products/8727613744?itemId=25624608340&vendorItemId=96504246857",
      "work/sesang-manmul/images/coupang/p9_main_1000.jpg"),
-    ("ssmw-08", "남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color)", "겨울·패션", 14900,
+    ("ssmw-08", "남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color)", "겨울·방한", 14900,
      "https://www.coupang.com/vp/products/9879912813?itemId=29600990929&vendorItemId=96504257972",
      "work/sesang-manmul/images/coupang/p10_main_1000.jpg"),
 ]
@@ -171,11 +224,11 @@ SSMW = [
 ALI = [
     ("ali-doco-dryer", "DOCO 고속 헤어드라이어 75m/s·11만 RPM·2억 음이온 (화이트·다크그레이·핑크, EU 플러그)", "디지털·가전", None, 56700, 59541, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3v1Wsjx", "work/shorts-20261221-morning/ali/ali-doco-dryer.png"),
-    ("ali-tetricar-wiper", "TETRICAR 4X 하이브리드 와이퍼 2+2 세트 (운전석·조수석, 국내배송, 그랜저·아반떼·포터 등)", "생활·주방", None, 7524, None, "알리", "무료배송",
+    ("ali-tetricar-wiper", "TETRICAR 4X 하이브리드 와이퍼 2+2 세트 (운전석·조수석, 국내배송, 그랜저·아반떼·포터 등)", "차량·생활", None, 7524, None, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3A546pR", "work/shorts-20261221-morning/ali/ali-tetricar-wiper.png"),
     ("ali-baseus-mc2", "Baseus Bowie MC2 AIR 클립온 오픈형 블루투스 이어폰 (4-Mic ENC·IP67)", "디지털·가전", None, 46200, 51694, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4SMVFMp", "work/shorts-20261220-afternoon/ali/ali-baseus-mc2.png"),
-    ("ali-miniheater", "미니 PTC 전기 히터 450W (저소음·화이트/다크그레이, 한국 배송)", "디지털·가전", None, 18848, 24800, "알리", "무료배송",
+    ("ali-miniheater", "미니 PTC 전기 히터 450W (저소음·화이트/다크그레이, 한국 배송)", "겨울·방한", None, 18848, 24800, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4rTkBS5", "work/shorts-20261220-afternoon/ali/ali-miniheater.png"),
     ("ali-ugreen", "UGREEN 무선 마우스 Bluetooth 5.0 (4000DPI·6버튼·저소음, 2.4G 겸용)", "디지털·가전", None, 13737, 15489, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3vl37iV", "work/shorts-20261220-morning/ali-ugreen-mouse.png"),
@@ -187,7 +240,7 @@ ALI = [
      "https://s.click.aliexpress.com/e/_c4clEuKp", "work/shorts-20261219-afternoon/ali-x8-fan.png"),
 ]
 
-CATS = ["전체", "겨울·패션", "생활·주방", "뷰티·건강", "먹거리", "디지털·가전"]
+CATS = ["전체", "정리·수납", "주방·욕실", "겨울·방한", "차량·생활", "뷰티·건강", "먹거리", "디지털·가전"]
 
 
 def won(n):
@@ -212,7 +265,8 @@ def card(p, kind):
     e_cat = html.escape(cat)
     store = "알리에서 보기" if kind == "ali" else "쿠팡에서 보기"
     parts = []
-    parts.append(f'<article class="card" data-cat="{e_cat}" id="{slug}">')
+    e_search = html.escape((name + " " + cat).lower())
+    parts.append(f'<article class="card" data-cat="{e_cat}" data-kind="{kind}" data-search="{e_search}" id="{slug}">')
     parts.append(f'  <a class="thumb" href="{html.escape(link)}" target="_blank" rel="sponsored noopener" aria-label="{e_name} {store}">')
     parts.append(f'    <img src="img/{slug}.jpg" alt="{e_name}" width="500" height="500" loading="lazy" decoding="async">')
     if kind in ("cu", "ali") and disc:
@@ -261,9 +315,13 @@ def main():
     cu_cards = "\n".join(card(p, "cu") for p in CU)
     ali_cards = "\n".join(card(p, "ali") for p in ALI)
     ssmw_cards = "\n".join(card(p, "ssmw") for p in SSMW)
-    chips = "".join(
-        f'<button type="button" class="chip{" on" if c == "전체" else ""}" data-cat="{html.escape(c)}">{html.escape(c)}</button>'
-        for c in CATS
+    chips = (
+        '<button type="button" class="chip on" data-cat="전체">전체</button>'
+        '<button type="button" class="chip chip-own" data-kind="ssmw">🛒 세상만물</button>'
+        + "".join(
+            f'<button type="button" class="chip" data-cat="{html.escape(c)}">{html.escape(c)}</button>'
+            for c in CATS if c != "전체"
+        )
     )
 
     page = TEMPLATE.replace("{{CHIPS}}", chips).replace("{{CU_CARDS}}", cu_cards).replace("{{ALI_CARDS}}", ali_cards).replace("{{SSMW_CARDS}}", ssmw_cards).replace("{{CU_COUNT}}", str(len(CU))).replace("{{ALI_COUNT}}", str(len(ALI))).replace("{{SSMW_COUNT}}", str(len(SSMW)))
@@ -315,14 +373,27 @@ img{display:block; max-width:100%}
 .hero .links a:active{background:rgba(255,255,255,.3)}
 .notice{margin:14px 0 0; background:rgba(0,0,0,.16); border-radius:10px; padding:9px 12px; font-size:12.5px; line-height:1.5}
 
-/* 카테고리 칩 */
-.chips{position:sticky; top:0; z-index:20; background:rgba(243,245,248,.94); backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
-  display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none}
+/* 필터(검색 + 카테고리 칩) */
+.filters{position:sticky; top:0; z-index:20; background:rgba(243,245,248,.95); backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 0 0}
+.searchrow{position:relative; display:flex; align-items:center}
+.searchrow input{width:100%; border:1px solid var(--line); background:#fff; color:var(--ink); font-family:inherit;
+  font-size:15px; padding:11px 40px 11px 38px; border-radius:12px; outline:none}
+.searchrow input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,69,44,.12)}
+.searchrow .ico{position:absolute; left:12px; font-size:15px; pointer-events:none}
+.searchrow .clr{position:absolute; right:6px; border:0; background:transparent; color:var(--sub); font-size:16px;
+  padding:8px 10px; cursor:pointer; display:none}
+.searchrow .clr.show{display:block}
+.chips{display:flex; gap:8px; overflow-x:auto; padding:9px 0 9px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#39404d; font-size:14px; font-weight:700;
   padding:8px 14px; border-radius:999px; cursor:pointer; font-family:inherit}
 .chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+.chip-own.on{background:#b8860b; border-color:#b8860b; color:#fff}
+.resultline{margin:12px 0 0; font-size:13px; color:var(--sub); font-weight:700; display:none}
+.resultline.show{display:block}
+.empty{display:none; text-align:center; padding:56px 12px; color:var(--sub); font-size:15px; font-weight:700; line-height:1.7}
+.empty.show{display:block}
 
 /* 섹션 */
 section{padding:20px 0 4px}
@@ -381,20 +452,30 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 <header class="hero">
   <div class="wrap">
     <h1>🛒 꿀템 추천 상품 모음</h1>
-    <p>매일 아침·저녁, 직접 써 보거나 입소문 난 <strong>가성비 생활 꿀템</strong>만 골라 담았어요.<br>마음에 드는 상품을 누르면 쿠팡에서 바로 확인할 수 있어요.</p>
+    <p>매일 아침·저녁, 직접 써 보거나 입소문 난 <strong>가성비 생활 꿀템</strong>만 골라 담았어요.<br>마음에 드는 상품을 누르면 쿠팡에서 바로 확인할 수 있어요. 위쪽 <strong>검색창·카테고리 탭</strong>으로 빠르게 찾아보세요.</p>
     <div class="links">
       <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 꿀템</a>
       <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
     </div>
-    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 21일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요. 이 페이지의 쿠팡 링크에는 파트너스·판매 수수료가 붙어요.</p>
+    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 21일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요.<br><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
   </div>
 </header>
 
-<nav class="chips" aria-label="카테고리">
+<nav class="filters" aria-label="상품 검색과 카테고리">
+  <div class="wrap">
+    <div class="searchrow">
+      <span class="ico" aria-hidden="true">🔍</span>
+      <input id="q" type="search" inputmode="search" placeholder="상품명·키워드 검색 (예: 수납, 방한, 주방)" aria-label="상품명 검색" autocomplete="off">
+      <button type="button" class="clr" id="qclr" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chips" id="chips" aria-label="카테고리">
 {{CHIPS}}
+    </div>
+  </div>
 </nav>
 
 <main class="wrap">
+<p class="resultline" id="resultline" aria-live="polite"></p>
 
   <section id="ssmw" class="sec-own">
     <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
@@ -420,6 +501,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 {{ALI_CARDS}}
     </div>
   </section>
+  <div class="empty" id="empty">검색 결과가 없어요.<br>다른 키워드나 카테고리로 찾아보세요.</div>
 
 </main>
 
@@ -437,22 +519,49 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 (function(){
   var chips = document.querySelectorAll('.chip');
   var cards = document.querySelectorAll('.card');
-  var secs = document.querySelectorAll('section');
-  function apply(cat){
+  var secs = document.querySelectorAll('main section');
+  var q = document.getElementById('q');
+  var qclr = document.getElementById('qclr');
+  var empty = document.getElementById('empty');
+  var rline = document.getElementById('resultline');
+  var state = {cat: '전체', kind: '', q: ''};
+  var total = cards.length;
+  function apply(){
+    var kw = state.q.trim().toLowerCase();
+    var shown = 0;
     for (var i=0;i<cards.length;i++){
-      var c = cards[i].getAttribute('data-cat');
-      cards[i].classList.toggle('hide', !(cat === '전체' || c === cat));
+      var el = cards[i];
+      var okCat = (state.cat === '전체') || (el.getAttribute('data-cat') === state.cat);
+      var okKind = !state.kind || (el.getAttribute('data-kind') === state.kind);
+      var okQ = !kw || (el.getAttribute('data-search') || '').indexOf(kw) !== -1;
+      var show = okCat && okKind && okQ;
+      el.classList.toggle('hide', !show);
+      if (show) shown++;
     }
     for (var j=0;j<chips.length;j++){
-      chips[j].classList.toggle('on', chips[j].getAttribute('data-cat') === cat);
+      var c = chips[j];
+      var on = c.hasAttribute('data-kind') ? (state.kind === c.getAttribute('data-kind'))
+        : (!state.kind && c.getAttribute('data-cat') === state.cat);
+      c.classList.toggle('on', on);
     }
     for (var s=0;s<secs.length;s++){
       secs[s].style.display = secs[s].querySelectorAll('.card:not(.hide)').length ? '' : 'none';
     }
+    empty.classList.toggle('show', shown === 0);
+    var filtering = state.kind || state.cat !== '전체' || kw;
+    rline.classList.toggle('show', !!filtering);
+    if (filtering) rline.textContent = '조건에 맞는 상품 ' + shown + '개 (전체 ' + total + '개)';
+    qclr.classList.toggle('show', q.value.length > 0);
   }
   for (var k=0;k<chips.length;k++){
-    chips[k].addEventListener('click', function(){ apply(this.getAttribute('data-cat')); });
+    chips[k].addEventListener('click', function(){
+      if (this.hasAttribute('data-kind')) { state.kind = this.getAttribute('data-kind'); state.cat = '전체'; }
+      else { state.kind = ''; state.cat = this.getAttribute('data-cat'); }
+      apply();
+    });
   }
+  if (q) q.addEventListener('input', function(){ state.q = this.value; apply(); });
+  if (qclr) qclr.addEventListener('click', function(){ q.value = ''; state.q = ''; apply(); q.focus(); });
 })();
 </script>
 </body>

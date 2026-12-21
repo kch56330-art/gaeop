@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("cetaphil", "세타필 모이스춰라이징 크림, 550g, 1개", "뷰티·건강", 56, 13450, 30600, None, "로켓배송",
+     "https://link.coupang.com/a/jEPuak6wY8", "work/shorts-20261221-afternoon/coupang/1-cetaphil.jpg"),
+    ("draftfilm", "핀즈 외풍차단 비닐 창문 방풍비닐, 1개", "겨울·방한", 67, 14480, 45000, None, "일반배송",
+     "https://link.coupang.com/a/jEPyYwWtoW", "work/shorts-20261221-afternoon/coupang/2-draftfilm.jpg"),
+    ("slippers", "라이프란스 3중쿠션 면 층간소음 무소음 거실화, 블루, 핑크, 1세트", "겨울·방한", 53, 9880, 21300, None, "로켓배송",
+     "https://link.coupang.com/a/jEPvzSmXYG", "work/shorts-20261221-afternoon/coupang/3-slippers.jpg"),
+    ("sujebi", "이가자연면 쫄깃한 얼큰 김치수제비, 187g, 6개", "먹거리", 31, 11590, 16800, None, "일반배송",
+     "https://link.coupang.com/a/jEPwGqo2gK", "work/shorts-20261221-afternoon/coupang/4-sujebi.jpg"),
+    ("potclip", "포유어키친 스타우브 냄비보호클립 주물냄비 녹방지 코팅보호 필수템, 1세트, 반투명", "주방·욕실", 69, 6900, 22900, None, "일반배송",
+     "https://link.coupang.com/a/jEPxLHZT6O", "work/shorts-20261221-afternoon/coupang/5-potclip.png"),
     ("heatunderwear", "1+1 히트포뮬러 초극세 기모 발열 내복 세트 (정품)", "겨울·방한", 66, 25970, 78000, None, "일반배송",
      "https://link.coupang.com/a/jEhbaNNM7M", "work/eomeona-picks/src/heatunderwear.png"),
     ("wintercap", "KC인증받은 한겨울 한파에도 끄떡없는 올탐 남자 방한 마스크 귀달이 군밤 털 모자", "겨울·방한", 4, 7170, 7470, None, "로켓배송",
@@ -222,6 +232,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-relaxerly-eyemask", "Relaxerly 무선 온열 안마 안대 (충전식·숙면·눈 피로, 4.8점)", "뷰티·건강", None, 33853, 34900, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3ZQqPS5", "work/shorts-20261221-afternoon/ali/ali-eyemask.png"),
+    ("ali-hagibis-cable", "Hagibis USB-C to USB-C 240W 고속 충전 케이블 PD3.1 (0.15~2m·3색)", "디지털·가전", None, 6470, 10783, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4TlNmoz", "work/shorts-20261221-afternoon/ali/ali-hagibis-cable.png"),
     ("ali-doco-dryer", "DOCO 고속 헤어드라이어 75m/s·11만 RPM·2억 음이온 (화이트·다크그레이·핑크, EU 플러그)", "디지털·가전", None, 56700, 59541, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3v1Wsjx", "work/shorts-20261221-morning/ali/ali-doco-dryer.png"),
     ("ali-tetricar-wiper", "TETRICAR 4X 하이브리드 와이퍼 2+2 세트 (운전석·조수석, 국내배송, 그랜저·아반떼·포터 등)", "차량·생활", None, 7524, None, "알리", "무료배송",

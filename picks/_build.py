@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("debobbler", "구스페리 충전식 가정용 LED 보풀제거기, 아이보리, MC_LRM-001", "차량·생활", 76, 10710, 46330, None, "로켓배송",
+     "https://link.coupang.com/a/jFM55jnHYy", "work/shorts-20261222-morning/coupang/1-debobbler.jpg"),
+    ("highmoon", "하이뮨 프로틴 밸런스 액티브 오리지널, 250ml, 18개", "뷰티·건강", 17, 23240, 28000, None, "로켓배송",
+     "https://link.coupang.com/a/jFM7wqIoOO", "work/shorts-20261222-morning/coupang/2-highmoon.jpg"),
+    ("quiltpad", "보몽드 뉴쏘울 극세사 누빔패드, 화이트", "겨울·방한", 25, 16420, 21900, None, "로켓배송",
+     "https://link.coupang.com/a/jFM8EA0FvU", "work/shorts-20261222-morning/coupang/3-quiltpad.jpg"),
+    ("pinkfact", "에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 12.5g 세트, 13호 화이트라떼, 1개", "뷰티·건강", 55, 19900, 45000, None, "로켓배송",
+     "https://link.coupang.com/a/jFM9K4LZYa", "work/shorts-20261222-morning/coupang/4-pinkfact.jpg"),
+    ("atojet", "아토젯 클렌징 주방 핸디형 + 헤드필터 3p + 바디필터 6p 세트, 1세트, 혼합색상", "주방·욕실", 62, 27200, 71800, None, "로켓배송",
+     "https://link.coupang.com/a/jFNaEFSHzE", "work/shorts-20261222-morning/coupang/5-atojet.jpg"),
     ("cetaphil", "세타필 모이스춰라이징 크림, 550g, 1개", "뷰티·건강", 56, 13450, 30600, None, "로켓배송",
      "https://link.coupang.com/a/jEPuak6wY8", "work/shorts-20261221-afternoon/coupang/1-cetaphil.jpg"),
     ("draftfilm", "핀즈 외풍차단 비닐 창문 방풍비닐, 1개", "겨울·방한", 67, 14480, 45000, None, "일반배송",
@@ -183,6 +193,18 @@ CU = [
 
 # 세상만물 직접 판매 (쿠팡 윙, 2026-12-21 07:15 기준 15개 상품 모두 판매중 — 신규 SSMW-017 맨 앞, 자동가격조정 반영가)
 SSMW = [
+    ("ssmw-021", "극세사 안경닦이 클리너 100매 2개 세트 200매 (4컬러 혼합, 15×18cm)", "차량·생활", 15900,
+     "https://www.coupang.com/vp/products/16513117024",
+     "work/sesang-manmul/images/coupang/p23_main_1000.jpg"),
+    ("ssmw-020", "볼케이노 불멍 미니 가습기 무드등 V19 (화이트, DC 5V·12W)", "디지털·가전", 30900,
+     "https://www.coupang.com/vp/products/16513111285",
+     "work/sesang-manmul/images/coupang/p22_main_1000.jpg"),
+    ("ssmw-019", "자동개폐 유리 오일병 3p 세트 600ml 양념통 (블랙)", "주방·욕실", 19900,
+     "https://www.coupang.com/vp/products/16513103526",
+     "work/sesang-manmul/images/coupang/p21_main_1000.jpg"),
+    ("ssmw-018", "싱크대 2기능 주방용 필터헤드 (주방·세면대 겸용)", "주방·욕실", 15900,
+     "https://www.coupang.com/vp/products/16513092131",
+     "work/sesang-manmul/images/coupang/p20_main_1000.jpg"),
     ("ssmw-017", "포근한 밍크 극세사 수면바지 2장 세트 남녀공용 겨울 홈웨어 파자마 6color", "겨울·방한", 12900,
      "https://www.coupang.com/vp/products/9881468551?itemId=29605778729&vendorItemId=96508744065",
      "work/sesang-manmul/images/coupang/p19_main_1000.jpg"),
@@ -232,6 +254,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-easylife-shelf", "Easy Life 볼트 없는 조립식 앵글 선반 4·5단 (발코니·팬트리 철제 수납 선반)", "정리·수납", None, 28618, 29665, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c44hdQMz", "work/shorts-20261222-morning/ali/ali-shelf.png"),
+    ("ali-heatforce-hotpack", "Heat Force 대용량 핫팩 160g 120개 (군용급 발열 패드, 한국 배송)", "겨울·방한", None, 47724, None, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4sEl4WZ", "work/shorts-20261222-morning/ali/ali-hotpack.png"),
     ("ali-relaxerly-eyemask", "Relaxerly 무선 온열 안마 안대 (충전식·숙면·눈 피로, 4.8점)", "뷰티·건강", None, 33853, 34900, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3ZQqPS5", "work/shorts-20261221-afternoon/ali/ali-eyemask.png"),
     ("ali-hagibis-cable", "Hagibis USB-C to USB-C 240W 고속 충전 케이블 PD3.1 (0.15~2m·3색)", "디지털·가전", None, 6470, 10783, "알리", "무료배송",
@@ -491,7 +517,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
       <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 꿀템</a>
       <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
     </div>
-    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 21일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요.<br><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
+    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 22일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요.<br><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
   </div>
 </header>
 
@@ -555,7 +581,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 <footer>
   <div class="wrap">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p>가격·할인율·배송 정보는 작성 시점(2026.12.21) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
+    <p>가격·할인율·배송 정보는 작성 시점(2026.12.22) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
     <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
     <p>© 꿀템</p>
     <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>

@@ -329,6 +329,8 @@ def main():
         f.write(page)
     # copy builder for the record
     shutil.copy(os.path.abspath(__file__), os.path.join(OUT, "_build.py"))
+    # OG 미리보기 이미지(노란 별 가방 아이콘) 복사
+    shutil.copy(os.path.join(ROOT, "work/eomeona-picks/og-starbag.jpg"), os.path.join(IMG, "og-starbag.jpg"))
     print("wrote", os.path.join(OUT, "index.html"), len(page), "chars")
 
 
@@ -341,11 +343,18 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta name="description" content="꿀템(@chahyun_pick26)이 직접 골라 소개하는 가성비 생활 꿀템 모음. 쿠팡 파트너스 추천 상품과 세상만물 직접 판매 상품을 한눈에 보세요.">
 <meta name="theme-color" content="#e8452c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="🛒 꿀템 추천 상품 모음">
-<meta property="og:description" content="매일 아침·저녁, 가성비 좋은 생활 꿀템만 골라 담았어요.">
+<meta property="og:site_name" content="꿀템 추천 상품 모음">
+<meta property="og:title" content="🛒 꿀템 추천 상품 모음 | 쿠팡 꿀템·세상만물">
+<meta property="og:description" content="매일 아침·저녁, 직접 써 보거나 입소문 난 가성비 생활 꿀템만 골라 담았어요. 쿠팡·알리 추천 상품과 세상만물 직접 판매 상품까지 한눈에 보세요.">
 <meta property="og:url" content="https://kch56330-art.github.io/gaeop/picks/">
-<meta property="og:image" content="https://kch56330-art.github.io/gaeop/picks/img/pillow.jpg">
+<meta property="og:image" content="https://kch56330-art.github.io/gaeop/picks/img/og-starbag.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="꿀템 추천 상품 모음 - 노란 별 가방 아이콘">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🛒 꿀템 추천 상품 모음 | 쿠팡 꿀템·세상만물">
+<meta name="twitter:description" content="매일 아침·저녁, 직접 써 보거나 입소문 난 가성비 생활 꿀템만 골라 담았어요.">
+<meta name="twitter:image" content="https://kch56330-art.github.io/gaeop/picks/img/og-starbag.jpg">
 <link rel="canonical" href="https://kch56330-art.github.io/gaeop/picks/">
 <style>
 :root{

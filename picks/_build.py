@@ -404,6 +404,12 @@ img{display:block; max-width:100%}
   border-radius:14px; box-shadow:0 3px 0 #0f3f94; text-align:center; line-height:1.35}
 .cta-search:active{transform:translateY(1px); box-shadow:0 2px 0 #0f3f94}
 .cta-search small{display:block; font-size:12px; font-weight:700; opacity:.92; margin-top:2px}
+/* 하단 CTA */
+.cta-foot{margin:26px 0 0; padding:22px 16px 20px; background:#fff; border:1px solid var(--line); border-radius:16px; text-align:center;
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.06)}
+.cta-foot .cta-title{margin:0; font-size:19px; font-weight:900; letter-spacing:-.4px}
+.cta-foot .cta-desc{margin:6px 0 0; font-size:13.5px; color:var(--sub); line-height:1.5}
+.cta-foot .cta-search{margin:14px auto 0; max-width:440px}
 .resultline{margin:12px 0 0; font-size:13px; color:var(--sub); font-weight:700; display:none}
 .resultline.show{display:block}
 .empty{display:none; text-align:center; padding:56px 12px; color:var(--sub); font-size:15px; font-weight:700; line-height:1.7}
@@ -522,6 +528,14 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     </div>
   </section>
   <div class="empty" id="empty">검색 결과가 없어요.<br>다른 키워드나 카테고리로 찾아보세요.</div>
+
+  <div class="cta-foot">
+    <p class="cta-title">찾는 물건이 없나요?</p>
+    <p class="cta-desc">쿠팡에서 원하는 상품을 직접 검색해 보세요.</p>
+    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" target="_blank" rel="sponsored noopener">
+      <span aria-hidden="true">🔍</span> 쿠팡에서 직접 찾아보기 <span aria-hidden="true">→</span>
+    </a>
+  </div>
 
 </main>
 

@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("senka", "센카 퍼펙트 휩 프레시 클렌징 폼, 100g, 3개", "뷰티·건강", 45, 14400, 26400, None, "로켓배송",
+     "https://link.coupang.com/a/jHAi6yTA4W", "work/shorts-20261223-morning/coupang/1-senka.jpg"),
+    ("vinylbag", "코멧 뽑아쓰는 분리수거 배접 비닐봉투, 100개, 100L", "차량·생활", 24, 10990, 14590, None, "로켓배송",
+     "https://link.coupang.com/a/jHAlelHJoO", "work/shorts-20261223-morning/coupang/2-vinylbag.jpg"),
+    ("scourer", "스카치브라이트 베이직 제로 스크래치 스펀지 수세미, 8개입, 1개", "주방·욕실", 58, 6990, 16900, None, "로켓배송",
+     "https://link.coupang.com/a/jHAnPuy4Rw", "work/shorts-20261223-morning/coupang/3-scourer.jpg"),
+    ("barleytea", "순작 유기농 한 잔 보리차 티백, 1.5g, 100개입, 2개", "먹거리", 35, 9940, 15360, None, "로켓배송",
+     "https://link.coupang.com/a/jHAqvgwQbk", "work/shorts-20261223-morning/coupang/4-barley.jpg"),
+    ("laserergloves", "라세르 스마트폰 터치 기모 스포츠 방한 장갑", "겨울·방한", 78, 8900, 40000, None, "일반배송",
+     "https://link.coupang.com/a/jHAsLRdXB6", "work/shorts-20261223-morning/coupang/5-gloves.png"),
     ("mask", "타이탄워크 에어홀 안면 방한마스크 김서림방지 기모", "겨울·방한", 56, 18900, 42900, None, "일반배송",
      "https://link.coupang.com/a/jGKgzmpKGi", "work/shorts-20261222-evening/coupang/1-mask.jpg"),
     ("slidebox", "Kipnos 슬라이딩 리빙박스 옷장정리 슬라이딩 수납함 접이식 슬라이딩 옷정리트레이, 4개, 화이트", "정리·수납", 63, 18900, 51900, None, "일반배송",
@@ -264,6 +274,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-wanmei-comb", "WANMEI 볼륨 두피 마사지 빗 (속 빈 구조·10색)", "뷰티·건강", None, 1652, 1685, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c35GzXCO", "work/shorts-20261223-morning/ali/ali-comb.png"),
+    ("ali-toilet-tablet", "자동 변기 세정제 정제 (3·6·12개입·핑크/블루·4천+ 판매)", "주방·욕실", None, 2520, 5143, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3IVNDR4", "work/shorts-20261223-morning/ali/ali-toilet.png"),
     ("ali-lmetjma-grater", "LMETJMA 3 in 1 회전식 치즈 그레이더 야채 슬라이서 견과 분쇄기 JT242 (화이트·레드·블루)", "주방·욕실", None, 13550, 28229, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c2xoawQQ", "work/shorts-20261222-evening/ali/ali-grater.png"),
     ("ali-toocki-cable", "Toocki USB-C to USB-C 100W 리트랙터블 케이블 480Mbps (미니 사이즈)", "디지털·가전", None, 10200, None, "알리", "무료배송",

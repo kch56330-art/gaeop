@@ -617,6 +617,9 @@ const SUEGEUM_ROWS = [
   { d: '12-22', co: '오엔건설', mon: '11월', by: '김영건', amt: 14000000, a: 4916255, b: 4696030, c: 4387715, note: '' }
 ];
 
+const ADVANCE_SETTLE = { '김차현': -5000000, '권철오': -4500000, '김영건': 9500000 };
+/* 12/23 선정산: 김영건이 김차현 5,000,000 · 권철오 4,500,000 송금(선지급) → 받은 사람은 뺀 만큼, 보낸 김영건은 더한 만큼 (3인 합 0) */
+
 const COST_ROWS = [
   { d: '12-01', desc: '삼보 3시간 싸인분', amt: 240000, a: 0, b: 240000, c: 0, note: '' },
   { d: '12-01', desc: '삼보 축의금', amt: 200000, a: 0, b: 200000, c: 0, note: '' },
@@ -686,8 +689,8 @@ function suegeumTotals() {
     if (unpaid[r.by] !== undefined) unpaid[r.by] -= r.amt;
   });
   const after = {};
-  PEOPLE.forEach(function (p) { after[p] = per[p] + unpaid[p] + cost.settle[p]; });
-  return { total: total, per: per, unpaid: unpaid, cost: cost.settle, after: after };
+  PEOPLE.forEach(function (p) { after[p] = per[p] + unpaid[p] + cost.settle[p] + ADVANCE_SETTLE[p]; });
+  return { total: total, per: per, unpaid: unpaid, cost: cost.settle, adv: ADVANCE_SETTLE, after: after };
 }
 
 function settleSel(p) { return selectedSettlePerson === p; }
@@ -751,9 +754,10 @@ function renderSuegeum() {
     + settleRow('합계', PEOPLE.map(function (p) { return t.per[p]; }))
     + settleRow('수금미입금', PEOPLE.map(function (p) { return t.unpaid[p]; }))
     + settleRow('비용 정산금액', PEOPLE.map(function (p) { return t.cost[p]; }))
+    + settleRow('12/23 선정산', PEOPLE.map(function (p) { return t.adv[p]; }))
     + settleRow('정산 후 합계', PEOPLE.map(function (p) { return t.after[p]; }), true)
     + '</tbody></table>'
-    + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요 (수금미입금 · 비용 정산 포함)</div></div>';
+    + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요 (수금미입금 · 비용 정산 · 선정산 포함)</div></div>';
 
   /* 이름을 골랐으면 그 사람이 수금한 건만 */
   const shown = selectedSettlePerson
@@ -873,7 +877,7 @@ function updateSyncBar() {
         : '추가하면 사월이가 5분 안에 자동으로 반영해요');
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
-    info.textContent = '12월 수금내역 기준 (12/22) · ' + SUEGEUM_ROWS.length + '건';
+    info.textContent = '12월 수금내역 기준 (12/23) · ' + SUEGEUM_ROWS.length + '건';
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else {

@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("mask", "타이탄워크 에어홀 안면 방한마스크 김서림방지 기모", "겨울·방한", 56, 18900, 42900, None, "일반배송",
+     "https://link.coupang.com/a/jGKgzmpKGi", "work/shorts-20261222-evening/coupang/1-mask.jpg"),
+    ("slidebox", "Kipnos 슬라이딩 리빙박스 옷장정리 슬라이딩 수납함 접이식 슬라이딩 옷정리트레이, 4개, 화이트", "정리·수납", 63, 18900, 51900, None, "일반배송",
+     "https://link.coupang.com/a/jGKitBzFmu", "work/shorts-20261222-evening/coupang/2-box.jpg"),
+    ("siliconetape", "몬스터겔 다용도 초강력 실리콘 양면테이프 30mm x 1m, 투명, 2개", "차량·생활", 49, 9990, 19800, None, "로켓배송",
+     "https://link.coupang.com/a/jGKj28oA0W", "work/shorts-20261222-evening/coupang/3-tape.jpg"),
+    ("lunchgim", "곰곰 광천 도시락김, 5g, 32개", "먹거리", 26, 9490, 12900, None, "로켓배송",
+     "https://link.coupang.com/a/jGKloI4EaO", "work/shorts-20261222-evening/coupang/4-gim.jpg"),
+    ("travelbag", "트립온 대용량 접이식 여행가방 보스턴백", "차량·생활", 86, 9800, 69000, None, "일반배송",
+     "https://link.coupang.com/a/jGKmZRqbi8", "work/shorts-20261222-evening/coupang/5-bag.jpg"),
     ("debobbler", "구스페리 충전식 가정용 LED 보풀제거기, 아이보리, MC_LRM-001", "차량·생활", 76, 10710, 46330, None, "로켓배송",
      "https://link.coupang.com/a/jFM55jnHYy", "work/shorts-20261222-morning/coupang/1-debobbler.jpg"),
     ("highmoon", "하이뮨 프로틴 밸런스 액티브 오리지널, 250ml, 18개", "뷰티·건강", 17, 23240, 28000, None, "로켓배송",
@@ -254,6 +264,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-lmetjma-grater", "LMETJMA 3 in 1 회전식 치즈 그레이더 야채 슬라이서 견과 분쇄기 JT242 (화이트·레드·블루)", "주방·욕실", None, 13550, 28229, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c2xoawQQ", "work/shorts-20261222-evening/ali/ali-grater.png"),
+    ("ali-toocki-cable", "Toocki USB-C to USB-C 100W 리트랙터블 케이블 480Mbps (미니 사이즈)", "디지털·가전", None, 10200, None, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3wxj6SO", "work/shorts-20261222-evening/ali/ali-toocki.png"),
     ("ali-easylife-shelf", "Easy Life 볼트 없는 조립식 앵글 선반 4·5단 (발코니·팬트리 철제 수납 선반)", "정리·수납", None, 28618, 29665, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c44hdQMz", "work/shorts-20261222-morning/ali/ali-shelf.png"),
     ("ali-heatforce-hotpack", "Heat Force 대용량 핫팩 160g 120개 (군용급 발열 패드, 한국 배송)", "겨울·방한", None, 47724, None, "알리", "무료배송",

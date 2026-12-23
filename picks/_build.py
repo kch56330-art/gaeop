@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("persil-discs", "퍼실 뉴 디스크 라벤더 플러스 캡슐세제, 26개입, 1개", "차량·생활", 68, 10300, 32900, None, "로켓배송",
+     "https://link.coupang.com/a/jIjGYV0Fqu", "work/shorts-20261223-evening/coupang/1-persil.png"),
+    ("onmade-socks", "온메이드 남성용 프리미엄 무지 중목 양말 10켤레", "겨울·방한", 76, 9990, 42000, None, "일반배송",
+     "https://link.coupang.com/a/jIjHOIyUvs", "work/shorts-20261223-evening/coupang/2-socks.png"),
+    ("innovalance-insole", "이노벨런스 기능성 아치 쿠션 깔창", "차량·생활", 84, 9800, 60000, None, "일반배송",
+     "https://link.coupang.com/a/jIjIDL0npA", "work/shorts-20261223-evening/coupang/3-insole.png"),
+    ("rorobel-spray", "로로벨 구취제거 와와 센스 구강스프레이, 10ml, 3개", "뷰티·건강", 55, 16090, 36000, None, "로켓배송",
+     "https://link.coupang.com/a/jIjJoYqUaO", "work/shorts-20261223-evening/coupang/4-spray.png"),
+    ("benetton-kids-gloves", "베네통키즈 아동용 컬러풀 스키장갑", "겨울·방한", 51, 15900, 32500, None, "로켓배송",
+     "https://link.coupang.com/a/jIjJ9joVVI", "work/shorts-20261223-evening/coupang/5-gloves.png"),
     ("senka", "센카 퍼펙트 휩 프레시 클렌징 폼, 100g, 3개", "뷰티·건강", 45, 14400, 26400, None, "로켓배송",
      "https://link.coupang.com/a/jHAi6yTA4W", "work/shorts-20261223-morning/coupang/1-senka.jpg"),
     ("vinylbag", "코멧 뽑아쓰는 분리수거 배접 비닐봉투, 100개, 100L", "차량·생활", 24, 10990, 14590, None, "로켓배송",
@@ -211,7 +221,7 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-23 15:00 기준 26개 상품·68옵션 판매중 — 신규 SSMW-027·028·029 맨 앞, 12-23 오후 등록가)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-23 15:00 기준 26개 상품·68옵션 판매중 — SSMW-022·024·025·026·027·028·029 반영)
 SSMW = [
     ("ssmw-027", "H-다용도사각선반 3단 스테인리스 욕실 수납 선반 (화이트, 46×25×58cm)", "주방·욕실", 26900,
      "https://www.coupang.com/vp/products/16514408536",
@@ -222,6 +232,15 @@ SSMW = [
     ("ssmw-029", "H-슬라이드씽크선반 600 부착식 식기건조대 물받이 (스테인레스 스틸)", "주방·욕실", 23800,
      "https://www.coupang.com/vp/products/16514417962",
      "work/sesang-manmul/images/coupang/p31_main_1000.jpg"),
+    ("ssmw-022", "H-다용도사각선반 2단 스테인리스 욕실 수납 선반 (화이트, 2단)", "주방·욕실", 23900,
+     "https://www.coupang.com/vp/products/16513697370",
+     "work/sesang-manmul/images/coupang/p24_main_1000.jpg"),
+    ("ssmw-024", "슬라이딩 양념통 세트 상부장 주방 양념통 정리대 6구 (본체+양념통 6개)", "주방·욕실", 19900,
+     "https://www.coupang.com/vp/products/16513704488",
+     "work/sesang-manmul/images/coupang/p26_main_1000.jpg"),
+    ("ssmw-025", "전자레인지 덮개 받침대 세트 국산 음식덮개 (화이트)", "주방·욕실", 8900,
+     "https://www.coupang.com/vp/products/16513710010",
+     "work/sesang-manmul/images/coupang/p27_main_1000.jpg"),
     ("ssmw-026", "H-씽크선반 풀세트 600 부착식 상부장 식기건조대 (스테인레스 스틸)", "주방·욕실", 22900,
      "https://www.coupang.com/vp/products/16514248251",
      "work/sesang-manmul/images/coupang/p28_main_1000.jpg"),
@@ -286,6 +305,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-hagibis-magcable", "Hagibis 자석 코일 USB-C to USB-C 240W 고속 충전 케이블 (1m·블랙/오렌지)", "디지털·가전", None, 9730, 19857, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c39vVdXM", "work/shorts-20261223-evening/ali/ali-hagibis.png"),
+    ("ali-wrist-guard", "초박형 손목 보호대 (압박 조절·통기성, 3색)", "뷰티·건강", None, 3020, 6426, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c2yjzGgi", "work/shorts-20261223-evening/ali/ali-wrist.png"),
     ("ali-wanmei-comb", "WANMEI 볼륨 두피 마사지 빗 (속 빈 구조·10색)", "뷰티·건강", None, 1652, 1685, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c35GzXCO", "work/shorts-20261223-morning/ali/ali-comb.png"),
     ("ali-toilet-tablet", "자동 변기 세정제 정제 (3·6·12개입·핑크/블루·4천+ 판매)", "주방·욕실", None, 2520, 5143, "알리", "무료배송",

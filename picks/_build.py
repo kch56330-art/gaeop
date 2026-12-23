@@ -211,8 +211,17 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-23 10:00 기준 23개 상품·65옵션 판매중 — 신규 SSMW-026 맨 앞, 12-23 마진 인하 반영가)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-23 15:00 기준 26개 상품·68옵션 판매중 — 신규 SSMW-027·028·029 맨 앞, 12-23 오후 등록가)
 SSMW = [
+    ("ssmw-027", "H-다용도사각선반 3단 스테인리스 욕실 수납 선반 (화이트, 46×25×58cm)", "주방·욕실", 26900,
+     "https://www.coupang.com/vp/products/16514408536",
+     "work/sesang-manmul/images/coupang/p29_main_1000.jpg"),
+    ("ssmw-028", "H-다용도사각선반 4단 스테인리스 욕실 수납 선반 (화이트, 46×25×83cm)", "주방·욕실", 32100,
+     "https://www.coupang.com/vp/products/16514413904",
+     "work/sesang-manmul/images/coupang/p30_main_1000.jpg"),
+    ("ssmw-029", "H-슬라이드씽크선반 600 부착식 식기건조대 물받이 (스테인레스 스틸)", "주방·욕실", 23800,
+     "https://www.coupang.com/vp/products/16514417962",
+     "work/sesang-manmul/images/coupang/p31_main_1000.jpg"),
     ("ssmw-026", "H-씽크선반 풀세트 600 부착식 상부장 식기건조대 (스테인레스 스틸)", "주방·욕실", 22900,
      "https://www.coupang.com/vp/products/16514248251",
      "work/sesang-manmul/images/coupang/p28_main_1000.jpg"),

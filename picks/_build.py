@@ -229,6 +229,12 @@ CU = [
 
 # 세상만물 직접 판매 (쿠팡 윙, 2026-12-23 15:00 기준 26개 상품·68옵션 판매중 — SSMW-022·024·025·026·027·028·029 반영)
 SSMW = [
+    ("ssmw-030", "도자기 커피 드리퍼 세라믹 핸드드립 필터 종이 필터 없이 쓰는 커피 여과기 차 거름망 겸용 (핑크)", "주방·욕실", 13900,
+     "https://www.coupang.com/vp/products/16514647823",
+     "work/sesang-manmul/images/coupang/p32_main_1000.jpg"),
+    ("ssmw-031", "비누 그라인더 원터치 가루 비누 디스펜서 고체 비누 갈이 무타공 벽걸이 받침대 (화이트)", "주방·욕실", 19900,
+     "https://www.coupang.com/vp/products/16514651059",
+     "work/sesang-manmul/images/coupang/p33_main_1000.jpg"),
     ("ssmw-027", "H-다용도사각선반 3단 스테인리스 욕실 수납 선반 (화이트, 46×25×58cm)", "주방·욕실", 26900,
      "https://www.coupang.com/vp/products/16514408536",
      "work/sesang-manmul/images/coupang/p29_main_1000.jpg"),

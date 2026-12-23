@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("pgytech-createmate", "피지와이텍 미니 고속 카드리더기 케이스, 1개, P-GM-393(블랙)", "디지털·가전", None, 44000, None, None, "로켓배송",
+     "https://link.coupang.com/a/jI6YRiO84G", "work/shorts-20261224-morning/coupang/1-cardreader.jpg"),
+    ("aroundview-360-4pcs", "어라운드뷰 720P 1080P 360 서라운드 뷰 파노라마 시스템 버드 운전 4PCS 자동차 카메라", "차량·생활", None, 73270, None, None, "무료배송",
+     "https://link.coupang.com/a/jI62oXvPH2", "work/shorts-20261224-morning/coupang/2-around.jpg"),
+    ("thousta-leg-massager", "THOUSTA 다리 종아리 발목 마사지기 5개부위 5단 강도조절 공기압 에어그라운드 무선 안마기, 블랙, ST-504A", "뷰티·건강", 22, 44260, 56800, None, "로켓배송",
+     "https://link.coupang.com/a/jI63MmplNA", "work/shorts-20261224-morning/coupang/3-massager.jpg"),
+    ("duet-karaoke-mic", "무선 블루투스 듀얼 마이크 스피커 휴대용 듀엣 노래방 음성변조 세트", "디지털·가전", None, 16800, None, None, "로켓배송",
+     "https://link.coupang.com/a/jI65kdkkXA", "work/shorts-20261224-morning/coupang/4-mic.png"),
+    ("so-spray-gun", "SO 락카 페인트 스프레이건, 1개", "차량·생활", 19, 3710, 4590, None, "로켓배송",
+     "https://link.coupang.com/a/jI66Iul5d6", "work/shorts-20261224-morning/coupang/5-spraygun.jpg"),
     ("siluna-x8", "SILUNA 휴대용 A4 블루투스 무선 프린터 열전사 감열식 프린터 + 타투전사/오답노트 프린팅 지원, 1세트, X8 프린터 화이트", "디지털·가전", None, 179600, None, None, "로켓배송",
      "https://link.coupang.com/a/jIqvzl9ohU", "work/shorts-20261223-night/siluna/prod.png"),
     ("moodtech-heater", "무드테크 창문 거치형 차량용 무시동히터 일체형 경유 온풍기", "차량·생활", None, 539900, None, None, "무료배송",
@@ -317,6 +327,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-y03-gps-hud", "Y03 GPS Speedometer HUD 속도계 (KM/H·MPH·LED 대형 표시·플러그 앤 플레이)", "차량·생활", None, 6100, 12708, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3hy7Cty", "work/shorts-20261224-morning/ali/ali-gps.png"),
+    ("ali-silicone-shampoo-brush", "실리콘 샴푸 브러시 두피·바디 마사지 브러시 (4색·1개)", "뷰티·건강", None, 2020, 2050, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c31WmWYK", "work/shorts-20261224-morning/ali/ali-shampoo.png"),
     ("ali-hagibis-magcable", "Hagibis 자석 코일 USB-C to USB-C 240W 고속 충전 케이블 (1m·블랙/오렌지)", "디지털·가전", None, 9730, 19857, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c39vVdXM", "work/shorts-20261223-evening/ali/ali-hagibis.png"),
     ("ali-wrist-guard", "초박형 손목 보호대 (압박 조절·통기성, 3색)", "뷰티·건강", None, 3020, 6426, "알리", "무료배송",

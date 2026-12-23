@@ -13,6 +13,12 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("siluna-x8", "SILUNA 휴대용 A4 블루투스 무선 프린터 열전사 감열식 프린터 + 타투전사/오답노트 프린팅 지원, 1세트, X8 프린터 화이트", "디지털·가전", None, 179600, None, None, "로켓배송",
+     "https://link.coupang.com/a/jIqvzl9ohU", "work/shorts-20261223-night/siluna/prod.png"),
+    ("moodtech-heater", "무드테크 창문 거치형 차량용 무시동히터 일체형 경유 온풍기", "차량·생활", None, 539900, None, None, "무료배송",
+     "https://link.coupang.com/a/jIqLzxcmQK", "work/shorts-20261223-night/moodtech/prod.png"),
+    ("artilume-u1", "ARTILUME 7W 소형 휴대용 레이저 각인기 금속 조각기 커팅기 가죽 아크릴 목공 WIFI 앱 한글 설명서 U1, 1개", "디지털·가전", None, 278000, None, None, "로켓배송",
+     "https://link.coupang.com/a/jIqOerXWns", "work/shorts-20261223-night/artilume/prod.png"),
     ("persil-discs", "퍼실 뉴 디스크 라벤더 플러스 캡슐세제, 26개입, 1개", "차량·생활", 68, 10300, 32900, None, "로켓배송",
      "https://link.coupang.com/a/jIjGYV0Fqu", "work/shorts-20261223-evening/coupang/1-persil.png"),
     ("onmade-socks", "온메이드 남성용 프리미엄 무지 중목 양말 10켤레", "겨울·방한", 76, 9990, 42000, None, "일반배송",

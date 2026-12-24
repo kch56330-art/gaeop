@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("normalife-dryingrack", "노멀라이프 강력 흡착 접이식 무타공 빨래 건조대, 블랙", "주방·욕실", None, 20800, None, None, "로켓배송",
+     "https://link.coupang.com/a/jJYzrFL8nc", "work/shorts-20261224-evening/coupang/1-dryingrack.jpg"),
+    ("minix-dishwasher-pro", "미닉스 미니 식기세척기 PRO 3인용, 그레이지, MNDW-110G, 고객직접설치", "디지털·가전", None, 329000, None, None, "로켓배송",
+     "https://link.coupang.com/a/jJYAWMzykC", "work/shorts-20261224-evening/coupang/2-minix.jpg"),
+    ("paran-cansimmer", "파란물산 100% 수동 캔시머 메뉴얼 홈메이드 음료 커피 기타 드라이푸드 밀봉 씰링기 캔씰링 씰링머신 배달캔 실링 씨밍기 씨밍 시밍, 1개", "주방·욕실", 11, 26690, 29990, None, "무료배송",
+     "https://link.coupang.com/a/jJYCoqps9Q", "work/shorts-20261224-evening/coupang/3-cansimmer.jpg"),
+    ("enegon-aaa-usbc", "에네곤파워 AAA 충전지 C타입 충전식 건전지 장난감용 리모컨용 손전등용 + 케이블, 4개", "디지털·가전", None, 16420, None, None, "로켓배송",
+     "https://link.coupang.com/a/jJYDP74OEm", "work/shorts-20261224-evening/coupang/4-enegon.jpg"),
+    ("gobo-logo-light-waterproof", "방수 로고 조명 고보라이트 길거리 프로젝터 레일 벽면 레이저광고 바닥", "차량·생활", None, 99780, None, None, "무료배송",
+     "https://link.coupang.com/a/jJYPz3drMq", "work/shorts-20261224-evening/coupang/5-gobo.jpg"),
     ("pgytech-createmate", "피지와이텍 미니 고속 카드리더기 케이스, 1개, P-GM-393(블랙)", "디지털·가전", None, 44000, None, None, "로켓배송",
      "https://link.coupang.com/a/jI6YRiO84G", "work/shorts-20261224-morning/coupang/1-cardreader.jpg"),
     ("aroundview-360-4pcs", "어라운드뷰 720P 1080P 360 서라운드 뷰 파노라마 시스템 버드 운전 4PCS 자동차 카메라", "차량·생활", None, 73270, None, None, "무료배송",
@@ -336,6 +346,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-vention-10000-powerbank", "Vention 10000mAh 미니 보조배터리 22.5W (USB-C 케이블 내장·PD 3.0·디지털 표시·그레이)", "디지털·가전", None, 41416, 44717, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c2zB2aUi", "work/shorts-20261224-evening/ali/ali-vention.png"),
+    ("ali-self-squeeze-desktop-mop", "셀프 스퀴즈 데스크톱 미니 스펀지 밉 (접이식 핸디 테이블 청소기·1밉 1헤드)", "주방·욕실", None, 2700, 5625, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4cOEZuA", "work/shorts-20261224-evening/ali/ali-mop.png"),
     ("ali-y03-gps-hud", "Y03 GPS Speedometer HUD 속도계 (KM/H·MPH·LED 대형 표시·플러그 앤 플레이)", "차량·생활", None, 6100, 12708, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3hy7Cty", "work/shorts-20261224-morning/ali/ali-gps.png"),
     ("ali-silicone-shampoo-brush", "실리콘 샴푸 브러시 두피·바디 마사지 브러시 (4색·1개)", "뷰티·건강", None, 2020, 2050, "알리", "무료배송",

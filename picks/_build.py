@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("minisforum-g1-pro-minipc", "미니스포럼 AMD 라이젠9 8945HX 지포스 RTX 5060 AtomMan G1 Pro 게이밍 미니PC, WIN11 Pro, 1TB, 32GB, 화이트", "디지털·가전", 10, 2628000, 2920000, None, "로켓배송",
+     "https://link.coupang.com/a/jKMmXd1Ars", "work/shorts-20261225-morning/coupang/1-minipc.jpg"),
+    ("laifen-t1-pro-shaver", "laifen 라이펀 T1 Pro 슬림 휴대용 전동 전기면도기, 스탠다드 버전, 블루", "뷰티·건강", None, 107730, None, None, "로켓배송",
+     "https://link.coupang.com/a/jKMowfhVM4", "work/shorts-20261225-morning/coupang/2-laifen.jpg"),
+    ("homeplanet-ptc-tower-heater", "홈플래닛 PTC 타워 리모컨 온풍기, DQ2133R, 화이트", "겨울·방한", 13, 34990, 39990, None, "로켓배송",
+     "https://link.coupang.com/a/jKMrJ5sHtc", "work/shorts-20261225-morning/coupang/3-heater.jpg"),
+    ("dodain-soundbooth-60", "도다인몰 방음부스 가정용 방음 스튜디오 흡음 커버, 1개, 블루(60x60x60cm)", "정리·수납", None, 75000, None, None, "로켓배송",
+     "https://link.coupang.com/a/jKMpYXBMxE", "work/shorts-20261225-morning/coupang/4-soundbooth.jpg"),
+    ("changan-combi-blind", "창안애 못없이 설치 무타공 안뚫어고리 내츄럴 콤비 블라인드, 그레이", "정리·수납", None, 29600, None, None, "로켓배송",
+     "https://link.coupang.com/a/jKMtfy1Pj2", "work/shorts-20261225-morning/coupang/5-blind.jpg"),
     ("normalife-dryingrack", "노멀라이프 강력 흡착 접이식 무타공 빨래 건조대, 블랙", "주방·욕실", None, 20800, None, None, "로켓배송",
      "https://link.coupang.com/a/jJYzrFL8nc", "work/shorts-20261224-evening/coupang/1-dryingrack.jpg"),
     ("minix-dishwasher-pro", "미닉스 미니 식기세척기 PRO 3인용, 그레이지, MNDW-110G, 고객직접설치", "디지털·가전", None, 329000, None, None, "로켓배송",
@@ -367,6 +377,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-ugreen-dual-hdmi-hub", "UGREEN Dual HDMI USB-C 허브 10-in-1 (8K 4K HDMI·RJ45 1000Mbps·USB3.0·PD 100W·SD/TF)", "디지털·가전", None, 21050, 28067, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c44dtZ74", "work/shorts-20261225-morning/ali/ali-ugreen-hub.png"),
+    ("ali-mornwell-water-flosser-d52", "Mornwell 무선 구강세정기 D52 (6단계 물줄기·3모드·300ml·IPX7·USB-C 충전)", "뷰티·건강", None, 26400, 73333, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4p5NfJ4", "work/shorts-20261225-morning/ali/ali-mornwell-flosser.png"),
     ("ali-vention-10000-powerbank", "Vention 10000mAh 미니 보조배터리 22.5W (USB-C 케이블 내장·PD 3.0·디지털 표시·그레이)", "디지털·가전", None, 41416, 44717, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c2zB2aUi", "work/shorts-20261224-evening/ali/ali-vention.png"),
     ("ali-self-squeeze-desktop-mop", "셀프 스퀴즈 데스크톱 미니 스펀지 밉 (접이식 핸디 테이블 청소기·1밉 1헤드)", "주방·욕실", None, 2700, 5625, "알리", "무료배송",

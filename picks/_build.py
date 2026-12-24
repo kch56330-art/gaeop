@@ -237,8 +237,17 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-23 15:00 기준 26개 상품·68옵션 판매중 — SSMW-022·024·025·026·027·028·029 반영)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-24 14:40 기준 31개 상품·73옵션 판매중 — SSMW-032·033·034 추가 반영)
 SSMW = [
+    ("ssmw-032", "MK AL 욕실코너선반 알루미늄 모서리 삼각선반 (실버, 24.5x24.5cm)", "주방·욕실", 29900,
+     "https://www.coupang.com/vp/products/16515219431",
+     "work/sesang-manmul/images/coupang/p34_main_1000.jpg"),
+    ("ssmw-033", "MK 스텐코너선반 스테인리스 욕실 모서리 삼각선반 (24.5x24.5cm)", "주방·욕실", 36900,
+     "https://www.coupang.com/vp/products/16515225905",
+     "work/sesang-manmul/images/coupang/p35_main_1000.jpg"),
+    ("ssmw-034", "MK 스텐일자선반 600 스테인리스 욕실 벽선반 (60x12cm)", "주방·욕실", 38900,
+     "https://www.coupang.com/vp/products/16515231744",
+     "work/sesang-manmul/images/coupang/p36_main_1000.jpg"),
     ("ssmw-030", "도자기 커피 드리퍼 세라믹 핸드드립 필터 종이 필터 없이 쓰는 커피 여과기 차 거름망 겸용 (핑크)", "주방·욕실", 13900,
      "https://www.coupang.com/vp/products/16514647823",
      "work/sesang-manmul/images/coupang/p32_main_1000.jpg"),

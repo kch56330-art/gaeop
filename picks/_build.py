@@ -260,10 +260,12 @@ SSMW = [
      "work/sesang-manmul/images/coupang/p36_main_1000.jpg"),
     ("ssmw-030", "도자기 커피 드리퍼 세라믹 핸드드립 필터 종이 필터 없이 쓰는 커피 여과기 차 거름망 겸용 (핑크)", "주방·욕실", 13900,
      "https://www.coupang.com/vp/products/9884429479?itemId=29614906800&vendorItemId=96517174017",
-     "work/sesang-manmul/images/coupang/p32_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p32_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13972242120"),
     ("ssmw-031", "비누 그라인더 원터치 가루 비누 디스펜서 고체 비누 갈이 무타공 벽걸이 받침대 (화이트)", "주방·욕실", 19900,
      "https://www.coupang.com/vp/products/8859079908?itemId=25831348872&vendorItemId=96517188272",
-     "work/sesang-manmul/images/coupang/p33_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p33_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13972253504"),
     ("ssmw-027", "H-다용도사각선반 3단 스테인리스 욕실 수납 선반 (화이트, 46×25×58cm)", "주방·욕실", 26900,
      "https://www.coupang.com/vp/products/9374199549?itemId=27364462924&vendorItemId=96516280046",
      "work/sesang-manmul/images/coupang/p29_main_1000.jpg"),
@@ -287,61 +289,80 @@ SSMW = [
      "work/sesang-manmul/images/coupang/p28_main_1000.jpg"),
     ("ssmw-021", "극세사 안경닦이 클리너 100매 2개 세트 200매 (4컬러 혼합, 15×18cm)", "차량·생활", 10380,
      "https://www.coupang.com/vp/products/9882477657?itemId=29608873670&vendorItemId=96511630958",
-     "work/sesang-manmul/images/coupang/p23_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p23_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13967678338"),
     ("ssmw-020", "볼케이노 불멍 미니 가습기 무드등 V19 (화이트, DC 5V·12W)", "디지털·가전", 25020,
      "https://www.coupang.com/vp/products/7573146439?itemId=19976394150&vendorItemId=96511607806",
-     "work/sesang-manmul/images/coupang/p22_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p22_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13967662052"),
     ("ssmw-019", "자동개폐 유리 오일병 3p 세트 600ml 양념통 (블랙)", "주방·욕실", 16450,
      "https://www.coupang.com/vp/products/9793909906?itemId=29324032137&vendorItemId=96511573475",
-     "work/sesang-manmul/images/coupang/p21_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p21_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13967637876"),
     ("ssmw-018", "싱크대 2기능 주방용 필터헤드 (주방·세면대 겸용)", "주방·욕실", 12420,
      "https://www.coupang.com/vp/products/9378384548?itemId=27840995766&vendorItemId=96511525590",
-     "work/sesang-manmul/images/coupang/p20_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p20_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13967615428"),
     ("ssmw-017", "포근한 밍크 극세사 수면바지 2장 세트 남녀공용 겨울 홈웨어 파자마 6color", "겨울·방한", 11210,
      "https://www.coupang.com/vp/products/9881468551?itemId=29605778729&vendorItemId=96508744065",
-     "work/sesang-manmul/images/coupang/p19_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p19_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966767074"),
     ("ssmw-014", "겨울 꽈배기 극세사 수면잠옷 남녀공용 상하세트 홈웨어 파자마 3color (핑크·그레이·화이트)", "겨울·방한", 13990,
      "https://www.coupang.com/vp/products/9880721676?itemId=29603474923&vendorItemId=96506591699",
-     "work/sesang-manmul/images/coupang/p17_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p17_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966725755"),
     ("ssmw-015", "이동식 수납 트롤리 3단 4단 바퀴 달린 선반 카트 (화이트·블랙, 15,310원~)", "정리·수납", 15310,
      "https://www.coupang.com/vp/products/9880727537?itemId=29603491264&vendorItemId=96506606572",
-     "work/sesang-manmul/images/coupang/p16_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p16_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966739914"),
     ("ssmw-016", "실리콘 싱크대 물빠짐 식기건조매트 주방 드라잉매트 42x31cm (그레이, 대형)", "주방·욕실", 12900,
      "https://www.coupang.com/vp/products/9880735035?itemId=29603512277&vendorItemId=96506625709",
-     "work/sesang-manmul/images/coupang/p18_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p18_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966756253"),
     ("ssmw-09", "제주도 타이벡 감귤 5kg 대과 (제주산 노지 조생감귤)", "먹거리", 10200,
      "https://www.coupang.com/vp/products/9880205037?itemId=29601899039&vendorItemId=96505121535",
-     "work/sesang-manmul/images/coupang/p11_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p11_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966669663"),
     ("ssmw-10", "제주도 타이벡 감귤 10kg 대과 (제주산 노지 조생감귤)", "먹거리", 13500,
      "https://www.coupang.com/vp/products/9880215404?itemId=29601923971&vendorItemId=96505144302",
-     "work/sesang-manmul/images/coupang/p12_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p12_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966679997"),
     ("ssmw-11", "히트가드 기모 조거팬츠 남녀공용 겨울 방한 밴딩 작업복 트레이닝 바지 (6color, 9,530원~)", "겨울·방한", 9530,
      "https://www.coupang.com/vp/products/9248486750?itemId=27353234395&vendorItemId=96505167399",
-     "work/sesang-manmul/images/coupang/p13_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p13_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966710389"),
     ("ssmw-01", "무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)", "차량·생활", 28220,
      "https://www.coupang.com/vp/products/9879273009?itemId=29598922172&vendorItemId=96502308061",
-     "work/sesang-manmul/images/coupang/p1_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p1_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966553856"),
     ("ssmw-02", "USB 온열 방석 38×38cm (4색, 21,870원~)", "겨울·방한", 21870,
      "https://www.coupang.com/vp/products/9812357762?itemId=29386467245&vendorItemId=96502300119",
-     "work/sesang-manmul/images/coupang/p2_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p2_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966566606"),
     ("ssmw-03", "무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45kHz, 18,340원~)", "디지털·가전", 18340,
      "https://www.coupang.com/vp/products/9879641688?itemId=29600132167&vendorItemId=96503436720",
-     "work/sesang-manmul/images/coupang/p4_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p4_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966585356"),
     ("ssmw-04", "차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1, 26,970원~)", "차량·생활", 26970,
      "https://www.coupang.com/vp/products/9440121606?itemId=28076771784&vendorItemId=96503504850",
-     "work/sesang-manmul/images/coupang/p6_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p6_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966613895"),
     ("ssmw-05", "미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color, 15,310원~)", "정리·수납", 15310,
      "https://www.coupang.com/vp/products/6909292149?itemId=23558620433&vendorItemId=96504226162",
-     "work/sesang-manmul/images/coupang/p7_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p7_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966627207"),
     ("ssmw-06", "높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color, 17,340원~)", "정리·수납", 17340,
      "https://www.coupang.com/vp/products/9597679863?itemId=28651379545&vendorItemId=96504234411",
-     "work/sesang-manmul/images/coupang/p8_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p8_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966636125"),
     ("ssmw-07", "1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color, 11,360원~)", "주방·욕실", 11360,
      "https://www.coupang.com/vp/products/8919780091?itemId=26064258614&vendorItemId=96504246857",
-     "work/sesang-manmul/images/coupang/p9_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p9_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966648283"),
     ("ssmw-08", "남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color)", "겨울·방한", 10710,
      "https://www.coupang.com/vp/products/9879912813?itemId=29600990929&vendorItemId=96504257972",
-     "work/sesang-manmul/images/coupang/p10_main_1000.jpg"),
+     "work/sesang-manmul/images/coupang/p10_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13966657019"),
 ]
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
@@ -408,10 +429,13 @@ def save_jpg(src, slug, size=500):
 
 
 def card(p, kind):
+    naver = None
     if kind in ("cu", "ali"):
         slug, name, cat, disc, price, orig, badge, ship, link, _img = p
     else:
-        slug, name, cat, price, link, _img = p
+        slug, name, cat, price, link, _img = p[:6]
+        if len(p) > 6:
+            naver = p[6]
         disc = orig = badge = ship = None
     e_name = html.escape(name)
     e_cat = html.escape(cat)
@@ -448,7 +472,13 @@ def card(p, kind):
     else:
         parts.append(f'    <p class="price"><strong>{won(price)}</strong><span class="won">원</span></p>')
         parts.append('    <p class="orig">무료배송</p>')
-        parts.append(f'    <a class="btn" href="{html.escape(link)}" rel="sponsored">{store} <span aria-hidden="true">→</span></a>')
+        if naver:
+            parts.append('    <div class="btns">')
+            parts.append(f'      <a class="btn" href="{html.escape(link)}" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>')
+            parts.append(f'      <a class="btn naver" href="{html.escape(naver)}" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>')
+            parts.append('    </div>')
+        else:
+            parts.append(f'    <a class="btn" href="{html.escape(link)}" rel="sponsored">{store} <span aria-hidden="true">→</span></a>')
     parts.append('  </div>')
     parts.append('</article>')
     return "\n".join(parts)
@@ -608,6 +638,13 @@ section{padding:20px 0 4px}
   background:var(--accent); color:#fff; font-weight:900; font-size:15px; padding:12px 8px; border-radius:12px;
   box-shadow:0 2px 0 var(--accent-d); letter-spacing:-.2px}
 .btn:active{transform:translateY(1px); box-shadow:0 1px 0 var(--accent-d)}
+.btns{display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:auto -2px 0}
+.btns .btn{margin-top:0; min-width:0; min-height:45px; font-size:clamp(8.8px,2.42vw,10.5px); padding:11px 0; gap:0; letter-spacing:-.5px; white-space:nowrap; border-radius:10px}
+.btns .btn span{font-size:.85em; margin-left:1px}
+@media(max-width:340px){.btns .btn span{display:none}}
+@media(min-width:768px){.btns .btn{font-size:12px}}
+.btn.naver{background:#03c75a; box-shadow:0 2px 0 #029a46}
+.btn.naver:active{box-shadow:0 1px 0 #029a46}
 
 /* 안내 */
 .note{margin:8px 0 0; font-size:12.5px; color:#4b5563; line-height:1.6; background:#fff; border:1px solid var(--line);
@@ -657,11 +694,11 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
   <section id="ssmw" class="sec-own">
     <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
-    <p class="sec-desc">꿀템이 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
+    <p class="sec-desc">꿀템이 운영하는 스토어 <strong>'세상만물'</strong>이 쿠팡·네이버 스마트스토어에서 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
     <div class="grid">
 {{SSMW_CARDS}}
     </div>
-    <p class="note">세상만물 스토어 상품은 쿠팡 윙 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 쿠팡 상품 페이지의 안내를 따라 주세요.</p>
+    <p class="note">세상만물 스토어 상품은 쿠팡 윙·네이버 스마트스토어 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 각 상품 페이지의 안내를 따라 주세요.</p>
   </section>
 
   <section id="cu">

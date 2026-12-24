@@ -120,6 +120,13 @@ section{padding:20px 0 4px}
   background:var(--accent); color:#fff; font-weight:900; font-size:15px; padding:12px 8px; border-radius:12px;
   box-shadow:0 2px 0 var(--accent-d); letter-spacing:-.2px}
 .btn:active{transform:translateY(1px); box-shadow:0 1px 0 var(--accent-d)}
+.btns{display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:auto -2px 0}
+.btns .btn{margin-top:0; min-width:0; min-height:45px; font-size:clamp(8.8px,2.42vw,10.5px); padding:11px 0; gap:0; letter-spacing:-.5px; white-space:nowrap; border-radius:10px}
+.btns .btn span{font-size:.85em; margin-left:1px}
+@media(max-width:340px){.btns .btn span{display:none}}
+@media(min-width:768px){.btns .btn{font-size:12px}}
+.btn.naver{background:#03c75a; box-shadow:0 2px 0 #029a46}
+.btn.naver:active{box-shadow:0 1px 0 #029a46}
 
 /* 안내 */
 .note{margin:8px 0 0; font-size:12.5px; color:#4b5563; line-height:1.6; background:#fff; border:1px solid var(--line);
@@ -169,7 +176,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
   <section id="ssmw" class="sec-own">
     <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">31개</span></div>
-    <p class="sec-desc">꿀템이 운영하는 쿠팡 스토어 <strong>'세상만물'</strong>이 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
+    <p class="sec-desc">꿀템이 운영하는 스토어 <strong>'세상만물'</strong>이 쿠팡·네이버 스마트스토어에서 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
     <div class="grid">
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="mk al 욕실코너선반 알루미늄 모서리 삼각선반 (실버, 24.5x24.5cm) 주방·욕실" id="ssmw-032">
   <a class="thumb" href="https://www.coupang.com/vp/products/9802071584?itemId=29351853843&amp;vendorItemId=96519267373" rel="sponsored" aria-label="MK AL 욕실코너선반 알루미늄 모서리 삼각선반 (실버, 24.5x24.5cm) 쿠팡에서 보기">
@@ -220,7 +227,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">도자기 커피 드리퍼 세라믹 핸드드립 필터 종이 필터 없이 쓰는 커피 여과기 차 거름망 겸용 (핑크)</h3>
     <p class="price"><strong>13,900</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9884429479?itemId=29614906800&amp;vendorItemId=96517174017" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9884429479?itemId=29614906800&amp;vendorItemId=96517174017" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13972242120" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="비누 그라인더 원터치 가루 비누 디스펜서 고체 비누 갈이 무타공 벽걸이 받침대 (화이트) 주방·욕실" id="ssmw-031">
@@ -233,7 +243,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">비누 그라인더 원터치 가루 비누 디스펜서 고체 비누 갈이 무타공 벽걸이 받침대 (화이트)</h3>
     <p class="price"><strong>19,900</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/8859079908?itemId=25831348872&amp;vendorItemId=96517188272" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/8859079908?itemId=25831348872&amp;vendorItemId=96517188272" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13972253504" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="h-다용도사각선반 3단 스테인리스 욕실 수납 선반 (화이트, 46×25×58cm) 주방·욕실" id="ssmw-027">
@@ -337,7 +350,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">극세사 안경닦이 클리너 100매 2개 세트 200매 (4컬러 혼합, 15×18cm)</h3>
     <p class="price"><strong>10,380</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9882477657?itemId=29608873670&amp;vendorItemId=96511630958" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9882477657?itemId=29608873670&amp;vendorItemId=96511630958" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13967678338" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="디지털·가전" data-kind="ssmw" data-search="볼케이노 불멍 미니 가습기 무드등 v19 (화이트, dc 5v·12w) 디지털·가전" id="ssmw-020">
@@ -350,7 +366,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">볼케이노 불멍 미니 가습기 무드등 V19 (화이트, DC 5V·12W)</h3>
     <p class="price"><strong>25,020</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/7573146439?itemId=19976394150&amp;vendorItemId=96511607806" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/7573146439?itemId=19976394150&amp;vendorItemId=96511607806" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13967662052" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="자동개폐 유리 오일병 3p 세트 600ml 양념통 (블랙) 주방·욕실" id="ssmw-019">
@@ -363,7 +382,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">자동개폐 유리 오일병 3p 세트 600ml 양념통 (블랙)</h3>
     <p class="price"><strong>16,450</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9793909906?itemId=29324032137&amp;vendorItemId=96511573475" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9793909906?itemId=29324032137&amp;vendorItemId=96511573475" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13967637876" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="싱크대 2기능 주방용 필터헤드 (주방·세면대 겸용) 주방·욕실" id="ssmw-018">
@@ -376,7 +398,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">싱크대 2기능 주방용 필터헤드 (주방·세면대 겸용)</h3>
     <p class="price"><strong>12,420</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9378384548?itemId=27840995766&amp;vendorItemId=96511525590" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9378384548?itemId=27840995766&amp;vendorItemId=96511525590" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13967615428" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="겨울·방한" data-kind="ssmw" data-search="포근한 밍크 극세사 수면바지 2장 세트 남녀공용 겨울 홈웨어 파자마 6color 겨울·방한" id="ssmw-017">
@@ -389,7 +414,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">포근한 밍크 극세사 수면바지 2장 세트 남녀공용 겨울 홈웨어 파자마 6color</h3>
     <p class="price"><strong>11,210</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9881468551?itemId=29605778729&amp;vendorItemId=96508744065" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9881468551?itemId=29605778729&amp;vendorItemId=96508744065" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966767074" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="겨울·방한" data-kind="ssmw" data-search="겨울 꽈배기 극세사 수면잠옷 남녀공용 상하세트 홈웨어 파자마 3color (핑크·그레이·화이트) 겨울·방한" id="ssmw-014">
@@ -402,7 +430,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">겨울 꽈배기 극세사 수면잠옷 남녀공용 상하세트 홈웨어 파자마 3color (핑크·그레이·화이트)</h3>
     <p class="price"><strong>13,990</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9880721676?itemId=29603474923&amp;vendorItemId=96506591699" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9880721676?itemId=29603474923&amp;vendorItemId=96506591699" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966725755" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="정리·수납" data-kind="ssmw" data-search="이동식 수납 트롤리 3단 4단 바퀴 달린 선반 카트 (화이트·블랙, 15,310원~) 정리·수납" id="ssmw-015">
@@ -415,7 +446,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">이동식 수납 트롤리 3단 4단 바퀴 달린 선반 카트 (화이트·블랙, 15,310원~)</h3>
     <p class="price"><strong>15,310</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9880727537?itemId=29603491264&amp;vendorItemId=96506606572" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9880727537?itemId=29603491264&amp;vendorItemId=96506606572" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966739914" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="실리콘 싱크대 물빠짐 식기건조매트 주방 드라잉매트 42x31cm (그레이, 대형) 주방·욕실" id="ssmw-016">
@@ -428,7 +462,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">실리콘 싱크대 물빠짐 식기건조매트 주방 드라잉매트 42x31cm (그레이, 대형)</h3>
     <p class="price"><strong>12,900</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9880735035?itemId=29603512277&amp;vendorItemId=96506625709" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9880735035?itemId=29603512277&amp;vendorItemId=96506625709" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966756253" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="먹거리" data-kind="ssmw" data-search="제주도 타이벡 감귤 5kg 대과 (제주산 노지 조생감귤) 먹거리" id="ssmw-09">
@@ -441,7 +478,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">제주도 타이벡 감귤 5kg 대과 (제주산 노지 조생감귤)</h3>
     <p class="price"><strong>10,200</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9880205037?itemId=29601899039&amp;vendorItemId=96505121535" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9880205037?itemId=29601899039&amp;vendorItemId=96505121535" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966669663" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="먹거리" data-kind="ssmw" data-search="제주도 타이벡 감귤 10kg 대과 (제주산 노지 조생감귤) 먹거리" id="ssmw-10">
@@ -454,7 +494,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">제주도 타이벡 감귤 10kg 대과 (제주산 노지 조생감귤)</h3>
     <p class="price"><strong>13,500</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9880215404?itemId=29601923971&amp;vendorItemId=96505144302" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9880215404?itemId=29601923971&amp;vendorItemId=96505144302" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966679997" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="겨울·방한" data-kind="ssmw" data-search="히트가드 기모 조거팬츠 남녀공용 겨울 방한 밴딩 작업복 트레이닝 바지 (6color, 9,530원~) 겨울·방한" id="ssmw-11">
@@ -467,7 +510,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">히트가드 기모 조거팬츠 남녀공용 겨울 방한 밴딩 작업복 트레이닝 바지 (6color, 9,530원~)</h3>
     <p class="price"><strong>9,530</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9248486750?itemId=27353234395&amp;vendorItemId=96505167399" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9248486750?itemId=27353234395&amp;vendorItemId=96505167399" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966710389" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="차량·생활" data-kind="ssmw" data-search="무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·ipx7) 차량·생활" id="ssmw-01">
@@ -480,7 +526,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">무선 전동 청소솔 6종 브러쉬 세트 (3단 길이조절·IPX7)</h3>
     <p class="price"><strong>28,220</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9879273009?itemId=29598922172&amp;vendorItemId=96502308061" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9879273009?itemId=29598922172&amp;vendorItemId=96502308061" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966553856" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="겨울·방한" data-kind="ssmw" data-search="usb 온열 방석 38×38cm (4색, 21,870원~) 겨울·방한" id="ssmw-02">
@@ -493,7 +542,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">USB 온열 방석 38×38cm (4색, 21,870원~)</h3>
     <p class="price"><strong>21,870</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9812357762?itemId=29386467245&amp;vendorItemId=96502300119" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9812357762?itemId=29386467245&amp;vendorItemId=96502300119" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966566606" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="디지털·가전" data-kind="ssmw" data-search="무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45khz, 18,340원~) 디지털·가전" id="ssmw-03">
@@ -506,7 +558,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">무선 충전식 초음파 클린머신 (안경·시계·귀금속 세척, 45kHz, 18,340원~)</h3>
     <p class="price"><strong>18,340</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9879641688?itemId=29600132167&amp;vendorItemId=96503436720" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9879641688?itemId=29600132167&amp;vendorItemId=96503436720" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966585356" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="차량·생활" data-kind="ssmw" data-search="차량용·데스크 미니 무선 핸디 청소기 (4500pa·3000mah, 2in1, 26,970원~) 차량·생활" id="ssmw-04">
@@ -519,7 +574,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">차량용·데스크 미니 무선 핸디 청소기 (4500Pa·3000mAh, 2in1, 26,970원~)</h3>
     <p class="price"><strong>26,970</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9440121606?itemId=28076771784&amp;vendorItemId=96503504850" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9440121606?itemId=28076771784&amp;vendorItemId=96503504850" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966613895" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="정리·수납" data-kind="ssmw" data-search="미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color, 15,310원~) 정리·수납" id="ssmw-05">
@@ -532,7 +590,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">미니멀라이프 2단 스틸 스탠드 행거 (수납형 선반행거, 2color, 15,310원~)</h3>
     <p class="price"><strong>15,310</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/6909292149?itemId=23558620433&amp;vendorItemId=96504226162" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/6909292149?itemId=23558620433&amp;vendorItemId=96504226162" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966627207" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="정리·수납" data-kind="ssmw" data-search="높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color, 17,340원~) 정리·수납" id="ssmw-06">
@@ -545,7 +606,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">높이조절 소파·침대 사이드 보조 테이블 (360도 회전, 4color, 17,340원~)</h3>
     <p class="price"><strong>17,340</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9597679863?itemId=28651379545&amp;vendorItemId=96504234411" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9597679863?itemId=28651379545&amp;vendorItemId=96504234411" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966636125" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="주방·욕실" data-kind="ssmw" data-search="1.18l 대용량 스텐 텀블러 (빨대·손잡이, 8color, 11,360원~) 주방·욕실" id="ssmw-07">
@@ -558,7 +622,10 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">1.18L 대용량 스텐 텀블러 (빨대·손잡이, 8color, 11,360원~)</h3>
     <p class="price"><strong>11,360</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/8919780091?itemId=26064258614&amp;vendorItemId=96504246857" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/8919780091?itemId=26064258614&amp;vendorItemId=96504246857" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966648283" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
 <article class="card" data-cat="겨울·방한" data-kind="ssmw" data-search="남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color) 겨울·방한" id="ssmw-08">
@@ -571,11 +638,14 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h3 class="name">남성 겨울 기모양말 10켤레 (한파 방한 중목, 5color)</h3>
     <p class="price"><strong>10,710</strong><span class="won">원</span></p>
     <p class="orig">무료배송</p>
-    <a class="btn" href="https://www.coupang.com/vp/products/9879912813?itemId=29600990929&amp;vendorItemId=96504257972" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+    <div class="btns">
+      <a class="btn" href="https://www.coupang.com/vp/products/9879912813?itemId=29600990929&amp;vendorItemId=96504257972" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn naver" href="https://smartstore.naver.com/sesangmanmulshop/products/13966657019" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>
     </div>
-    <p class="note">세상만물 스토어 상품은 쿠팡 윙 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 쿠팡 상품 페이지의 안내를 따라 주세요.</p>
+    <p class="note">세상만물 스토어 상품은 쿠팡 윙·네이버 스마트스토어 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 각 상품 페이지의 안내를 따라 주세요.</p>
   </section>
 
   <section id="cu">

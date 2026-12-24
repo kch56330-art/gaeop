@@ -419,7 +419,7 @@ def card(p, kind):
     parts = []
     e_search = html.escape((name + " " + cat).lower())
     parts.append(f'<article class="card" data-cat="{e_cat}" data-kind="{kind}" data-search="{e_search}" id="{slug}">')
-    parts.append(f'  <a class="thumb" href="{html.escape(link)}" target="_blank" rel="sponsored noopener" aria-label="{e_name} {store}">')
+    parts.append(f'  <a class="thumb" href="{html.escape(link)}" rel="sponsored" aria-label="{e_name} {store}">')
     parts.append(f'    <img src="img/{slug}.jpg" alt="{e_name}" width="500" height="500" loading="lazy" decoding="async">')
     if kind in ("cu", "ali") and disc:
         parts.append(f'    <span class="badge disc">{disc}%<small> 할인</small></span>')
@@ -444,11 +444,11 @@ def card(p, kind):
             parts.append(f'    <p class="orig">정가 <s>{won(orig)}원</s></p>')
         else:
             parts.append('    <p class="orig">&nbsp;</p>')
-        parts.append(f'    <a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored noopener">{store} <span aria-hidden="true">→</span></a>')
+        parts.append(f'    <a class="btn" href="{html.escape(link)}" rel="sponsored">{store} <span aria-hidden="true">→</span></a>')
     else:
         parts.append(f'    <p class="price"><strong>{won(price)}</strong><span class="won">원</span></p>')
         parts.append('    <p class="orig">무료배송</p>')
-        parts.append(f'    <a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored noopener">{store} <span aria-hidden="true">→</span></a>')
+        parts.append(f'    <a class="btn" href="{html.escape(link)}" rel="sponsored">{store} <span aria-hidden="true">→</span></a>')
     parts.append('  </div>')
     parts.append('</article>')
     return "\n".join(parts)
@@ -626,8 +626,8 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     <h1>🛒 꿀템 추천 상품 모음</h1>
     <p>매일 아침·저녁, 직접 써 보거나 입소문 난 <strong>가성비 생활 꿀템</strong>만 골라 담았어요.<br>마음에 드는 상품을 누르면 쿠팡에서 바로 확인할 수 있어요. 위쪽 <strong>검색창·카테고리 탭</strong>으로 빠르게 찾아보세요.</p>
     <div class="links">
-      <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">▶ 유튜브 꿀템</a>
-      <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">♪ 틱톡 @eomeona_pick</a>
+      <a href="https://www.youtube.com/@chahyun_pick26" rel="noopener">▶ 유튜브 꿀템</a>
+      <a href="https://www.tiktok.com/@eomeona_pick" rel="noopener">♪ 틱톡 @eomeona_pick</a>
     </div>
     <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 22일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요.<br><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
   </div>
@@ -647,7 +647,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 </nav>
 
 <div class="wrap">
-  <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" target="_blank" rel="sponsored noopener">
+  <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored">
     <span aria-hidden="true">🔍</span> 쿠팡에서 필요한 상품 바로 검색하기 <span aria-hidden="true">→</span>
   </a>
 </div>
@@ -683,7 +683,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
   <div class="cta-foot">
     <p class="cta-title">찾는 물건이 없나요?</p>
-    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" target="_blank" rel="sponsored noopener">
+    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored">
       이곳 <span aria-hidden="true">→</span>
     </a>
   </div>
@@ -694,7 +694,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   <div class="wrap">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p>가격·할인율·배송 정보는 작성 시점(2026.12.22) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
-    <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener">@eomeona_pick</a></p>
+    <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" rel="noopener">@eomeona_pick</a></p>
     <p>© 꿀템</p>
     <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
   </div>

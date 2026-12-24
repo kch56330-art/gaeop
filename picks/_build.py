@@ -440,10 +440,13 @@ def card(p, kind):
     e_name = html.escape(name)
     e_cat = html.escape(cat)
     store = "알리에서 보기" if kind == "ali" else "쿠팡에서 보기"
+    # 세상만물(SSMW) 중 네이버 스마트스토어 URL이 있는 상품은 썸네일도 네이버로 연결
+    thumb_link = naver if (kind == "ssmw" and naver) else link
+    thumb_store = "네이버에서 보기" if (kind == "ssmw" and naver) else store
     parts = []
     e_search = html.escape((name + " " + cat).lower())
     parts.append(f'<article class="card" data-cat="{e_cat}" data-kind="{kind}" data-search="{e_search}" id="{slug}">')
-    parts.append(f'  <a class="thumb" href="{html.escape(link)}" rel="sponsored" aria-label="{e_name} {store}">')
+    parts.append(f'  <a class="thumb" href="{html.escape(thumb_link)}" rel="sponsored" aria-label="{e_name} {thumb_store}">')
     parts.append(f'    <img src="img/{slug}.jpg" alt="{e_name}" width="500" height="500" loading="lazy" decoding="async">')
     if kind in ("cu", "ali") and disc:
         parts.append(f'    <span class="badge disc">{disc}%<small> 할인</small></span>')

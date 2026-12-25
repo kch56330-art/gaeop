@@ -257,8 +257,17 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-24 14:40 기준 31개 상품·73옵션 판매중 — SSMW-032·033·034 추가 반영)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-25 14:4x 기준 34개 상품·75옵션 판매중 — SSMW-035·036·037 추가 반영)
 SSMW = [
+    ("ssmw-035", "MK 일단수건선반 스테인리스 욕실 수건걸이 선반 (56.5x22.5cm)", "주방·욕실", 25900,
+     "https://www.coupang.com/vp/products/9885853978?itemId=29619944988&vendorItemId=96521636428",
+     "work/sesang-manmul/images/coupang/p37_main_1000.jpg"),
+    ("ssmw-036", "리브리움 이동식 투명 슬림트롤리 3단 틈새 수납 카트 (36x12.5x67cm)", "정리·수납", 26900,
+     "https://www.coupang.com/vp/products/9885857402?itemId=29619959396&vendorItemId=96521649054",
+     "work/sesang-manmul/images/coupang/p38_main_1000.jpg"),
+    ("ssmw-037", "자석 2단 너비조절 신발 정리대 수납독존 (무타공, 그레이·아이보리)", "정리·수납", 13600,
+     "https://www.coupang.com/vp/products/9857932565?itemId=29525979002&vendorItemId=96521661449",
+     "work/sesang-manmul/images/coupang/p39_main_1000.jpg"),
     ("ssmw-032", "MK AL 욕실코너선반 알루미늄 모서리 삼각선반 (실버, 24.5x24.5cm)", "주방·욕실", 29900,
      "https://www.coupang.com/vp/products/9802071584?itemId=29351853843&vendorItemId=96519267373",
      "work/sesang-manmul/images/coupang/p34_main_1000.jpg"),

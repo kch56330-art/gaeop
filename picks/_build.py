@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("chungseong-hotpack-160-30", "충성 포켓용 핫팩 대형 160g, 30개", "겨울·방한", 55, 13200, 29620, None, "로켓배송",
+     "https://link.coupang.com/a/jMrA6w8Ty8", "work/shorts-20261226-morning/coupang/1-hotpack.jpg"),
+    ("shinil-quartz-heater-seh-sy800cp", "신일 2단 석영관히터, SEH-SY800CP, 아이보리", "겨울·방한", 75, 18900, 75600, None, "로켓배송",
+     "https://link.coupang.com/a/jMrCPn2uL6", "work/shorts-20261226-morning/coupang/2-heater.png"),
+    ("wireless-electric-knife-sharpener", "{TV홈쇼핑 구매1위} 3초 만에 속도 무선 휴대용 전동 칼갈이 다기능 2단 가정용 전동 칼갈이 구매1위 무선 전동 칼갈이 핸드헬드 샤프너 초고속 스텐 가정용 업소용, 1개", "주방·욕실", 66, 33900, 99900, None, "일반배송",
+     "https://link.coupang.com/a/jMrEQfu0Oq", "work/shorts-20261226-morning/coupang/3-knifesharpener.png"),
+    ("blackyak-p-cg-long-padding", "블랙야크 P-CG 롱패딩 겨울 방한 패딩점퍼", "겨울·방한", 50, 159000, 318000, "역대최저", "로켓배송",
+     "https://link.coupang.com/a/jMrGElUZMa", "work/shorts-20261226-morning/coupang/4-longpadded.jpg"),
+    ("moadun-sleep-mask", "모아든 프리미엄 암막 여행용 숙면 수면안대", "뷰티·건강", 78, 16900, 76900, "역대최저", "로켓배송",
+     "https://link.coupang.com/a/jMrIo5HN8u", "work/shorts-20261226-morning/coupang/5-sleepmask.jpg"),
     ("jecker-oil-pump", "자동 주유기 전동 기름 등유 자바라 급유기 펌프 주입기 주유손잡이, 제커 전동 오일펌프, 1개", "차량·생활", 23, 16900, 21900, "역대최저", "로켓배송",
      "https://link.coupang.com/a/jLEFS1VfGu", "work/shorts-20261225-evening/coupang/1-oilpump.jpg"),
     ("mobidian-drive7-carpaly", "모비디안 DRIVE7 7인치 무선 카플레이 안드로이드오토 차량용 모니터 올인원 내비게이션 풀패키지 (거치대2종+전원케이블+AUX+후방젠더포함)", "차량·생활", 20, 86000, 108000, None, "로켓배송",
@@ -409,6 +419,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-fan-dust-brush", "선풍기 먼지제거 브러시 (구부러지는 멀티 청소솔 · 1pc/2pcs · 블루·그레이)", "주방·욕실", None, 1315, None, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3ub4hO2", "work/shorts-20261226-morning/ali/ali-fanbrush.png"),
+    ("ali-ilmh-harness-cloth-tape", "iLMH 고온 내열 배선 하네스 테이프 (자동차·엔진 배선 보호 · 8~25mm · 10~25m · 블랙)", "차량·생활", None, 1743, None, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3VS204S", "work/shorts-20261226-morning/ali/ali-harness-tape.png"),
     ("ali-monster-double-sided-tape", "울트라스트롱 몬스터 양면 테이프 (초강력 방수·20/30mm·1~5m)", "차량·생활", None, 1727, 1761, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4cpkM3s", "work/shorts-20261225-evening/ali/ali-monstertape.png"),
     ("ali-ilmh-leg-shortening-clip", "iLMH 보이지 않는 바지 기장 줄임 클립 (4·6·8·10개·무봉제·투명 ABS)", "생활", None, 1893, 1893, "알리", "무료배송",

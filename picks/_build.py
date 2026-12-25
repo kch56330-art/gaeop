@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("jecker-oil-pump", "자동 주유기 전동 기름 등유 자바라 급유기 펌프 주입기 주유손잡이, 제커 전동 오일펌프, 1개", "차량·생활", 23, 16900, 21900, "역대최저", "로켓배송",
+     "https://link.coupang.com/a/jLEFS1VfGu", "work/shorts-20261225-evening/coupang/1-oilpump.jpg"),
+    ("mobidian-drive7-carpaly", "모비디안 DRIVE7 7인치 무선 카플레이 안드로이드오토 차량용 모니터 올인원 내비게이션 풀패키지 (거치대2종+전원케이블+AUX+후방젠더포함)", "차량·생활", 20, 86000, 108000, None, "로켓배송",
+     "https://link.coupang.com/a/jLEIITqVps", "work/shorts-20261225-evening/coupang/2-drive7.png"),
+    ("xiaomi-redmi-watch6", "샤오미 Xiaomi 레드미 스마트워치 6, 실버 그레이, 52.58mm, GPS + 블루투스", "디지털·가전", 58, 111800, 269000, "역대최저", "로켓배송",
+     "https://link.coupang.com/a/jLEUZua9xA", "work/shorts-20261225-evening/coupang/3-watch.jpg"),
+    ("titanwork-winter-mask", "타이탄워크 에어홀 안면 방한마스크 김서림방지 기모", "겨울·방한", 56, 18900, 42900, None, "일반배송",
+     "https://link.coupang.com/a/jLEWa8VBUO", "work/shorts-20261225-evening/coupang/4-mask.jpg"),
+    ("kirue-folding-box-4t", "키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스 수납박스 대형 가정용 장난감 수납장 옷정리함, 4단, 투명", "정리·수납", 57, 29900, 70000, None, "일반배송",
+     "https://link.coupang.com/a/jLEXbTTNhQ", "work/shorts-20261225-evening/coupang/5-foldbox.png"),
     ("minisforum-g1-pro-minipc", "미니스포럼 AMD 라이젠9 8945HX 지포스 RTX 5060 AtomMan G1 Pro 게이밍 미니PC, WIN11 Pro, 1TB, 32GB, 화이트", "디지털·가전", 10, 2628000, 2920000, None, "로켓배송",
      "https://link.coupang.com/a/jKMmXd1Ars", "work/shorts-20261225-morning/coupang/1-minipc.jpg"),
     ("laifen-t1-pro-shaver", "laifen 라이펀 T1 Pro 슬림 휴대용 전동 전기면도기, 스탠다드 버전, 블루", "뷰티·건강", None, 107730, None, None, "로켓배송",
@@ -399,6 +409,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-monster-double-sided-tape", "울트라스트롱 몬스터 양면 테이프 (초강력 방수·20/30mm·1~5m)", "차량·생활", None, 1727, 1761, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4cpkM3s", "work/shorts-20261225-evening/ali/ali-monstertape.png"),
+    ("ali-ilmh-leg-shortening-clip", "iLMH 보이지 않는 바지 기장 줄임 클립 (4·6·8·10개·무봉제·투명 ABS)", "생활", None, 1893, 1893, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3eD6Q4S", "work/shorts-20261225-evening/ali/ali-legclip.png"),
     ("ali-ugreen-dual-hdmi-hub", "UGREEN Dual HDMI USB-C 허브 10-in-1 (8K 4K HDMI·RJ45 1000Mbps·USB3.0·PD 100W·SD/TF)", "디지털·가전", None, 21050, 28067, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c44dtZ74", "work/shorts-20261225-morning/ali/ali-ugreen-hub.png"),
     ("ali-mornwell-water-flosser-d52", "Mornwell 무선 구강세정기 D52 (6단계 물줄기·3모드·300ml·IPX7·USB-C 충전)", "뷰티·건강", None, 26400, 73333, "알리", "무료배송",

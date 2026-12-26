@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("sway-dishwasher-capsule-lemon-55", "스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개", "주방·욕실", 68, 9900, 31400, None, "로켓배송",
+     "https://link.coupang.com/a/jNjIaYj7nw", "work/shorts-20261226-evening/coupang/1-dishcapsule.png"),
+    ("marienmay-eye-cream-set", "마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트, 30g, 1개", "뷰티·건강", 51, 9900, 20500, None, "로켓배송",
+     "https://link.coupang.com/a/jNkam0iaA0", "work/shorts-20261226-evening/coupang/2-eyecrream.png"),
+    ("piji-moraxella-laundry-detergent", "피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필, 2.3L, 1개", "주방·욕실", 58, 12850, 30900, None, "로켓배송",
+     "https://link.coupang.com/a/jNkdbVBcjs", "work/shorts-20261226-evening/coupang/3-laundrydet.png"),
+    ("duracell-aaa-20", "듀라셀 오리지널 AAA 건전지, 20개입, 1개", "디지털·가전", 46, 10430, 19320, None, "로켓배송",
+     "https://link.coupang.com/a/jNkhFD6Mw0", "work/shorts-20261226-evening/coupang/4-duracell.jpg"),
+    ("haenuihome-ricebox-320-5", "하늬홈 간편한끼 전자레인지 냉동밥 용기, 320ml, 5개", "주방·욕실", 44, 13200, 23900, None, "일반배송",
+     "https://link.coupang.com/a/jNkiXbfUA0", "work/shorts-20261226-evening/coupang/5-ricebox.png"),
     ("chungseong-hotpack-160-30", "충성 포켓용 핫팩 대형 160g, 30개", "겨울·방한", 55, 13200, 29620, None, "로켓배송",
      "https://link.coupang.com/a/jMrA6w8Ty8", "work/shorts-20261226-morning/coupang/1-hotpack.jpg"),
     ("shinil-quartz-heater-seh-sy800cp", "신일 2단 석영관히터, SEH-SY800CP, 아이보리", "겨울·방한", 75, 18900, 75600, None, "로켓배송",
@@ -431,6 +441,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-scale-storage-rack", "체중계 보관 거치대 (바닥 세워 꽂는 체중계 스탠드 · 블랙·화이트 · PP 방수 · 조립 불필요)", "주방·욕실", None, 2320, 4735, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3I97jjU", "work/shorts-20261226-evening/ali/ali-scalerack.png"),
+    ("ali-traceless-elastic-belt", "흔적 없는 이너 엘라스틱 벨트 (3cm 폭 · 남녀공용 · 블루·커피·블랙)", "생활", None, 1598, 1702, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c2utI33y", "work/shorts-20261226-evening/ali/ali-belt.png"),
     ("ali-fan-dust-brush", "선풍기 먼지제거 브러시 (구부러지는 멀티 청소솔 · 1pc/2pcs · 블루·그레이)", "주방·욕실", None, 1315, None, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3ub4hO2", "work/shorts-20261226-morning/ali/ali-fanbrush.png"),
     ("ali-ilmh-harness-cloth-tape", "iLMH 고온 내열 배선 하네스 테이프 (자동차·엔진 배선 보호 · 8~25mm · 10~25m · 블랙)", "차량·생활", None, 1743, None, "알리", "무료배송",

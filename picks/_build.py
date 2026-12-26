@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("brown-premium-yellow-wipes-72-10", "브라운 프리미엄 옐로우 도톰한 아기 물티슈 캡형, 73g, 72매, 10개", "차량·생활", 45, 18900, 34900, None, "로켓배송",
+     "https://link.coupang.com/a/jN571d0w7U", "work/shorts-20261227-morning/coupang/1-wipes.jpg"),
+    ("haraz-argan-oil-hair-serum-100", "하라즈 아르간 오일 헤어 세럼, 100ml, 2개", "뷰티·건강", 70, 9910, 33800, None, "로켓배송",
+     "https://link.coupang.com/a/jN59DcAWOG", "work/shorts-20261227-morning/coupang/2-hairserum.png"),
+    ("deexis-length-finisher-squeegee", "디어커스 길이조절 피니셔 스퀴지, 샌드베이지, 1개", "주방·욕실", 15, 16060, 18900, None, "로켓배송",
+     "https://link.coupang.com/a/jN6biZI8po", "work/shorts-20261227-morning/coupang/3-squeegee.jpg"),
+    ("zitis-double-travel-neck-pillow", "지티스 양면 기내용 여행용 목베개", "차량·생활", 59, 27270, 67900, None, "로켓배송",
+     "https://link.coupang.com/a/jN6cK2DAYe", "work/shorts-20261227-morning/coupang/4-neckpillow.jpg"),
+    ("hanpyeong-nonslip-hanger-30", "한평한뼘 어깨뿔방지 논슬립 옷걸이 고급형, 30개, 논슬립화이트", "정리·수납", 57, 16050, 37900, None, "일반배송",
+     "https://link.coupang.com/a/jN6d1QAYUK", "work/shorts-20261227-morning/coupang/5-hanger.png"),
     ("sway-dishwasher-capsule-lemon-55", "스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개", "주방·욕실", 68, 9900, 31400, None, "로켓배송",
      "https://link.coupang.com/a/jNjIaYj7nw", "work/shorts-20261226-evening/coupang/1-dishcapsule.png"),
     ("marienmay-eye-cream-set", "마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트, 30g, 1개", "뷰티·건강", 51, 9900, 20500, None, "로켓배송",
@@ -441,6 +451,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-microfiber-cleaning-cloths", "극세사 청소 타월 (25x25cm · 5~50개 · 세차·유리·차량용 · 재사용 가능)", "주방·욕실", None, 2320, 2327, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3CsKV08", "work/shorts-20261227-morning/ali/ali-cloths.png"),
+    ("ali-motion-sensor-led-light", "무선 충전식 모션 센서 LED 조명 (10~50cm · Type-C · 웜/쿨화이트 · 옷장·계단·주방)", "디지털·가전", None, 2080, 2185, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3ZDrPKg", "work/shorts-20261227-morning/ali/ali-sensorlight.png"),
     ("ali-scale-storage-rack", "체중계 보관 거치대 (바닥 세워 꽂는 체중계 스탠드 · 블랙·화이트 · PP 방수 · 조립 불필요)", "주방·욕실", None, 2320, 4735, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3I97jjU", "work/shorts-20261226-evening/ali/ali-scalerack.png"),
     ("ali-traceless-elastic-belt", "흔적 없는 이너 엘라스틱 벨트 (3cm 폭 · 남녀공용 · 블루·커피·블랙)", "생활", None, 1598, 1702, "알리", "무료배송",

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3b1d6e">
+<title>사월이 회사 현황판</title>
+<meta name="description" content="사월이 회사 현황판 · 비밀번호 0418 전용">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="사월 0418">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="shortcut icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  :root {
+    --ground: #F4F1FA;
+    --card: #FFFFFF;
+    --fill: #F1ECFA;
+    --text: #1A1426;
+    --quiet: #6A6280;
+    --faint: #9B93AE;
+    --line: #E7DFF8;
+    --purple: #3b1d6e;
+    --purple-deep: #24134d;
+    --purple-ink: #2a1458;
+    --gold: #D9A441;
+    --gold-bright: #F3C96B;
+    --gold-ink: #7A5210;
+    --red: #B42318;
+    --amber: #B54708;
+    --green: #067647;
+    --on-hero: #FFFFFF;
+    --on-hero-quiet: rgb(255 255 255 / .78);
+    --on-hero-fill: rgb(255 255 255 / .11);
+    --on-hero-line: rgb(243 201 107 / .70);
+    --hot-bg: #FFF3E0;
+    --hot-line: #F08C00;
+    --hot-num: #9A4A00;
+    --hot-flag-bg: #FFE0B2;
+    --hot-flag-text: #8A3B00;
+    --hot-leaf: rgb(255 190 110 / .34);
+    --r-card: 22px;
+    --r-in: 14px;
+    --g: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E0B1B;
+      --card: #181329;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F3F0FA;
+      --quiet: #B9B1CF;
+      --faint: #8B82A6;
+      --line: #2C2446;
+      --purple-ink: #CBB6F5;
+      --gold-ink: #F3C96B;
+      --red: #FF8A80;
+      --amber: #F5B84A;
+      --green: #5BE0A8;
+      --hot-bg: #33240F;
+      --hot-line: #F5A642;
+      --hot-num: #FFC078;
+      --hot-flag-bg: rgb(245 166 66 / .22);
+      --hot-flag-text: #FFC078;
+      --hot-leaf: rgb(255 176 88 / .26);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; max-width: 100%;
+    overflow-x: clip;
+    background: var(--ground);
+    color: var(--text);
+  }
+  body {
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body.locked { overflow: hidden; }
+  .glyph { width: 20px; height: 20px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+  button { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  /* ════════════════ 잠금 화면 (비밀번호 0418) ════════════════ */
+  .lock {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: calc(24px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    color: #fff;
+    background:
+      radial-gradient(110% 70% at 80% 0%, rgb(243 201 107 / .17), transparent 58%),
+      radial-gradient(100% 70% at 10% 100%, rgb(120 80 210 / .38), transparent 62%),
+      linear-gradient(175deg, #2c1559 0%, #1b0f3a 52%, #0d081d 100%);
+  }
+  .lock-inner {
+    width: 100%;
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lock-icon {
+    width: 88px; height: 88px;
+    border-radius: 24px;
+    display: block;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .45), 0 0 0 1px rgb(243 201 107 / .55), 0 0 26px rgb(243 201 107 / .18);
+  }
+  .lock-title {
+    margin: 14px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--gold-bright);
+    text-shadow: 0 1px 0 rgb(0 0 0 / .35);
+  }
+  .lock-sub { margin: 5px 0 0; font-size: 13px; color: rgb(255 255 255 / .66); text-align: center; }
+
+  .dots { display: flex; gap: 16px; margin: 22px 0 0; height: 20px; align-items: center; }
+  .dot {
+    width: 15px; height: 15px;
+    border-radius: 999px;
+    border: 1.5px solid rgb(243 201 107 / .65);
+    background: transparent;
+    transition: background 120ms ease-out, transform 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .dot.on {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    transform: scale(1.12);
+    box-shadow: 0 0 12px rgb(243 201 107 / .55);
+  }
+  .lock-msg {
+    margin: 12px 0 0;
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFB4A8;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .lock-msg.ok { color: #9BE8C2; }
+
+  .pad {
+    margin-top: 10px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .key {
+    appearance: none;
+    border: 1px solid rgb(255 255 255 / .13);
+    height: 60px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / .075);
+    color: #fff;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 90ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .key:active, .key.press {
+    transform: scale(.95);
+    background: var(--gold-bright);
+    color: var(--purple-ink);
+    border-color: var(--gold-bright);
+  }
+  .key.ghost { background: transparent; border-color: transparent; cursor: default; }
+  .key.ghost:active { transform: none; background: transparent; }
+  .key .glyph { width: 26px; height: 26px; }
+  .key.blank { visibility: hidden; }
+
+  .remember {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 14px 0 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .07);
+    border: 1px solid rgb(255 255 255 / .12);
+    font-size: 13.5px;
+    color: rgb(255 255 255 / .86);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .remember input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .remember .box {
+    width: 19px; height: 19px;
+    border-radius: 6px;
+    border: 1.5px solid rgb(243 201 107 / .7);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    transition: background 120ms ease-out, border-color 120ms ease-out;
+  }
+  .remember .box svg { width: 13px; height: 13px; color: var(--purple-ink); opacity: 0; transition: opacity 100ms; }
+  .remember input:checked + .box { background: var(--gold-bright); border-color: var(--gold-bright); }
+  .remember input:checked + .box svg { opacity: 1; }
+  .remember input:focus-visible + .box { outline: 2px solid #fff; outline-offset: 2px; }
+  .lock-foot { margin: 16px 0 0; font-size: 11.5px; color: rgb(255 255 255 / .42); text-align: center; line-height: 1.5; }
+
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-7px); }
+    40%, 60% { transform: translateX(7px); }
+  }
+  .lock-inner.shake { animation: shake 420ms ease-in-out; }
+
+  /* ════════════════ 현황판 ════════════════ */
+  .wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 꼭대기 카드: 지휘부 + 피라미드 대진표 */
+  .hero {
+    position: relative;
+    border-radius: var(--r-card);
+    padding: 16px 13px 16px;
+    background:
+      radial-gradient(110% 80% at 88% 0%, rgb(243 201 107 / .22), transparent 55%),
+      radial-gradient(90% 70% at 8% 100%, rgb(120 80 210 / .34), transparent 60%),
+      linear-gradient(160deg, #3b1d6e 0%, #2a1458 48%, #190f38 100%);
+    color: var(--on-hero);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1.5px rgb(243 201 107 / .48), 0 10px 28px rgb(36 19 77 / .28);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 11% 20%, rgb(243 201 107 / .55) 0 1.5px, transparent 2.2px),
+      radial-gradient(circle at 89% 72%, rgb(243 201 107 / .45) 0 1.3px, transparent 2px),
+      radial-gradient(circle at 27% 87%, rgb(243 201 107 / .40) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 78% 12%, rgb(243 201 107 / .45) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 52% 6%, rgb(255 255 255 / .30) 0 1px, transparent 1.8px);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .corp { font-size: 12px; color: var(--on-hero-quiet); line-height: 1.3; letter-spacing: 0.01em; }
+  .hero h1 {
+    margin: 3px 0 0;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .goal { margin: 5px 0 0; font-size: 13px; color: var(--on-hero-quiet); }
+  .goal b { color: var(--gold-bright); font-weight: 700; }
+  .hero-acts { display: flex; gap: 8px; flex: 0 0 auto; }
+  .refresh, .lockbtn {
+    appearance: none;
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    border: 0; border-radius: 999px;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .refresh {
+    background: linear-gradient(160deg, #F7D486 0%, #D9A441 100%);
+    color: #2a1458;
+    box-shadow: 0 4px 12px rgb(0 0 0 / .22), inset 0 0 0 1px rgb(255 255 255 / .35);
+  }
+  .lockbtn {
+    background: rgb(255 255 255 / .12);
+    color: var(--gold-bright);
+    box-shadow: inset 0 0 0 1px rgb(243 201 107 / .45);
+  }
+  .refresh:active, .lockbtn:active { transform: scale(.94); }
+  .refresh .glyph, .lockbtn .glyph { width: 20px; height: 20px; }
+  .refresh.spinning .glyph { animation: spin 700ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pyramid {
+    margin: 16px auto 0;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pnode {
+    background: var(--on-hero-fill);
+    border-radius: 12px;
+    padding: 8px 18px 9px;
+    text-align: center;
+    max-width: 100%;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10);
+  }
+  .pnode:first-child { box-shadow: inset 0 0 0 1.5px rgb(243 201 107 / .55); background: rgb(243 201 107 / .12); }
+  .pn-title { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  .pn-sub { display: block; margin-top: 1px; font-size: 12px; color: var(--on-hero-quiet); line-height: 1.35; }
+
+  /* 2단(총괄 & 참모): 사월 전무 + 바로 옆 관리부 */
+  .tier2-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g);
+    align-items: stretch;
+  }
+  .pnode-main { padding: 8px 8px 9px; }
+  .pnode-main .pn-title { font-size: 13.5px; }
+  .pnode-staff {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    color: var(--on-hero);
+    cursor: pointer;
+    padding: 8px 8px 9px;
+    text-align: center;
+    min-width: 0;
+    transition: transform 120ms ease-out, background 160ms ease-out;
+  }
+  .pnode-staff:active { transform: scale(.96); background: rgb(255 255 255 / .22); }
+  .pnode-staff .pn-title { font-size: 13.5px; }
+  .pnode-staff .pn-sub { font-size: 11px; }
+  .pnode-staff .lf-stat { margin-top: 3px; font-size: 11px; }
+  .pnode-staff .lf-stat b { display: inline; font-size: 11.5px; margin-left: 3px; }
+
+  /* 연결선 */
+  .connector {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--g);
+  }
+  .connector::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 0;
+    width: 1.5px; height: 11px;
+    transform: translateX(-50%);
+    background: var(--on-hero-line);
+  }
+  .connector::after {
+    content: "";
+    position: absolute;
+    top: 11px; height: 1.5px;
+    left: calc((100% - 2 * var(--g)) / 6);
+    right: calc((100% - 2 * var(--g)) / 6);
+    background: var(--on-hero-line);
+  }
+  .connector i {
+    display: block;
+    justify-self: center;
+    align-self: end;
+    width: 1.5px;
+    height: 17px;
+    background: var(--on-hero-line);
+  }
+  .connector.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 26px;
+  }
+  .connector.two::before { height: 10px; }
+  .connector.two::after {
+    top: 10px;
+    left: calc((100% - var(--g)) / 4);
+    right: calc((100% - var(--g)) / 4);
+  }
+  .connector.two i { height: 16px; }
+  .connector.branch::before { left: calc((100% - var(--g)) / 4); }
+  .leaves {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--g);
+    align-items: stretch;
+  }
+  .leaf {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    background: var(--on-hero-fill);
+    color: var(--on-hero);
+    padding: 11px 4px 11px;
+    min-width: 0;
+    min-height: 44px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10);
+    transition: transform 120ms ease-out, background 160ms ease-out;
+  }
+  .leaf:active { transform: scale(.96); background: rgb(255 255 255 / .22); }
+  .lf-emoji { font-size: 22px; line-height: 1.15; }
+  .lf-tier { font-size: 11px; line-height: 1.25; color: var(--on-hero-quiet); }
+  .lf-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+  .lf-stat { margin-top: 5px; font-size: 11.5px; line-height: 1.3; color: var(--on-hero-quiet); display: block; }
+  .lf-stat b { display: block; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); }
+  .hero-hint { margin: 12px 0 0; text-align: center; font-size: 11.5px; color: var(--on-hero-quiet); }
+  /* 3부 직접판매에 주문이 1건 이상 들어오면: 옅은 주황 칸으로 강조 (대진표 잎도 함께) */
+  .leaf.hot { background: var(--hot-leaf); box-shadow: inset 0 0 0 1.5px var(--hot-line); }
+  .leaf.hot .lf-stat b { color: #FFE2BD; }
+
+  /* 4대 팀 상세 카드 */
+  .teams { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+  .team {
+    background: var(--card);
+    border-radius: var(--r-card);
+    min-width: 0;
+    box-shadow: 0 1px 0 rgb(59 29 110 / .04), 0 0 0 1px var(--line);
+  }
+  .team > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 16px 15px;
+    border-radius: var(--r-card);
+    transition: transform 120ms ease-out;
+  }
+  .team > summary::-webkit-details-marker { display: none; }
+  .team > summary::marker { content: ""; }
+  .team > summary:active { transform: scale(.985); }
+  .t-top { display: flex; align-items: center; gap: 8px; }
+  .t-glyph { color: var(--purple); }
+  @media (prefers-color-scheme: dark) { .t-glyph { color: var(--gold-bright); } }
+  .t-id { display: flex; flex-direction: column; min-width: 0; }
+  .t-kicker { font-size: 12px; color: var(--quiet); line-height: 1.3; }
+  .t-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .t-chev { margin-left: auto; color: var(--quiet); transition: transform 160ms ease-out; }
+  .team[open] .t-chev { transform: rotate(180deg); }
+  .team.hot { background: var(--hot-bg); box-shadow: inset 0 0 0 1.5px var(--hot-line); }
+  .team.hot .t-num { color: var(--hot-num); }
+  .hot-flag {
+    display: none;
+    margin-left: 2px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--hot-flag-bg);
+    color: var(--hot-flag-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+  .team.hot .hot-flag { display: inline-block; }
+  .t-fig { display: block; margin-top: 10px; }
+  .t-num { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--purple-ink); }
+  .t-unit { font-size: 60%; font-weight: 600; color: var(--quiet); margin-left: 2px; letter-spacing: 0; }
+  .t-cap { display: block; margin-top: 4px; font-size: 13px; color: var(--quiet); }
+
+  .t-body {
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .flow { display: flex; flex-direction: column; gap: 9px; }
+  .frow { display: flex; gap: 10px; align-items: baseline; }
+  .fk { flex: 0 0 70px; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .fv { flex: 1 1 auto; min-width: 0; font-size: 14.5px; line-height: 1.5; }
+
+  .stats {
+    background: var(--fill);
+    border-radius: var(--r-in);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .srow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sk { flex: 0 0 auto; font-size: 13px; color: var(--quiet); }
+  .sv { min-width: 0; text-align: right; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+  .sv small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.4; }
+
+  .tag {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .tag.red { color: var(--red); }
+  .tag.amber { color: var(--amber); }
+  .tag.green { color: var(--green); }
+
+  .toplist { display: flex; flex-direction: column; gap: 2px; }
+  .tl-cap { margin: 0; font-size: 12.5px; color: var(--quiet); }
+  .toplist ul { list-style: none; margin: 0; padding: 0; }
+  .toplist li {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+  }
+  .tl-title { font-size: 14.5px; min-width: 0; }
+  .tl-views { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 0 14px 0 16px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--purple-ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .lbtn:active { transform: scale(.97); }
+  .lbtn .glyph { width: 16px; height: 16px; color: var(--quiet); }
+
+  /* 드라이브 바로가기 (부서 상세 카드 안) */
+  .drive { display: flex; flex-direction: column; gap: 7px; }
+  .drv-cap { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
+  .drv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .drv-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 46px;
+    padding: 0 6px 0 10px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--purple-ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .drv-btn:active { transform: scale(.97); }
+  .drv-btn .glyph { width: 15px; height: 15px; color: var(--quiet); flex: 0 0 auto; }
+  .drv-note { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  @media (min-width: 480px) {
+    .drv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* 가동 중인 자동화 */
+  .card, .sched {
+    background: var(--card);
+    border-radius: var(--r-card);
+    padding: 16px;
+    min-width: 0;
+    box-shadow: 0 1px 0 rgb(59 29 110 / .04), 0 0 0 1px var(--line);
+  }
+  .sec-head { display: flex; align-items: baseline; gap: 8px; }
+  .sec-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .sec-count { font-size: 14px; font-weight: 700; color: var(--quiet); }
+  .sec-cap { margin: 4px 0 0; font-size: 12.5px; color: var(--quiet); }
+  .sched-groups { margin-top: 12px; display: flex; flex-direction: column; gap: 16px; }
+  .sgroup { min-width: 0; }
+  .sgroup h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--quiet);
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .sgroup h3 .n { font-weight: 600; }
+  .sgroup ul { list-style: none; margin: 2px 0 0; padding: 0; }
+  .sgroup li {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+  }
+  .sn { font-size: 14.5px; min-width: 0; }
+  .sc { flex: 0 1 auto; max-width: 50%; text-align: right; font-size: 13px; color: var(--quiet); line-height: 1.35; }
+
+  .foot { padding: 2px 4px 0; font-size: 12px; color: var(--quiet); display: flex; flex-direction: column; gap: 2px; }
+  .foot p { margin: 0; }
+  .foot .gold { color: var(--gold-ink); font-weight: 600; }
+
+  @media (min-width: 720px) {
+    .wrap { max-width: 900px; padding-left: 20px; padding-right: 20px; gap: 14px; }
+    .hero { padding: 22px 22px 20px; }
+    .sc { max-width: 46%; }
+    .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .sched-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 18px; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- 인라인 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="glyph-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="glyph-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="glyph-shopping-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="glyph-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="glyph-backspace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><line x1="18" x2="12" y1="9" y2="15"/><line x1="12" x2="18" y1="9" y2="15"/></symbol>
+</svg>
+
+<!-- ═══════════ 비밀번호 잠금 화면 ═══════════ -->
+<section class="lock" id="lock-screen" aria-label="비밀번호 잠금">
+  <div class="lock-inner" id="lock-inner">
+    <img class="lock-icon" src="icon-192.png" width="88" height="88" alt="사월 0418 아이콘">
+    <h1 class="lock-title">사월</h1>
+    <p class="lock-sub">사월이 회사 현황판 · 4자리 비밀번호를 눌러 주세요</p>
+
+    <div class="dots" id="dots" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <p class="lock-msg" id="lock-msg" aria-live="polite"></p>
+
+    <div class="pad" id="pad" role="group" aria-label="숫자 키패드">
+      <button class="key" type="button" data-key="1">1</button>
+      <button class="key" type="button" data-key="2">2</button>
+      <button class="key" type="button" data-key="3">3</button>
+      <button class="key" type="button" data-key="4">4</button>
+      <button class="key" type="button" data-key="5">5</button>
+      <button class="key" type="button" data-key="6">6</button>
+      <button class="key" type="button" data-key="7">7</button>
+      <button class="key" type="button" data-key="8">8</button>
+      <button class="key" type="button" data-key="9">9</button>
+      <span class="key blank" aria-hidden="true"></span>
+      <button class="key" type="button" data-key="0">0</button>
+      <button class="key ghost" type="button" data-key="del" aria-label="한 자리 지우기"><svg class="glyph" aria-hidden="true"><use href="#glyph-backspace"></use></svg></button>
+    </div>
+
+    <label class="remember" for="remember">
+      <input type="checkbox" id="remember">
+      <span class="box"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+      이 기기에서 기억하기
+    </label>
+    <p class="lock-foot">기억하기를 켜면 다음부터 바로 열립니다.<br>잠금은 현황판 오른쪽 위 자물쇠로 다시 걸 수 있어요.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 현황판 ═══════════ -->
+<div id="app" hidden>
+<main class="wrap">
+
+  <!-- 꼭대기: 회장님 → 사전무 → 3갈래 대진표 -->
+  <section class="hero" aria-labelledby="board-title">
+    <div class="hero-top">
+      <div>
+        <span class="corp">(주)차현 &amp; 사월이</span>
+        <h1 id="board-title">사월이 회사 현황판</h1>
+        <p class="goal">목표 · <b>모든 물줄기를 잔고 증가로</b></p>
+      </div>
+      <div class="hero-acts">
+        <button class="refresh" id="refresh-btn" type="button" aria-label="최신 숫자로 새로 고침">
+          <svg class="glyph" aria-hidden="true"><use id="refresh-use" href="#glyph-rotate-ccw"></use></svg>
+        </button>
+        <button class="lockbtn" id="lock-btn" type="button" aria-label="다시 잠그기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pyramid" role="group" aria-label="회사 조직 대진표">
+      <div class="pnode">
+        <span class="pn-title">👑 차현 회장님</span>
+        <span class="pn-sub">방향 결정 · 컨펌 · 자금</span>
+      </div>
+
+      <div class="connector two" aria-hidden="true"><i></i><i></i></div>
+      <div class="tier2-grid">
+        <div class="pnode pnode-main">
+          <span class="pn-title">🐰 사월 전무 (사전무)</span>
+          <span class="pn-sub">전 부서 실무 총괄</span>
+        </div>
+        <button class="pnode pnode-staff" type="button" data-target="team-admin">
+          <span class="pn-title">🛡️ 관리부</span>
+          <span class="pn-sub">자금·구독·법무<br>경매·정책자금 감시</span>
+          <span class="lf-stat" id="leaf-admin-stat"></span>
+        </button>
+      </div>
+
+      <div class="connector branch" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="leaves">
+        <button class="leaf" type="button" data-target="team-gaeop">
+          <span class="lf-emoji" aria-hidden="true">🚜</span>
+          <span class="lf-tier">1부 · 본업</span>
+          <span class="lf-name">가업지게차</span>
+          <span class="lf-stat" id="leaf-gaeop-stat"></span>
+        </button>
+        <button class="leaf" type="button" data-target="team-media">
+          <span class="lf-emoji" aria-hidden="true">🎬</span>
+          <span class="lf-tier">2부 · 유입·제휴</span>
+          <span class="lf-name">꿀템 미디어</span>
+          <span class="lf-stat" id="leaf-media-stat"></span>
+        </button>
+        <button class="leaf" type="button" data-target="team-commerce">
+          <span class="lf-emoji" aria-hidden="true">🛒</span>
+          <span class="lf-tier">3부 · 직접 판매</span>
+          <span class="lf-name">세상만물 커머스</span>
+          <span class="lf-stat" id="leaf-commerce-stat"></span>
+        </button>
+      </div>
+      <p class="hero-hint">부서를 누르면 아래 상세 현황과 바로가기가 펼쳐집니다</p>
+    </div>
+  </section>
+
+  <!-- 4단: 부서별 상세 -->
+  <section class="teams" aria-label="부서별 상세 현황">
+
+    <!-- 1부 · 가업지게차 -->
+    <details class="team" id="team-gaeop" data-team="gaeop">
+      <summary>
+        <span class="t-top">
+          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
+          <span class="t-id">
+            <span class="t-kicker">1부 · 본업</span>
+            <span class="t-name">가업지게차</span>
+          </span>
+          <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+        </span>
+        <span class="t-fig"><span class="t-num" id="t1-fig"></span></span>
+        <span class="t-cap" id="t1-cap"></span>
+      </summary>
+      <div class="t-body">
+        <div class="flow">
+          <div class="frow"><span class="fk">입력</span><span class="fv">기사님 작업확인서 · 영수증 · 메모 스캔 업로드</span></div>
+          <div class="frow"><span class="fk">자동 처리</span><span class="fv">5~15분 간격 — 배차일보 · 수금표 · 비용표 · 월 PDF 3종 동기화</span></div>
+          <div class="frow"><span class="fk">정기 마감</span><span class="fv">18일 두드림원 세금계산서 · 오엔건설 1차분 / 말일 16:00 오엔건설 2차분 · 다온산업 작업확인서</span></div>
+          <div class="frow"><span class="fk">최근 반영</span><span class="fv" id="t1-recent">—</span></div>
+        </div>
+        <div class="stats">
+          <div class="srow"><span class="sk">현금 매출</span><span class="sv" id="t1-cash">—</span></div>
+          <div class="srow"><span class="sk">12월 수금</span><span class="sv">24건 · 21,120,000원<small>수금내역표 · 12-25 12:01 기준</small></span></div>
+          <div class="srow"><span class="sk">12월 비용</span><span class="sv">31행 · 5,240,330원<small>김차현 4,040,330 · 권철오 680,000 · 김영건 520,000</small></span></div>
+          <div class="srow"><span class="sk">12월 미수금</span><span class="sv">25,320,000원<small>개인별매출 PDF · 12-26 16:02 기준</small></span></div>
+          <div class="srow"><span class="sk">오엔건설 2차분</span><span class="sv" id="t1-oen2">—</span></div>
+          <div class="srow"><span class="sk">지오건설 12월분</span><span class="sv" id="t1-jio">—</span></div>
+        </div>
+        <div class="drive">
+          <p class="drv-cap">드라이브에서 보기 · 12월</p>
+          <div class="drv-grid">
+            <a class="drv-btn" href="https://drive.google.com/file/d/1QcjaMbV599aISHmXLKsQ6DSz4chjndxy/view" target="_blank" rel="noopener noreferrer">거래명세서<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            <a class="drv-btn" href="https://drive.google.com/file/d/1mMiAHTlUevdti9oWlIef-TTPz0EQWpbu/view" target="_blank" rel="noopener noreferrer">개인별매출<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            <a class="drv-btn" href="https://drive.google.com/file/d/11MbBMdEvDLQ5WrG9RdZ2Vfazz1Wygw74/view" target="_blank" rel="noopener noreferrer">거래처별매출<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            <a class="drv-btn" href="https://drive.google.com/file/d/1KXAsp93k6aHg_vFLZV_dugFWT-ozqb4g/view" target="_blank" rel="noopener noreferrer">비용<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            <a class="drv-btn" href="https://drive.google.com/file/d/1hN1IGoJmEH4UcMAhPZAXQBJIBg76bHjc/view" target="_blank" rel="noopener noreferrer">수금<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            <a class="drv-btn" href="https://drive.google.com/drive/folders/1QZ2mMZEVulMXt3Wp0K_Jq_1mmjtQ90bY" target="_blank" rel="noopener noreferrer">미수금<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          </div>
+          <p class="drv-note">미수금은 거래처별매출 폴더(8~12월 · 잔액 기준)</p>
+        </div>
+        <div class="links">
+          <a class="lbtn" href="../dispatch/">12월 배차일보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../">가업지게차<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../records/">작업확인서 정리<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- 2부 · 꿀템 미디어 -->
+    <details class="team" id="team-media" data-team="media">
+      <summary>
+        <span class="t-top">
+          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
+          <span class="t-id">
+            <span class="t-kicker">2부 · 유입·제휴</span>
+            <span class="t-name">꿀템 미디어</span>
+          </span>
+          <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+        </span>
+        <span class="t-fig"><span class="t-num" id="t2-fig"></span></span>
+        <span class="t-cap" id="t2-cap"></span>
+      </summary>
+      <div class="t-body">
+        <div class="flow">
+          <div class="frow"><span class="fk">콘텐츠</span><span class="fv">쇼츠 6~8편(사이다·상품) · 밤 8:30 수면 야담 1편 · 「이재우」 15분 드라마</span></div>
+          <div class="frow"><span class="fk">채널 배포</span><span class="fv">유튜브 @chahyun_pick26 · 틱톡 @eomeona_pick · 인스타·쓰레드 @kch56330</span></div>
+          <div class="frow"><span class="fk">수익 연결</span><span class="fv">프로필 picks/ 상품 모음 → 쿠팡 파트너스 · 알리 · 테무 제휴</span></div>
+        </div>
+        <div class="stats">
+          <div class="srow"><span class="sk">구독자</span><span class="sv" id="t2-subs">—</span></div>
+          <div class="srow"><span class="sk">공개 영상</span><span class="sv" id="t2-videos">—</span></div>
+          <div class="srow"><span class="sk">누적 조회수</span><span class="sv" id="t2-views">—</span></div>
+          <div class="srow"><span class="sk">picks/ 상품</span><span class="sv">세상만물 37 · 쿠팡 추천 136 · 알리 30종<small>12-26 저녁 기준</small></span></div>
+          <div class="srow"><span class="sk">기준 시각</span><span class="sv" id="t2-synced">—</span></div>
+        </div>
+        <div class="toplist">
+          <p class="tl-cap">조회수 상위 3편</p>
+          <ul id="t2-top"></ul>
+        </div>
+        <div class="links">
+          <a class="lbtn" href="../picks/">꿀템 상품 모음<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">유튜브 채널<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- 3부 · 세상만물 커머스 -->
+    <details class="team" id="team-commerce" data-team="commerce">
+      <summary>
+        <span class="t-top">
+          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg>
+          <span class="t-id">
+            <span class="t-kicker">3부 · 직접 판매</span>
+            <span class="t-name">세상만물 커머스</span>
+          </span>
+          <span class="hot-flag" id="t3-flag"></span>
+          <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+        </span>
+        <span class="t-fig"><span class="t-num" id="t3-fig"></span></span>
+        <span class="t-cap" id="t3-cap"></span>
+      </summary>
+      <div class="t-body">
+        <div class="flow">
+          <div class="frow"><span class="fk">자동 등록</span><span class="fv">매일 14:00 신규 3~5종 — 쿠팡 윙 + 스마트스토어 동시</span></div>
+          <div class="frow"><span class="fk">주문 감시</span><span class="fv">09~21시 2시간마다 주문 · 문의 · 아이템위너 확인</span></div>
+          <div class="frow"><span class="fk">마진</span><span class="fv">첫 주문까지 순마진 250~300원 초저가 유지</span></div>
+          <div class="frow"><span class="fk">확장 준비</span><span class="fv">로켓그로스 계약 승인 대기 — 승인 시 극세사 행주 20팩 41,000원 사입 · 밀크런 입고</span></div>
+        </div>
+        <div class="stats">
+          <div class="srow"><span class="sk">쿠팡 윙</span><span class="sv" id="t3-products">—</span></div>
+          <div class="srow"><span class="sk">아이템위너</span><span class="sv" id="t3-winner">—</span></div>
+          <div class="srow"><span class="sk">주문 · 문의</span><span class="sv" id="t3-orders">—</span></div>
+          <div class="srow"><span class="sk">로켓그로스</span><span class="sv" id="t3-rocket">—</span></div>
+          <div class="srow"><span class="sk">스마트스토어</span><span class="sv">세상만물샵 37종 판매중<small>네이버 가격비교 ON · 직접판매 12월.pdf 74행 (쿠팡 37 · 네이버 37)</small></span></div>
+          <div class="srow"><span class="sk">최근 확인</span><span class="sv" id="t3-checked">—</span></div>
+        </div>
+        <div class="drive">
+          <p class="drv-cap">드라이브에서 보기 · 직접판매</p>
+          <div class="drv-grid">
+            <a class="drv-btn" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">직접판매 12월<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            <a class="drv-btn" href="https://drive.google.com/drive/folders/1lKdV3__Df_F5tM7_weMIv7RDcKWg0h0Q" target="_blank" rel="noopener noreferrer">직접판매 폴더<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 관리부 · 재무·법무·정보팀 -->
+    <details class="team" id="team-admin" data-team="admin">
+      <summary>
+        <span class="t-top">
+          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+          <span class="t-id">
+            <span class="t-kicker">관리부 · 직속 스태프</span>
+            <span class="t-name">재무·법무·정보팀</span>
+          </span>
+          <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+        </span>
+        <span class="t-fig"><span class="t-num" id="t4-fig"></span></span>
+        <span class="t-cap" id="t4-cap"></span>
+      </summary>
+      <div class="t-body">
+        <div class="flow">
+          <div class="frow"><span class="fk">자금·구독</span><span class="fv">지메일 결제·구독 차단 감시 30분 · 유료구독 갱신일 사전 알림 매일 09:00</span></div>
+          <div class="frow"><span class="fk">법무·환불</span><span class="fv">에스유컴퍼니 449만 원 <span class="tag red">기한 12-29 18:00</span> 최후 통첩 → 18:10 후속 법적 진행</span></div>
+          <div class="frow"><span class="fk">정보·투자</span><span class="fv">2027 정책자금 공고 2시간 · 홍문동 경매 6시간 · 연라동 255-10 경매 2027-01-13</span></div>
+        </div>
+        <div class="stats">
+          <div class="srow"><span class="sk">CapCut</span><span class="sv">12-28 첫 달 2,000원<small>2027-01-28부터 월 19,800원</small></span></div>
+          <div class="srow"><span class="sk">Adobe</span><span class="sv">월 10,600원<small>유지·해지 선택 대기</small></span></div>
+          <div class="srow"><span class="sk">Kling AI Pro</span><span class="sv">2027-01-18 갱신</span></div>
+          <div class="srow"><span class="sk">Google AI Pro</span><span class="sv">2027-01-25 갱신 · 월 29,000원</span></div>
+          <div class="srow"><span class="sk">449만 원 환불</span><span class="sv">12-29 18:10 후속 진행 예약<small>유튜브 신고 · 공정위 · 방송 제보</small></span></div>
+          <div class="srow"><span class="sk">감시</span><span class="sv">정책자금 공고 2시간 · 홍문동 경매 6시간<small>연라동 경매 결과 2027-01-13 14:00</small></span></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 가동 중인 자동화 스케줄 -->
+  <section class="sched" aria-labelledby="sched-h">
+    <header class="sec-head">
+      <h2 id="sched-h">가동 중인 자동화</h2>
+      <span class="sec-count" id="sched-count"></span>
+    </header>
+    <p class="sec-cap">scheduled-actions 예약 작업 · 활성만</p>
+    <div class="sched-groups" id="sched-groups"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="gold" id="snap-line">기준 · 2026-12-27 아침 현황판 스냅샷</p>
+    <p>이 페이지는 현황판 미니앱의 숫자를 옮겨 둔 바탕화면용 사본이에요.</p>
+    <p>최신 숫자는 피클 앱의 「사월이 회사 현황판」 미니앱에서 봐 주세요.</p>
+  </footer>
+</main>
+</div>
+
+<script id="board-data" type="application/json">{"dispatch":{"month":12,"count":198,"hours":344.0,"amount":28340000,"cash_count":21,"cash_amount":2330000,"last_date":"2026-12-26","oen_total":{"count":56,"hours":150.0,"amount":12000000},"oen_2nd":{"count":15,"hours":43.0,"amount":3440000,"with_vat":3784000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-26","client":"오엔건설","amount":240000,"worker":"권철오"},{"date":"2026-12-26","client":"오엔건설","amount":160000,"worker":"권철오"},{"date":"2026-12-26","client":"지오건설","amount":70000,"worker":"권철오"}]},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":29,"synced":"2026-12-27 05:55","total_views":19986,"videos":120,"shorts":95,"longs":25,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"wing":{"checked_at":"2026-12-26 21:12","orders":0,"inquiries":0,"products":37,"options":80,"winner":73,"not_winner":7,"rocket":"검토중"},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"12-29 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"}],"schedules_total":28}</script>
+<script>
+(function () {
+  /* ───────────────────────── 잠금 (비밀번호 0418) ───────────────────────── */
+  var PIN_HASH = 'bb29828e1c18c60942f93a158f02e11c231c037f6306a82b6d6b19a19a59825a';
+  var PIN_DJB2 = 3975038398;
+  var LS_KEY = 'sawol_unlock_remember_v1';
+  var SS_KEY = 'sawol_unlock_session_v1';
+
+  var lockEl = document.getElementById('lock-screen');
+  var appEl = document.getElementById('app');
+  var inner = document.getElementById('lock-inner');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#dots .dot'));
+  var msgEl = document.getElementById('lock-msg');
+  var rememberEl = document.getElementById('remember');
+  var padEl = document.getElementById('pad');
+  var pin = '';
+  var checking = false;
+
+  function safeGet(storage, key) {
+    try { return storage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(storage, key, val) {
+    try { if (val == null) storage.removeItem(key); else storage.setItem(key, val); } catch (e) {}
+  }
+
+  function pinOk(input) {
+    var s = 'sawol-v1:' + input;
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
+        var hex = '';
+        new Uint8Array(buf).forEach(function (b) { hex += ('0' + b.toString(16)).slice(-2); });
+        return hex === PIN_HASH;
+      }).catch(function () { return djb2(s) === PIN_DJB2; });
+    }
+    return Promise.resolve(djb2(s) === PIN_DJB2);
+  }
+  function djb2(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0);
+    return h >>> 0;
+  }
+
+  function paintDots() {
+    dots.forEach(function (d, i) { d.classList.toggle('on', i < pin.length); });
+  }
+
+  function showLock() {
+    document.body.classList.add('locked');
+    lockEl.hidden = false;
+    appEl.hidden = true;
+    pin = '';
+    paintDots();
+    msgEl.textContent = '';
+    msgEl.classList.remove('ok');
+  }
+
+  function showApp() {
+    lockEl.hidden = true;
+    appEl.hidden = false;
+    document.body.classList.remove('locked');
+    pin = '';
+    paintDots();
+  }
+
+  function fail(msg) {
+    msgEl.textContent = msg;
+    msgEl.classList.remove('ok');
+    inner.classList.remove('shake');
+    void inner.offsetWidth;
+    inner.classList.add('shake');
+    setTimeout(function () {
+      pin = '';
+      paintDots();
+      inner.classList.remove('shake');
+    }, 430);
+  }
+
+  function submitPin() {
+    if (checking || pin.length !== 4) return;
+    checking = true;
+    var entered = pin;
+    pinOk(entered).then(function (ok) {
+      checking = false;
+      if (ok) {
+        msgEl.textContent = '열림!';
+        msgEl.classList.add('ok');
+        if (rememberEl.checked) safeSet(localStorage, LS_KEY, '1');
+        safeSet(sessionStorage, SS_KEY, '1');
+        setTimeout(showApp, 180);
+      } else {
+        fail('비밀번호가 맞지 않아요. 다시 눌러 주세요.');
+      }
+    });
+  }
+
+  function press(key) {
+    if (checking) return;
+    if (key === 'del') {
+      pin = pin.slice(0, -1);
+      paintDots();
+      return;
+    }
+    if (!/^[0-9]$/.test(key)) return;
+    if (pin.length >= 4) return;
+    pin += key;
+    paintDots();
+    msgEl.textContent = '';
+    if (pin.length === 4) submitPin();
+  }
+
+  padEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-key]');
+    if (!btn) return;
+    press(btn.getAttribute('data-key'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lockEl.hidden) return;
+    if (/^[0-9]$/.test(e.key)) { press(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace') { press('del'); e.preventDefault(); }
+  });
+
+  document.getElementById('lock-btn').addEventListener('click', function () {
+    safeSet(localStorage, LS_KEY, null);
+    safeSet(sessionStorage, SS_KEY, null);
+    rememberEl.checked = false;
+    showLock();
+  });
+
+  /* 자동 잠금 해제: '기기 기억하기' 또는 같은 세션에서 이미 풀었을 때 */
+  var remembered = safeGet(localStorage, LS_KEY) === '1';
+  var inSession = safeGet(sessionStorage, SS_KEY) === '1';
+  if (remembered) rememberEl.checked = true;
+  if (remembered || inSession) showApp(); else showLock();
+
+  /* ───────────────────────── 현황판 렌더 ───────────────────────── */
+  var FALLBACK = JSON.parse(document.getElementById('board-data').textContent);
+  var DATA = FALLBACK;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(n) {
+    return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function man(n) {
+    n = Number(n) || 0;
+    if (n >= 10000) {
+      return num(Math.round(n / 10000)) + '만';
+    }
+    return num(n);
+  }
+  function wan(n) {
+    n = Number(n) || 0;
+    if (n >= 10000) {
+      var v = Math.round(n / 1000) / 10;
+      return String(v).replace(/\.0$/, '') + '만';
+    }
+    return num(n);
+  }
+  function hrs(h) {
+    h = Number(h) || 0;
+    return (Number.isInteger(h) ? String(h) : h.toFixed(1)) + '시간';
+  }
+  function md(d) {
+    return d ? String(d).slice(5) : '';
+  }
+  function set(id, html) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+  function fig(numText, unit) {
+    return esc(numText) + '<span class="t-unit">' + esc(unit) + '</span>';
+  }
+  function recentText(rec) {
+    if (!rec || !rec.length) return '—';
+    var workers = rec.map(function (r) { return r.worker; }).filter(Boolean);
+    var same = workers.length && workers.every(function (w) { return w === workers[0]; });
+    var body = rec.map(function (r) { return r.client + ' ' + num(r.amount) + '원'; }).join(' · ');
+    return '최근 반영 ' + md(rec[rec.length - 1].date) + ' · ' + (same ? workers[0] + ' · ' : '') + body;
+  }
+
+  function render() {
+    var d = DATA.dispatch || {};
+    var y = DATA.youtube || {};
+    var w = DATA.wing || {};
+    var s = DATA.schedules || [];
+    var total = DATA.schedules_total || s.length;
+    var countBy = { gaeop: 0, media: 0, commerce: 0, admin: 0, other: 0 };
+    s.forEach(function (x) { countBy[x.team] = (countBy[x.team] || 0) + 1; });
+
+    /* 꼭대기 대진표 잎 노드 숫자 */
+    set('leaf-gaeop-stat', '매출<b>' + man(d.amount) + '원</b>');
+    set('leaf-media-stat', '구독 ' + num(y.subscribers) + '명<b>조회 ' + wan(y.total_views) + '회</b>');
+    set('leaf-commerce-stat', '판매 ' + num(w.products) + '종<b>주문 ' + num(w.orders) + '건</b>');
+    set('leaf-admin-stat', '가동 자동화<b>' + num(total) + '개</b>');
+
+    /* 1부 · 가업지게차 */
+    set('t1-fig', fig(num(d.amount), '원'));
+    set('t1-cap', (d.month ? d.month + '월 ' : '') + '배차일보 매출 · ' + num(d.count) + '건 · ' + hrs(d.hours));
+    set('t1-cash', num(d.cash_count) + '건 · ' + num(d.cash_amount) + '원');
+    set('t1-oen2', num(d.oen_2nd && d.oen_2nd.count) + '건 · ' + hrs(d.oen_2nd && d.oen_2nd.hours) + ' · ' + num(d.oen_2nd && d.oen_2nd.with_vat) + '원<small>부가세 포함 · 공급가 ' + num(d.oen_2nd && d.oen_2nd.amount) + '원</small>');
+    set('t1-jio', num(d.jio && d.jio.count) + '건 · ' + hrs(d.jio && d.jio.hours) + ' · ' + num(d.jio && d.jio.with_vat) + '원<small>부가세 포함 · 공급가 ' + num(d.jio && d.jio.amount) + '원</small>');
+    set('t1-recent', esc(recentText(d.recent)));
+
+    /* 2부 · 꿀템 미디어 */
+    set('t2-fig', fig(num(y.total_views), '회'));
+    set('t2-cap', '누적 조회수 · 구독자 ' + num(y.subscribers) + '명 · 공개 영상 ' + num(y.videos) + '개');
+    set('t2-subs', num(y.subscribers) + '명');
+    set('t2-videos', num(y.videos) + '개<small>쇼츠 ' + num(y.shorts) + ' · 긴 영상 ' + num(y.longs) + '</small>');
+    set('t2-views', num(y.total_views) + '회');
+    set('t2-synced', esc(y.synced || '—'));
+    set('t2-top', (y.top || []).map(function (t) {
+      return '<li><span class="tl-title">' + esc(t.title) + '</span><span class="tl-views">' + num(t.views) + '회</span></li>';
+    }).join(''));
+
+    /* 3부 · 세상만물 커머스: 주문이 1건이라도 들어오면 옅은 주황 칸 + 맨 위로 */
+    var orders = Number(w.orders) || 0;
+    var hot = orders >= 1;
+    var cCard = document.getElementById('team-commerce');
+    var cLeaf = document.querySelector('.leaf[data-target="team-commerce"]');
+    var teamsEl = document.querySelector('.teams');
+    if (cCard && teamsEl) {
+      cCard.classList.toggle('hot', hot);
+      if (hot) {
+        teamsEl.insertBefore(cCard, teamsEl.firstElementChild);
+      } else if (cCard.previousElementSibling !== document.getElementById('team-media')) {
+        teamsEl.insertBefore(cCard, document.getElementById('team-admin'));
+      }
+      set('t3-flag', hot ? '주문 ' + num(orders) + '건!' : '');
+    }
+    if (cLeaf) cLeaf.classList.toggle('hot', hot);
+    set('t3-fig', fig(num(w.products), '종'));
+    set('t3-cap', '쿠팡 윙 ' + num(w.products) + '종 · 스마트스토어 37종 판매중 · 주문 ' + num(w.orders) + '건');
+    set('t3-products', num(w.products) + '종 · ' + num(w.options) + '옵션 판매중');
+    set('t3-winner', num(w.winner) + ' / ' + num(w.products ? (w.winner || 0) + (w.not_winner || 0) : 0) + '<small>아님 ' + num(w.not_winner) + '</small>');
+    set('t3-orders', num(w.orders) + '건 · ' + num(w.inquiries) + '건');
+    set('t3-rocket', esc(w.rocket || '—'));
+    set('t3-checked', esc(w.checked_at || '—'));
+
+    /* 관리부 */
+    set('t4-fig', fig(num(total), '개'));
+    set('t4-cap', '가동 자동화 · 가업 ' + countBy.gaeop + ' · 미디어 ' + countBy.media + ' · 커머스 ' + countBy.commerce + ' · 관리 ' + countBy.admin);
+
+    /* 가동 중인 자동화 목록 */
+    var teams = [['gaeop', '가업지게차'], ['media', '꿀템 미디어'], ['commerce', '세상만물'], ['admin', '관리부'], ['other', '그 외']];
+    var html = '';
+    teams.forEach(function (t) {
+      var arr = s.filter(function (x) { return x.team === t[0]; });
+      if (!arr.length) return;
+      html += '<div class="sgroup"><h3>' + esc(t[1]) + ' <span class="n">' + arr.length + '</span></h3><ul>' +
+        arr.map(function (x) {
+          return '<li><span class="sn">' + esc(x.name) + '</span><span class="sc">' + esc(x.cadence) + '</span></li>';
+        }).join('') + '</ul></div>';
+    });
+    set('sched-groups', html);
+    set('sched-count', num(total) + '개');
+
+    var snap = document.getElementById('snap-line');
+    if (snap) {
+      snap.textContent = '기준 · 배차일보 ' + (d.last_date ? md(d.last_date) : '—') + ' · 유튜브 ' + (y.synced || '—') + ' · 쿠팡 윙 ' + (w.checked_at || '—');
+    }
+  }
+
+  /* 대진표 부서를 누르면 아래 상세 카드가 펼쳐지고 그 위치로 내려간다 */
+  document.querySelectorAll('button[data-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-target');
+      var el = id && document.getElementById(id);
+      if (!el) return;
+      el.open = true;
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 10;
+      try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, top); }
+    });
+  });
+
+  /* 새로 고침: data.json 에 새 스냅샷이 있으면 다시 그린다 */
+  var btn = document.getElementById('refresh-btn');
+  var use = document.getElementById('refresh-use');
+  var doneTimer = null;
+  function pull(manual) {
+    if (!btn || btn.classList.contains('spinning')) return;
+    btn.classList.add('spinning');
+    fetch('data.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) {
+        if (j && j.dispatch) {
+          var changed = JSON.stringify(j) !== JSON.stringify(DATA);
+          if (changed) { DATA = j; render(); }
+          if (manual && use && changed) {
+            use.setAttribute('href', '#glyph-check');
+            clearTimeout(doneTimer);
+            doneTimer = setTimeout(function () { use.setAttribute('href', '#glyph-rotate-ccw'); }, 1100);
+          }
+        }
+      })
+      .catch(function () {})
+      .finally(function () { btn.classList.remove('spinning'); });
+  }
+  if (btn) btn.addEventListener('click', function () { pull(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && lockEl.hidden) pull(false);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

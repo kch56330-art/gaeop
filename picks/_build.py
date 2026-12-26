@@ -277,8 +277,20 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-25 14:4x 기준 34개 상품·75옵션 판매중 — SSMW-035·036·037 추가 반영)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-26 15:5x 기준 37개 상품·78옵션 판매중 — SSMW-038·039·040 추가 반영)
 SSMW = [
+    ("ssmw-038", "크리미 이동식 트롤리 빨래바구니 대용량 세탁바구니 틈새수납 (크림, 48x27x52cm)", "정리·수납", 18000,
+     "https://www.coupang.com/vp/products/9568438209?itemId=28557796012&vendorItemId=96523617429",
+     "work/sesang-manmul/images/coupang/p40_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13977496107"),
+    ("ssmw-039", "대리석 일자선반 화이트 인조대리석 욕실 벽선반 (60x12cm)", "주방·욕실", 44900,
+     "https://www.coupang.com/vp/products/9886470752?itemId=29622064647&vendorItemId=96523629742",
+     "work/sesang-manmul/images/coupang/p41_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13977482112"),
+    ("ssmw-040", "대리석 이단코너선반 인조대리석 2단 욕실 모서리 선반 (24x24x25cm)", "주방·욕실", 44200,
+     "https://www.coupang.com/vp/products/9886474573?itemId=29622077717&vendorItemId=96523641872",
+     "work/sesang-manmul/images/coupang/p42_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13977485659"),
     ("ssmw-035", "MK 일단수건선반 스테인리스 욕실 수건걸이 선반 (56.5x22.5cm)", "주방·욕실", 25900,
      "https://www.coupang.com/vp/products/9885853978?itemId=29619944988&vendorItemId=96521636428",
      "work/sesang-manmul/images/coupang/p37_main_1000.jpg",

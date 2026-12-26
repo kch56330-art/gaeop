@@ -1,7 +1,7 @@
 {
-  "name": "사월이앤씨 현황판",
-  "short_name": "사월이앤씨",
-  "description": "사월이앤씨 현황판 · 비밀번호 0418 전용",
+  "name": "SP홀딩스 현황판",
+  "short_name": "SP홀딩스",
+  "description": "SP홀딩스 현황판 · 비밀번호 0418 전용",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html?src=homescreen",

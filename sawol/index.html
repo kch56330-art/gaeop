@@ -441,6 +441,7 @@
     gap: 1px;
     text-align: center;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10);
+    text-decoration: none;
     transition: transform 120ms ease-out, background 160ms ease-out;
   }
   .leaf:active { transform: scale(.96); background: rgb(255 255 255 / .22); }
@@ -476,6 +477,10 @@
   .team > summary::marker { content: ""; }
   .team > summary:active { transform: scale(.985); }
   .t-top { display: flex; align-items: center; gap: 8px; }
+  .t-open { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; min-height: 44px; }
+  .t-open:active { opacity: .72; }
+  .t-go { display: inline-flex; align-items: center; gap: 1px; margin-top: 2px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--quiet); }
+  .t-go .glyph { width: 14px; height: 14px; }
   .t-glyph { color: var(--purple); }
   @media (prefers-color-scheme: dark) { .t-glyph { color: var(--gold-bright); } }
   .t-id { display: flex; flex-direction: column; min-width: 0; }
@@ -574,6 +579,18 @@
   }
   .lbtn:active { transform: scale(.97); }
   .lbtn .glyph { width: 16px; height: 16px; color: var(--quiet); }
+  .lbtn.primary {
+    flex: 1 1 100%;
+    min-height: 50px;
+    border-radius: 14px;
+    background: var(--purple);
+    color: #FFFFFF;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .lbtn.primary:active { opacity: .86; }
+  .lbtn.primary .glyph { width: 18px; height: 18px; color: #FFFFFF; }
 
   /* 드라이브 바로가기 (부서 상세 카드 안) */
   .drive { display: flex; flex-direction: column; gap: 7px; }
@@ -750,26 +767,26 @@
       <div class="connector branch" aria-hidden="true"><i></i><i></i><i></i></div>
 
       <div class="leaves">
-        <button class="leaf" type="button" data-target="team-gaeop">
+        <a class="leaf" href="../dispatch/">
           <span class="lf-emoji" aria-hidden="true">🚜</span>
           <span class="lf-tier">1부 · 본업</span>
           <span class="lf-name">가업지게차</span>
           <span class="lf-stat" id="leaf-gaeop-stat"></span>
-        </button>
-        <button class="leaf" type="button" data-target="team-media">
+        </a>
+        <a class="leaf" href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">
           <span class="lf-emoji" aria-hidden="true">🎬</span>
           <span class="lf-tier">2부 · 유입·제휴</span>
           <span class="lf-name">꿀템 미디어</span>
           <span class="lf-stat" id="leaf-media-stat"></span>
-        </button>
-        <button class="leaf" type="button" data-target="team-commerce">
+        </a>
+        <a class="leaf" data-target="team-commerce" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">
           <span class="lf-emoji" aria-hidden="true">🛒</span>
           <span class="lf-tier">3부 · 직접 판매</span>
           <span class="lf-name">세상만물 커머스</span>
           <span class="lf-stat" id="leaf-commerce-stat"></span>
-        </button>
+        </a>
       </div>
-      <p class="hero-hint">부서를 누르면 아래 상세 현황과 바로가기가 펼쳐집니다</p>
+      <p class="hero-hint">부서를 누르면 바로 열립니다 · 상세 현황은 아래 카드에서 펼쳐집니다</p>
     </div>
   </section>
 
@@ -780,17 +797,25 @@
     <details class="team" id="team-gaeop" data-team="gaeop">
       <summary>
         <span class="t-top">
-          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
-          <span class="t-id">
-            <span class="t-kicker">1부 · 본업</span>
-            <span class="t-name">가업지게차</span>
-          </span>
+          <a class="t-open" href="../dispatch/">
+            <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
+            <span class="t-id">
+              <span class="t-kicker">1부 · 본업</span>
+              <span class="t-name">가업지게차</span>
+              <span class="t-go">12월 배차일보 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+            </span>
+          </a>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
         </span>
         <span class="t-fig"><span class="t-num" id="t1-fig"></span></span>
         <span class="t-cap" id="t1-cap"></span>
       </summary>
       <div class="t-body">
+        <div class="links">
+          <a class="lbtn primary" href="../dispatch/">📋 12월 배차일보 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../">가업지게차<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../records/">작업확인서 정리<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
         <div class="flow">
           <div class="frow"><span class="fk">입력</span><span class="fv">기사님 작업확인서 · 영수증 · 메모 스캔 업로드</span></div>
           <div class="frow"><span class="fk">자동 처리</span><span class="fv">5~15분 간격 — 배차일보 · 수금표 · 비용표 · 월 PDF 3종 동기화</span></div>
@@ -817,11 +842,6 @@
           </div>
           <p class="drv-note">미수금은 거래처별매출 폴더(8~12월 · 잔액 기준)</p>
         </div>
-        <div class="links">
-          <a class="lbtn" href="../dispatch/">12월 배차일보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          <a class="lbtn" href="../">가업지게차<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          <a class="lbtn" href="../records/">작업확인서 정리<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-        </div>
       </div>
     </details>
 
@@ -829,17 +849,24 @@
     <details class="team" id="team-media" data-team="media">
       <summary>
         <span class="t-top">
-          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
-          <span class="t-id">
-            <span class="t-kicker">2부 · 유입·제휴</span>
-            <span class="t-name">꿀템 미디어</span>
-          </span>
+          <a class="t-open" href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
+            <span class="t-id">
+              <span class="t-kicker">2부 · 유입·제휴</span>
+              <span class="t-name">꿀템 미디어</span>
+              <span class="t-go">유튜브 꿀템 채널 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+            </span>
+          </a>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
         </span>
         <span class="t-fig"><span class="t-num" id="t2-fig"></span></span>
         <span class="t-cap" id="t2-cap"></span>
       </summary>
       <div class="t-body">
+        <div class="links">
+          <a class="lbtn primary" href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">▶ 유튜브 꿀템 채널 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../picks/">꿀템 상품 모음<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
         <div class="flow">
           <div class="frow"><span class="fk">콘텐츠</span><span class="fv">쇼츠 6~8편(사이다·상품) · 밤 8:30 수면 야담 1편 · 「이재우」 15분 드라마</span></div>
           <div class="frow"><span class="fk">채널 배포</span><span class="fv">유튜브 @chahyun_pick26 · 틱톡 @eomeona_pick · 인스타·쓰레드 @kch56330</span></div>
@@ -856,10 +883,6 @@
           <p class="tl-cap">조회수 상위 3편</p>
           <ul id="t2-top"></ul>
         </div>
-        <div class="links">
-          <a class="lbtn" href="../picks/">꿀템 상품 모음<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          <a class="lbtn" href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">유튜브 채널<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-        </div>
       </div>
     </details>
 
@@ -867,11 +890,14 @@
     <details class="team" id="team-commerce" data-team="commerce">
       <summary>
         <span class="t-top">
-          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg>
-          <span class="t-id">
-            <span class="t-kicker">3부 · 직접 판매</span>
-            <span class="t-name">세상만물 커머스</span>
-          </span>
+          <a class="t-open" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg>
+            <span class="t-id">
+              <span class="t-kicker">3부 · 직접 판매</span>
+              <span class="t-name">세상만물 커머스</span>
+              <span class="t-go">직접판매 12월 현황표 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+            </span>
+          </a>
           <span class="hot-flag" id="t3-flag"></span>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
         </span>
@@ -879,6 +905,9 @@
         <span class="t-cap" id="t3-cap"></span>
       </summary>
       <div class="t-body">
+        <div class="links">
+          <a class="lbtn primary" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">📊 직접판매 12월 현황표 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
         <div class="flow">
           <div class="frow"><span class="fk">자동 등록</span><span class="fv">매일 14:00 신규 3~5종 — 쿠팡 윙 + 스마트스토어 동시</span></div>
           <div class="frow"><span class="fk">주문 감시</span><span class="fv">09~21시 2시간마다 주문 · 문의 · 아이템위너 확인</span></div>

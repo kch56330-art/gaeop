@@ -686,7 +686,7 @@
     .sched-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 18px; }
   }
 
-  /* 3부 · 세상만물 비밀번호 잠금 창 */
+  /* 3부 · 📂 자료실 비밀번호 잠금 창 */
   .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(10 8 20 / .58); }
   .gate[hidden] { display: none; }
   .gate-card { width: 100%; max-width: 320px; max-height: 100%; overflow-y: auto; background: var(--card); color: var(--text); border-radius: var(--r-card); padding: 22px 18px 14px; text-align: center; box-shadow: 0 18px 50px rgb(0 0 0 / .35); }
@@ -704,6 +704,35 @@
   .gate-key:active { transform: scale(.96); background: var(--ground); }
   .gate-key-del { font-size: 20px; }
   .gate-close { appearance: none; border: 0; background: none; margin-top: 8px; min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 600; color: var(--quiet); cursor: pointer; }
+
+  /* 3부 · 📂 자료실 (8019 잠금) */
+  .archive { display: flex; flex-direction: column; gap: 7px; }
+  .archive-head {
+    appearance: none;
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--r-in);
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out;
+  }
+  .archive-head:active { transform: scale(.985); }
+  .archive-title { min-width: 0; }
+  .archive-title small { margin-left: 2px; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .archive-state { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .archive-body { display: flex; flex-direction: column; gap: 7px; }
+  .archive-body[hidden] { display: none; }
 </style>
 </head>
 <body class="locked">
@@ -817,12 +846,12 @@
           <span class="lf-name">꿀템 미디어</span>
           <span class="lf-stat" id="leaf-media-stat"></span>
         </a>
-        <a class="leaf" data-target="team-commerce" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">
+        <button class="leaf" type="button" data-target="team-commerce">
           <span class="lf-emoji" aria-hidden="true">🛒</span>
           <span class="lf-tier">3부 · 직접 판매</span>
           <span class="lf-name">세상만물 커머스</span>
           <span class="lf-stat" id="leaf-commerce-stat"></span>
-        </a>
+        </button>
       </div>
       <p class="hero-hint">부서를 누르면 바로 열립니다 · 상세 현황은 아래 카드에서 펼쳐집니다</p>
     </div>
@@ -928,14 +957,14 @@
     <details class="team" id="team-commerce" data-team="commerce">
       <summary>
         <span class="t-top">
-          <a class="t-open" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">
+          <span class="t-open">
             <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg>
             <span class="t-id">
               <span class="t-kicker">3부 · 직접 판매</span>
               <span class="t-name">세상만물 커머스</span>
-              <span class="t-go">직접판매 12월 현황표 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+              <span class="t-go">펼쳐서 보기 · 🛒 쇼핑 · 📂 자료실<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
             </span>
-          </a>
+          </span>
           <span class="hot-flag" id="t3-flag"></span>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
         </span>
@@ -944,7 +973,7 @@
       </summary>
       <div class="t-body">
         <div class="links">
-          <a class="lbtn primary" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">📊 직접판매 12월 현황표 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn primary" id="shop-commerce" href="../picks/" target="_blank" rel="noopener noreferrer">🛒 세상만물 쇼핑<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
         <div class="flow">
           <div class="frow"><span class="fk">자동 등록</span><span class="fv">매일 14:00 신규 3~5종 — 쿠팡 윙 + 스마트스토어 동시</span></div>
@@ -960,11 +989,19 @@
           <div class="srow"><span class="sk">스마트스토어</span><span class="sv">세상만물샵 37종 판매중<small>네이버 가격비교 ON · 직접판매 12월.pdf 74행 (쿠팡 37 · 네이버 37)</small></span></div>
           <div class="srow"><span class="sk">최근 확인</span><span class="sv" id="t3-checked">—</span></div>
         </div>
-        <div class="drive">
-          <p class="drv-cap">드라이브에서 보기 · 직접판매</p>
-          <div class="drv-grid">
-            <a class="drv-btn" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">직접판매 12월<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-            <a class="drv-btn" href="https://drive.google.com/drive/folders/1lKdV3__Df_F5tM7_weMIv7RDcKWg0h0Q" target="_blank" rel="noopener noreferrer">직접판매 폴더<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        <div class="archive is-locked" id="archive-commerce">
+          <button class="archive-head" id="archive-btn" type="button" aria-expanded="false" aria-controls="archive-body">
+            <span class="archive-title">📂 자료실 <small>(8019)</small></span>
+            <span class="archive-state" id="archive-state">🔒 잠금</span>
+          </button>
+          <div class="archive-body" id="archive-body" hidden>
+            <div class="drv-grid">
+              <a class="drv-btn" data-href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">직접판매 12월<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+              <a class="drv-btn" data-href="https://drive.google.com/drive/folders/1lKdV3__Df_F5tM7_weMIv7RDcKWg0h0Q" target="_blank" rel="noopener noreferrer">직접판매 폴더<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+              <a class="drv-btn" data-href="https://domemedb.domeggook.com/" target="_blank" rel="noopener noreferrer">도매매 확인<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+              <a class="drv-btn" data-href="https://www.ownerclan.com/" target="_blank" rel="noopener noreferrer">오너클랜 확인<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+            </div>
+            <p class="drv-note">매출·재무·소싱 자료 · 8019로 열림</p>
           </div>
         </div>
       </div>
@@ -1026,12 +1063,12 @@
 </main>
 </div>
 
-<!-- 3부 · 세상만물 비밀번호 잠금 창 -->
+<!-- 3부 · 📂 자료실 비밀번호 잠금 창 -->
 <div class="gate" id="gate-commerce" hidden role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-card" id="gate-card">
-    <p class="gate-kicker">3부 · 직접 판매</p>
-    <h2 class="gate-title" id="gate-title">🛒 세상만물 커머스</h2>
-    <p class="gate-sub">비밀번호 4자리를 눌러 주세요</p>
+    <p class="gate-kicker">3부 · 세상만물</p>
+    <h2 class="gate-title" id="gate-title">📂 자료실</h2>
+    <p class="gate-sub">자료실 비밀번호 4자리를 눌러 주세요</p>
     <div class="gate-dots" id="gate-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
     <div class="gate-pad" id="gate-pad" role="group" aria-label="숫자 키패드">
@@ -1064,7 +1101,7 @@
   var PIN_DJB2S = [3975321523, 3975142801, 3975109336];
   var LS_KEY = 'sawol_unlock_remember_v1';
   var SS_KEY = 'sawol_unlock_session_v1';
-  /* 8019(관리자)로 입장하면 3부 세상만물 잠금도 함께 해제 */
+  /* 8019(관리자)로 입장하면 3부 📂 자료실 잠금도 함께 해제 */
   var ADMIN_LS_KEY = 'sawol_admin_remember_v1';
   var ADMIN_SS_KEY = 'sawol_admin_session_v1';
   /* 입장 모드: 8019 = admin(전체 권한), 7115·6386 = readonly(읽기 전용) */
@@ -1091,7 +1128,7 @@
 
   /* ── 입장 모드 적용: 8019(admin) 외의 비번(7115·6386)은 전부 읽기 전용 ──
      · 꼭대기 헤더에 '읽기 전용' 배지를 띄운다
-     · 3부 세상만물은 8019 잠금 그대로라 이 모드에서는 열리지 않는다
+     · 3부 세상만물 카드·🛒 쇼핑은 누구나 열고, 📂 자료실만 8019 잠금
      · 1부 가업지게차(직원화면)·배차일보 링크에는 readonly 를 붙이지 않는다:
        7115·6386 직원도 직원화면에서 메모·작업확인서 스캔·영수증 업로드·저장을 그대로 한다 */
   function applyMode(role) {
@@ -1166,11 +1203,11 @@
         else { safeSet(localStorage, LS_KEY, null); safeSet(localStorage, ROLE_LS_KEY, null); }
         safeSet(sessionStorage, SS_KEY, '1');
         safeSet(sessionStorage, ROLE_SS_KEY, role);
-        if (idx === 0) { /* 8019: 관리자 입장 → 3부 자동 해제 */
+        if (idx === 0) { /* 8019: 관리자 입장 → 3부 자료실 자동 해제 */
           safeSet(sessionStorage, ADMIN_SS_KEY, '1');
           if (rememberEl.checked) safeSet(localStorage, ADMIN_LS_KEY, '1');
           else safeSet(localStorage, ADMIN_LS_KEY, null);
-        } else { /* 7115·6386: 직원 입장 → 읽기 전용, 3부는 8019 잠금 유지 */
+        } else { /* 7115·6386: 직원 입장 → 읽기 전용, 📂 자료실은 8019 잠금 유지 */
           safeSet(sessionStorage, ADMIN_SS_KEY, null);
           safeSet(localStorage, ADMIN_LS_KEY, null);
         }
@@ -1411,7 +1448,7 @@
     if (document.visibilityState === 'visible' && lockEl.hidden) pull(false);
   });
 
-  /* ── 3부 · 세상만물 비밀번호 잠금 (8019) ── */
+  /* ── 3부 세상만물: 카드·피라미드 잎·🛒 쇼핑은 누구나, 📂 자료실만 8019 비밀번호 잠금 ── */
   (function () {
     var GATE_DJB2 = 3975321523; /* djb2('sawol-v1:8019') */
     var gate = document.getElementById('gate-commerce');
@@ -1421,17 +1458,17 @@
     var gatePad = document.getElementById('gate-pad');
     var gateClose = document.getElementById('gate-close');
     var card = document.getElementById('team-commerce');
-    var leaf = document.querySelector('.leaf[data-target="team-commerce"]');
-    if (!gate || !card) return;
-    var unlocked = false, pin = '', pending = null, pendingLink = null;
+    var archive = document.getElementById('archive-commerce');
+    var archiveBtn = document.getElementById('archive-btn');
+    var archiveBody = document.getElementById('archive-body');
+    var archiveState = document.getElementById('archive-state');
+    if (!gate || !card || !archive || !archiveBtn || !archiveBody) return;
+    var unlocked = false, pin = '';
 
-    /* 첫 화면에서 8019로 입장한 관리자 플래그가 있으면 3부는 묻지 않고 열린다 */
+    /* 첫 화면에서 8019로 입장한 관리자 플래그가 있으면 자료실은 묻지 않고 열린다 */
     function adminActive() {
       return safeGet(sessionStorage, ADMIN_SS_KEY) === '1' || safeGet(localStorage, ADMIN_LS_KEY) === '1';
     }
-    /* 다시 잠그면 3부 해제 상태도 함께 되돌린다 */
-    var lockBtnEl = document.getElementById('lock-btn');
-    if (lockBtnEl) lockBtnEl.addEventListener('click', function () { unlocked = false; card.open = false; closeGate(); });
 
     function djb2(str) {
       var h = 5381;
@@ -1441,27 +1478,47 @@
     function paint() { gateDots.forEach(function (d, i) { d.classList.toggle('on', i < pin.length); }); }
     function reset() { pin = ''; paint(); gateMsg.textContent = ''; }
     function openGate() { reset(); gate.hidden = false; document.body.style.overflow = 'hidden'; }
-    function closeGate() { gate.hidden = true; document.body.style.overflow = ''; pending = null; pendingLink = null; reset(); }
+    function closeGate() { gate.hidden = true; document.body.style.overflow = ''; reset(); }
     function fail() {
       gateMsg.textContent = '비밀번호가 맞지 않아요. 다시 눌러 주세요.';
       gateCard.classList.remove('shake'); void gateCard.offsetWidth; gateCard.classList.add('shake');
       setTimeout(function () { pin = ''; paint(); gateCard.classList.remove('shake'); }, 380);
     }
-    function revealCard() {
-      card.open = true;
-      var top = card.getBoundingClientRect().top + window.pageYOffset - 10;
-      try { window.scrollTo({ top: top, behavior: 'smooth' }); }
-      catch (e) { window.scrollTo(0, top); }
+    /* 자료실 링크 주소는 잠금이 풀릴 때 붙인다 (잠긴 동안은 빈 항목) */
+    function fillLinks() {
+      archiveBody.querySelectorAll('a[data-href]').forEach(function (a) {
+        if (!a.getAttribute('href')) a.setAttribute('href', a.getAttribute('data-href'));
+      });
+    }
+    function clearLinks() {
+      archiveBody.querySelectorAll('a[data-href]').forEach(function (a) { a.removeAttribute('href'); });
+    }
+    function showArchive(scroll) {
+      unlocked = true;
+      archive.classList.remove('is-locked');
+      archiveBody.hidden = false;
+      archiveBtn.setAttribute('aria-expanded', 'true');
+      if (archiveState) archiveState.textContent = '🔓 열림';
+      fillLinks();
+      if (scroll) {
+        var top = archive.getBoundingClientRect().top + window.pageYOffset - 10;
+        try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, top); }
+      }
+    }
+    function lockArchive() {
+      unlocked = false;
+      archive.classList.add('is-locked');
+      archiveBody.hidden = true;
+      archiveBtn.setAttribute('aria-expanded', 'false');
+      if (archiveState) archiveState.textContent = '🔒 잠금';
+      clearLinks();
     }
     function submit() {
       if (pin.length !== 4) return;
       if (djb2('sawol-v1:' + pin) !== GATE_DJB2) { fail(); return; }
-      unlocked = true;
-      var fn = pending, link = pendingLink;
-      pending = null; pendingLink = null;
       gate.hidden = true; document.body.style.overflow = ''; reset();
-      if (fn) fn();
-      if (link) link.click();
+      showArchive(true);
     }
     function press(k) {
       if (k === 'del') { pin = pin.slice(0, -1); paint(); return; }
@@ -1482,21 +1539,24 @@
       else if (e.key === 'Escape') { closeGate(); }
     });
 
-    function guard(el) {
-      if (!el) return;
-      el.addEventListener('click', function (e) {
-        if (unlocked) return;
-        if (adminActive()) { if (el === leaf) revealCard(); return; }
-        e.preventDefault();
-        e.stopPropagation();
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        pending = revealCard;
-        pendingLink = (el.tagName === 'A') ? el : a;
-        openGate();
-      }, true);
-    }
-    guard(leaf);
-    guard(card);
+    /* 📂 자료실 머리: 잠겨 있으면 8019 잠금 창을 띄운다 (8019 입장이면 묻지 않고 연다) */
+    archiveBtn.addEventListener('click', function (e) {
+      if (unlocked) {
+        if (archiveBody.hidden) { archiveBody.hidden = false; archiveBtn.setAttribute('aria-expanded', 'true'); }
+        else { archiveBody.hidden = true; archiveBtn.setAttribute('aria-expanded', 'false'); }
+        return;
+      }
+      if (adminActive()) { showArchive(false); return; }
+      e.preventDefault();
+      openGate();
+    });
+    /* 8019로 입장한 관리자(세션·기억하기)는 3부를 펼치면 자료실이 바로 열려 있다 */
+    card.addEventListener('toggle', function () { if (card.open && adminActive()) showArchive(false); });
+    /* 다시 잠그면 3부 해제·자료실 상태도 함께 되돌린다 */
+    var lockBtnEl = document.getElementById('lock-btn');
+    if (lockBtnEl) lockBtnEl.addEventListener('click', function () { card.open = false; lockArchive(); closeGate(); });
+
+    if (adminActive()) showArchive(false); else lockArchive();
   })();
 
   render();

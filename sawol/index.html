@@ -1046,6 +1046,9 @@
   var PIN_DJB2S = [3975321523, 3975142801, 3975109336];
   var LS_KEY = 'sawol_unlock_remember_v1';
   var SS_KEY = 'sawol_unlock_session_v1';
+  /* 8019(관리자)로 입장하면 3부 세상만물 잠금도 함께 해제 */
+  var ADMIN_LS_KEY = 'sawol_admin_remember_v1';
+  var ADMIN_SS_KEY = 'sawol_admin_session_v1';
 
   var lockEl = document.getElementById('lock-screen');
   var appEl = document.getElementById('app');
@@ -1070,10 +1073,10 @@
       return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
         var hex = '';
         new Uint8Array(buf).forEach(function (b) { hex += ('0' + b.toString(16)).slice(-2); });
-        return PIN_HASHES.indexOf(hex) !== -1;
-      }).catch(function () { return PIN_DJB2S.indexOf(djb2(s)) !== -1; });
+        return PIN_HASHES.indexOf(hex);
+      }).catch(function () { return PIN_DJB2S.indexOf(djb2(s)); });
     }
-    return Promise.resolve(PIN_DJB2S.indexOf(djb2(s)) !== -1);
+    return Promise.resolve(PIN_DJB2S.indexOf(djb2(s)));
   }
   function djb2(str) {
     var h = 5381;
@@ -1120,13 +1123,21 @@
     if (checking || pin.length !== 4) return;
     checking = true;
     var entered = pin;
-    pinOk(entered).then(function (ok) {
+    pinOk(entered).then(function (idx) {
       checking = false;
-      if (ok) {
+      if (idx !== -1) {
         msgEl.textContent = '열림!';
         msgEl.classList.add('ok');
         if (rememberEl.checked) safeSet(localStorage, LS_KEY, '1');
         safeSet(sessionStorage, SS_KEY, '1');
+        if (idx === 0) { /* 8019: 관리자 입장 → 3부 자동 해제 */
+          safeSet(sessionStorage, ADMIN_SS_KEY, '1');
+          if (rememberEl.checked) safeSet(localStorage, ADMIN_LS_KEY, '1');
+          else safeSet(localStorage, ADMIN_LS_KEY, null);
+        } else { /* 7115·6386: 직원 입장 → 3부는 8019 잠금 유지 */
+          safeSet(sessionStorage, ADMIN_SS_KEY, null);
+          safeSet(localStorage, ADMIN_LS_KEY, null);
+        }
         setTimeout(showApp, 180);
       } else {
         fail('비밀번호가 맞지 않아요. 다시 눌러 주세요.');
@@ -1163,6 +1174,8 @@
   document.getElementById('lock-btn').addEventListener('click', function () {
     safeSet(localStorage, LS_KEY, null);
     safeSet(sessionStorage, SS_KEY, null);
+    safeSet(localStorage, ADMIN_LS_KEY, null);
+    safeSet(sessionStorage, ADMIN_SS_KEY, null);
     rememberEl.checked = false;
     showLock();
   });
@@ -1359,6 +1372,14 @@
     if (!gate || !card) return;
     var unlocked = false, pin = '', pending = null, pendingLink = null;
 
+    /* 첫 화면에서 8019로 입장한 관리자 플래그가 있으면 3부는 묻지 않고 열린다 */
+    function adminActive() {
+      return safeGet(sessionStorage, ADMIN_SS_KEY) === '1' || safeGet(localStorage, ADMIN_LS_KEY) === '1';
+    }
+    /* 다시 잠그면 3부 해제 상태도 함께 되돌린다 */
+    var lockBtnEl = document.getElementById('lock-btn');
+    if (lockBtnEl) lockBtnEl.addEventListener('click', function () { unlocked = false; card.open = false; closeGate(); });
+
     function djb2(str) {
       var h = 5381;
       for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0);
@@ -1412,6 +1433,7 @@
       if (!el) return;
       el.addEventListener('click', function (e) {
         if (unlocked) return;
+        if (adminActive()) { if (el === leaf) revealCard(); return; }
         e.preventDefault();
         e.stopPropagation();
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;

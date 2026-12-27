@@ -463,6 +463,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-ugreen-wireless-mouse-bt5", "UGREEN 무선 마우스 블루투스 5.0 (4000DPI · 6버튼 · 무소음 · 2.4G/블루투스 · 맥북·태블릿·노트북)", "디지털·가전", None, 13594, 15444, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3W8IGCC", "work/shorts-20261227-evening/ali/ali-mouse.png"),
+    ("ali-kitchen-glove-holder", "주방 고무장갑 걸이 홀더 (벽걸이 접착식 · 설거지 장갑·행주 걸이 · 1pc/4pcs · 블랙·화이트)", "주방·욕실", None, 2200, 4488, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c2IwXcso", "work/shorts-20261227-evening/ali/ali-glove.png"),
     ("ali-microfiber-cleaning-cloths", "극세사 청소 타월 (25x25cm · 5~50개 · 세차·유리·차량용 · 재사용 가능)", "주방·욕실", None, 2320, 2327, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3CsKV08", "work/shorts-20261227-morning/ali/ali-cloths.png"),
     ("ali-motion-sensor-led-light", "무선 충전식 모션 센서 LED 조명 (10~50cm · Type-C · 웜/쿨화이트 · 옷장·계단·주방)", "디지털·가전", None, 2080, 2185, "알리", "무료배송",

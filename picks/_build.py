@@ -814,6 +814,21 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 .sm-preview{display:none; margin-top:8px; border-radius:12px; max-height:220px; max-width:100%; border:1px solid var(--line)}
 .sm-preview.show{display:block}
 .sm-hint{font-size:12px; color:var(--sub); margin:2px 0 0; line-height:1.55}
+/* 📮 소싱후보 전송 완료 말풍선 토스트 — 화면 정중앙에 톡 떴다가 3.4초 뒤 사라진다 */
+.sm-toast{position:fixed; left:50%; top:50%; z-index:99999; width:max-content; max-width:calc(100vw - 28px);
+  transform:translate(-50%,-50%) scale(.82); opacity:0; visibility:hidden; pointer-events:none;
+  background:#15803d; color:#fff; text-align:center; padding:20px 26px 18px; border-radius:22px;
+  box-shadow:0 18px 44px rgba(21,128,61,.48), 0 4px 14px rgba(0,0,0,.22);
+  transition:opacity .26s ease, transform .26s cubic-bezier(.2,1.5,.4,1), visibility .26s}
+.sm-toast::after{content:""; position:absolute; left:50%; bottom:-8px; width:18px; height:18px; background:#15803d;
+  transform:translateX(-50%) rotate(45deg); border-radius:4px; z-index:-1}
+.sm-toast.show{opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,-50%) scale(1);
+  animation:smToastPop .34s cubic-bezier(.2,1.7,.45,1)}
+.sm-toast.err{background:#c81e1e; box-shadow:0 18px 44px rgba(200,30,30,.48), 0 4px 14px rgba(0,0,0,.22)}
+.sm-toast.err::after{background:#c81e1e}
+.sm-toast .sm-toast-t1{display:block; font-size:19px; font-weight:900; letter-spacing:-.4px; line-height:1.28}
+.sm-toast .sm-toast-t2{display:block; margin-top:6px; font-size:12.5px; font-weight:700; line-height:1.4; opacity:.93}
+@keyframes smToastPop{0%{transform:translate(-50%,-56%) scale(.72)} 60%{transform:translate(-50%,-50%) scale(1.06)} 100%{transform:translate(-50%,-50%) scale(1)}}
 </style>
 </head>
 <body id="top">
@@ -939,6 +954,11 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   </div>
 </div>
 
+<div class="sm-toast" id="sourcingToast" role="status" aria-live="assertive">
+  <span class="sm-toast-t1" id="sourcingToastT1"></span>
+  <span class="sm-toast-t2" id="sourcingToastT2"></span>
+</div>
+
 <script>
 (function(){
   var chips = document.querySelectorAll('.chip');
@@ -1016,6 +1036,22 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   function djb2(str){ var h = 5381; for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0); return h >>> 0; }
   function showStep(step){ pinStep.hidden = step !== 1; form.hidden = step !== 2; }
   function setMsg(text, ok){ formMsg.textContent = text; formMsg.classList.toggle('ok', !!ok); }
+  var toastEl = document.getElementById('sourcingToast'), toastT1 = document.getElementById('sourcingToastT1'), toastT2 = document.getElementById('sourcingToastT2');
+  var toastTimer = null;
+  function hideToast(){ clearTimeout(toastTimer); if (toastEl) toastEl.classList.remove('show'); }
+  function showToast(ok, sub){
+    if (!toastEl) return;
+    toastT1.textContent = ok ? '✅ 소싱후보 폴더로 보냈어요!' : '❌ 전송 실패 · 다시 시도해 주세요';
+    toastT2.textContent = sub || '';
+    toastT2.style.display = sub ? '' : 'none';
+    toastEl.classList.toggle('err', !ok);
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 3400);
+  }
+  if (toastEl) toastEl.addEventListener('click', hideToast);
   function openSm(){
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1099,8 +1135,9 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     setMsg('', true);
     function finish(ok){
       sendBtn.disabled = false; sendBtn.textContent = '📥 소싱후보 폴더로 보내기';
-      if (!ok) { setMsg('⚠️ 못 보냈어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', false); return; }
+      if (!ok) { setMsg('⚠️ 못 보냈어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', false); showToast(false, '인터넷 연결을 확인하고 다시 눌러 주세요'); return; }
       setMsg('✅ 소싱후보 폴더로 보냈어요 (' + payload.created_at + (imgData ? ' · 사진 포함' : '') + ')', true);
+      showToast(true, '구글 드라이브 › 소싱후보 저장 완료 · ' + (imgData ? '사진 포함' : '사진 미포함'));
       document.getElementById('smUrl').value = ''; document.getElementById('smName').value = ''; document.getElementById('smMemo').value = '';
       imgInput.value = ''; imgData = ''; preview.classList.remove('show'); preview.removeAttribute('src');
     }
@@ -1177,6 +1214,21 @@ form{display:flex; flex-direction:column; gap:12px}
 .auxbtn:active{transform:scale(.985)}
 .auxbtn.naver{color:#fff; background:#03c75a}
 .foot{margin:18px 0 0; text-align:center; font-size:11.5px; color:#9aa3af; font-weight:700}
+/* 📮 소싱후보 전송 완료 말풍선 토스트 — 화면 정중앙에 톡 떴다가 3.4초 뒤 사라진다 */
+.sm-toast{position:fixed; left:50%; top:50%; z-index:99999; width:max-content; max-width:calc(100vw - 28px);
+  transform:translate(-50%,-50%) scale(.82); opacity:0; visibility:hidden; pointer-events:none;
+  background:#15803d; color:#fff; text-align:center; padding:20px 26px 18px; border-radius:22px;
+  box-shadow:0 18px 44px rgba(21,128,61,.48), 0 4px 14px rgba(0,0,0,.22);
+  transition:opacity .26s ease, transform .26s cubic-bezier(.2,1.5,.4,1), visibility .26s}
+.sm-toast::after{content:""; position:absolute; left:50%; bottom:-8px; width:18px; height:18px; background:#15803d;
+  transform:translateX(-50%) rotate(45deg); border-radius:4px; z-index:-1}
+.sm-toast.show{opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,-50%) scale(1);
+  animation:smToastPop .34s cubic-bezier(.2,1.7,.45,1)}
+.sm-toast.err{background:#c81e1e; box-shadow:0 18px 44px rgba(200,30,30,.48), 0 4px 14px rgba(0,0,0,.22)}
+.sm-toast.err::after{background:#c81e1e}
+.sm-toast .sm-toast-t1{display:block; font-size:19px; font-weight:900; letter-spacing:-.4px; line-height:1.28}
+.sm-toast .sm-toast-t2{display:block; margin-top:6px; font-size:12.5px; font-weight:700; line-height:1.4; opacity:.93}
+@keyframes smToastPop{0%{transform:translate(-50%,-56%) scale(.72)} 60%{transform:translate(-50%,-50%) scale(1.06)} 100%{transform:translate(-50%,-50%) scale(1)}}
 </style>
 </head>
 <body>
@@ -1232,6 +1284,10 @@ form{display:flex; flex-direction:column; gap:12px}
 
   <p class="foot">세상만물 소싱 후보 창구 · 관리자 전용</p>
 </main>
+<div class="sm-toast" id="sourcingToast" role="status" aria-live="assertive">
+  <span class="sm-toast-t1" id="sourcingToastT1"></span>
+  <span class="sm-toast-t2" id="sourcingToastT2"></span>
+</div>
 <script>
 (function(){
   var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
@@ -1300,6 +1356,22 @@ form{display:flex; flex-direction:column; gap:12px}
     try { preview.src = URL.createObjectURL(f); preview.classList.add('show'); } catch (e) {}
   });
   function setMsg(text, ok){ formMsg.textContent = text; formMsg.classList.toggle('ok', !!ok); }
+  var toastEl = document.getElementById('sourcingToast'), toastT1 = document.getElementById('sourcingToastT1'), toastT2 = document.getElementById('sourcingToastT2');
+  var toastTimer = null;
+  function hideToast(){ clearTimeout(toastTimer); if (toastEl) toastEl.classList.remove('show'); }
+  function showToast(ok, sub){
+    if (!toastEl) return;
+    toastT1.textContent = ok ? '✅ 소싱후보 폴더로 보냈어요!' : '❌ 전송 실패 · 다시 시도해 주세요';
+    toastT2.textContent = sub || '';
+    toastT2.style.display = sub ? '' : 'none';
+    toastEl.classList.toggle('err', !ok);
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 3400);
+  }
+  if (toastEl) toastEl.addEventListener('click', hideToast);
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     var url = (document.getElementById('url').value || '').trim();
@@ -1317,8 +1389,9 @@ form{display:flex; flex-direction:column; gap:12px}
     setMsg('', true);
     function finish(ok){
       sendBtn.disabled = false; sendBtn.textContent = '📥 소싱후보 폴더로 보내기';
-      if (!ok) { setMsg('⚠️ 못 보냈어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', false); return; }
+      if (!ok) { setMsg('⚠️ 못 보냈어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', false); showToast(false, '인터넷 연결을 확인하고 다시 눌러 주세요'); return; }
       setMsg('✅ 소싱후보 폴더로 보냈어요 (' + payload.created_at + (imgData ? ' · 사진 포함' : '') + ')', true);
+      showToast(true, '구글 드라이브 › 소싱후보 저장 완료 · ' + (imgData ? '사진 포함' : '사진 미포함'));
       document.getElementById('url').value = ''; document.getElementById('name').value = ''; document.getElementById('memo').value = '';
       imgInput.value = ''; imgData = ''; preview.classList.remove('show'); preview.removeAttribute('src');
     }

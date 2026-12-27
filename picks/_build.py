@@ -297,8 +297,20 @@ CU = [
      "https://link.coupang.com/a/jwRCuoS8s0", "downloads/coupang-grayhair-20261216.png"),
 ]
 
-# 세상만물 직접 판매 (쿠팡 윙, 2026-12-26 15:5x 기준 37개 상품·78옵션 판매중 — SSMW-038·039·040 추가 반영)
+# 세상만물 직접 판매 (쿠팡 윙, 2026-12-27 기준 40종 — SSMW-041·042·043 추가 반영)
 SSMW = [
+    ("ssmw-041", "H-씽크인선반 폭조절 싱크대 하부장 정리 선반 (그레이, 64~116cm)", "주방·욕실", 26800,
+     "https://www.coupang.com/vp/products/9887138774?itemId=29624236987&vendorItemId=96525631776",
+     "work/sesang-manmul/images/coupang/p43_main_1000.jpg",
+     "https://smartstore.naver.com/sesangmanmulshop/products/13979073582"),
+    ("ssmw-042", "액막이 우드 명태 도어벨 2size (작은 물고기 9,000원 / 큰 물고기 9,500원)", "차량·생활", 9000,
+     "https://www.coupang.com/vp/products/9717935773?itemId=29080040072&vendorItemId=96525642400",
+     "work/sesang-manmul/images/coupang/p44_main_1000.jpg",
+     None),
+    ("ssmw-043", "H-참튼튼압연도마선반 걸이식 식기건조대 (스테인리스, 85x25x30cm)", "주방·욕실", 34900,
+     "https://www.coupang.com/vp/products/9653663303?itemId=28855266963&vendorItemId=96525649760",
+     "work/sesang-manmul/images/coupang/p45_main_1000.jpg",
+     None),
     ("ssmw-038", "크리미 이동식 트롤리 빨래바구니 대용량 세탁바구니 틈새수납 (크림, 48x27x52cm)", "정리·수납", 18000,
      "https://www.coupang.com/vp/products/9568438209?itemId=28557796012&vendorItemId=96523617429",
      "work/sesang-manmul/images/coupang/p40_main_1000.jpg",

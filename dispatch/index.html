@@ -369,6 +369,46 @@
   .lib-chip:active { background: var(--surface-2); }
   .lib-chip small { font-size: 11px; font-weight: 700; color: var(--muted); }
   .lib-chip.oen { background: var(--accent-soft); }
+  /* v44: 📂 자료실 💸 비용내역 · 💵 수금내역 — 화면 안 월별 PDF 전용 패널 (드라이브 폴더로 나가지 않는다) */
+  .lib-home { display: flex; flex-direction: column; gap: 10px; }
+  .lib-home[hidden], .lib-panel[hidden], .lib-panel-kind[hidden] { display: none !important; }
+  button.lib-card {
+    appearance: none; -webkit-appearance: none; width: 100%;
+    font-family: inherit; text-align: left;
+  }
+  .lib-panel { display: flex; flex-direction: column; gap: 10px; }
+  .lib-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lib-back {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: var(--shadow); cursor: pointer; white-space: nowrap;
+  }
+  .lib-back:active { background: var(--surface-2); }
+  .lib-panel-crumb { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .lib-panel-kind { display: flex; flex-direction: column; gap: 10px; }
+  .lib-panel-head {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .lib-panel-ico { font-size: 30px; line-height: 1; }
+  .lib-panel-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .lib-panel-sub { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; word-break: keep-all; }
+  .lib-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lib-month {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-height: 60px; padding: 10px 6px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: var(--ink); text-decoration: none; text-align: center;
+    font-size: 16px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; line-height: 1.25;
+    cursor: pointer;
+  }
+  .lib-month:active { background: var(--surface-2); }
+  .lib-month small { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .lib-month.latest { background: var(--accent-soft); border-color: var(--accent); }
+  .lib-month.latest small { color: var(--accent); }
   .stat-val.sm { font-size: 14.5px; }
   .toolbar[hidden] { display: none; }
   .sync-link[hidden] { display: none; }
@@ -508,8 +548,9 @@
 
   <div id="contentArea" class="list"></div>
 
-  <!-- v43: 📂 자료실 — 구글 드라이브 12월 자료 6종 (미수금내역 = 당월 뺀 전월까지 미수금 PDF, 15일 전 전전월·16일부터 전월 · 비용내역·수금내역 = 월별 PDF가 든 드라이브 폴더) -->
+  <!-- v44: 📂 자료실 — 구글 드라이브 12월 자료 6종 (미수금내역 = 당월 뺀 전월까지 미수금 PDF, 15일 전 전전월·16일부터 전월 · 💸 비용내역·💵 수금내역 = 이 화면 안 월별 PDF 패널, 드라이브 폴더 링크 없음) -->
   <div id="libraryView" class="library" hidden>
+    <div id="libHome" class="lib-home">
     <div class="lib-cap"><span>구글 드라이브 자료</span><span>12월 최신본</span></div>
     <div class="lib-grid">
       <a class="lib-card" href="https://drive.google.com/file/d/1mMiAHTlUevdti9oWlIef-TTPz0EQWpbu/view" target="_blank" rel="noopener">
@@ -536,18 +577,18 @@
         <span class="lib-sub">PDF · 전월까지 미수금 · 11월까지</span>
         <span class="lib-go">드라이브에서 열기 ›</span>
       </a>
-      <a class="lib-card" href="https://drive.google.com/drive/folders/1d2gRceELB0jKpVnD3cnaH1Pqyu7WxNNo" target="_blank" rel="noopener">
+      <button class="lib-card lib-open" type="button" data-lib="cost">
         <span class="lib-ico">💸</span>
         <span class="lib-name">비용내역</span>
-        <span class="lib-sub">폴더 · 월별 PDF · 8~12월</span>
-        <span class="lib-go">드라이브에서 열기 ›</span>
-      </a>
-      <a class="lib-card" href="https://drive.google.com/drive/folders/1spfKfmGYUptHuAFP_1eWHbXSgOoeZyLG" target="_blank" rel="noopener">
+        <span class="lib-sub">월별 PDF · 최신 달부터</span>
+        <span class="lib-go">월별로 열기 ›</span>
+      </button>
+      <button class="lib-card lib-open" type="button" data-lib="suegeum">
         <span class="lib-ico">💵</span>
         <span class="lib-name">수금내역</span>
-        <span class="lib-sub">폴더 · 월별 PDF · 8~12월</span>
-        <span class="lib-go">드라이브에서 열기 ›</span>
-      </a>
+        <span class="lib-sub">월별 PDF · 최신 달부터</span>
+        <span class="lib-go">월별로 열기 ›</span>
+      </button>
     </div>
     <!-- v42: 거래처별 거래명세서 — 12월 폴더의 개별 PDF로 바로 연다 (오엔건설은 1·2차분) -->
     <div class="lib-sec">
@@ -594,7 +635,54 @@
       <a class="lib-chip" href="https://drive.google.com/file/d/10Hl-nEHuo-ompeoRZSsL41IqCKLr1_NH/view" target="_blank" rel="noopener">한국지엔피</a>
       </div>
     </div>
-    <p class="lib-note">미수금내역은 당월을 뺀 전월까지 거래처별매출 잔액을 모은 PDF예요. 15일까지는 전전월까지, 16일부터는 전월까지 수금이 반영될 때마다 자동으로 갱신돼요. 거래명세서는 위 카드가 12월 폴더(거래처별 PDF 모음), 아래 칩이 거래처별 PDF예요. 비용내역·수금내역 카드는 드라이브 폴더로 열리고 폴더 안에 월별 PDF(8~12월)가 있어요. 누르면 구글 드라이브에서 열려요.</p>
+    <p class="lib-note">미수금내역은 당월을 뺀 전월까지 거래처별매출 잔액을 모은 PDF예요. 15일까지는 전전월까지, 16일부터는 전월까지 수금이 반영될 때마다 자동으로 갱신돼요. 거래명세서는 위 카드가 12월 폴더(거래처별 PDF 모음), 아래 칩이 거래처별 PDF예요. 💸 비용내역·💵 수금내역 카드를 누르면 이 화면 안에서 월별 PDF만 보여요. 다른 폴더는 열리지 않아요.</p>
+    </div>
+
+    <!-- v44: 💸 비용내역 · 💵 수금내역 월별 PDF 전용 패널 — 드라이브 폴더가 아니라 개별 PDF 파일로 바로 연다.
+         새 달 PDF가 생기면 그 종류의 .lib-months 맨 위에 <a class="lib-month latest" ...>M월 비용내역</a> 한 줄을 더하고
+         지난 달 쪽의 latest 클래스를 뗀다 (예약 작업 🧾 지출 · 💰 수금 · 📅 매월 1일 action.md 규칙). -->
+    <div id="libPanel" class="lib-panel" hidden>
+      <div class="lib-panel-bar">
+        <button type="button" class="lib-back" id="libBackBtn">‹ 자료실로</button>
+        <span class="lib-panel-crumb">📂 자료실 › 월별 PDF</span>
+      </div>
+
+      <div class="lib-panel-kind" id="libPanel-cost" hidden>
+        <div class="lib-panel-head">
+          <span class="lib-panel-ico">💸</span>
+          <div>
+            <div class="lib-panel-title">비용내역</div>
+            <div class="lib-panel-sub">월별 PDF · 누르면 그 달 PDF만 열려요</div>
+          </div>
+        </div>
+        <div class="lib-months">
+          <a class="lib-month latest" href="https://drive.google.com/file/d/1KXAsp93k6aHg_vFLZV_dugFWT-ozqb4g/view" target="_blank" rel="noopener">12월 비용내역<small>최신 · PDF</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1K2neuyct99gA68JUgH0jVC_E5ar47syK/view" target="_blank" rel="noopener">11월 비용내역<small>PDF</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1mwVkOP6fKTZK9bQHIcR6TwBfCWSrlyyj/view" target="_blank" rel="noopener">10월 비용내역<small>PDF</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1MpLj6JWkhoq4kPTevRtXcvORqAF_BqCe/view" target="_blank" rel="noopener">9월 비용내역<small>PDF</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1002tyKMvpKjAJ0Vxw3aJt_fC3ih3EPZ-/view" target="_blank" rel="noopener">8월 비용내역<small>PDF</small></a>
+        </div>
+        <p class="lib-note">그 달 비용내역표 PDF예요. 누르면 구글 드라이브에서 그 PDF 하나만 열려요.</p>
+      </div>
+
+      <div class="lib-panel-kind" id="libPanel-suegeum" hidden>
+        <div class="lib-panel-head">
+          <span class="lib-panel-ico">💵</span>
+          <div>
+            <div class="lib-panel-title">수금내역</div>
+            <div class="lib-panel-sub">월별 PDF · 누르면 그 달 PDF만 열려요</div>
+          </div>
+        </div>
+        <div class="lib-months">
+          <a class="lib-month latest" href="https://drive.google.com/file/d/1hN1IGoJmEH4UcMAhPZAXQBJIBg76bHjc/view" target="_blank" rel="noopener">12월 수금내역<small>최신 · 수금일 기준</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/10IitjwwPzP38X67-fZJo2XJ7bcf4vwXW/view" target="_blank" rel="noopener">11월 수금내역<small>수금일 기준</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1PqJC8xlLu-Jo6Z0hj_uPQbPA_QujHOE0/view" target="_blank" rel="noopener">10월 수금내역<small>수금일 기준</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1koKwDYHZMTksMRYl3m3OfAQXO60QF5az/view" target="_blank" rel="noopener">9월 수금내역<small>수금일 기준</small></a>
+          <a class="lib-month" href="https://drive.google.com/file/d/1SOyVKaMx8oPdJfvQfQYwgQfdzcWqXdNC/view" target="_blank" rel="noopener">8월 수금내역<small>수금일 기준</small></a>
+        </div>
+        <p class="lib-note">그 달 수금일 기준 수금내역표 PDF예요. 누르면 구글 드라이브에서 그 PDF 하나만 열려요.</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -997,6 +1085,47 @@ const VIEW_TITLE = {
 };
 let currentView = 'dispatch';
 
+/* v44: 📂 자료실 월별 PDF 전용 패널 — 💸 비용내역 · 💵 수금내역 카드를 누르면 드라이브 폴더 대신
+   이 화면 안에서 월별 PDF 파일 직행 링크만 보여 준다. null 이면 자료실 첫 화면. */
+let libPanelKind = null;
+const LIB_PANEL_INFO = {
+  cost: { info: '💸 비용내역 · 월별 PDF', hint: '월을 누르면 그 달 PDF' },
+  suegeum: { info: '💵 수금내역 · 월별 PDF', hint: '월을 누르면 그 달 PDF' }
+};
+
+function renderLibPanel() {
+  const panel = document.getElementById('libPanel');
+  const home = document.getElementById('libHome');
+  const open = !!libPanelKind;
+  panel.hidden = !open;
+  home.hidden = open;
+  if (!open) return;
+  Object.keys(LIB_PANEL_INFO).forEach(function (k) {
+    document.getElementById('libPanel-' + k).hidden = k !== libPanelKind;
+  });
+  /* 부제의 월 개수는 그 패널의 .lib-month 줄 수에서 센다 — 새 달 줄을 더하면 저절로 늘어난다 */
+  const box = document.getElementById('libPanel-' + libPanelKind);
+  const sub = box ? box.querySelector('.lib-panel-sub') : null;
+  if (sub) sub.textContent = '월별 PDF ' + box.querySelectorAll('.lib-month').length + '개 · 누르면 그 달 PDF만 열려요';
+}
+
+function openLibPanel(kind) {
+  if (!LIB_PANEL_INFO[kind] || libPanelKind === kind) return;
+  libPanelKind = kind;
+  renderLibPanel();
+  updateSyncBar();
+  /* 폰의 뒤로가기를 한 번 누르면 이 패널만 닫고 자료실로 돌아가게 히스토리 칸을 하나 세운다 */
+  try { if (window.history && history.pushState) history.pushState({ gaeopLibPanel: kind }, ''); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeLibPanel() {
+  if (!libPanelKind) return;
+  libPanelKind = null;
+  renderLibPanel();
+  updateSyncBar();
+}
+
 function updateSyncBar() {
   const info = document.getElementById('syncInfo');
   const hint = document.getElementById('syncHint');
@@ -1023,8 +1152,13 @@ function updateSyncBar() {
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else if (currentView === 'library') {
-    info.textContent = '구글 드라이브 자료 · 12월';
-    if (hint) hint.textContent = '누르면 드라이브에서 열려요';
+    if (libPanelKind) {
+      info.textContent = LIB_PANEL_INFO[libPanelKind].info;
+      if (hint) hint.textContent = LIB_PANEL_INFO[libPanelKind].hint;
+    } else {
+      info.textContent = '구글 드라이브 자료 · 12월';
+      if (hint) hint.textContent = '누르면 드라이브에서 열려요';
+    }
     if (link) link.hidden = true;
   } else {
     info.textContent = '12월 비용내역 기준 (12/25)';
@@ -1037,6 +1171,7 @@ function render() {
   document.querySelectorAll('.view-btn').forEach(function (b) {
     b.classList.toggle('active', b.dataset.view === currentView);
   });
+  if (currentView !== 'library') libPanelKind = null;   /* v44: 자료실을 떠나면 월별 PDF 패널은 닫힌다 */
   document.getElementById('headerTitle').textContent = VIEW_TITLE[currentView];
   document.getElementById('toolbar').hidden = currentView !== 'dispatch';
   /* v40: 자료실은 드라이브 단추만 보여 주고 배차일보 통계·목록은 숨긴다 */
@@ -1044,7 +1179,7 @@ function render() {
   document.getElementById('statsRow').hidden = isLibrary;
   document.getElementById('contentArea').hidden = isLibrary;
   document.getElementById('libraryView').hidden = !isLibrary;
-  if (isLibrary) { updateSyncBar(); return; }
+  if (isLibrary) { renderLibPanel(); updateSyncBar(); return; }
   if (currentView === 'suegeum') renderSuegeum();
   else if (currentView === 'cost') renderCost();
   else renderDispatch();
@@ -1253,12 +1388,25 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 /* 배차일보 · 수금내역 · 비용내역 선택 단추 */
 document.querySelectorAll('.view-btn').forEach(btn => {
   btn.onclick = () => {
-    if (currentView === btn.dataset.view) return;
+    if (currentView === btn.dataset.view) {
+      /* v44: 자료실 월별 PDF 패널이 열려 있을 때 📂 자료실 단추를 다시 누르면 자료실 첫 화면으로 돌아간다 */
+      if (currentView === 'library' && libPanelKind) closeLibPanel();
+      return;
+    }
     currentView = btn.dataset.view;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 });
+
+/* v44: 📂 자료실 💸 비용내역 · 💵 수금내역 카드 → 화면 안 월별 PDF 패널 (드라이브 폴더로 나가지 않는다) */
+document.querySelectorAll('.lib-card[data-lib]').forEach(btn => {
+  btn.onclick = () => openLibPanel(btn.dataset.lib);
+});
+document.getElementById('libBackBtn').onclick = () => {
+  closeLibPanel();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 document.getElementById('searchInput').oninput = e => {
   searchQuery = e.target.value;
@@ -1564,6 +1712,11 @@ document.addEventListener('visibilitychange', function () {
     var mb = document.getElementById('modalBg');
     if (mb && mb.classList.contains('open')) {       /* + 추가 창만 닫고 이 화면에 머문다 */
       mb.classList.remove('open');
+      arm();
+      return;
+    }
+    if (libPanelKind) {                              /* v44: 자료실 월별 PDF 패널만 닫고 자료실에 머문다 */
+      closeLibPanel();
       arm();
       return;
     }

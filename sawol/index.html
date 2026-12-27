@@ -716,6 +716,9 @@
   .team.is-locked .t-body { display: none; }
   .team.is-locked > summary .t-fig,
   .team.is-locked > summary .t-cap { display: none; }
+  .leaf .lf-lock { display: none; margin-top: 5px; font-size: 11px; line-height: 1.3; color: var(--on-hero-quiet); }
+  .leaf.is-locked .lf-stat { display: none; }
+  .leaf.is-locked .lf-lock { display: block; }
   .archive { display: flex; flex-direction: column; gap: 7px; }
   .archive-head {
     appearance: none;
@@ -760,44 +763,8 @@
   <symbol id="glyph-backspace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><line x1="18" x2="12" y1="9" y2="15"/><line x1="12" x2="18" y1="9" y2="15"/></symbol>
 </svg>
 
-<!-- ═══════════ 비밀번호 잠금 화면 ═══════════ -->
-<section class="lock" id="lock-screen" aria-label="비밀번호 잠금">
-  <div class="lock-inner" id="lock-inner">
-    <img class="lock-icon" src="icon-192.png" width="88" height="88" alt="사월 0418 아이콘">
-    <h1 class="lock-title">사월</h1>
-    <p class="lock-sub">SP홀딩스 현황판 · 직원 비밀번호 4자리를 눌러 주세요</p>
-
-    <div class="dots" id="dots" aria-hidden="true">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    </div>
-    <p class="lock-msg" id="lock-msg" aria-live="polite"></p>
-
-    <div class="pad" id="pad" role="group" aria-label="숫자 키패드">
-      <button class="key" type="button" data-key="1">1</button>
-      <button class="key" type="button" data-key="2">2</button>
-      <button class="key" type="button" data-key="3">3</button>
-      <button class="key" type="button" data-key="4">4</button>
-      <button class="key" type="button" data-key="5">5</button>
-      <button class="key" type="button" data-key="6">6</button>
-      <button class="key" type="button" data-key="7">7</button>
-      <button class="key" type="button" data-key="8">8</button>
-      <button class="key" type="button" data-key="9">9</button>
-      <span class="key blank" aria-hidden="true"></span>
-      <button class="key" type="button" data-key="0">0</button>
-      <button class="key ghost" type="button" data-key="del" aria-label="한 자리 지우기"><svg class="glyph" aria-hidden="true"><use href="#glyph-backspace"></use></svg></button>
-    </div>
-
-    <label class="remember" for="remember">
-      <input type="checkbox" id="remember">
-      <span class="box"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-      이 기기에서 기억하기
-    </label>
-    <p class="lock-foot">기억하기를 켜면 다음부터 바로 열립니다.<br>잠금은 현황판 오른쪽 위 자물쇠로 다시 걸 수 있어요.</p>
-  </div>
-</section>
-
 <!-- ═══════════ 현황판 ═══════════ -->
-<div id="app" hidden>
+<div id="app">
 <main class="wrap">
 
   <!-- 꼭대기: 회장님 → 사전무 → 3갈래 대진표 -->
@@ -809,15 +776,11 @@
           <span class="corp">(주)SP홀딩스 · 스프링피클</span>
           <h1 id="board-title">SP홀딩스 현황판</h1>
           <p class="goal">목표 · <b>모든 물줄기를 잔고 증가로</b></p>
-          <p class="ro-badge" id="readonly-badge" role="status" hidden>🔒 읽기 전용 · 보기만 가능</p>
         </div>
       </div>
       <div class="hero-acts">
         <button class="refresh" id="refresh-btn" type="button" aria-label="최신 숫자로 새로 고침">
           <svg class="glyph" aria-hidden="true"><use id="refresh-use" href="#glyph-rotate-ccw"></use></svg>
-        </button>
-        <button class="lockbtn" id="lock-btn" type="button" aria-label="다시 잠그기">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
         </button>
       </div>
     </div>
@@ -844,11 +807,12 @@
       <div class="connector branch" aria-hidden="true"><i></i><i></i><i></i></div>
 
       <div class="leaves">
-        <a class="leaf" href="../?staff=1">
+        <a class="leaf is-locked" id="leaf-gaeop" href="../?staff=1">
           <span class="lf-emoji" aria-hidden="true">🚜</span>
           <span class="lf-tier">1부 · 본업</span>
           <span class="lf-name">가업지게차</span>
           <span class="lf-stat" id="leaf-gaeop-stat"></span>
+          <span class="lf-lock">🔒 비밀번호 필요 · 눌러서 열기</span>
         </a>
         <a class="leaf" href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">
           <span class="lf-emoji" aria-hidden="true">🎬</span>
@@ -863,7 +827,7 @@
           <span class="lf-stat" id="leaf-commerce-stat"></span>
         </a>
       </div>
-      <p class="hero-hint">부서를 누르면 바로 열립니다 · 상세 현황은 아래 카드에서 펼쳐집니다</p>
+      <p class="hero-hint">부서를 누르면 열립니다 · 1부 가업지게차·관리부는 비밀번호 확인 후 열려요</p>
     </div>
   </section>
 
@@ -871,7 +835,7 @@
   <section class="teams" aria-label="부서별 상세 현황">
 
     <!-- 1부 · 가업지게차 -->
-    <details class="team" id="team-gaeop" data-team="gaeop">
+    <details class="team is-locked" id="team-gaeop" data-team="gaeop">
       <summary>
         <span class="t-top">
           <a class="t-open" href="../?staff=1">
@@ -879,7 +843,7 @@
             <span class="t-id">
               <span class="t-kicker">1부 · 본업</span>
               <span class="t-name">가업지게차</span>
-              <span class="t-go">직원화면 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+              <span class="t-go"><span id="gaeop-go-text">🔒 비밀번호 필요 · 눌러서 열기</span><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
             </span>
           </a>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
@@ -1020,25 +984,9 @@
         <span class="t-cap" id="t4-cap"></span>
       </summary>
       <div class="t-body">
-        <div class="links">
-          <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류 폴더 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-        </div>
-        <div class="drive" id="direct-sales">
-          <p class="drv-cap">📂 직접판매 목록 · 12월</p>
-          <div class="drv-grid">
-            <a class="drv-btn" data-href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">직접판매 12월<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-            <a class="drv-btn" data-href="https://drive.google.com/drive/folders/1lKdV3__Df_F5tM7_weMIv7RDcKWg0h0Q" target="_blank" rel="noopener noreferrer">직접판매 폴더<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          </div>
-          <p class="drv-note">매출표·상품 폴더 · 관리부 8019 잠금</p>
-        </div>
-        <div class="drive" id="sourcing-check">
-          <p class="drv-cap">🏷️ 소싱 확인</p>
-          <div class="drv-grid">
-            <a class="drv-btn" data-href="https://domemedb.domeggook.com/" target="_blank" rel="noopener noreferrer">도매매 확인<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-            <a class="drv-btn" data-href="https://www.ownerclan.com/" target="_blank" rel="noopener noreferrer">오너클랜 확인<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-            <a class="drv-btn" data-href="../picks/#sourcing" target="_blank" rel="noopener noreferrer">📥 소싱 후보 올리기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          </div>
-          <p class="drv-note">도매 사입처 확인 · 소싱 후보 올리기(→ 소싱후보 폴더) · 관리부 8019 잠금</p>
+        <div class="links" id="admin-actions">
+          <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn primary" href="../picks/sourcing.html" target="_blank" rel="noopener noreferrer">📥 소싱후보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
         <div class="flow">
           <div class="frow"><span class="fk">자금·구독</span><span class="fv">지메일 결제·구독 차단 감시 30분 · 유료구독 갱신일 사전 알림 매일 09:00</span></div>
@@ -1078,9 +1026,9 @@
 <!-- 관리부 비밀번호 잠금 창 (8019) -->
 <div class="gate" id="gate-admin" hidden role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-card" id="gate-card">
-    <p class="gate-kicker">관리부 · 직속 스태프</p>
+    <p class="gate-kicker" id="gate-kicker">관리부 · 직속 스태프</p>
     <h2 class="gate-title" id="gate-title">🛡️ 관리부</h2>
-    <p class="gate-sub">관리부 비밀번호 4자리를 눌러 주세요</p>
+    <p class="gate-sub" id="gate-sub">관리자 비밀번호 4자리를 눌러 주세요</p>
     <div class="gate-dots" id="gate-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
     <div class="gate-pad" id="gate-pad" role="group" aria-label="숫자 키패드">
@@ -1104,190 +1052,8 @@
 <script id="board-data" type="application/json">{"dispatch":{"month":12,"count":198,"hours":344.0,"amount":28340000,"cash_count":21,"cash_amount":2330000,"last_date":"2026-12-26","oen_total":{"count":56,"hours":150.0,"amount":12000000},"oen_2nd":{"count":15,"hours":43.0,"amount":3440000,"with_vat":3784000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-26","client":"오엔건설","amount":240000,"worker":"권철오"},{"date":"2026-12-26","client":"오엔건설","amount":160000,"worker":"권철오"},{"date":"2026-12-26","client":"지오건설","amount":70000,"worker":"권철오"}]},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":29,"synced":"2026-12-27 05:55","total_views":19986,"videos":120,"shorts":95,"longs":25,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"wing":{"checked_at":"2026-12-26 21:12","orders":0,"inquiries":0,"products":37,"options":80,"winner":73,"not_winner":7,"rocket":"검토중"},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"12-29 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"}],"schedules_total":28}</script>
 <script>
 (function () {
-  /* ───────────────────────── 잠금 (비밀번호 8019·7115·6386) ───────────────────────── */
-  var PIN_HASHES = [
-    '7ab6db39681f07a165c7fad259c9039489dff6b12f23a7aca838341dc619ce94', /* 8019 */
-    '548d800550cf3d5844fcfa49a38228589b42bdd801e0a49dda12c03c27948d12', /* 7115 */
-    '821d58f0bf9aaef2d4e6f2c77b9a52676322be15ebb052d19cecbe53cafa7ede'  /* 6386 */
-  ];
-  var PIN_DJB2S = [3975321523, 3975142801, 3975109336];
-  var LS_KEY = 'sawol_unlock_remember_v1';
-  var SS_KEY = 'sawol_unlock_session_v1';
-  /* 8019(관리자)로 입장하면 관리부(지원서류·직접판매 목록·소싱 확인) 잠금도 함께 해제 */
-  var ADMIN_LS_KEY = 'sawol_admin_remember_v1';
-  var ADMIN_SS_KEY = 'sawol_admin_session_v1';
-  /* 입장 모드: 8019 = admin(전체 권한), 7115·6386 = readonly(읽기 전용) */
-  var ROLE_LS_KEY = 'sawol_role_remember_v1';
-  var ROLE_SS_KEY = 'sawol_role_session_v1';
-
-  var lockEl = document.getElementById('lock-screen');
-  var appEl = document.getElementById('app');
-  var inner = document.getElementById('lock-inner');
-  var dots = Array.prototype.slice.call(document.querySelectorAll('#dots .dot'));
-  var msgEl = document.getElementById('lock-msg');
-  var rememberEl = document.getElementById('remember');
-  var padEl = document.getElementById('pad');
-  var pin = '';
-  var checking = false;
-  var roBadgeEl = document.getElementById('readonly-badge');
-
-  function safeGet(storage, key) {
-    try { return storage.getItem(key); } catch (e) { return null; }
-  }
-  function safeSet(storage, key, val) {
-    try { if (val == null) storage.removeItem(key); else storage.setItem(key, val); } catch (e) {}
-  }
-
-  /* ── 입장 모드 적용: 8019(admin) 외의 비번(7115·6386)은 전부 읽기 전용 ──
-     · 꼭대기 헤더에 '읽기 전용' 배지를 띄운다
-     · 3부 세상만물(🛒 쇼핑 목록)은 누구나 열고, 관리부(지원서류·직접판매 목록·소싱 확인)만 8019 잠금
-     · 1부 가업지게차(직원화면)·배차일보 링크에는 readonly 를 붙이지 않는다:
-       7115·6386 직원도 직원화면에서 메모·작업확인서 스캔·영수증 업로드·저장을 그대로 한다 */
-  function applyMode(role) {
-    var ro = role !== 'admin';
-    document.body.classList.toggle('readonly-mode', ro);
-    if (roBadgeEl) roBadgeEl.hidden = !ro;
-  }
-
-  function pinOk(input) {
-    var s = 'sawol-v1:' + input;
-    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
-        var hex = '';
-        new Uint8Array(buf).forEach(function (b) { hex += ('0' + b.toString(16)).slice(-2); });
-        return PIN_HASHES.indexOf(hex);
-      }).catch(function () { return PIN_DJB2S.indexOf(djb2(s)); });
-    }
-    return Promise.resolve(PIN_DJB2S.indexOf(djb2(s)));
-  }
-  function djb2(str) {
-    var h = 5381;
-    for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0);
-    return h >>> 0;
-  }
-
-  function paintDots() {
-    dots.forEach(function (d, i) { d.classList.toggle('on', i < pin.length); });
-  }
-
-  function showLock() {
-    document.body.classList.add('locked');
-    lockEl.hidden = false;
-    appEl.hidden = true;
-    pin = '';
-    paintDots();
-    msgEl.textContent = '';
-    msgEl.classList.remove('ok');
-  }
-
-  function showApp() {
-    lockEl.hidden = true;
-    appEl.hidden = false;
-    document.body.classList.remove('locked');
-    pin = '';
-    paintDots();
-  }
-
-  function fail(msg) {
-    msgEl.textContent = msg;
-    msgEl.classList.remove('ok');
-    inner.classList.remove('shake');
-    void inner.offsetWidth;
-    inner.classList.add('shake');
-    setTimeout(function () {
-      pin = '';
-      paintDots();
-      inner.classList.remove('shake');
-    }, 430);
-  }
-
-  function submitPin() {
-    if (checking || pin.length !== 4) return;
-    checking = true;
-    var entered = pin;
-    pinOk(entered).then(function (idx) {
-      checking = false;
-      if (idx !== -1) {
-        msgEl.textContent = '열림!';
-        msgEl.classList.add('ok');
-        var role = idx === 0 ? 'admin' : 'readonly';
-        if (rememberEl.checked) { safeSet(localStorage, LS_KEY, '1'); safeSet(localStorage, ROLE_LS_KEY, role); }
-        else { safeSet(localStorage, LS_KEY, null); safeSet(localStorage, ROLE_LS_KEY, null); }
-        safeSet(sessionStorage, SS_KEY, '1');
-        safeSet(sessionStorage, ROLE_SS_KEY, role);
-        if (idx === 0) { /* 8019: 관리자 입장 → 관리부 자동 열림(해제) */
-          safeSet(sessionStorage, ADMIN_SS_KEY, '1');
-          if (rememberEl.checked) safeSet(localStorage, ADMIN_LS_KEY, '1');
-          else safeSet(localStorage, ADMIN_LS_KEY, null);
-        } else { /* 7115·6386: 직원 입장 → 읽기 전용, 관리부는 8019 잠금 유지 */
-          safeSet(sessionStorage, ADMIN_SS_KEY, null);
-          safeSet(localStorage, ADMIN_LS_KEY, null);
-        }
-        applyMode(role);
-        if (window.sawolAdminSync) window.sawolAdminSync(role);
-        setTimeout(showApp, 180);
-      } else {
-        fail('비밀번호가 맞지 않아요. 다시 눌러 주세요.');
-      }
-    });
-  }
-
-  function press(key) {
-    if (checking) return;
-    if (key === 'del') {
-      pin = pin.slice(0, -1);
-      paintDots();
-      return;
-    }
-    if (!/^[0-9]$/.test(key)) return;
-    if (pin.length >= 4) return;
-    pin += key;
-    paintDots();
-    msgEl.textContent = '';
-    if (pin.length === 4) submitPin();
-  }
-
-  padEl.addEventListener('click', function (e) {
-    var btn = e.target.closest('button[data-key]');
-    if (!btn) return;
-    press(btn.getAttribute('data-key'));
-  });
-  document.addEventListener('keydown', function (e) {
-    if (lockEl.hidden) return;
-    if (/^[0-9]$/.test(e.key)) { press(e.key); e.preventDefault(); }
-    else if (e.key === 'Backspace') { press('del'); e.preventDefault(); }
-  });
-
-  document.getElementById('lock-btn').addEventListener('click', function () {
-    safeSet(localStorage, LS_KEY, null);
-    safeSet(sessionStorage, SS_KEY, null);
-    safeSet(localStorage, ADMIN_LS_KEY, null);
-    safeSet(sessionStorage, ADMIN_SS_KEY, null);
-    safeSet(localStorage, ROLE_LS_KEY, null);
-    safeSet(sessionStorage, ROLE_SS_KEY, null);
-    rememberEl.checked = false;
-    applyMode('admin');   /* 배지를 원래대로 (다음 입장 때 다시 적용) */
-    showLock();
-  });
-
-  /* 자동 잠금 해제: '기기 기억하기' 또는 같은 세션에서 이미 풀었을 때 */
-  var remembered = safeGet(localStorage, LS_KEY) === '1';
-  var inSession = safeGet(sessionStorage, SS_KEY) === '1';
-  if (remembered) rememberEl.checked = true;
-  if (remembered || inSession) {
-    /* 이번 세션에서 입장한 모드 → 없으면 기억해 둔 모드 → 그래도 없으면 관리자 플래그로 판단 */
-    var savedRole = inSession ? safeGet(sessionStorage, ROLE_SS_KEY) : null;
-    if (savedRole !== 'admin' && savedRole !== 'readonly' && remembered) savedRole = safeGet(localStorage, ROLE_LS_KEY);
-    if (savedRole !== 'admin' && savedRole !== 'readonly') {
-      var adminFlag = safeGet(sessionStorage, ADMIN_SS_KEY) === '1' || safeGet(localStorage, ADMIN_LS_KEY) === '1';
-      savedRole = adminFlag ? 'admin' : 'readonly';
-    }
-    applyMode(savedRole);
-    showApp();
-  } else {
-    applyMode('admin');
-    showLock();
-  }
+  /* 2026-12-27 차현님 최종 구조: 첫 화면 잠금 없음 — 현황판 바로 열림.
+     1부 가업지게차(직원 비번 8019·7115·6386)와 관리부(관리자 8019만)만 각자 모달로 잠근다. */
 
   /* ───────────────────────── 현황판 렌더 ───────────────────────── */
   var FALLBACK = JSON.parse(document.getElementById('board-data').textContent);
@@ -1458,33 +1224,39 @@
   }
   if (btn) btn.addEventListener('click', function () { pull(true); });
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && lockEl.hidden) pull(false);
+    if (document.visibilityState === 'visible') pull(false);
   });
 
-  /* ── 관리부(지원서류·직접판매 목록·소싱 확인): 카드·피라미드 잎 전체를 8019 비밀번호로 잠근다 ──
-     · 8019로 첫 화면 입장(기억하기 포함) → 관리부가 바로 열린다
-     · 7115·6386 입장 → 관리부 잎·카드를 누르면 8019 잠금 창(7115·6386 거부, 8019 입력 시 열림)
-     · 3부 세상만물(🛒 쇼핑 목록)은 누구나 열린다 */
+  /* ── 잠금 2곳 (2026-12-27 차현님 최종 구조) ──
+     · 1부 가업지게차: 직원 비밀번호(8019·7115·6386) → 통과하면 1부 카드 펼침·직원화면/배차일보 링크 활성
+     · 관리부: 관리자 비밀번호(8019만, 7115·6386 거부) → 통과하면 카드 펼침·지원서류/소싱후보 단추 활성
+     · 2부 꿀템 미디어·3부 세상만물은 비번 없이 누구나 바로 열림 */
   (function () {
-    var GATE_DJB2 = 3975321523; /* djb2('sawol-v1:8019') */
+    var PIN_ADMIN = 3975321523; /* djb2('sawol-v1:8019') */
+    var PIN_STAFF = [3975321523, 3975142801, 3975109336]; /* 8019·7115·6386 */
     var gate = document.getElementById('gate-admin');
     var gateCard = document.getElementById('gate-card');
+    var gateKicker = document.getElementById('gate-kicker');
+    var gateTitle = document.getElementById('gate-title');
+    var gateSub = document.getElementById('gate-sub');
     var gateDots = Array.prototype.slice.call(document.querySelectorAll('#gate-dots span'));
     var gateMsg = document.getElementById('gate-msg');
     var gatePad = document.getElementById('gate-pad');
     var gateClose = document.getElementById('gate-close');
-    var card = document.getElementById('team-admin');
-    var leaf = document.getElementById('leaf-admin');
-    var cardLink = card ? card.querySelector('.t-open') : null;
-    var goText = document.getElementById('admin-go-text');
-    var body = card ? card.querySelector('.t-body') : null;
-    if (!gate || !card) return;
-    var unlocked = false, pin = '';
-
-    /* 첫 화면에서 8019로 입장한 관리자 플래그(세션·기억하기) */
-    function adminActive() {
-      return safeGet(sessionStorage, ADMIN_SS_KEY) === '1' || safeGet(localStorage, ADMIN_LS_KEY) === '1';
-    }
+    if (!gate) return;
+    var mode = 'admin'; /* 'admin' | 'gaeop' */
+    var pin = '';
+    var adminCard = document.getElementById('team-admin');
+    var adminLeaf = document.getElementById('leaf-admin');
+    var adminLink = adminCard ? adminCard.querySelector('.t-open') : null;
+    var adminGo = document.getElementById('admin-go-text');
+    var adminBody = adminCard ? adminCard.querySelector('.t-body') : null;
+    var adminOpen = false;
+    var gaeopCard = document.getElementById('team-gaeop');
+    var gaeopLeaf = document.getElementById('leaf-gaeop');
+    var gaeopLink = gaeopCard ? gaeopCard.querySelector('.t-open') : null;
+    var gaeopGo = document.getElementById('gaeop-go-text');
+    var gaeopOpen = false;
 
     function djb2(str) {
       var h = 5381;
@@ -1493,49 +1265,79 @@
     }
     function paint() { gateDots.forEach(function (d, i) { d.classList.toggle('on', i < pin.length); }); }
     function reset() { pin = ''; paint(); gateMsg.textContent = ''; }
-    function openGate() { reset(); gate.hidden = false; document.body.style.overflow = 'hidden'; }
+    function setGateText(kicker, title, sub) {
+      if (gateKicker) gateKicker.textContent = kicker;
+      if (gateTitle) gateTitle.textContent = title;
+      if (gateSub) gateSub.textContent = sub;
+    }
+    function openGate(which) {
+      mode = which;
+      if (which === 'admin') setGateText('관리부 · 직속 스태프', '🛡️ 관리부', '관리자 비밀번호 4자리를 눌러 주세요');
+      else setGateText('1부 · 본업', '🚜 가업지게차', '직원 비밀번호 4자리를 눌러 주세요');
+      reset();
+      gate.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
     function closeGate() { gate.hidden = true; document.body.style.overflow = ''; reset(); }
-    function fail() {
-      gateMsg.textContent = '비밀번호가 맞지 않아요. 다시 눌러 주세요.';
+    function fail(text) {
+      gateMsg.textContent = text || '비밀번호가 맞지 않아요. 다시 눌러 주세요.';
       gateCard.classList.remove('shake'); void gateCard.offsetWidth; gateCard.classList.add('shake');
       setTimeout(function () { pin = ''; paint(); gateCard.classList.remove('shake'); }, 380);
     }
     /* 관리부 링크 주소는 잠금이 풀릴 때 붙인다 (잠긴 동안은 빈 항목) */
     function fillLinks() {
-      if (!body) return;
-      body.querySelectorAll('a[data-href]').forEach(function (a) {
+      if (!adminBody) return;
+      adminBody.querySelectorAll('a[data-href]').forEach(function (a) {
         if (!a.getAttribute('href')) a.setAttribute('href', a.getAttribute('data-href'));
       });
     }
     function clearLinks() {
-      if (!body) return;
-      body.querySelectorAll('a[data-href]').forEach(function (a) { a.removeAttribute('href'); });
+      if (!adminBody) return;
+      adminBody.querySelectorAll('a[data-href]').forEach(function (a) { a.removeAttribute('href'); });
     }
-    function scrollToCard() {
-      var top = card.getBoundingClientRect().top + window.pageYOffset - 10;
+    function scrollTo(el) {
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 10;
       try { window.scrollTo({ top: top, behavior: 'smooth' }); }
       catch (e) { window.scrollTo(0, top); }
     }
     function unlockAdmin(scroll) {
-      unlocked = true;
-      card.classList.remove('is-locked');
-      card.open = true;
-      if (goText) goText.textContent = '📁 지원서류 · 📂 직접판매 목록';
+      adminOpen = true;
+      if (adminCard) { adminCard.classList.remove('is-locked'); adminCard.open = true; }
+      if (adminGo) adminGo.textContent = '🔓 8019 해제 · 📁 지원서류 · 📥 소싱후보';
       fillLinks();
-      if (scroll) scrollToCard();
+      if (scroll && adminCard) scrollTo(adminCard);
     }
     function lockAdmin() {
-      unlocked = false;
-      card.classList.add('is-locked');
-      card.open = false;
-      if (goText) goText.textContent = '🔒 8019 잠금 · 눌러서 열기';
+      adminOpen = false;
+      if (adminCard) { adminCard.classList.add('is-locked'); adminCard.open = false; }
+      if (adminGo) adminGo.textContent = '🔒 8019 잠금 · 눌러서 열기';
       clearLinks();
+    }
+    function unlockGaeop(scroll) {
+      gaeopOpen = true;
+      if (gaeopCard) { gaeopCard.classList.remove('is-locked'); gaeopCard.open = true; }
+      if (gaeopLeaf) gaeopLeaf.classList.remove('is-locked');
+      if (gaeopGo) gaeopGo.textContent = '직원화면 열기';
+      if (scroll && gaeopCard) scrollTo(gaeopCard);
+    }
+    function lockGaeop() {
+      gaeopOpen = false;
+      if (gaeopCard) { gaeopCard.classList.add('is-locked'); gaeopCard.open = false; }
+      if (gaeopLeaf) gaeopLeaf.classList.add('is-locked');
+      if (gaeopGo) gaeopGo.textContent = '🔒 비밀번호 필요 · 눌러서 열기';
     }
     function submit() {
       if (pin.length !== 4) return;
-      if (djb2('sawol-v1:' + pin) !== GATE_DJB2) { fail(); return; }
-      gate.hidden = true; document.body.style.overflow = ''; reset();
-      unlockAdmin(true);
+      var h = djb2('sawol-v1:' + pin);
+      if (mode === 'admin') {
+        if (h !== PIN_ADMIN) { fail(); return; }
+        gate.hidden = true; document.body.style.overflow = ''; reset();
+        unlockAdmin(true);
+      } else {
+        if (PIN_STAFF.indexOf(h) === -1) { fail(); return; }
+        gate.hidden = true; document.body.style.overflow = ''; reset();
+        unlockGaeop(true);
+      }
     }
     function press(k) {
       if (k === 'del') { pin = pin.slice(0, -1); paint(); return; }
@@ -1557,28 +1359,35 @@
     });
 
     /* 관리부 카드: 잠겨 있으면 펼치지 않고 8019 잠금 창을 띄운다 */
-    card.addEventListener('toggle', function () {
-      if (card.open && !unlocked) { card.open = false; openGate(); }
+    if (adminCard) {
+      adminCard.addEventListener('toggle', function () {
+        if (adminCard.open && !adminOpen) { adminCard.open = false; openGate('admin'); }
+      });
+      if (adminLink) adminLink.addEventListener('click', function (e) {
+        if (!adminOpen) { e.preventDefault(); openGate('admin'); }
+      });
+    }
+    if (adminLeaf) adminLeaf.addEventListener('click', function () {
+      if (!adminOpen) { openGate('admin'); return; }
+      if (adminCard) { adminCard.open = true; scrollTo(adminCard); }
     });
-    /* 카드 제목(지원서류 폴더 링크): 잠겨 있으면 이동하지 않고 잠금 창 */
-    if (cardLink) cardLink.addEventListener('click', function (e) {
-      if (!unlocked) { e.preventDefault(); openGate(); }
-    });
-    /* 피라미드 관리부 잎: 잠겨 있으면 잠금 창, 풀려 있으면 관리부 카드를 연다 */
-    if (leaf) leaf.addEventListener('click', function () {
-      if (!unlocked) { openGate(); return; }
-      card.open = true;
-      scrollToCard();
-    });
-    /* 다시 잠그면 관리부도 함께 다시 잠근다 */
-    var lockBtnEl = document.getElementById('lock-btn');
-    if (lockBtnEl) lockBtnEl.addEventListener('click', function () { lockAdmin(); closeGate(); });
 
-    /* 첫 화면에서 8019(세션·기억하기)로 들어오면 묻지 않고 바로 열고, 아니면 잠근다 */
-    window.sawolAdminSync = function (role) {
-      if (role === 'admin') unlockAdmin(false); else lockAdmin();
-    };
-    if (adminActive()) unlockAdmin(false); else lockAdmin();
+    /* 1부 가업지게차 카드: 잠겨 있으면 펼치지 않고 직원 비밀번호(8019·7115·6386) 창을 띄운다 */
+    if (gaeopCard) {
+      gaeopCard.addEventListener('toggle', function () {
+        if (gaeopCard.open && !gaeopOpen) { gaeopCard.open = false; openGate('gaeop'); }
+      });
+      if (gaeopLink) gaeopLink.addEventListener('click', function (e) {
+        if (!gaeopOpen) { e.preventDefault(); openGate('gaeop'); }
+      });
+    }
+    /* 피라미드 1부 잎: 잠겨 있으면 직원 비밀번호 창, 풀려 있으면 직원화면으로 이동 */
+    if (gaeopLeaf) gaeopLeaf.addEventListener('click', function (e) {
+      if (!gaeopOpen) { e.preventDefault(); openGate('gaeop'); }
+    });
+
+    lockAdmin();
+    lockGaeop();
   })();
 
   render();

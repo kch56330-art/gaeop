@@ -616,6 +616,9 @@ def main():
     page = TEMPLATE.replace("{{CHIPS}}", chips).replace("{{CU_CARDS}}", cu_cards).replace("{{ALI_CARDS}}", ali_cards).replace("{{SSMW_CARDS}}", ssmw_cards).replace("{{CU_COUNT}}", str(len(CU))).replace("{{ALI_COUNT}}", str(len(ALI))).replace("{{SSMW_COUNT}}", str(len(SSMW)))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
+    # 📥 세상만물 소싱 후보 올리기 페이지 (관리부 8019 잠금 → 드라이브 소싱후보 폴더로 전송)
+    with open(os.path.join(OUT, "sourcing.html"), "w", encoding="utf-8") as f:
+        f.write(SOURCING_TEMPLATE)
     # copy builder for the record
     shutil.copy(os.path.abspath(__file__), os.path.join(OUT, "_build.py"))
     # OG 미리보기 이미지(노란 별 가방 아이콘) 복사
@@ -1074,6 +1077,201 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   });
   if ((location.hash || '').toLowerCase().indexOf('sourcing') !== -1) { setTimeout(openSm, 120); }
   window.addEventListener('hashchange', function(){ if ((location.hash || '').toLowerCase().indexOf('sourcing') !== -1) openSm(); });
+})();
+</script>
+</body>
+</html>
+'''
+
+SOURCING_TEMPLATE = r'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e8452c">
+<title>📥 세상만물 소싱 후보 올리기</title>
+<style>
+:root{ --accent:#e8452c; --accent-d:#c7341d; --ink:#16181d; --sub:#6b7280; --line:#e6e8ee; --bg:#f3f5f8; --card:#ffffff; }
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{ background:var(--bg); color:var(--ink); line-height:1.45; word-break:keep-all; -webkit-text-size-adjust:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif; }
+a{color:#1d4ed8; text-decoration:none}
+.wrap{max-width:560px; margin:0 auto; padding:14px 12px calc(28px + env(safe-area-inset-bottom))}
+.back{display:inline-flex; align-items:center; min-height:40px; font-size:13px; font-weight:700; color:var(--sub)}
+.top h1{margin:2px 0 0; font-size:22px; font-weight:900; letter-spacing:-.4px; line-height:1.3}
+.top .sub{margin:8px 0 0; font-size:13.5px; color:#4b5563; line-height:1.6}
+.card{margin:14px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 14px;
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.06)}
+.card[hidden]{display:none}
+.card h2{margin:0; font-size:17px; font-weight:900; letter-spacing:-.3px}
+.hint{margin:6px 0 0; font-size:13px; color:var(--sub); line-height:1.5}
+.pinrow{display:flex; gap:8px; margin-top:14px}
+.pinrow input{flex:1; min-width:0; border:1px solid var(--line); border-radius:12px; font-size:22px; font-weight:900; letter-spacing:.35em;
+  text-align:center; padding:11px 8px; font-family:inherit; outline:none; background:#fff}
+.pinrow input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,69,44,.12)}
+.btn{border:0; border-radius:12px; background:var(--ink); color:#fff; font-family:inherit; font-weight:900; font-size:15px;
+  padding:13px 16px; cursor:pointer; min-height:46px}
+.btn.primary{background:var(--accent); box-shadow:0 2px 0 var(--accent-d); width:100%}
+.btn.primary:active{transform:translateY(1px); box-shadow:0 1px 0 var(--accent-d)}
+.btn:disabled{opacity:.6}
+.msg{margin:10px 0 0; font-size:13px; font-weight:700; color:#b42318; min-height:1.2em}
+.msg.ok{color:#067647}
+form{display:flex; flex-direction:column; gap:12px}
+.field label{display:block; font-size:12.5px; font-weight:800; color:#374151; margin:0 0 5px}
+.field .opt{font-weight:600; color:var(--sub)}
+.field input[type=url], .field input[type=text], .field textarea{width:100%; border:1px solid var(--line); border-radius:12px; font-family:inherit;
+  font-size:15px; padding:11px 12px; outline:none; background:#fff; color:var(--ink)}
+.field textarea{min-height:70px; resize:vertical}
+.field input:focus, .field textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,69,44,.12)}
+.field input[type=file]{font-size:13px; max-width:100%}
+.preview{display:none; margin-top:8px; border-radius:12px; max-height:220px; max-width:100%; border:1px solid var(--line)}
+.preview.show{display:block}
+.note{margin:2px 0 0; font-size:12px; color:var(--sub); line-height:1.55}
+.aux{display:flex; flex-direction:column; gap:8px; margin:16px 0 0; padding-top:14px; border-top:1px dashed var(--line)}
+.auxbtn{display:flex; align-items:center; justify-content:center; min-height:46px; padding:0 12px; border-radius:12px; background:#f1f3f6;
+  color:#39404d; font-size:13.5px; font-weight:800; text-align:center; line-height:1.3}
+.auxbtn:active{transform:scale(.985)}
+.auxbtn.naver{color:#fff; background:#03c75a}
+.foot{margin:18px 0 0; text-align:center; font-size:11.5px; color:#9aa3af; font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="back" href="./">← 상품 모음 페이지</a>
+    <h1>📥 세상만물 소싱 후보 올리기</h1>
+    <p class="sub">쿠팡·도매 사이트에서 본 상품 링크와 캡처 사진, 한 줄 메모를 보내면 구글 드라이브 <strong>사무업무 › 소싱후보</strong> 폴더에 저장돼요. 매일 14:00 자동 등록이 이 후보부터 먼저 확인하고, 등록이 끝나면 <strong>등록완료</strong> 폴더로 옮겨요.</p>
+  </header>
+
+  <section class="card" id="pinCard">
+    <h2>🔐 관리자 비밀번호</h2>
+    <p class="hint">관리부 8019 비밀번호 4자리를 입력해 주세요.</p>
+    <div class="pinrow">
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="관리자 비밀번호 4자리">
+      <button type="button" class="btn" id="pinGo">확인</button>
+    </div>
+    <p class="msg" id="pinMsg"></p>
+  </section>
+
+  <section class="card" id="formCard" hidden>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="url">상품 링크 (쿠팡·도매 사이트 주소)</label>
+        <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="name">상품명 <span class="opt">(선택)</span></label>
+        <input id="name" type="text" placeholder="비우면 '소싱후보'로 저장돼요" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="image">캡처 사진 <span class="opt">(선택)</span></label>
+        <input id="image" type="file" accept="image/*">
+        <img class="preview" id="preview" alt="고른 사진 미리보기">
+      </div>
+      <div class="field">
+        <label for="memo">한 줄 메모 <span class="opt">(선택)</span></label>
+        <textarea id="memo" placeholder="예: 도매꾹에서 봤는데 여기가 3천원 더 싸요"></textarea>
+      </div>
+      <button type="submit" class="btn primary" id="send">📥 소싱후보 폴더로 보내기</button>
+      <p class="msg" id="sendMsg"></p>
+    </form>
+    <div class="aux">
+      <a class="auxbtn" href="https://drive.google.com/drive/folders/1Jnj5wLmkBrvp5Mi_jn09CS-3xvkN__H9" target="_blank" rel="noopener noreferrer">📂 구글 드라이브 소싱후보 폴더 열기</a>
+      <a class="auxbtn" href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISi4WpJdv/view" target="_blank" rel="noopener noreferrer">📄 직접판매 12월 보기</a>
+    </div>
+  </section>
+
+  <p class="foot">세상만물 소싱 후보 창구 · 관리자 전용</p>
+</main>
+<script>
+(function(){
+  var DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var DRIVE_TOKEN = 'gaeop-1258-8003';
+  var PIN_DJB2 = 3975321523; /* djb2('sawol-v1:8019') — 관리부 8019와 같은 비번 */
+  var pinCard = document.getElementById('pinCard'), formCard = document.getElementById('formCard');
+  var pinInput = document.getElementById('pin'), pinMsg = document.getElementById('pinMsg');
+  var form = document.getElementById('form'), sendBtn = document.getElementById('send'), formMsg = document.getElementById('sendMsg');
+  var imgInput = document.getElementById('image'), preview = document.getElementById('preview');
+  var imgData = '', unlocked = false;
+  function djb2(str){ var h = 5381; for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0); return h >>> 0; }
+  function showForm(){
+    pinCard.hidden = true; formCard.hidden = false;
+    try { sessionStorage.setItem('sm_sourcing_unlocked', '1'); } catch (e) {}
+    setTimeout(function(){ try { document.getElementById('url').focus(); } catch (e) {} }, 60);
+  }
+  function checkPin(){
+    var v = (pinInput.value || '').replace(/[^0-9]/g, '');
+    if (v.length !== 4) { pinMsg.textContent = '4자리 비밀번호를 입력해 주세요.'; return; }
+    if (djb2('sawol-v1:' + v) !== PIN_DJB2) { pinMsg.textContent = '비밀번호가 맞지 않아요.'; pinInput.value = ''; pinInput.focus(); return; }
+    unlocked = true; showForm();
+  }
+  document.getElementById('pinGo').addEventListener('click', checkPin);
+  pinInput.addEventListener('input', function(){ this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); });
+  pinInput.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); checkPin(); } });
+  try { if (sessionStorage.getItem('sm_sourcing_unlocked') === '1') { unlocked = true; showForm(); } } catch (e) {}
+  function nowKst(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+  }
+  function compress(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height, MAX = 1400;
+        if (!w || !h) { cb(''); return; }
+        if (w > MAX || h > MAX) { if (w > h) { h = Math.round(h * MAX / w); w = MAX; } else { w = Math.round(w * MAX / h); h = MAX; } }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        try { cb(c.toDataURL('image/jpeg', 0.8)); } catch (err) { cb(''); }
+      };
+      img.onerror = function(){ cb(''); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function(){ cb(''); };
+    reader.readAsDataURL(file);
+  }
+  imgInput.addEventListener('change', function(){
+    imgData = '';
+    var f = this.files && this.files[0];
+    if (!f) { preview.classList.remove('show'); preview.removeAttribute('src'); return; }
+    compress(f, function(data){ imgData = data || ''; });
+    try { preview.src = URL.createObjectURL(f); preview.classList.add('show'); } catch (e) {}
+  });
+  function setMsg(text, ok){ formMsg.textContent = text; formMsg.classList.toggle('ok', !!ok); }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var url = (document.getElementById('url').value || '').trim();
+    if (!url) { setMsg('상품 링크를 붙여넣어 주세요.', false); return; }
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    var name = (document.getElementById('name').value || '').trim();
+    var memo = (document.getElementById('memo').value || '').trim();
+    var title = (name || '소싱후보').slice(0, 80);
+    var note = '링크: ' + url;
+    if (memo) note += '\n메모: ' + memo;
+    note += '\n[등록자: 관리자]';
+    var payload = { token: DRIVE_TOKEN, kind: 'sourcing', category: '소싱후보', title: title,
+      note: note, image: imgData || '', created_at: nowKst(), staff: '김차현' };
+    sendBtn.disabled = true; sendBtn.textContent = '☁️ 보내는 중...';
+    setMsg('', true);
+    function finish(ok){
+      sendBtn.disabled = false; sendBtn.textContent = '📥 소싱후보 폴더로 보내기';
+      if (!ok) { setMsg('⚠️ 못 보냈어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', false); return; }
+      setMsg('✅ 소싱후보 폴더로 보냈어요 (' + payload.created_at + (imgData ? ' · 사진 포함' : '') + ')', true);
+      document.getElementById('url').value = ''; document.getElementById('name').value = ''; document.getElementById('memo').value = '';
+      imgInput.value = ''; imgData = ''; preview.classList.remove('show'); preview.removeAttribute('src');
+    }
+    try {
+      fetch(DRIVE_WEBHOOK_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function(){ finish(true); }).catch(function(){ finish(false); });
+    } catch (e) { finish(false); }
+  });
 })();
 </script>
 </body>

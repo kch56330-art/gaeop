@@ -790,12 +790,6 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   </div>
 </nav>
 
-<div class="wrap">
-  <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored">
-    <span aria-hidden="true">🔍</span> 쿠팡에서 필요한 상품 바로 검색하기 <span aria-hidden="true">→</span>
-  </a>
-</div>
-
 <main class="wrap">
 <p class="resultline" id="resultline" aria-live="polite"></p>
 
@@ -806,6 +800,9 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 {{SSMW_CARDS}}
     </div>
     <p class="note">세상만물 스토어 상품은 쿠팡 윙·네이버 스마트스토어 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 각 상품 페이지의 안내를 따라 주세요.</p>
+    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored">
+      <span aria-hidden="true">🔍</span> 쿠팡 전체 상품 검색하기 <span aria-hidden="true">→</span>
+    </a>
   </section>
 
   <section id="cu">

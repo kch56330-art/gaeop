@@ -560,31 +560,32 @@
 
   <div id="contentArea" class="list"></div>
 
-  <!-- v45: 📂 자료실 — 모든 PDF를 이 사이트(gaeop-repo/dispatch/docs) 안 파일로 바로 연다.
+  <!-- v46: 📂 자료실 — 모든 PDF를 이 사이트(gaeop-repo/dispatch/docs) 안 파일로 바로 연다.
        구글 드라이브 링크는 자료실 안에 단 1개도 넣지 않는다(드라이브 앱이 열려 뒤로가기 때 폴더가 보이던 문제).
-       · 🔗 직접 PDF: docs/sales/personal-2026-12.pdf(개인별매출) · docs/sales/client-2026-12.pdf(거래처별매출) · docs/misu/misu-current.pdf(미수금내역)
-       · 화면 안 패널: #libPanel-statements(🧾 거래명세서 · 월 탭 12월) · #libPanel-cost(💸 비용내역 8~12월) · #libPanel-suegeum(💵 수금내역 8~12월)
-       · 실제 파일: gaeop-repo/dispatch/docs/{cost,suegeum,statements/2026-12,sales,misu}/ — 파일 목록·드라이브 원본 ID는 work/docs_site/manifest.py -->
+       · 📄 개인별매출 · 🏢 거래처별매출 카드 → 화면 안 월별 패널 #libPanel-personal · #libPanel-client (12→8월, docs/sales/{personal,client}-2026-MM.pdf)
+       · 🔗 직접 PDF: docs/misu/misu-current.pdf(미수금내역)
+       · 화면 안 패널: #libPanel-statements(🧾 거래명세서 · 월 탭 12→8월) · #libPanel-cost(💸 비용내역 8~12월) · #libPanel-suegeum(💵 수금내역 8~12월)
+       · 실제 파일: gaeop-repo/dispatch/docs/{cost,suegeum,statements/2026-MM,sales,misu}/ — 파일 목록·드라이브 원본 ID는 work/docs_site/manifest.py -->
   <div id="libraryView" class="library" hidden>
     <div id="libHome" class="lib-home">
     <div class="lib-cap"><span>12월 자료실</span><span>PDF는 이 사이트에서 바로 열려요</span></div>
     <div class="lib-grid">
-      <a class="lib-card" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/personal-2026-12.pdf" target="_blank" rel="noopener">
+      <button class="lib-card lib-open" type="button" data-lib="personal">
         <span class="lib-ico">📄</span>
         <span class="lib-name">개인별매출</span>
-        <span class="lib-sub">12월 PDF · 사람별 매출</span>
-        <span class="lib-go">PDF 열기 ›</span>
-      </a>
-      <a class="lib-card" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/client-2026-12.pdf" target="_blank" rel="noopener">
+        <span class="lib-sub">월별 PDF · 최신 달부터</span>
+        <span class="lib-go">월별로 열기 ›</span>
+      </button>
+      <button class="lib-card lib-open" type="button" data-lib="client">
         <span class="lib-ico">🏢</span>
         <span class="lib-name">거래처별매출</span>
-        <span class="lib-sub">12월 PDF · 거래처별 매출</span>
-        <span class="lib-go">PDF 열기 ›</span>
-      </a>
+        <span class="lib-sub">월별 PDF · 최신 달부터</span>
+        <span class="lib-go">월별로 열기 ›</span>
+      </button>
       <button class="lib-card lib-open" type="button" data-lib="statements">
         <span class="lib-ico">🧾</span>
         <span class="lib-name">거래명세서</span>
-        <span class="lib-sub">12월 · 거래처별 PDF 39개</span>
+        <span class="lib-sub">월별 PDF · 거래처별</span>
         <span class="lib-go">거래처별로 열기 ›</span>
       </button>
       <a class="lib-card" href="https://kch56330-art.github.io/gaeop/dispatch/docs/misu/misu-current.pdf" target="_blank" rel="noopener">
@@ -606,7 +607,7 @@
         <span class="lib-go">월별로 열기 ›</span>
       </button>
     </div>
-    <!-- v45: 거래처별 거래명세서 바로가기 칩 — #libPanel-statements 안 12월 목록과 같은 내용(자체 호스팅 docs/statements/2026-12/<슬러그>.pdf).
+    <!-- v46: 거래처별 거래명세서 바로가기 칩 — #libPanel-statements 안 12월 목록과 같은 내용(자체 호스팅 docs/statements/2026-12/<슬러그>.pdf).
          새 달이 생기면 위 패널의 월 블록과 이 칩들을 함께 새 달 기준으로 바꾼다. -->
     <div class="lib-sec">
       <div class="lib-sec-cap"><span>🧾 거래처별 거래명세서</span><span>39개 · 누르면 그 거래처 PDF</span></div>
@@ -652,15 +653,18 @@
       <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-12/hanguk-gnp.pdf" target="_blank" rel="noopener">한국지엔피</a>
       </div>
     </div>
-    <p class="lib-note">자료실 PDF는 전부 이 사이트 안 파일이라 눌러도 구글 드라이브 앱이 열리지 않아요. 미수금내역은 당월을 뺀 전월까지 거래처별매출 잔액을 모은 PDF예요(15일까지는 전전월까지, 16일부터는 전월까지). 거래명세서 카드를 누르면 이 화면 안에서 월·거래처별 PDF를 골라요. 💸 비용내역·💵 수금내역 카드도 이 화면 안에서 월별 PDF만 보여요.</p>
+    <p class="lib-note">자료실 PDF는 전부 이 사이트 안 파일이라 눌러도 구글 드라이브 앱이 열리지 않아요. 미수금내역은 당월을 뺀 전월까지 거래처별매출 잔액을 모은 PDF예요(15일까지는 전전월까지, 16일부터는 전월까지). 📄 개인별매출·🏢 거래처별매출·🧾 거래명세서·💸 비용내역·💵 수금내역 카드를 누르면 이 화면 안에서 월별 PDF를 골라요(12월 → 8월 순).</p>
     </div>
 
-    <!-- v45: 화면 안 전용 패널 — 🧾 거래명세서(월 탭) · 💸 비용내역(월별) · 💵 수금내역(월별). 모두 gaeop-repo/dispatch/docs 의 자체 PDF로 연다.
+    <!-- v46: 화면 안 전용 패널 — 📄 개인별매출 · 🏢 거래처별매출 · 🧾 거래명세서(월 탭) · 💸 비용내역(월별) · 💵 수금내역(월별). 모두 gaeop-repo/dispatch/docs 의 자체 PDF로 연다.
          · 새 달 PDF(예: 2027-01)가 생기면:
+           - 개인별매출 → #libPanel-personal 안 .lib-months 맨 위에 /docs/sales/personal-2027-01.pdf 줄 추가, 이전 latest 클래스·<small>최신 · PDF</small>를 PDF로
+           - 거래처별매출 → #libPanel-client 안 .lib-months 맨 위에 /docs/sales/client-2027-01.pdf 줄 추가, 이전 latest 클래스·<small>최신 · PDF</small>를 PDF로
            - 비용 → #libPanel-cost 안 .lib-months 맨 위에 /docs/cost/2027-01.pdf 줄 추가, 이전 latest 클래스·<small>을 PDF로
            - 수금 → #libPanel-suegeum 안 .lib-months 맨 위에 /docs/suegeum/2027-01.pdf 줄 추가, 이전 latest 클래스·<small>을 수금일 기준으로
            - 거래명세서 → #libStmtTabs 맨 앞에 <button class="lib-mtab" data-stmt-month="2027-01">1월</button> 탭을 넣고(이전 탭 active·aria-selected 제거),
              .lib-stmt-month[data-stmt-month="2027-01"] 블록을 새로 만든다(거래처별 칩 + 통합본 /docs/statements/2027-01/all.pdf). 지난 달 블록·파일은 남긴다.
+           - 지난 달로 넘어간 블록은 hidden 으로 두고, 그 달 통합본 all.pdf 앞에 거래처별 칩(all.pdf#page=N — 쪽 번호는 그 PDF 글자에서 뽑는다)을 넣는다(지금 8~11월이 그 모양).
          · 규칙 문서: scheduled-actions/📅-매월-1일-사무업무-배차일보-월별-폴더-전환/action.md -->
     <div id="libPanel" class="lib-panel" hidden>
       <div class="lib-panel-bar">
@@ -676,9 +680,13 @@
             <div class="lib-panel-sub">거래처별 PDF · 누르면 그 명세서만 열려요</div>
           </div>
         </div>
-        <!-- v45: 월별 탭 — 새 달이 생기면 #libStmtTabs 맨 앞에 탭을 하나 더하고(이전 탭 active 해제), 아래 .lib-stmt-month 블록도 하나 더한다. 최신 달이 왼쪽 첫 탭 -->
+        <!-- v46: 월별 탭 — 새 달이 생기면 #libStmtTabs 맨 앞에 탭을 하나 더하고(이전 탭 active 해제), 아래 .lib-stmt-month 블록도 하나 더한다. 최신 달이 왼쪽 첫 탭 -->
         <div class="lib-mtabs" id="libStmtTabs" role="tablist" aria-label="거래명세서 월">
           <button class="lib-mtab active" type="button" role="tab" aria-selected="true" data-stmt-month="2026-12">12월</button>
+          <button class="lib-mtab" type="button" role="tab" aria-selected="false" data-stmt-month="2026-11">11월</button>
+          <button class="lib-mtab" type="button" role="tab" aria-selected="false" data-stmt-month="2026-10">10월</button>
+          <button class="lib-mtab" type="button" role="tab" aria-selected="false" data-stmt-month="2026-09">9월</button>
+          <button class="lib-mtab" type="button" role="tab" aria-selected="false" data-stmt-month="2026-08">8월</button>
         </div>
         <div class="lib-stmt-month" data-stmt-month="2026-12">
           <div class="lib-chips">
@@ -724,7 +732,179 @@
           </div>
           <a class="lib-month latest" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-12/all.pdf" target="_blank" rel="noopener">12월 통합본 · 전체 거래처<small>최신 · PDF 40쪽 · 11MB</small></a>
         </div>
-        <p class="lib-note">거래처를 누르면 그 거래처 12월 거래명세서 PDF가 이 사이트에서 바로 열려요. 맨 아래 통합본은 전체 거래처를 한 파일로 묶은 거예요.</p>
+        <div class="lib-stmt-month" data-stmt-month="2026-11" hidden>
+          <div class="lib-chips">
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=1" target="_blank" rel="noopener">SB공영<small>1쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=2" target="_blank" rel="noopener">금강호이스트<small>2쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=3" target="_blank" rel="noopener">금해산업<small>3쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=4" target="_blank" rel="noopener">넥스로지텍<small>4쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=5" target="_blank" rel="noopener">다온산업<small>5쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=6" target="_blank" rel="noopener">대광건영<small>6쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=7" target="_blank" rel="noopener">대영유리<small>7쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=8" target="_blank" rel="noopener">더원종합건설<small>8쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=9" target="_blank" rel="noopener">덕산피씨<small>9쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=10" target="_blank" rel="noopener">동산이엔지<small>10쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=11" target="_blank" rel="noopener">동화케이팅<small>11쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=12" target="_blank" rel="noopener">디에스씨대성<small>12쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=13" target="_blank" rel="noopener">리치하우스<small>13쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=14" target="_blank" rel="noopener">명인건업<small>14쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=15" target="_blank" rel="noopener">삼보이엔씨<small>15쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=16" target="_blank" rel="noopener">서한디앤씨<small>16쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=17" target="_blank" rel="noopener">선광이엔지<small>17쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=18" target="_blank" rel="noopener">세광플렌트<small>18쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=19" target="_blank" rel="noopener">스마일테크<small>19쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=20" target="_blank" rel="noopener">신승에프앤티<small>20쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=21" target="_blank" rel="noopener">신아산업개발<small>21쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=22" target="_blank" rel="noopener">신의실업<small>22쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=23" target="_blank" rel="noopener">에이치케이<small>23쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=24" target="_blank" rel="noopener">영이엔씨<small>24쪽</small></a>
+            <a class="lib-chip oen" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=25" target="_blank" rel="noopener">오엔건설<small>25쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=30" target="_blank" rel="noopener">와이에스테크<small>30쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=31" target="_blank" rel="noopener">정원건설<small>31쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=32" target="_blank" rel="noopener">지오건설<small>32쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=34" target="_blank" rel="noopener">천년건설<small>34쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=35" target="_blank" rel="noopener">청우개발<small>35쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=36" target="_blank" rel="noopener">한국지엔피<small>36쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf#page=37" target="_blank" rel="noopener">현금 매출<small>37쪽</small></a>
+          </div>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-11/all.pdf" target="_blank" rel="noopener">11월 통합본 · 전체 거래처<small>PDF 38쪽 · 2MB</small></a>
+        </div>
+        <div class="lib-stmt-month" data-stmt-month="2026-10" hidden>
+          <div class="lib-chips">
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=1" target="_blank" rel="noopener">금강호이스트<small>1쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=2" target="_blank" rel="noopener">금해산업<small>2쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=3" target="_blank" rel="noopener">다온산업<small>3쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=4" target="_blank" rel="noopener">대영유리<small>4쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=5" target="_blank" rel="noopener">대윤기술공영<small>5쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=6" target="_blank" rel="noopener">더에이알피<small>6쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=7" target="_blank" rel="noopener">더원종합건설<small>7쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=8" target="_blank" rel="noopener">덕산피씨<small>8쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=9" target="_blank" rel="noopener">디에스씨대성<small>9쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=10" target="_blank" rel="noopener">명인건업<small>10쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=11" target="_blank" rel="noopener">보노이엔지<small>11쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=12" target="_blank" rel="noopener">삼보이엔씨<small>12쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=13" target="_blank" rel="noopener">서한디앤씨<small>13쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=14" target="_blank" rel="noopener">서한산업<small>14쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=15" target="_blank" rel="noopener">신승에프앤티<small>15쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=16" target="_blank" rel="noopener">신아산업개발<small>16쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=17" target="_blank" rel="noopener">에스엘테크<small>17쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=18" target="_blank" rel="noopener">에이치케이<small>18쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=19" target="_blank" rel="noopener">영이엔씨<small>19쪽</small></a>
+            <a class="lib-chip oen" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=20" target="_blank" rel="noopener">오엔건설<small>20쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=24" target="_blank" rel="noopener">와이에스테크<small>24쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=25" target="_blank" rel="noopener">정원건설<small>25쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=26" target="_blank" rel="noopener">제나컴퍼니<small>26쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=27" target="_blank" rel="noopener">지오건설<small>27쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=29" target="_blank" rel="noopener">지티일렉콘<small>29쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=30" target="_blank" rel="noopener">천년건설<small>30쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=31" target="_blank" rel="noopener">청우개발<small>31쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=33" target="_blank" rel="noopener">탑이엔씨<small>33쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=34" target="_blank" rel="noopener">포스코이앤씨<small>34쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf#page=35" target="_blank" rel="noopener">현금 매출<small>35쪽</small></a>
+          </div>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-10/all.pdf" target="_blank" rel="noopener">10월 통합본 · 전체 거래처<small>PDF 37쪽 · 2MB</small></a>
+        </div>
+        <div class="lib-stmt-month" data-stmt-month="2026-09" hidden>
+          <div class="lib-chips">
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=1" target="_blank" rel="noopener">계명전기<small>1쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=2" target="_blank" rel="noopener">금강호이스트<small>2쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=3" target="_blank" rel="noopener">금해산업<small>3쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=4" target="_blank" rel="noopener">넥스로지텍<small>4쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=5" target="_blank" rel="noopener">다온산업<small>5쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=6" target="_blank" rel="noopener">대광건영<small>6쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=7" target="_blank" rel="noopener">덕산피씨<small>7쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=8" target="_blank" rel="noopener">동원세라믹<small>8쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=9" target="_blank" rel="noopener">명인건업<small>9쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=10" target="_blank" rel="noopener">삼보이엔씨<small>10쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=11" target="_blank" rel="noopener">서한디앤씨<small>11쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=12" target="_blank" rel="noopener">서한산업<small>12쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=13" target="_blank" rel="noopener">선광이엔지<small>13쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=14" target="_blank" rel="noopener">신승에프앤티<small>14쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=15" target="_blank" rel="noopener">신아산업개발<small>15쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=16" target="_blank" rel="noopener">신의실업<small>16쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=17" target="_blank" rel="noopener">에이치와이<small>17쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=18" target="_blank" rel="noopener">에이치케이<small>18쪽</small></a>
+            <a class="lib-chip oen" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=19" target="_blank" rel="noopener">오엔건설<small>19쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=22" target="_blank" rel="noopener">와이에스테크<small>22쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=23" target="_blank" rel="noopener">정원건설<small>23쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=24" target="_blank" rel="noopener">지오건설<small>24쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=26" target="_blank" rel="noopener">청우개발<small>26쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=28" target="_blank" rel="noopener">피티솔루션<small>28쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=29" target="_blank" rel="noopener">현금 매출<small>29쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf#page=31" target="_blank" rel="noopener">현대SLT<small>31쪽</small></a>
+          </div>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-09/all.pdf" target="_blank" rel="noopener">9월 통합본 · 전체 거래처<small>PDF 31쪽 · 2MB</small></a>
+        </div>
+        <div class="lib-stmt-month" data-stmt-month="2026-08" hidden>
+          <div class="lib-chips">
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=1" target="_blank" rel="noopener">금강호이스트<small>1쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=2" target="_blank" rel="noopener">금해산업<small>2쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=3" target="_blank" rel="noopener">넥스로지텍<small>3쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=4" target="_blank" rel="noopener">다온산업<small>4쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=5" target="_blank" rel="noopener">대광건영<small>5쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=6" target="_blank" rel="noopener">대윤기술공영<small>6쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=7" target="_blank" rel="noopener">덕산피씨<small>7쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=8" target="_blank" rel="noopener">동원세라믹<small>8쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=9" target="_blank" rel="noopener">디에스씨대성<small>9쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=10" target="_blank" rel="noopener">명인건업<small>10쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=11" target="_blank" rel="noopener">삼보이엔씨<small>11쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=12" target="_blank" rel="noopener">서한디앤씨<small>12쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=13" target="_blank" rel="noopener">서한산업<small>13쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=14" target="_blank" rel="noopener">신승에프앤티<small>14쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=15" target="_blank" rel="noopener">신아산업개발<small>15쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=16" target="_blank" rel="noopener">신의실업<small>16쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=17" target="_blank" rel="noopener">에이치와이<small>17쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=18" target="_blank" rel="noopener">에이치케이<small>18쪽</small></a>
+            <a class="lib-chip oen" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=19" target="_blank" rel="noopener">오엔건설<small>19쪽</small></a>
+            <a class="lib-chip oen" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=20" target="_blank" rel="noopener">오엔건설(철근)<small>20쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=21" target="_blank" rel="noopener">와이에스테크<small>21쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=22" target="_blank" rel="noopener">유광토건<small>22쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=23" target="_blank" rel="noopener">이화건영<small>23쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=24" target="_blank" rel="noopener">정원건설<small>24쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=25" target="_blank" rel="noopener">지오건설<small>25쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=26" target="_blank" rel="noopener">청우개발<small>26쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=28" target="_blank" rel="noopener">포스코이앤씨<small>28쪽</small></a>
+            <a class="lib-chip" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf#page=29" target="_blank" rel="noopener">현금 매출<small>29쪽</small></a>
+          </div>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/statements/2026-08/all.pdf" target="_blank" rel="noopener">8월 통합본 · 전체 거래처<small>PDF 30쪽 · 2MB</small></a>
+        </div>
+        <p class="lib-note">12월은 거래처를 누르면 그 거래처 12월 거래명세서 PDF가 이 사이트에서 바로 열려요. 8~11월은 그 달 통합 명세서 PDF(쪽마다 거래처 하나)이고, 거래처를 누르면 그 거래처 쪽으로 열려요. 맨 아래 통합본은 전체 거래처를 한 파일로 묶은 거예요.</p>
+      </div>
+
+      <div class="lib-panel-kind" id="libPanel-personal" hidden>
+        <div class="lib-panel-head">
+          <span class="lib-panel-ico">📄</span>
+          <div>
+            <div class="lib-panel-title">개인별매출</div>
+            <div class="lib-panel-sub">월별 PDF · 누르면 그 달 PDF만 열려요</div>
+          </div>
+        </div>
+        <div class="lib-months">
+          <a class="lib-month latest" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/personal-2026-12.pdf" target="_blank" rel="noopener">12월 개인별매출<small>최신 · PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/personal-2026-11.pdf" target="_blank" rel="noopener">11월 개인별매출<small>PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/personal-2026-10.pdf" target="_blank" rel="noopener">10월 개인별매출<small>PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/personal-2026-09.pdf" target="_blank" rel="noopener">9월 개인별매출<small>PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/personal-2026-08.pdf" target="_blank" rel="noopener">8월 개인별매출<small>PDF</small></a>
+        </div>
+        <p class="lib-note">그 달 개인별 매출표 PDF예요. 누르면 이 사이트에서 그 PDF만 열려요.</p>
+      </div>
+
+      <div class="lib-panel-kind" id="libPanel-client" hidden>
+        <div class="lib-panel-head">
+          <span class="lib-panel-ico">🏢</span>
+          <div>
+            <div class="lib-panel-title">거래처별매출</div>
+            <div class="lib-panel-sub">월별 PDF · 누르면 그 달 PDF만 열려요</div>
+          </div>
+        </div>
+        <div class="lib-months">
+          <a class="lib-month latest" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/client-2026-12.pdf" target="_blank" rel="noopener">12월 거래처별매출<small>최신 · PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/client-2026-11.pdf" target="_blank" rel="noopener">11월 거래처별매출<small>PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/client-2026-10.pdf" target="_blank" rel="noopener">10월 거래처별매출<small>PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/client-2026-09.pdf" target="_blank" rel="noopener">9월 거래처별매출<small>PDF</small></a>
+          <a class="lib-month" href="https://kch56330-art.github.io/gaeop/dispatch/docs/sales/client-2026-08.pdf" target="_blank" rel="noopener">8월 거래처별매출<small>PDF</small></a>
+        </div>
+        <p class="lib-note">그 달 거래처별 매출표 PDF예요. 누르면 이 사이트에서 그 PDF만 열려요.</p>
       </div>
 
       <div class="lib-panel-kind" id="libPanel-cost" hidden>
@@ -1165,13 +1345,15 @@ const VIEW_TITLE = {
 };
 let currentView = 'dispatch';
 
-/* v45: 📂 자료실 전용 패널 — 🧾 거래명세서 · 💸 비용내역 · 💵 수금내역 카드를 누르면 이 화면 안에서
-   자체 호스팅 PDF(gaeop-repo/dispatch/docs/…) 링크만 보여 준다. null 이면 자료실 첫 화면. */
+/* v46: 📂 자료실 전용 패널 — 📄 개인별매출 · 🏢 거래처별매출 · 🧾 거래명세서 · 💸 비용내역 · 💵 수금내역 카드를 누르면
+   이 화면 안에서 자체 호스팅 PDF(gaeop-repo/dispatch/docs/…) 링크만 보여 준다. null 이면 자료실 첫 화면. */
 let libPanelKind = null;
 const LIB_PANEL_INFO = {
+  personal: { info: '📄 개인별매출 · 월별 PDF', hint: '월을 누르면 그 달 PDF' },
+  client: { info: '🏢 거래처별매출 · 월별 PDF', hint: '월을 누르면 그 달 PDF' },
+  statements: { info: '🧾 거래명세서 · 거래처별 PDF', hint: '월·거래처를 누르면 그 PDF' },
   cost: { info: '💸 비용내역 · 월별 PDF', hint: '월을 누르면 그 달 PDF' },
-  suegeum: { info: '💵 수금내역 · 월별 PDF', hint: '월을 누르면 그 달 PDF' },
-  statements: { info: '🧾 거래명세서 · 거래처별 PDF', hint: '월·거래처를 누르면 그 PDF' }
+  suegeum: { info: '💵 수금내역 · 월별 PDF', hint: '월을 누르면 그 달 PDF' }
 };
 
 function renderLibPanel() {
@@ -1192,7 +1374,10 @@ function renderLibPanel() {
       const months = box.querySelectorAll('.lib-stmt-month').length;
       const cur = box.querySelector('.lib-stmt-month:not([hidden])');
       const n = cur ? cur.querySelectorAll('.lib-chip').length : 0;
-      sub.textContent = months + '개월 · 거래처별 PDF ' + n + '개 · 누르면 그 PDF만 열려요';
+      const isLatest = !!cur && cur.dataset.stmtMonth === latestStmtMonth();
+      sub.textContent = months + '개월 · ' + (isLatest
+        ? '거래처별 PDF ' + n + '개 · 누르면 그 PDF'
+        : '거래처 ' + n + '곳 · 누르면 그 쪽');
     } else {
       sub.textContent = '월별 PDF ' + box.querySelectorAll('.lib-month').length + '개 · 누르면 그 달 PDF만 열려요';
     }
@@ -1507,7 +1692,7 @@ document.querySelectorAll('.view-btn').forEach(btn => {
   };
 });
 
-/* v45: 📂 자료실 카드(🧾 거래명세서 · 💸 비용내역 · 💵 수금내역) → 화면 안 전용 패널 (드라이브로 나가지 않는다) */
+/* v46: 📂 자료실 카드(📄 개인별매출 · 🏢 거래처별매출 · 🧾 거래명세서 · 💸 비용내역 · 💵 수금내역) → 화면 안 전용 패널 (드라이브로 나가지 않는다) */
 document.querySelectorAll('.lib-card[data-lib]').forEach(btn => {
   btn.onclick = () => openLibPanel(btn.dataset.lib);
 });

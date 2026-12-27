@@ -310,7 +310,7 @@ SSMW = [
     ("ssmw-043", "H-참튼튼압연도마선반 걸이식 식기건조대 (스테인리스, 85x25x30cm)", "주방·욕실", 34900,
      "https://www.coupang.com/vp/products/9653663303?itemId=28855266963&vendorItemId=96525649760",
      "work/sesang-manmul/images/coupang/p45_main_1000.jpg",
-     None),
+     "https://smartstore.naver.com/sesangmanmulshop/products/13979086531"),
     ("ssmw-038", "크리미 이동식 트롤리 빨래바구니 대용량 세탁바구니 틈새수납 (크림, 48x27x52cm)", "정리·수납", 18000,
      "https://www.coupang.com/vp/products/9568438209?itemId=28557796012&vendorItemId=96523617429",
      "work/sesang-manmul/images/coupang/p40_main_1000.jpg",

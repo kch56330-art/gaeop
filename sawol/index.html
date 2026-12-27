@@ -361,6 +361,7 @@
     border: 0;
     font: inherit;
     color: var(--on-hero);
+    text-decoration: none;
     cursor: pointer;
     padding: 8px 8px 9px;
     text-align: center;
@@ -667,6 +668,25 @@
     .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .sched-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 18px; }
   }
+
+  /* 3부 · 세상만물 비밀번호 잠금 창 */
+  .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(10 8 20 / .58); }
+  .gate[hidden] { display: none; }
+  .gate-card { width: 100%; max-width: 320px; max-height: 100%; overflow-y: auto; background: var(--card); color: var(--text); border-radius: var(--r-card); padding: 22px 18px 14px; text-align: center; box-shadow: 0 18px 50px rgb(0 0 0 / .35); }
+  .gate-card.shake { animation: gate-shake 320ms ease; }
+  @keyframes gate-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  .gate-kicker { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.3; }
+  .gate-title { margin: 2px 0 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
+  .gate-sub { margin: 6px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.4; }
+  .gate-dots { display: flex; justify-content: center; gap: 12px; margin: 16px 0 4px; }
+  .gate-dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--fill); box-shadow: inset 0 0 0 1.5px var(--quiet); }
+  .gate-dots span.on { background: var(--text); box-shadow: none; }
+  .gate-msg { min-height: 20px; margin: 4px 0 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--red); }
+  .gate-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .gate-key { appearance: none; border: 0; border-radius: 14px; background: var(--fill); color: var(--text); font-size: 22px; font-weight: 700; min-height: 52px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .gate-key:active { transform: scale(.96); background: var(--ground); }
+  .gate-key-del { font-size: 20px; }
+  .gate-close { appearance: none; border: 0; background: none; margin-top: 8px; min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 600; color: var(--quiet); cursor: pointer; }
 </style>
 </head>
 <body class="locked">
@@ -689,7 +709,7 @@
   <div class="lock-inner" id="lock-inner">
     <img class="lock-icon" src="icon-192.png" width="88" height="88" alt="사월 0418 아이콘">
     <h1 class="lock-title">사월</h1>
-    <p class="lock-sub">SP홀딩스 현황판 · 4자리 비밀번호를 눌러 주세요</p>
+    <p class="lock-sub">SP홀딩스 현황판 · 직원 비밀번호 4자리를 눌러 주세요</p>
 
     <div class="dots" id="dots" aria-hidden="true">
       <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -757,17 +777,17 @@
           <span class="pn-title">🐰 사월 전무 (사전무)</span>
           <span class="pn-sub">전 부서 실무 총괄</span>
         </div>
-        <button class="pnode pnode-staff" type="button" data-target="team-admin">
+        <a class="pnode pnode-staff" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">
           <span class="pn-title">🛡️ 관리부</span>
           <span class="pn-sub">자금·구독·법무<br>경매·정책자금 감시</span>
           <span class="lf-stat" id="leaf-admin-stat"></span>
-        </button>
+        </a>
       </div>
 
       <div class="connector branch" aria-hidden="true"><i></i><i></i><i></i></div>
 
       <div class="leaves">
-        <a class="leaf" href="../dispatch/">
+        <a class="leaf" href="../?staff=1">
           <span class="lf-emoji" aria-hidden="true">🚜</span>
           <span class="lf-tier">1부 · 본업</span>
           <span class="lf-name">가업지게차</span>
@@ -797,12 +817,12 @@
     <details class="team" id="team-gaeop" data-team="gaeop">
       <summary>
         <span class="t-top">
-          <a class="t-open" href="../dispatch/">
+          <a class="t-open" href="../?staff=1">
             <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
             <span class="t-id">
               <span class="t-kicker">1부 · 본업</span>
               <span class="t-name">가업지게차</span>
-              <span class="t-go">12월 배차일보 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+              <span class="t-go">직원화면 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
             </span>
           </a>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
@@ -812,8 +832,8 @@
       </summary>
       <div class="t-body">
         <div class="links">
-          <a class="lbtn primary" href="../dispatch/">📋 12월 배차일보 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          <a class="lbtn" href="../">가업지게차<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn primary" href="../?staff=1">🚜 직원화면 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../dispatch/">📋 12월 배차일보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn" href="../records/">작업확인서 정리<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
         <div class="flow">
@@ -917,7 +937,7 @@
         <div class="stats">
           <div class="srow"><span class="sk">쿠팡 윙</span><span class="sv" id="t3-products">—</span></div>
           <div class="srow"><span class="sk">아이템위너</span><span class="sv" id="t3-winner">—</span></div>
-          <div class="srow"><span class="sk">주문 · 문의</span><span class="sv" id="t3-orders">—</span></div>
+          <div class="srow"><span class="sk">문의</span><span class="sv" id="t3-inq">—</span></div>
           <div class="srow"><span class="sk">로켓그로스</span><span class="sv" id="t3-rocket">—</span></div>
           <div class="srow"><span class="sk">스마트스토어</span><span class="sv">세상만물샵 37종 판매중<small>네이버 가격비교 ON · 직접판매 12월.pdf 74행 (쿠팡 37 · 네이버 37)</small></span></div>
           <div class="srow"><span class="sk">최근 확인</span><span class="sv" id="t3-checked">—</span></div>
@@ -936,17 +956,23 @@
     <details class="team" id="team-admin" data-team="admin">
       <summary>
         <span class="t-top">
-          <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
-          <span class="t-id">
-            <span class="t-kicker">관리부 · 직속 스태프</span>
-            <span class="t-name">재무·법무·정보팀</span>
-          </span>
+          <a class="t-open" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+            <span class="t-id">
+              <span class="t-kicker">관리부 · 직속 스태프</span>
+              <span class="t-name">재무·법무·정보팀</span>
+              <span class="t-go">📁 지원서류 폴더 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+            </span>
+          </a>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
         </span>
         <span class="t-fig"><span class="t-num" id="t4-fig"></span></span>
         <span class="t-cap" id="t4-cap"></span>
       </summary>
       <div class="t-body">
+        <div class="links">
+          <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류 폴더 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
         <div class="flow">
           <div class="frow"><span class="fk">자금·구독</span><span class="fv">지메일 결제·구독 차단 감시 30분 · 유료구독 갱신일 사전 알림 매일 09:00</span></div>
           <div class="frow"><span class="fk">법무·환불</span><span class="fv">에스유컴퍼니 449만 원 <span class="tag red">기한 12-29 18:00</span> 최후 통첩 → 18:10 후속 법적 진행</span></div>
@@ -982,12 +1008,43 @@
 </main>
 </div>
 
+<!-- 3부 · 세상만물 비밀번호 잠금 창 -->
+<div class="gate" id="gate-commerce" hidden role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card" id="gate-card">
+    <p class="gate-kicker">3부 · 직접 판매</p>
+    <h2 class="gate-title" id="gate-title">🛒 세상만물 커머스</h2>
+    <p class="gate-sub">비밀번호 4자리를 눌러 주세요</p>
+    <div class="gate-dots" id="gate-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
+    <div class="gate-pad" id="gate-pad" role="group" aria-label="숫자 키패드">
+      <button class="gate-key" type="button" data-gate-key="1">1</button>
+      <button class="gate-key" type="button" data-gate-key="2">2</button>
+      <button class="gate-key" type="button" data-gate-key="3">3</button>
+      <button class="gate-key" type="button" data-gate-key="4">4</button>
+      <button class="gate-key" type="button" data-gate-key="5">5</button>
+      <button class="gate-key" type="button" data-gate-key="6">6</button>
+      <button class="gate-key" type="button" data-gate-key="7">7</button>
+      <button class="gate-key" type="button" data-gate-key="8">8</button>
+      <button class="gate-key" type="button" data-gate-key="9">9</button>
+      <span class="gate-key" aria-hidden="true" style="visibility:hidden"></span>
+      <button class="gate-key" type="button" data-gate-key="0">0</button>
+      <button class="gate-key gate-key-del" type="button" data-gate-key="del" aria-label="한 자리 지우기">⌫</button>
+    </div>
+    <button class="gate-close" id="gate-close" type="button">닫기</button>
+  </div>
+</div>
+
 <script id="board-data" type="application/json">{"dispatch":{"month":12,"count":198,"hours":344.0,"amount":28340000,"cash_count":21,"cash_amount":2330000,"last_date":"2026-12-26","oen_total":{"count":56,"hours":150.0,"amount":12000000},"oen_2nd":{"count":15,"hours":43.0,"amount":3440000,"with_vat":3784000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-26","client":"오엔건설","amount":240000,"worker":"권철오"},{"date":"2026-12-26","client":"오엔건설","amount":160000,"worker":"권철오"},{"date":"2026-12-26","client":"지오건설","amount":70000,"worker":"권철오"}]},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":29,"synced":"2026-12-27 05:55","total_views":19986,"videos":120,"shorts":95,"longs":25,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"wing":{"checked_at":"2026-12-26 21:12","orders":0,"inquiries":0,"products":37,"options":80,"winner":73,"not_winner":7,"rocket":"검토중"},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"12-29 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"}],"schedules_total":28}</script>
 <script>
 (function () {
-  /* ───────────────────────── 잠금 (비밀번호 0418) ───────────────────────── */
-  var PIN_HASH = 'bb29828e1c18c60942f93a158f02e11c231c037f6306a82b6d6b19a19a59825a';
-  var PIN_DJB2 = 3975038398;
+  /* ───────────────────────── 잠금 (직원 비밀번호 8019·7115·6386, 차현님 0418) ───────────────────────── */
+  var PIN_HASHES = [
+    'bb29828e1c18c60942f93a158f02e11c231c037f6306a82b6d6b19a19a59825a', /* 0418 */
+    '7ab6db39681f07a165c7fad259c9039489dff6b12f23a7aca838341dc619ce94', /* 8019 */
+    '548d800550cf3d5844fcfa49a38228589b42bdd801e0a49dda12c03c27948d12', /* 7115 */
+    '821d58f0bf9aaef2d4e6f2c77b9a52676322be15ebb052d19cecbe53cafa7ede'  /* 6386 */
+  ];
+  var PIN_DJB2S = [3975038398, 3975321523, 3975142801, 3975109336];
   var LS_KEY = 'sawol_unlock_remember_v1';
   var SS_KEY = 'sawol_unlock_session_v1';
 
@@ -1014,10 +1071,10 @@
       return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
         var hex = '';
         new Uint8Array(buf).forEach(function (b) { hex += ('0' + b.toString(16)).slice(-2); });
-        return hex === PIN_HASH;
-      }).catch(function () { return djb2(s) === PIN_DJB2; });
+        return PIN_HASHES.indexOf(hex) !== -1;
+      }).catch(function () { return PIN_DJB2S.indexOf(djb2(s)) !== -1; });
     }
-    return Promise.resolve(djb2(s) === PIN_DJB2);
+    return Promise.resolve(PIN_DJB2S.indexOf(djb2(s)) !== -1);
   }
   function djb2(str) {
     var h = 5381;
@@ -1178,7 +1235,7 @@
     /* 꼭대기 대진표 잎 노드 숫자 */
     set('leaf-gaeop-stat', '매출<b>' + man(d.amount) + '원</b>');
     set('leaf-media-stat', '구독 ' + num(y.subscribers) + '명<b>조회 ' + wan(y.total_views) + '회</b>');
-    set('leaf-commerce-stat', '판매 ' + num(w.products) + '종<b>주문 ' + num(w.orders) + '건</b>');
+    set('leaf-commerce-stat', '등록 상품<b>' + num(w.products) + '종</b>');
     set('leaf-admin-stat', '가동 자동화<b>' + num(total) + '개</b>');
 
     /* 1부 · 가업지게차 */
@@ -1213,14 +1270,14 @@
       } else if (cCard.previousElementSibling !== document.getElementById('team-media')) {
         teamsEl.insertBefore(cCard, document.getElementById('team-admin'));
       }
-      set('t3-flag', hot ? '주문 ' + num(orders) + '건!' : '');
+      set('t3-flag', hot ? '새 주문!' : '');
     }
     if (cLeaf) cLeaf.classList.toggle('hot', hot);
     set('t3-fig', fig(num(w.products), '종'));
-    set('t3-cap', '쿠팡 윙 ' + num(w.products) + '종 · 스마트스토어 37종 판매중 · 주문 ' + num(w.orders) + '건');
+    set('t3-cap', '쿠팡 윙 ' + num(w.products) + '종 · 스마트스토어 37종 판매중');
     set('t3-products', num(w.products) + '종 · ' + num(w.options) + '옵션 판매중');
     set('t3-winner', num(w.winner) + ' / ' + num(w.products ? (w.winner || 0) + (w.not_winner || 0) : 0) + '<small>아님 ' + num(w.not_winner) + '</small>');
-    set('t3-orders', num(w.orders) + '건 · ' + num(w.inquiries) + '건');
+    set('t3-inq', num(w.inquiries) + '건');
     set('t3-rocket', esc(w.rocket || '—'));
     set('t3-checked', esc(w.checked_at || '—'));
 
@@ -1288,6 +1345,85 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && lockEl.hidden) pull(false);
   });
+
+  /* ── 3부 · 세상만물 비밀번호 잠금 (8019) ── */
+  (function () {
+    var GATE_DJB2 = 3975321523; /* djb2('sawol-v1:8019') */
+    var gate = document.getElementById('gate-commerce');
+    var gateCard = document.getElementById('gate-card');
+    var gateDots = Array.prototype.slice.call(document.querySelectorAll('#gate-dots span'));
+    var gateMsg = document.getElementById('gate-msg');
+    var gatePad = document.getElementById('gate-pad');
+    var gateClose = document.getElementById('gate-close');
+    var card = document.getElementById('team-commerce');
+    var leaf = document.querySelector('.leaf[data-target="team-commerce"]');
+    if (!gate || !card) return;
+    var unlocked = false, pin = '', pending = null, pendingLink = null;
+
+    function djb2(str) {
+      var h = 5381;
+      for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0);
+      return h >>> 0;
+    }
+    function paint() { gateDots.forEach(function (d, i) { d.classList.toggle('on', i < pin.length); }); }
+    function reset() { pin = ''; paint(); gateMsg.textContent = ''; }
+    function openGate() { reset(); gate.hidden = false; document.body.style.overflow = 'hidden'; }
+    function closeGate() { gate.hidden = true; document.body.style.overflow = ''; pending = null; pendingLink = null; reset(); }
+    function fail() {
+      gateMsg.textContent = '비밀번호가 맞지 않아요. 다시 눌러 주세요.';
+      gateCard.classList.remove('shake'); void gateCard.offsetWidth; gateCard.classList.add('shake');
+      setTimeout(function () { pin = ''; paint(); gateCard.classList.remove('shake'); }, 380);
+    }
+    function revealCard() {
+      card.open = true;
+      var top = card.getBoundingClientRect().top + window.pageYOffset - 10;
+      try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, top); }
+    }
+    function submit() {
+      if (pin.length !== 4) return;
+      if (djb2('sawol-v1:' + pin) !== GATE_DJB2) { fail(); return; }
+      unlocked = true;
+      var fn = pending, link = pendingLink;
+      pending = null; pendingLink = null;
+      gate.hidden = true; document.body.style.overflow = ''; reset();
+      if (fn) fn();
+      if (link) link.click();
+    }
+    function press(k) {
+      if (k === 'del') { pin = pin.slice(0, -1); paint(); return; }
+      if (!/^[0-9]$/.test(k) || pin.length >= 4) return;
+      pin += k; paint(); gateMsg.textContent = '';
+      if (pin.length === 4) submit();
+    }
+    gatePad.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-gate-key]');
+      if (b) press(b.getAttribute('data-gate-key'));
+    });
+    gateClose.addEventListener('click', closeGate);
+    gate.addEventListener('click', function (e) { if (e.target === gate) closeGate(); });
+    document.addEventListener('keydown', function (e) {
+      if (gate.hidden) return;
+      if (/^[0-9]$/.test(e.key)) { press(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { press('del'); e.preventDefault(); }
+      else if (e.key === 'Escape') { closeGate(); }
+    });
+
+    function guard(el) {
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        if (unlocked) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        pending = revealCard;
+        pendingLink = (el.tagName === 'A') ? el : a;
+        openGate();
+      }, true);
+    }
+    guard(leaf);
+    guard(card);
+  })();
 
   render();
 })();

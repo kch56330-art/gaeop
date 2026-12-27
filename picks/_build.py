@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("peunklin-drain-cleaner-1-5l", "펑크린 울트라겔 배수관 세정제, 1.5L, 1개", "주방·욕실", 41, 8940, 15270, None, "로켓배송",
+     "https://link.coupang.com/a/jPKLn1x7OS", "work/shorts-20261228-morning/coupang/1-drain.jpg"),
+    ("mothershome-memoryfoam-bathmat", "마더스홈 메모리폼 발매트, 그레이", "주방·욕실", 73, 7930, 30200, None, "로켓배송",
+     "https://link.coupang.com/a/jPKNSnvp7s", "work/shorts-20261228-morning/coupang/2-mat.jpg"),
+    ("toreta-ion-drink-500-24", "토레타 이온음료, 500ml, 24개", "먹거리", 35, 15670, 24200, None, "로켓배송",
+     "https://link.coupang.com/a/jPKPpKiBDU", "work/shorts-20261228-morning/coupang/3-toreta.jpg"),
+    ("commet-titanium-frying-pan-28", "코멧 키친 티타늄코팅 후라이팬, 28 cm, 1개", "주방·욕실", 50, 12290, 25000, None, "로켓배송",
+     "https://link.coupang.com/a/jPKQFkh5TU", "work/shorts-20261228-morning/coupang/4-pan.jpg"),
+    ("dentibon-giorno-toothbrush-16", "덴티본조르노 딥다이브 듀얼 액션 이중미세모 칫솔, 16개입, 1세트", "뷰티·건강", 68, 7870, 25000, None, "로켓배송",
+     "https://link.coupang.com/a/jPKRQBXyPk", "work/shorts-20261228-morning/coupang/5-toothbrush.jpg"),
     ("brown-premium-yellow-wipes-72-10", "브라운 프리미엄 옐로우 도톰한 아기 물티슈 캡형, 73g, 72매, 10개", "차량·생활", 45, 18900, 34900, None, "로켓배송",
      "https://link.coupang.com/a/jN571d0w7U", "work/shorts-20261227-morning/coupang/1-wipes.jpg"),
     ("haraz-argan-oil-hair-serum-100", "하라즈 아르간 오일 헤어 세럼, 100ml, 2개", "뷰티·건강", 70, 9910, 33800, None, "로켓배송",
@@ -463,6 +473,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-reusable-carpet-antislip-pads", "미끄럼 방지 카펫 러그 패드 (4/8개 · 재사용 · 모서리 말림·밀림 방지 · 블랙·그레이)", "주방·욕실", None, 2300, 2340, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4dXYTg4", "work/shorts-20261228-morning/ali/ali-carpet.png"),
+    ("ali-stainless-drain-basket-hanging", "스테인리스 싱크대 걸이 배수 바구니 (1/2개 · 행잉 거치대 · 주방·욕실 수납)", "주방·욕실", None, 2060, 2086, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c2xjevze", "work/shorts-20261228-morning/ali/ali-drain.png"),
     ("ali-ugreen-wireless-mouse-bt5", "UGREEN 무선 마우스 블루투스 5.0 (4000DPI · 6버튼 · 무소음 · 2.4G/블루투스 · 맥북·태블릿·노트북)", "디지털·가전", None, 13594, 15444, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c3W8IGCC", "work/shorts-20261227-evening/ali/ali-mouse.png"),
     ("ali-kitchen-glove-holder", "주방 고무장갑 걸이 홀더 (벽걸이 접착식 · 설거지 장갑·행주 걸이 · 1pc/4pcs · 블랙·화이트)", "주방·욕실", None, 2200, 4488, "알리", "무료배송",

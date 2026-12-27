@@ -312,17 +312,45 @@
   img, video, canvas { max-width: 100%; }
 
   /* v25: 배차일보 · 수금내역 · 비용내역 선택 단추 — 한 화면에서 세 내역을 골라 본다 */
+  /* v40: 📂 자료실 단추를 더해 4개 — 좁은 폰에서도 한 줄에 들어가게 글자를 화면 폭에 맞춘다 */
   .view-tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     margin-top: 12px;
   }
   .view-btn {
     border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08);
-    color: #fff; padding: 9px 2px; border-radius: 10px; min-width: 0;
-    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    color: #fff; padding: 9px 1px; border-radius: 10px; min-width: 0;
+    font-family: inherit; font-size: clamp(10px, 2.95vw, 12.5px); font-weight: 800;
     letter-spacing: -0.03em; white-space: nowrap; cursor: pointer;
   }
   .view-btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+  .stats[hidden], .list[hidden], .library[hidden] { display: none !important; }
+  /* v40: 자료실 — 구글 드라이브 12월 자료 4종을 카드 단추로 바로 연다 */
+  .library { display: flex; flex-direction: column; gap: 10px; }
+  .lib-cap {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 2px 4px 0; font-size: 12px; font-weight: 800; color: var(--muted);
+  }
+  .lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lib-card {
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 14px 12px; box-shadow: var(--shadow);
+    text-decoration: none; color: var(--ink); cursor: pointer;
+  }
+  .lib-card:active { background: var(--surface-2); }
+  .lib-ico { font-size: 22px; line-height: 1.1; }
+  .lib-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
+  .lib-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+  .lib-go {
+    margin-top: 7px; font-size: 11.5px; font-weight: 800; color: var(--accent);
+    white-space: nowrap;
+  }
+  .lib-note {
+    margin: 0; padding: 10px 12px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--ink);
+    font-size: 12px; font-weight: 700; line-height: 1.45; word-break: keep-all;
+  }
   .stat-val.sm { font-size: 14.5px; }
   .toolbar[hidden] { display: none; }
   .sync-link[hidden] { display: none; }
@@ -435,6 +463,7 @@
       <button class="view-btn active" type="button" data-view="dispatch">📋 배차일보</button>
       <button class="view-btn" type="button" data-view="suegeum">💰 수금내역</button>
       <button class="view-btn" type="button" data-view="cost">🧾 비용내역</button>
+      <button class="view-btn" type="button" data-view="library">📂 자료실</button>
     </div>
     <div class="stats" id="statsRow"></div>
   </div>
@@ -460,6 +489,38 @@
   </div>
 
   <div id="contentArea" class="list"></div>
+
+  <!-- v40: 📂 자료실 — 구글 드라이브 12월 자료 4종 (미수금내역은 거래처별매출 폴더 8~12월) -->
+  <div id="libraryView" class="library" hidden>
+    <div class="lib-cap"><span>구글 드라이브 자료</span><span>12월 최신본</span></div>
+    <div class="lib-grid">
+      <a class="lib-card" href="https://drive.google.com/file/d/1mMiAHTlUevdti9oWlIef-TTPz0EQWpbu/view" target="_blank" rel="noopener">
+        <span class="lib-ico">📄</span>
+        <span class="lib-name">개인별매출</span>
+        <span class="lib-sub">12월 PDF · 사람별 매출</span>
+        <span class="lib-go">드라이브에서 열기 ›</span>
+      </a>
+      <a class="lib-card" href="https://drive.google.com/file/d/11MbBMdEvDLQ5WrG9RdZ2Vfazz1Wygw74/view" target="_blank" rel="noopener">
+        <span class="lib-ico">🏢</span>
+        <span class="lib-name">거래처별매출</span>
+        <span class="lib-sub">12월 PDF · 거래처별 매출</span>
+        <span class="lib-go">드라이브에서 열기 ›</span>
+      </a>
+      <a class="lib-card" href="https://drive.google.com/file/d/1QcjaMbV599aISHmXLKsQ6DSz4chjndxy/view" target="_blank" rel="noopener">
+        <span class="lib-ico">🧾</span>
+        <span class="lib-name">거래명세서</span>
+        <span class="lib-sub">12월 PDF · 거래처별 명세서</span>
+        <span class="lib-go">드라이브에서 열기 ›</span>
+      </a>
+      <a class="lib-card" href="https://drive.google.com/drive/folders/1QZ2mMZEVulMXt3Wp0K_Jq_1mmjtQ90bY" target="_blank" rel="noopener">
+        <span class="lib-ico">📂</span>
+        <span class="lib-name">미수금내역</span>
+        <span class="lib-sub">거래처별매출 폴더 · 8~12월</span>
+        <span class="lib-go">드라이브에서 열기 ›</span>
+      </a>
+    </div>
+    <p class="lib-note">미수금내역은 거래처별매출 폴더(8~12월)에서 잔액 기준으로 봐요. 버튼을 누르면 구글 드라이브에서 열려요.</p>
+  </div>
 </div>
 
 <div class="sync-bar">
@@ -856,7 +917,8 @@ function renderCost() {
 const VIEW_TITLE = {
   dispatch: '📋 12월 배차일보',
   suegeum: '💰 12월 수금내역',
-  cost: '🧾 12월 비용내역'
+  cost: '🧾 12월 비용내역',
+  library: '📂 12월 자료실'
 };
 let currentView = 'dispatch';
 
@@ -885,6 +947,10 @@ function updateSyncBar() {
     info.textContent = '12월 수금내역 기준 (12/25) · ' + SUEGEUM_ROWS.length + '건';
     if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
+  } else if (currentView === 'library') {
+    info.textContent = '구글 드라이브 자료 · 12월';
+    if (hint) hint.textContent = '누르면 드라이브에서 열려요';
+    if (link) link.hidden = true;
   } else {
     info.textContent = '12월 비용내역 기준 (12/25)';
     if (hint) hint.textContent = '드라이브 비용내역 표 그대로예요';
@@ -898,6 +964,12 @@ function render() {
   });
   document.getElementById('headerTitle').textContent = VIEW_TITLE[currentView];
   document.getElementById('toolbar').hidden = currentView !== 'dispatch';
+  /* v40: 자료실은 드라이브 단추만 보여 주고 배차일보 통계·목록은 숨긴다 */
+  const isLibrary = currentView === 'library';
+  document.getElementById('statsRow').hidden = isLibrary;
+  document.getElementById('contentArea').hidden = isLibrary;
+  document.getElementById('libraryView').hidden = !isLibrary;
+  if (isLibrary) { updateSyncBar(); return; }
   if (currentView === 'suegeum') renderSuegeum();
   else if (currentView === 'cost') renderCost();
   else renderDispatch();

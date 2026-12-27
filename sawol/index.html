@@ -346,6 +346,9 @@
   .refresh:active, .lockbtn:active { transform: scale(.94); }
   .refresh .glyph, .lockbtn .glyph { width: 20px; height: 20px; }
   .refresh.spinning .glyph { animation: spin 700ms linear infinite; }
+  .relock-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; margin: 10px 0 0; padding: 0 18px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .12); color: var(--gold-bright); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.2; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(243 201 107 / .48); transition: transform 120ms ease-out; -webkit-tap-highlight-color: transparent; }
+  .relock-btn[hidden] { display: none; }
+  .relock-btn:active { transform: scale(.95); }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .pyramid {
@@ -617,6 +620,11 @@
   .lbtn.primary:active { opacity: .86; }
   .lbtn.primary .glyph { width: 18px; height: 18px; color: #FFFFFF; }
 
+  /* 관리부 카드 본문: 두 버튼만 크게 (2026-12-27) */
+  #team-admin .t-body .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
+  #team-admin .t-body .lbtn.primary { flex: none; width: 100%; min-height: 58px; padding: 0 10px; border-radius: 16px; font-size: 16.5px; white-space: nowrap; }
+  #team-admin .t-body .lbtn.primary .glyph { display: none; }
+
   /* 드라이브 바로가기 (부서 상세 카드 안) */
   .drive { display: flex; flex-direction: column; gap: 7px; }
   .drv-cap { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
@@ -711,6 +719,9 @@
   .gate-key:active { transform: scale(.96); background: var(--ground); }
   .gate-key-del { font-size: 20px; }
   .gate-close { appearance: none; border: 0; background: none; margin-top: 8px; min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 600; color: var(--quiet); cursor: pointer; }
+  .gate-remember { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; margin: 6px 0 2px; font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.3; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .gate-remember input { flex: 0 0 auto; width: 21px; height: 21px; margin: 0; accent-color: var(--text); cursor: pointer; }
+  .gate-remember:active { opacity: .72; }
 
   /* 관리부 · 8019 잠금 (잠긴 동안은 카드 내용 전체를 숨긴다) */
   .team.is-locked .t-body { display: none; }
@@ -787,7 +798,7 @@
 
     <div class="pyramid" role="group" aria-label="회사 조직 대진표">
       <div class="pnode">
-        <span class="pn-title">👑 회장님</span>
+        <span class="pn-title">👑 경영총괄</span>
         <span class="pn-sub">방향 결정 · 컨펌 · 자금</span>
       </div>
 
@@ -828,6 +839,7 @@
         </a>
       </div>
       <p class="hero-hint">부서를 누르면 열립니다 · 1부 가업지게차·관리부는 비밀번호 확인 후 열려요</p>
+      <button class="relock-btn" id="relock-btn" type="button" hidden>🔒 다시 잠그기</button>
     </div>
   </section>
 
@@ -980,26 +992,11 @@
           </a>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
         </span>
-        <span class="t-fig"><span class="t-num" id="t4-fig"></span></span>
-        <span class="t-cap" id="t4-cap"></span>
       </summary>
       <div class="t-body">
         <div class="links" id="admin-actions">
           <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn primary" href="../picks/sourcing.html" target="_blank" rel="noopener noreferrer">📥 소싱후보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-        </div>
-        <div class="flow">
-          <div class="frow"><span class="fk">자금·구독</span><span class="fv">지메일 결제·구독 차단 감시 30분 · 유료구독 갱신일 사전 알림 매일 09:00</span></div>
-          <div class="frow"><span class="fk">법무·환불</span><span class="fv">에스유컴퍼니 449만 원 <span class="tag red">기한 12-29 18:00</span> 최후 통첩 → 18:10 후속 법적 진행</span></div>
-          <div class="frow"><span class="fk">정보·투자</span><span class="fv">2027 정책자금 공고 2시간 · 홍문동 경매 6시간 · 연라동 255-10 경매 2027-01-13</span></div>
-        </div>
-        <div class="stats">
-          <div class="srow"><span class="sk">CapCut</span><span class="sv">12-28 첫 달 2,000원<small>2027-01-28부터 월 19,800원</small></span></div>
-          <div class="srow"><span class="sk">Adobe</span><span class="sv">월 10,600원<small>유지·해지 선택 대기</small></span></div>
-          <div class="srow"><span class="sk">Kling AI Pro</span><span class="sv">2027-01-18 갱신</span></div>
-          <div class="srow"><span class="sk">Google AI Pro</span><span class="sv">2027-01-25 갱신 · 월 29,000원</span></div>
-          <div class="srow"><span class="sk">449만 원 환불</span><span class="sv">12-29 18:10 후속 진행 예약<small>유튜브 신고 · 공정위 · 방송 제보</small></span></div>
-          <div class="srow"><span class="sk">감시</span><span class="sv">정책자금 공고 2시간 · 홍문동 경매 6시간<small>연라동 경매 결과 2027-01-13 14:00</small></span></div>
         </div>
       </div>
     </details>
@@ -1031,6 +1028,10 @@
     <p class="gate-sub" id="gate-sub">관리자 비밀번호 4자리를 눌러 주세요</p>
     <div class="gate-dots" id="gate-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
+    <label class="gate-remember" for="gate-remember">
+      <input type="checkbox" id="gate-remember">
+      <span>이 기기에서 기억하기</span>
+    </label>
     <div class="gate-pad" id="gate-pad" role="group" aria-label="숫자 키패드">
       <button class="gate-key" type="button" data-gate-key="1">1</button>
       <button class="gate-key" type="button" data-gate-key="2">2</button>
@@ -1243,6 +1244,8 @@
     var gateMsg = document.getElementById('gate-msg');
     var gatePad = document.getElementById('gate-pad');
     var gateClose = document.getElementById('gate-close');
+    var gateRemember = document.getElementById('gate-remember');
+    var relockBtn = document.getElementById('relock-btn');
     if (!gate) return;
     var mode = 'admin'; /* 'admin' | 'gaeop' */
     var pin = '';
@@ -1257,6 +1260,13 @@
     var gaeopLink = gaeopCard ? gaeopCard.querySelector('.t-open') : null;
     var gaeopGo = document.getElementById('gaeop-go-text');
     var gaeopOpen = false;
+
+    /* 이 기기에서 기억하기 (localStorage) — 1부·관리부 각각 따로 저장 */
+    var REMEMBER_ADMIN = 'sawol_remember_admin';
+    var REMEMBER_GAEOP = 'sawol_remember_gaeop';
+    function rememberGet(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
+    function rememberSet(k, on) { try { if (on) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) {} }
+    function paintRelock() { if (relockBtn) relockBtn.hidden = !(adminOpen || gaeopOpen); }
 
     function djb2(str) {
       var h = 5381;
@@ -1274,6 +1284,7 @@
       mode = which;
       if (which === 'admin') setGateText('관리부 · 직속 스태프', '🛡️ 관리부', '관리자 비밀번호 4자리를 눌러 주세요');
       else setGateText('1부 · 본업', '🚜 가업지게차', '직원 비밀번호 4자리를 눌러 주세요');
+      if (gateRemember) gateRemember.checked = false;
       reset();
       gate.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -1300,11 +1311,12 @@
       try { window.scrollTo({ top: top, behavior: 'smooth' }); }
       catch (e) { window.scrollTo(0, top); }
     }
-    function unlockAdmin(scroll) {
+    function unlockAdmin(scroll, noOpen) {
       adminOpen = true;
-      if (adminCard) { adminCard.classList.remove('is-locked'); adminCard.open = true; }
-      if (adminGo) adminGo.textContent = '🔓 8019 해제 · 📁 지원서류 · 📥 소싱후보';
+      if (adminCard) { adminCard.classList.remove('is-locked'); if (!noOpen) adminCard.open = true; }
+      if (adminGo) adminGo.textContent = '🔓 열림';
       fillLinks();
+      paintRelock();
       if (scroll && adminCard) scrollTo(adminCard);
     }
     function lockAdmin() {
@@ -1312,12 +1324,14 @@
       if (adminCard) { adminCard.classList.add('is-locked'); adminCard.open = false; }
       if (adminGo) adminGo.textContent = '🔒 8019 잠금 · 눌러서 열기';
       clearLinks();
+      paintRelock();
     }
-    function unlockGaeop(scroll) {
+    function unlockGaeop(scroll, noOpen) {
       gaeopOpen = true;
-      if (gaeopCard) { gaeopCard.classList.remove('is-locked'); gaeopCard.open = true; }
+      if (gaeopCard) { gaeopCard.classList.remove('is-locked'); if (!noOpen) gaeopCard.open = true; }
       if (gaeopLeaf) gaeopLeaf.classList.remove('is-locked');
       if (gaeopGo) gaeopGo.textContent = '직원화면 열기';
+      paintRelock();
       if (scroll && gaeopCard) scrollTo(gaeopCard);
     }
     function lockGaeop() {
@@ -1325,17 +1339,21 @@
       if (gaeopCard) { gaeopCard.classList.add('is-locked'); gaeopCard.open = false; }
       if (gaeopLeaf) gaeopLeaf.classList.add('is-locked');
       if (gaeopGo) gaeopGo.textContent = '🔒 비밀번호 필요 · 눌러서 열기';
+      paintRelock();
     }
     function submit() {
       if (pin.length !== 4) return;
       var h = djb2('sawol-v1:' + pin);
+      var keep = !!(gateRemember && gateRemember.checked);
       if (mode === 'admin') {
         if (h !== PIN_ADMIN) { fail(); return; }
         gate.hidden = true; document.body.style.overflow = ''; reset();
+        rememberSet(REMEMBER_ADMIN, keep);
         unlockAdmin(true);
       } else {
         if (PIN_STAFF.indexOf(h) === -1) { fail(); return; }
         gate.hidden = true; document.body.style.overflow = ''; reset();
+        rememberSet(REMEMBER_GAEOP, keep);
         unlockGaeop(true);
       }
     }
@@ -1386,8 +1404,19 @@
       if (!gaeopOpen) { e.preventDefault(); openGate('gaeop'); }
     });
 
+    if (relockBtn) relockBtn.addEventListener('click', function () {
+      rememberSet(REMEMBER_ADMIN, false);
+      rememberSet(REMEMBER_GAEOP, false);
+      lockAdmin();
+      lockGaeop();
+    });
+
     lockAdmin();
     lockGaeop();
+    /* 이 기기에서 기억해 둔 부서는 다음 방문·새로고침 때 자동으로 풀어 둔다 */
+    if (rememberGet(REMEMBER_ADMIN)) unlockAdmin(false, true);
+    if (rememberGet(REMEMBER_GAEOP)) unlockGaeop(false, true);
+    paintRelock();
   })();
 
   render();

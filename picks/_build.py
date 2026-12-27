@@ -788,6 +788,11 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 .sm-btn:disabled{opacity:.6}
 .sm-msg{margin:10px 0 0; font-size:13px; font-weight:700; color:#b42318; min-height:1.2em}
 .sm-msg.ok{color:#067647}
+.sm-remember{display:flex; align-items:center; gap:9px; min-height:44px; margin:8px 0 0; font-size:14.5px; font-weight:800; color:var(--ink); cursor:pointer; user-select:none}
+.sm-remember input{flex:0 0 auto; width:21px; height:21px; margin:0; accent-color:var(--accent); cursor:pointer}
+.sm-relockrow{display:flex; justify-content:flex-end; margin:0}
+.sm-relock{border:0; border-radius:999px; background:#f1f3f6; color:#39404d; font-family:inherit; font-size:13px; font-weight:800; min-height:44px; padding:0 16px; cursor:pointer}
+.sm-relock:active{transform:scale(.97)}
 .sm-form{display:flex; flex-direction:column; gap:12px; margin-top:14px}
 .sm-field label{display:block; font-size:12.5px; font-weight:800; color:#374151; margin:0 0 5px}
 .sm-field input[type=url], .sm-field input[type=text], .sm-field textarea{width:100%; border:1px solid var(--line); border-radius:12px; font-family:inherit; font-size:15px; padding:11px 12px; outline:none; background:#fff; color:var(--ink)}
@@ -891,8 +896,13 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
         <button type="button" class="sm-btn" id="smPinGo">확인</button>
       </div>
       <p class="sm-msg" id="smPinMsg"></p>
+      <label class="sm-remember" for="smRemember">
+        <input type="checkbox" id="smRemember">
+        <span>이 기기에서 기억하기</span>
+      </label>
     </div>
     <form id="smForm" class="sm-form" hidden novalidate>
+      <div class="sm-relockrow"><button type="button" class="sm-relock" id="smRelock">🔒 다시 잠그기</button></div>
       <div class="sm-field">
         <label for="smUrl">상품 링크 (쿠팡·도매 사이트 주소)</label>
         <input id="smUrl" type="url" inputmode="url" placeholder="https://..." autocomplete="off" required>
@@ -984,7 +994,12 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   var sendBtn = document.getElementById('smSend');
   var imgInput = document.getElementById('smImage');
   var preview = document.getElementById('smPreview');
-  var unlocked = false;
+  var rememberBox = document.getElementById('smRemember');
+  var relockBtn = document.getElementById('smRelock');
+  var REMEMBER_KEY = 'sm_picks_remember';
+  function rememberGet(){ try { return localStorage.getItem(REMEMBER_KEY) === '1'; } catch (e) { return false; } }
+  function rememberSet(on){ try { if (on) localStorage.setItem(REMEMBER_KEY, '1'); else localStorage.removeItem(REMEMBER_KEY); } catch (e) {} }
+  var unlocked = rememberGet();
   var imgData = '';
   function djb2(str){ var h = 5381; for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0); return h >>> 0; }
   function showStep(step){ pinStep.hidden = step !== 1; form.hidden = step !== 2; }
@@ -993,6 +1008,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     pinMsg.textContent = ''; setMsg('', true);
+    if (rememberBox) rememberBox.checked = false;
     sub.textContent = unlocked ? '링크·사진·메모를 적어 보내면 소싱후보 폴더에 저장돼요.' : '관리자 비밀번호 4자리를 입력해 주세요.';
     showStep(unlocked ? 2 : 1);
     if (!unlocked) { pinInput.value = ''; setTimeout(function(){ try { pinInput.focus(); } catch(e){} }, 60); }
@@ -1003,6 +1019,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     if (v.length !== 4) { pinMsg.textContent = '4자리 비밀번호를 입력해 주세요.'; return; }
     if (djb2('sawol-v1:' + v) !== PIN_DJB2) { pinMsg.textContent = '비밀번호가 맞지 않아요.'; pinInput.value = ''; pinInput.focus(); return; }
     unlocked = true;
+    rememberSet(!!(rememberBox && rememberBox.checked));
     sub.textContent = '링크·사진·메모를 적어 보내면 소싱후보 폴더에 저장돼요.';
     showStep(2);
   }
@@ -1034,6 +1051,14 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   modal.addEventListener('click', function(ev){ if (ev.target === modal) closeSm(); });
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && modal.classList.contains('open')) closeSm(); });
   document.getElementById('smPinGo').addEventListener('click', checkPin);
+  if (relockBtn) relockBtn.addEventListener('click', function(){
+    unlocked = false; rememberSet(false);
+    if (rememberBox) rememberBox.checked = false;
+    pinInput.value = ''; pinMsg.textContent = '';
+    sub.textContent = '관리자 비밀번호 4자리를 입력해 주세요.';
+    showStep(1);
+    setTimeout(function(){ try { pinInput.focus(); } catch(e){} }, 60);
+  });
   pinInput.addEventListener('input', function(){ this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); });
   pinInput.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); checkPin(); } });
   imgInput.addEventListener('change', function(){
@@ -1111,6 +1136,11 @@ a{color:#1d4ed8; text-decoration:none}
 .pinrow input{flex:1; min-width:0; border:1px solid var(--line); border-radius:12px; font-size:22px; font-weight:900; letter-spacing:.35em;
   text-align:center; padding:11px 8px; font-family:inherit; outline:none; background:#fff}
 .pinrow input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,69,44,.12)}
+.remember{display:flex; align-items:center; gap:9px; min-height:44px; margin:8px 0 0; font-size:14.5px; font-weight:800; color:var(--ink); cursor:pointer; user-select:none}
+.remember input{flex:0 0 auto; width:21px; height:21px; margin:0; accent-color:var(--accent); cursor:pointer}
+.relockrow{display:flex; justify-content:flex-end; margin:0}
+.relockbtn{border:0; border-radius:999px; background:#f1f3f6; color:#39404d; font-family:inherit; font-size:13px; font-weight:800; min-height:44px; padding:0 16px; cursor:pointer}
+.relockbtn:active{transform:scale(.97)}
 .btn{border:0; border-radius:12px; background:var(--ink); color:#fff; font-family:inherit; font-weight:900; font-size:15px;
   padding:13px 16px; cursor:pointer; min-height:46px}
 .btn.primary{background:var(--accent); box-shadow:0 2px 0 var(--accent-d); width:100%}
@@ -1152,10 +1182,15 @@ form{display:flex; flex-direction:column; gap:12px}
       <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="관리자 비밀번호 4자리">
       <button type="button" class="btn" id="pinGo">확인</button>
     </div>
+    <label class="remember" for="pinRemember">
+      <input type="checkbox" id="pinRemember">
+      <span>이 기기에서 기억하기</span>
+    </label>
     <p class="msg" id="pinMsg"></p>
   </section>
 
   <section class="card" id="formCard" hidden>
+    <div class="relockrow"><button type="button" class="relockbtn" id="pinRelock">🔒 다시 잠그기</button></div>
     <form id="form" novalidate>
       <div class="field">
         <label for="url">상품 링크 (쿠팡·도매 사이트 주소)</label>
@@ -1194,23 +1229,34 @@ form{display:flex; flex-direction:column; gap:12px}
   var pinInput = document.getElementById('pin'), pinMsg = document.getElementById('pinMsg');
   var form = document.getElementById('form'), sendBtn = document.getElementById('send'), formMsg = document.getElementById('sendMsg');
   var imgInput = document.getElementById('image'), preview = document.getElementById('preview');
+  var pinRemember = document.getElementById('pinRemember'), pinRelock = document.getElementById('pinRelock');
+  var REMEMBER_KEY = 'sm_sourcing_remember';
   var imgData = '', unlocked = false;
   function djb2(str){ var h = 5381; for (var i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0); return h >>> 0; }
+  function rememberGet(){ try { return localStorage.getItem(REMEMBER_KEY) === '1'; } catch (e) { return false; } }
+  function rememberSet(on){ try { if (on) localStorage.setItem(REMEMBER_KEY, '1'); else localStorage.removeItem(REMEMBER_KEY); } catch (e) {} }
   function showForm(){
     pinCard.hidden = true; formCard.hidden = false;
-    try { sessionStorage.setItem('sm_sourcing_unlocked', '1'); } catch (e) {}
     setTimeout(function(){ try { document.getElementById('url').focus(); } catch (e) {} }, 60);
+  }
+  function lockAgain(){
+    unlocked = false; rememberSet(false);
+    formCard.hidden = true; pinCard.hidden = false;
+    pinInput.value = ''; pinMsg.textContent = ''; if (pinRemember) pinRemember.checked = false;
   }
   function checkPin(){
     var v = (pinInput.value || '').replace(/[^0-9]/g, '');
     if (v.length !== 4) { pinMsg.textContent = '4자리 비밀번호를 입력해 주세요.'; return; }
     if (djb2('sawol-v1:' + v) !== PIN_DJB2) { pinMsg.textContent = '비밀번호가 맞지 않아요.'; pinInput.value = ''; pinInput.focus(); return; }
-    unlocked = true; showForm();
+    unlocked = true;
+    rememberSet(!!(pinRemember && pinRemember.checked));
+    showForm();
   }
   document.getElementById('pinGo').addEventListener('click', checkPin);
+  if (pinRelock) pinRelock.addEventListener('click', lockAgain);
   pinInput.addEventListener('input', function(){ this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); });
   pinInput.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); checkPin(); } });
-  try { if (sessionStorage.getItem('sm_sourcing_unlocked') === '1') { unlocked = true; showForm(); } } catch (e) {}
+  if (rememberGet()) { unlocked = true; showForm(); }
   function nowKst(){
     var d = new Date(Date.now() + 9 * 3600 * 1000);
     function p(n){ return (n < 10 ? '0' : '') + n; }

@@ -493,6 +493,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-stainless-washbasin-hook", "스테인리스 세면대 대야 걸이 (무타공 · 1/2/4/6Pcs · 주방·욕실 · 대야·행주 걸이)", "주방·욕실", None, 2480, 5061, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4MCacO8", "work/shorts-20261229-morning/ali/ali-washbasin-hook.png"),
+    ("ali-hanging-cup-drying-rack", "행잉 컵 건조 걸이대 (물병·머그컵 걸이 · 후크 포함 · 주방·욕실 수납)", "주방·욕실", None, 2120, 4224, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3VARcjQ", "work/shorts-20261229-morning/ali/ali-cup-drying-rack.png"),
     ("ali-magnetic-curtain-clips", "강력 자석 커튼 집게 (암막커튼 빛샘 방지 · 못 없이 설치 · 2·4·10쌍 · 스테인리스)", "주방·욕실", None, 2780, 5792, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4LEQHgG", "work/shorts-20261228-evening/ali/ali-curtainclips.png"),
     ("ali-u-shaped-slipper-rack", "U자형 슬리퍼 걸이 (무타공 벽걸이 · 욕실 배수 · ABS · 화이트·블랙 · 1~4PCS)", "주방·욕실", None, 2200, 4385, "알리", "무료배송",

@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("lifecombine-mens-belt-1plus1", "라이프컴바인 1+1 남성벨트 남자 허리띠 정장 가죽", "생활", 85, 9800, 65000, None, "일반배송",
+     "https://link.coupang.com/a/jQCfwddiz6", "work/shorts-20261228-evening/coupang/1-belt.jpg"),
+    ("kkotnara-sunsu-signature-3ply-27m-30", "깨끗한나라 순수 시그니처 천연펄프 3겹 롤화장지, 27m, 30개입, 1개", "주방·욕실", 53, 13100, 27900, None, "로켓배송",
+     "https://link.coupang.com/a/jQClrjugnY", "work/shorts-20261228-evening/coupang/2-tissue.jpg"),
+    ("pigeon-dryer-sheet-yellow-mimosa-120", "피죤 건조기용 오리지널 드라이시트 섬유유연제 옐로미모사 본품, 120개입, 1개", "주방·욕실", 62, 7900, 21000, None, "로켓배송",
+     "https://link.coupang.com/a/jQCmXc1w28", "work/shorts-20261228-evening/coupang/3-drysheet.jpg"),
+    ("georgia-latte-coffee-470-24", "조지아 라떼 커피, 470ml, 24개", "먹거리", 52, 21910, 46000, None, "로켓배송",
+     "https://link.coupang.com/a/jQCn8E9PWe", "work/shorts-20261228-evening/coupang/4-coffee.jpg"),
+    ("laserre-winter-fleece-balaclava", "라세르 겨울 방한 기모 바라클라바", "겨울·방한", 85, 9800, 65000, None, "일반배송",
+     "https://link.coupang.com/a/jQCpd9BOiy", "work/shorts-20261228-evening/coupang/5-balaclava.jpg"),
     ("peunklin-drain-cleaner-1-5l", "펑크린 울트라겔 배수관 세정제, 1.5L, 1개", "주방·욕실", 41, 8940, 15270, None, "로켓배송",
      "https://link.coupang.com/a/jPKLn1x7OS", "work/shorts-20261228-morning/coupang/1-drain.jpg"),
     ("mothershome-memoryfoam-bathmat", "마더스홈 메모리폼 발매트, 그레이", "주방·욕실", 73, 7930, 30200, None, "로켓배송",
@@ -473,6 +483,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-magnetic-curtain-clips", "강력 자석 커튼 집게 (암막커튼 빛샘 방지 · 못 없이 설치 · 2·4·10쌍 · 스테인리스)", "주방·욕실", None, 2780, 5792, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4LEQHgG", "work/shorts-20261228-evening/ali/ali-curtainclips.png"),
+    ("ali-u-shaped-slipper-rack", "U자형 슬리퍼 걸이 (무타공 벽걸이 · 욕실 배수 · ABS · 화이트·블랙 · 1~4PCS)", "주방·욕실", None, 2200, 4385, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3pHDPBa", "work/shorts-20261228-evening/ali/ali-slipperrack.png"),
     ("ali-reusable-carpet-antislip-pads", "미끄럼 방지 카펫 러그 패드 (4/8개 · 재사용 · 모서리 말림·밀림 방지 · 블랙·그레이)", "주방·욕실", None, 2300, 2340, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4dXYTg4", "work/shorts-20261228-morning/ali/ali-carpet.png"),
     ("ali-stainless-drain-basket-hanging", "스테인리스 싱크대 걸이 배수 바구니 (1/2개 · 행잉 거치대 · 주방·욕실 수납)", "주방·욕실", None, 2060, 2086, "알리", "무료배송",

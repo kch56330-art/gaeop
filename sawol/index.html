@@ -757,6 +757,125 @@
   .archive-state { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
   .archive-body { display: flex; flex-direction: column; gap: 7px; }
   .archive-body[hidden] { display: none; }
+  /* ── AI 수익팀 카드 (2026-12-29) ── */
+  .leaf.leaf-ai {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .leaf-ai .lf-emoji { font-size: 24px; flex: 0 0 auto; }
+  .leaf-ai .lf-ai-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .leaf-ai .lf-ai-t > span { display: block; }
+  .leaf-ai .lf-stat { margin-top: 3px; }
+  .leaf-ai .lf-stat b { display: inline; margin-left: 2px; }
+  .leaf-ai .lf-ai-go { color: var(--on-hero-quiet); width: 18px; height: 18px; flex: 0 0 auto; }
+  .ai-meta { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .aiorg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ai-tile {
+    appearance: none;
+    border: 0;
+    border-radius: var(--r-in);
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    min-height: 44px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out;
+  }
+  .ai-tile:active { transform: scale(.97); }
+  .ai-tile .ai-em { font-size: 20px; line-height: 1.15; }
+  .ai-tile b { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+  .ai-tile .ai-lead { font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
+  .ai-tile small { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .aisec { margin: 4px 0 6px; font-size: 14px; font-weight: 800; line-height: 1.3; }
+  .aiblks { display: flex; flex-direction: column; gap: 8px; }
+  .aiblk {
+    background: var(--fill);
+    border-radius: var(--r-in);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scroll-margin-top: 12px;
+  }
+  .aiblk-h { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .aiblk-h b { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .aiblk-h .ai-role { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .aiblk-miss { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+  .ai-ais { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .ai-ais li { font-size: 14px; line-height: 1.5; }
+  .ai-ais li b { font-weight: 700; }
+  .ai-ais li .tag { margin: 0 2px 0 4px; background: var(--card); }
+  .ai-ais li .d { color: var(--quiet); font-size: 13px; }
+  .ai-note { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .ai-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .ai-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 120ms ease-out;
+  }
+  .ai-links a:active { transform: scale(.97); }
+  .ai-tt { display: flex; flex-direction: column; }
+  .ai-tt-row { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .ai-tt-row:first-child { border-top: 0; }
+  .ai-tt-t { flex: 0 0 68px; font-size: 13px; font-weight: 800; color: var(--quiet); line-height: 1.45; }
+  .ai-tt-w { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.45; }
+  .ai-goal { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .ai-rule { margin: 0; padding: 11px 13px; border-radius: var(--r-in); background: var(--fill); font-size: 13px; line-height: 1.5; }
+  @media (min-width: 720px) {
+    #team-aiteam { grid-column: 1 / -1; }
+    .aiblks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+
+  /* ── 직접판매 집계 · 현황판 (관리부, 2026-12-29) ── */
+  .ds-total {
+    border-radius: var(--r-in);
+    padding: 13px 13px 12px;
+    background: linear-gradient(160deg, #FFF4CC 0%, #FFE08A 100%);
+    color: #3A2A00;
+    box-shadow: inset 0 0 0 1.5px #E0A100, 0 2px 10px rgb(224 161 0 / .22);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .ds-total { background: linear-gradient(160deg, #4A3708 0%, #33260A 100%); color: #FFE7A8; box-shadow: inset 0 0 0 1.5px #D9A441, 0 2px 10px rgb(0 0 0 / .35); }
+  }
+  .ds-total-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ds-total-k { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .ds-total-d { font-size: 11.5px; font-weight: 600; opacity: .78; }
+  .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .ds-cell { background: rgb(255 255 255 / .62); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  @media (prefers-color-scheme: dark) { .ds-cell { background: rgb(0 0 0 / .26); } }
+  .ds-k { font-size: 11.5px; font-weight: 700; opacity: .72; line-height: 1.3; }
+  .ds-v { font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .ds-cell small { font-size: 11.5px; line-height: 1.35; opacity: .8; font-weight: 600; }
+  .ds-pdf { margin: 0; font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .ds-board { display: flex; flex-direction: column; gap: 6px; }
+  .ds-board .aisec { margin: 0; }
+  @media (min-width: 480px) {
+    .ds-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body class="locked">
@@ -772,6 +891,7 @@
   <symbol id="glyph-shopping-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
   <symbol id="glyph-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="glyph-backspace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><line x1="18" x2="12" y1="9" y2="15"/><line x1="12" x2="18" y1="9" y2="15"/></symbol>
+  <symbol id="glyph-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
 </svg>
 
 <!-- ═══════════ 현황판 ═══════════ -->
@@ -837,6 +957,15 @@
           <span class="lf-name">세상만물 커머스</span>
           <span class="lf-stat" id="leaf-commerce-stat"></span>
         </a>
+        <button class="leaf leaf-ai" id="leaf-aiteam" type="button" data-target="team-aiteam">
+          <span class="lf-emoji" aria-hidden="true">🤖</span>
+          <span class="lf-ai-t">
+            <span class="lf-tier">직속 스태프 · 잠금 없음</span>
+            <span class="lf-name">AI 수익팀 · 6개 팀 조직도</span>
+            <span class="lf-stat" id="leaf-aiteam-stat"></span>
+          </span>
+          <svg class="glyph lf-ai-go" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
       </div>
       <p class="hero-hint">부서를 누르면 열립니다 · 1부 가업지게차·관리부는 비밀번호 확인 후 열려요</p>
       <button class="relock-btn" id="relock-btn" type="button" hidden>🔒 다시 잠그기</button>
@@ -994,10 +1123,213 @@
         </span>
       </summary>
       <div class="t-body">
+        <!-- 직접판매 집계 (관리부 맨 위 · 강조 배색) -->
+        <div class="ds-total" id="ds-total" role="group" aria-label="직접판매 집계">
+          <div class="ds-total-h">
+            <span class="ds-total-k">🛒 직접판매 집계 · 세상만물</span>
+            <span class="ds-total-d" id="ds-updated">기준 2026-12-28 21:08</span>
+          </div>
+          <div class="ds-grid">
+            <div class="ds-cell">
+              <span class="ds-k">등록 상품</span>
+              <b class="ds-v" id="ds-products">481종</b>
+              <small id="ds-products-sub">쿠팡 240 · 네이버 241</small>
+            </div>
+            <div class="ds-cell">
+              <span class="ds-k">판매중</span>
+              <b class="ds-v" id="ds-onsale">272종</b>
+              <small id="ds-onsale-sub">쿠팡 40 · 네이버 232<br>판매대기 200 (12-29)</small>
+            </div>
+            <div class="ds-cell">
+              <span class="ds-k">주문</span>
+              <b class="ds-v" id="ds-orders">0건</b>
+              <small id="ds-orders-sub">문의 0건 · 12-28 21:07</small>
+            </div>
+            <div class="ds-cell">
+              <span class="ds-k">매출</span>
+              <b class="ds-v" id="ds-sales">0원</b>
+              <small id="ds-sales-sub">수익금 0원 · 판매수량 0개</small>
+            </div>
+          </div>
+          <p class="ds-pdf" id="ds-pdf">📄 12월 직접판매 PDF · 18쪽 479행 (쿠팡 240 · 네이버 239) · 12-28 15:30</p>
+        </div>
+
+        <!-- 직접판매 현황판 -->
+        <div class="ds-board">
+          <h3 class="aisec">🛒 직접판매 현황판</h3>
+          <div class="stats">
+            <div class="srow"><span class="sk">쿠팡 윙</span><span class="sv">240종 · 310옵션<small>판매중 40종·84옵션 · 판매대기 200종·226옵션 (12-29 판매시작)</small></span></div>
+            <div class="srow"><span class="sk">스마트스토어</span><span class="sv">241종<small>판매중 232종 · 판매중지 9종 (핸드카트 추가정보 입력 필요)</small></span></div>
+            <div class="srow"><span class="sk">주문·문의</span><span class="sv">0건 · 0건<small>쿠팡 윙 마지막 확인 12-28 21:07</small></span></div>
+            <div class="srow"><span class="sk">매출·수익금</span><span class="sv">0원<small>12월 직접판매 PDF 합계 · 판매수량 0개</small></span></div>
+            <div class="srow"><span class="sk">직접판매 12월 PDF</span><span class="sv">18쪽 · 479행<small>쿠팡 240 · 네이버 239 · 12-28 15:30 기준</small></span></div>
+            <div class="srow"><span class="sk">자동 등록</span><span class="sv">매일 14:00 · 200종<small>월~금 · 주 1,000종 · 이번 주 221종 등록</small></span></div>
+            <div class="srow"><span class="sk">마진</span><span class="sv">순마진 226~353원<small>판매가 대비 평균 0.97% · 자동 가격조정 켜짐</small></span></div>
+            <div class="srow"><span class="sk">로켓그로스</span><span class="sv">검토중<small>승인 시 극세사 행주 20팩 41,000원 사입 · 밀크런 입고</small></span></div>
+            <div class="srow"><span class="sk">준비 상태</span><span class="sv">통신판매업 신고증<small>쿠팡페이 KYC 완료 · 온채널 승인 대기 · 11번가·ESM 보류</small></span></div>
+          </div>
+          <div class="ai-links">
+            <a href="https://wing.coupang.com" target="_blank" rel="noopener noreferrer">쿠팡 윙</a>
+            <a href="https://smartstore.naver.com/sesangmanmulshop" target="_blank" rel="noopener noreferrer">스마트스토어</a>
+            <a href="https://drive.google.com/file/d/1tNzgENejJouzxWpxk6D-MISiMS4WpJdv/view" target="_blank" rel="noopener noreferrer">📄 직접판매 12월 PDF</a>
+            <a href="https://kch56330-art.github.io/gaeop/picks/" target="_blank" rel="noopener noreferrer">세상만물 쇼핑</a>
+          </div>
+        </div>
+
         <div class="links" id="admin-actions">
           <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn primary" href="../picks/sourcing.html" target="_blank" rel="noopener noreferrer">📥 소싱후보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
+      </div>
+    </details>
+    <!-- AI 수익팀 · 직속 스태프 (잠금 없음, 2026-12-29) -->
+    <details class="team" id="team-aiteam" data-team="aiteam">
+      <summary>
+        <span class="t-top">
+          <span class="t-open">
+            <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-bot"></use></svg>
+            <span class="t-id">
+              <span class="t-kicker">직속 스태프 · 수익 자동화</span>
+              <span class="t-name">AI 수익팀</span>
+              <span class="t-go">6개 팀 조직도 · 담당 AI · 일일 시간표<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+            </span>
+          </span>
+          <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+        </span>
+        <span class="t-fig"><span class="t-num">6<span class="t-unit">개 팀</span></span></span>
+        <span class="t-cap">Flow 1,050크레딧 · Kling Pro · Dreamina 120크레딧 · CapCut Pro · Vrew 무료 200 · 추가 결제 0원</span>
+      </summary>
+      <div class="t-body">
+        <p class="ai-meta" id="ai-meta">정리 2026-12-29 06:00 · 총괄 사전무(사월) · 보고 경영총괄</p>
+        <div class="aiorg" id="ai-org" role="group" aria-label="AI 수익팀 6개 팀 조직도"></div>
+        <div class="aiblks">
+
+          <section class="aiblk" id="ai-plan">
+            <div class="aiblk-h"><span aria-hidden="true">🧠</span><b>기획·소싱팀</b><span class="ai-role">두뇌</span></div>
+            <p class="aiblk-miss">무엇을 만들지·무엇을 팔지 정하고 대본·소재·상품을 뽑는다 · KPI 소재 히트율·소싱 상품 수·등록 전환</p>
+            <ul class="ai-ais">
+              <li><b>Gemini 3.1 Pro</b><span class="tag green">가동</span><span class="d">Google AI Pro 포함 · 대본·제목·후킹·자료 조사</span></li>
+              <li><b>Genspark</b><span class="tag green">가동</span><span class="d">리서치·비교표·요약</span></li>
+              <li><b>Meta Muse</b><span class="tag amber">세팅 중</span><span class="d">인스타 릴스 벤치마킹·기획 공간</span></li>
+              <li><b>인스타 주간 레퍼런스</b><span class="tag green">예약</span><span class="d">매주 일 10:00 · 1위 소재를 다음 쇼츠에 이식</span></li>
+              <li><b>도매매·오너클랜·온채널</b><span class="tag green">가동</span><span class="d">위탁판매 상품 원천 · 온채널 승인 대기</span></li>
+              <li><b>쇼츠공장 규칙</b><span class="tag green">가동</span><span class="d">불변 규칙 파일 · 중복 190종 · 최근 30편 추적</span></li>
+            </ul>
+            <div class="ai-links">
+              <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini</a>
+              <a href="https://www.genspark.ai" target="_blank" rel="noopener noreferrer">Genspark</a>
+              <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">Muse</a>
+              <a href="https://kch56330-art.github.io/gaeop/picks/sourcing.html" target="_blank" rel="noopener noreferrer">소싱후보</a>
+              <a href="https://domeggook.com" target="_blank" rel="noopener noreferrer">도매꾹</a>
+            </div>
+          </section>
+
+          <section class="aiblk" id="ai-film">
+            <div class="aiblk-h"><span aria-hidden="true">🎬</span><b>실사영상·제작팀</b><span class="ai-role">공장</span></div>
+            <p class="aiblk-miss">사람처럼 연기·표정·립싱크되는 실사 클립을 뽑는다 · KPI 컷 품질·일관성·생성 단가·하루 컷 수</p>
+            <ul class="ai-ais">
+              <li><b>Google Flow</b><span class="tag green">가동</span><span class="d">1,050크레딧 · Omni Flash 1.2 · Veo 3.1 Lite · 1/25 22:26 초기화 · 한국은 워터마크 필수</span></li>
+              <li><b>Kling AI Pro</b><span class="tag green">구독</span><span class="d">Kling 4.5 Preview · 립싱크 · 월 3,000크레딧 · 1/18 갱신</span></li>
+              <li><b>Dreamina (Seedance)</b><span class="tag green">가동</span><span class="d">120크레딧 무료 · Seedance 2.0 멀티컷·레퍼런스·사운드</span></li>
+              <li><b>Hedra</b><span class="tag green">가동</span><span class="d">인물 사진·대사 립싱크·표정</span></li>
+              <li><b>Pollo · Hailuo · Runway · drma.ai</b><span class="tag green">가동</span><span class="d">보조 영상 생성·드라마 장면</span></li>
+              <li><b>나노바나나 3</b><span class="tag green">가동</span><span class="d">기준 스틸·인물 일관성 이미지</span></li>
+            </ul>
+            <p class="ai-note">배분 규칙 · 기본 초안 Flow → 대사·연기 디테일 Kling 4.5 → 멀티컷 실험 Dreamina → 립싱크 보정 Kling·Hedra · 스틸 나노바나나 3</p>
+            <div class="ai-links">
+              <a href="https://flow.google.com" target="_blank" rel="noopener noreferrer">Google Flow</a>
+              <a href="https://kling.ai" target="_blank" rel="noopener noreferrer">Kling AI</a>
+              <a href="https://dreamina.capcut.com" target="_blank" rel="noopener noreferrer">Dreamina</a>
+              <a href="https://www.hedra.com" target="_blank" rel="noopener noreferrer">Hedra</a>
+              <a href="https://runwayml.com" target="_blank" rel="noopener noreferrer">Runway</a>
+            </div>
+          </section>
+
+          <section class="aiblk" id="ai-voice">
+            <div class="aiblk-h"><span aria-hidden="true">🎙</span><b>성우·자막·편집팀</b><span class="ai-role">편집실</span></div>
+            <p class="aiblk-miss">목소리·자막·번역·BGM·최종 mp4까지 마감 · KPI 대사-입모양 싱크·자막 오타 0·편당 제작시간</p>
+            <ul class="ai-ais">
+              <li><b>Typecast</b><span class="tag green">가동</span><span class="d">한국어 TTS · 대사별 감정</span></li>
+              <li><b>ElevenLabs</b><span class="tag green">가동</span><span class="d">해외 더빙·목소리 (무료 한도)</span></li>
+              <li><b>Suno</b><span class="tag green">가동</span><span class="d">BGM · 대사보다 −17dB 이하</span></li>
+              <li><b>CapCut Pro</b><span class="tag green">구독</span><span class="d">최종 편집·자막·템플릿 · 1/28부터 ₩19,800/월</span></li>
+              <li><b>Vrew (브루)</b><span class="tag amber">로그인 필요</span><span class="d">무료 월 200크레딧 · 자막 200분 · 번역 6만 자 · AI 목소리 2만 자 · 워터마크</span></li>
+              <li><b>Hedra 립싱크</b><span class="tag green">가동</span><span class="d">입 모양 보정</span></li>
+            </ul>
+            <p class="ai-note">편집 파이프라인 · make_overlays.py → build_ep.py → qc_sheet.py 프레임 검수</p>
+            <div class="ai-links">
+              <a href="https://typecast.ai" target="_blank" rel="noopener noreferrer">Typecast</a>
+              <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs</a>
+              <a href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno</a>
+              <a href="https://www.capcut.com" target="_blank" rel="noopener noreferrer">CapCut</a>
+              <a href="https://vrew.ai" target="_blank" rel="noopener noreferrer">Vrew</a>
+            </div>
+          </section>
+
+          <section class="aiblk" id="ai-sns">
+            <div class="aiblk-h"><span aria-hidden="true">📤</span><b>업로드·SNS팀</b><span class="ai-role">발사대</span></div>
+            <p class="aiblk-miss">유튜브·틱톡·인스타·쓰레드에 정해진 시간에 올리고 반응을 받는다 · KPI 일 6쇼츠+1야담·구독자·조회수</p>
+            <ul class="ai-ais">
+              <li><b>유튜브 꿀템 @chahyun_pick26</b><span class="tag green">가동</span><span class="d">매일 06:00·18:30 쇼츠 3편씩 + 20:30 수면 야담 1편</span></li>
+              <li><b>틱톡 @eomeona_pick</b><span class="tag green">가동</span><span class="d">같은 쇼츠를 틱톡용으로 리사이즈해 병행 업로드</span></li>
+              <li><b>인스타·쓰레드 @kch56330</b><span class="tag green">가동</span><span class="d">하루 1건 릴스 · 06:00·18:30 쓰레드 자동 포스팅</span></li>
+              <li><b>Meta Muse</b><span class="tag amber">세팅 중</span><span class="d">인스타 운영 공간 — DM 분류·벤치마킹·업로드 캘린더</span></li>
+              <li><b>Clara AI</b><span class="tag amber">연결 중</span><span class="d">인스타 게시물·릴스 자동 제작·예약</span></li>
+              <li><b>쇼츠공장</b><span class="tag green">가동</span><span class="d">중복 190종 관리 · 하루 한도 넘으면 pending_uploads로 이월</span></li>
+            </ul>
+            <div class="ai-links">
+              <a href="https://www.youtube.com/@chahyun_pick26" target="_blank" rel="noopener noreferrer">유튜브</a>
+              <a href="https://www.tiktok.com/@eomeona_pick" target="_blank" rel="noopener noreferrer">틱톡</a>
+              <a href="https://www.instagram.com/kch56330" target="_blank" rel="noopener noreferrer">인스타</a>
+              <a href="https://www.threads.net/@kch56330" target="_blank" rel="noopener noreferrer">쓰레드</a>
+              <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">Muse</a>
+            </div>
+          </section>
+
+          <section class="aiblk" id="ai-global">
+            <div class="aiblk-h"><span aria-hidden="true">🌍</span><b>글로벌채널팀</b><span class="ai-role">해외</span></div>
+            <p class="aiblk-miss">언어·국경 없이 조회수·구독을 모은다 · KPI 해외 조회 비중·글로벌 채널 구독자</p>
+            <ul class="ai-ais">
+              <li><b>글로벌 전용 유튜브 채널</b><span class="tag amber">개설 중</span><span class="d">한국 채널과 분리 · 영문 채널명·핸들</span></li>
+              <li><b>글로벌 논버벌 시리즈</b><span class="tag green">기획 완료</span><span class="d">오리 오토바이 등 동물이 기구 타는 영상 · 대사 없이 비주얼·사운드 · 매 회차 1편</span></li>
+              <li><b>Vrew 번역</b><span class="tag amber">로그인 필요</span><span class="d">무료 6만 자 · 다국어 자막·더빙</span></li>
+              <li><b>다국어 메타데이터</b><span class="tag green">가동</span><span class="d">일본어·중국어·힌디어·영어 제목·설명</span></li>
+              <li><b>수면 야담 일본어판</b><span class="tag">대기</span><span class="d">기존 롱폼 재활용 · 글로벌 채널 세팅 뒤 연결</span></li>
+            </ul>
+            <div class="ai-links">
+              <a href="https://vrew.ai" target="_blank" rel="noopener noreferrer">Vrew</a>
+              <a href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a>
+            </div>
+          </section>
+
+          <section class="aiblk" id="ai-money">
+            <div class="aiblk-h"><span aria-hidden="true">💰</span><b>정산·분석팀</b><span class="ai-role">금고</span></div>
+            <p class="aiblk-miss">돈이 새는 곳을 막고 들어오는 곳을 키운다 · KPI 미수·구독료 누수 0·제휴·판매 정산·조회수 추이</p>
+            <ul class="ai-ais">
+              <li><b>유튜브 조회수·구독자 알림</b><span class="tag green">예약</span><span class="d">2시간마다 추이 확인</span></li>
+              <li><b>인스타 주간 릴스 레퍼런스 분석</b><span class="tag green">예약</span><span class="d">매주 일 10:00 · 레퍼런스 1위·다음 주 추천 주제</span></li>
+              <li><b>쿠팡 윙 주문·문의 확인</b><span class="tag green">예약</span><span class="d">매일 09~21시 2시간마다 · 로켓그로스 승인 상태</span></li>
+              <li><b>쿠팡 윙·스마트스토어 신규 200종</b><span class="tag green">예약</span><span class="d">매일 14:00 자동 등록 · 월~금 · 주 1,000종</span></li>
+              <li><b>쓰레드·쿠팡 자동 포스팅</b><span class="tag green">예약</span><span class="d">매일 06:00·18:30 쿠팡 파트너스 상품 + 쇼츠 배포</span></li>
+              <li><b>유료구독 갱신 알림</b><span class="tag green">예약</span><span class="d">매일 09:00 · 갱신 1~2일 전 알림 (Google AI Pro·CapCut·Kling Pro·Adobe)</span></li>
+              <li><b>지메일 결제·구독 차단 감시</b><span class="tag green">예약</span><span class="d">30분마다 · 낯선 결제·자동충전 차단</span></li>
+              <li><b>제휴 채널</b><span class="tag">상시</span><span class="d">쿠팡 파트너스 · 알리 · 테무 · 네이버 쇼핑 커넥트 · G마켓 큐레이터(정산 대기) · 올리브영(12-31 재신청)</span></li>
+            </ul>
+            <div class="ai-links">
+              <a href="https://wing.coupang.com" target="_blank" rel="noopener noreferrer">쿠팡 윙</a>
+              <a href="https://partners.coupang.com" target="_blank" rel="noopener noreferrer">쿠팡 파트너스</a>
+              <a href="https://smartstore.naver.com/sesangmanmulshop" target="_blank" rel="noopener noreferrer">스마트스토어</a>
+              <a href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a>
+            </div>
+          </section>
+
+        </div>
+        <div>
+          <h3 class="aisec">📅 일일 가동 시간표</h3>
+          <div class="ai-tt" id="ai-timetable"></div>
+        </div>
+        <p class="ai-goal" id="ai-goal">하루 산출 목표 · 쇼츠 6편(유튜브·틱톡·인스타) + 수면 야담 1편 + 글로벌 논버벌 1편 + 쿠팡 신규 200종 + 쓰레드 2회 — 유튜브 24시간 한도(약 10편)는 넘기지 않고 넘치면 pending_uploads로 이월</p>
+        <p class="ai-rule" id="ai-rule">원칙 · 무료 범위부터 전부 돌린다 · 유료 결제는 금액·이유를 먼저 보고하고 승인 뒤에만 · 1부(가업지게차·관리부) 자동화는 그대로 병행</p>
       </div>
     </details>
   </section>
@@ -1050,7 +1382,7 @@
   </div>
 </div>
 
-<script id="board-data" type="application/json">{"dispatch":{"month":12,"count":207,"hours":357.0,"amount":29320000,"cash_count":21,"cash_amount":2330000,"last_date":"2026-12-28","oen_total":{"count":60,"hours":157.0,"amount":12560000},"oen_2nd":{"count":19,"hours":50.0,"amount":4000000,"with_vat":4400000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-28","client":"오엔건설","amount":160000,"worker":"김차현"},{"date":"2026-12-28","client":"포스코이앤씨","amount":50000,"worker":"김차현"},{"date":"2026-12-28","client":"오엔건설","amount":80000,"worker":"김차현"}]},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":29,"synced":"2026-12-27 05:55","total_views":19986,"videos":120,"shorts":95,"longs":25,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"wing":{"checked_at":"2026-12-26 21:12","orders":0,"inquiries":0,"products":37,"options":80,"winner":73,"not_winner":7,"rocket":"검토중"},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"12-29 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"}],"schedules_total":28}</script>
+<script id="board-data" type="application/json">{"dispatch":{"month":12,"count":207,"hours":357.0,"amount":29320000,"cash_count":21,"cash_amount":2330000,"last_date":"2026-12-28","oen_total":{"count":60,"hours":157.0,"amount":12560000},"oen_2nd":{"count":19,"hours":50.0,"amount":4000000,"with_vat":4400000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-28","client":"오엔건설","amount":160000,"worker":"김차현"},{"date":"2026-12-28","client":"포스코이앤씨","amount":50000,"worker":"김차현"},{"date":"2026-12-28","client":"오엔건설","amount":80000,"worker":"김차현"}]},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":29,"synced":"2026-12-27 05:55","total_views":19986,"videos":120,"shorts":95,"longs":25,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"wing":{"checked_at":"2026-12-26 21:12","orders":0,"inquiries":0,"products":37,"options":80,"winner":73,"not_winner":7,"rocket":"검토중"},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"12-29 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"}],"schedules_total":28,"aiteam":{"updated":"2026-12-29 06:00","teams":[{"id":"plan","emoji":"🧠","name":"기획·소싱팀","role":"두뇌 · 무엇을 만들고 팔지 정한다","lead":"Gemini 3.1 Pro · Genspark · Meta Muse · 인스타 레퍼런스"},{"id":"film","emoji":"🎬","name":"실사영상·제작팀","role":"공장 · 사람처럼 연기하는 실사 클립","lead":"Flow 1,050크레딧 · Kling Pro · Dreamina 120크레딧 · Hedra"},{"id":"voice","emoji":"🎙","name":"성우·자막·편집팀","role":"편집실 · 목소리·자막·최종 mp4","lead":"Typecast · ElevenLabs · Suno · CapCut Pro · Vrew"},{"id":"sns","emoji":"📤","name":"업로드·SNS팀","role":"발사대 · 정해진 시간에 올린다","lead":"유튜브·틱톡·인스타·쓰레드 · Meta Muse · Clara AI"},{"id":"global","emoji":"🌍","name":"글로벌채널팀","role":"해외 · 언어·국경 없이","lead":"글로벌 유튜브(개설 중) · 논버벌 시리즈 · Vrew 번역"},{"id":"money","emoji":"💰","name":"정산·분석팀","role":"금고 · 새는 곳 막고 키운다","lead":"조회수 알림 · 쿠팡 윙 · 제휴 정산 · 구독 감시"}],"timetable":[{"t":"05:00~","w":"🧠🎬 오늘의 쇼츠·야담·상품 소재 점검 — 5시 회차 준비"},{"t":"06:00","w":"📤🌍 아침 쇼츠 3편 제작·업로드 (동네 사이다 2 + 상품·정보 1 + 글로벌 논버벌 1) · 틱톡·인스타 릴스 1건 · 쓰레드"},{"t":"08:30","w":"💰 출석체크 적립 — 지마켓 스마일캐시 · 알리 코인"},{"t":"09:00","w":"💰 유료구독 갱신 알림 · 📦 쿠팡 윙 주문·문의 1차"},{"t":"09~21시","w":"💰 쿠팡 윙 주문·문의 점검 — 11·13·15·17·19·21시 2시간마다"},{"t":"10:00 일","w":"🧠 인스타 주간 릴스 레퍼런스·성과 분석 (매주 일요일)"},{"t":"14:00","w":"🧠💰 쿠팡 윙·스마트스토어 신규 200종 자동 등록 (월~금 · 주 1,000종)"},{"t":"18:30","w":"📤🌍 저녁 쇼츠 3편 제작·업로드 · 틱톡·인스타 1건 · 쓰레드"},{"t":"20:30","w":"🎙📤 수면 야담 1편 — 15~25분 · 여성 낭독 · 해피엔딩 조선 야담"},{"t":"2시간마다","w":"💰 유튜브 조회수·구독자 알림"},{"t":"30분마다","w":"💰 지메일 결제·구독 차단 감시"},{"t":"상시","w":"🎬🎙🧠 대기열 소재 제작 (드라마·글로벌·실험 컷) · 새 AI 툴 테스트"}],"goal":"하루 산출 목표 · 쇼츠 6편(유튜브·틱톡·인스타) + 수면 야담 1편 + 글로벌 논버벌 1편 + 쿠팡 신규 200종 + 쓰레드 2회 — 유튜브 24시간 한도(약 10편)는 넘기지 않고 넘치면 pending_uploads로 이월","rule":"원칙 · 무료 범위부터 전부 돌린다 · 유료 결제는 금액·이유를 먼저 보고하고 승인 뒤에만 · 1부(가업지게차·관리부) 자동화는 그대로 병행"},"directsale":{"updated":"2026-12-28 21:08","coupang":{"products":240,"options":310,"on_sale":40,"on_sale_options":84,"waiting":200,"waiting_options":226,"waiting_from":"2026-12-29","orders":0,"inquiries":0,"checked_at":"2026-12-28 21:07"},"naver":{"products":241,"on_sale":232,"paused":9},"sales":{"qty":0,"amount":0,"profit":0},"pdf":{"pages":18,"rows":479,"coupang_rows":240,"naver_rows":239,"updated":"2026-12-28 15:30","file_id":"1tNzgENejJouzxWpxk6D-MISiMS4WpJdv"},"week":{"registered":221,"cap":1000}}}</script>
 <script>
 (function () {
   /* 2026-12-27 차현님 최종 구조: 첫 화면 잠금 없음 — 현황판 바로 열림.
@@ -1103,6 +1435,62 @@
     var same = workers.length && workers.every(function (w) { return w === workers[0]; });
     var body = rec.map(function (r) { return r.client + ' ' + num(r.amount) + '원'; }).join(' · ');
     return '최근 반영 ' + md(rec[rec.length - 1].date) + ' · ' + (same ? workers[0] + ' · ' : '') + body;
+  }
+
+  /* AI 수익팀: 6개 팀 조직도 타일 · 일일 시간표를 data의 aiteam에서 그린다 */
+  function renderAiTeam(a) {
+    if (!a) return;
+    var teams = a.teams || [];
+    var org = document.getElementById('ai-org');
+    if (org) {
+      org.innerHTML = teams.map(function (t) {
+        return '<button class="ai-tile" type="button" data-ai-go="ai-' + esc(t.id) + '">' +
+          '<span class="ai-em" aria-hidden="true">' + esc(t.emoji) + '</span>' +
+          '<b>' + esc(t.name) + '</b>' +
+          '<span class="ai-lead">' + esc(t.role) + '</span>' +
+          '<small>' + esc(t.lead || '') + '</small>' +
+          '</button>';
+      }).join('');
+    }
+    var tt = document.getElementById('ai-timetable');
+    if (tt) {
+      tt.innerHTML = (a.timetable || []).map(function (r) {
+        return '<div class="ai-tt-row"><span class="ai-tt-t">' + esc(r.t) + '</span><span class="ai-tt-w">' + esc(r.w) + '</span></div>';
+      }).join('');
+    }
+    if (a.updated) set('ai-meta', '정리 ' + esc(a.updated) + ' · 총괄 사전무(사월) · 보고 경영총괄');
+    if (a.goal) set('ai-goal', esc(a.goal));
+    if (a.rule) set('ai-rule', esc(a.rule));
+    set('leaf-aiteam-stat', '기획 → 제작 → 편집 → 업로드 → 글로벌 → 정산<b>' + num(teams.length) + '개 팀 · 추가 결제 0원</b>');
+  }
+
+  /* AI 수익팀 조직도 타일을 누르면 그 팀 상세로 내려간다 */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button[data-ai-go]') : null;
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute('data-ai-go'));
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 10;
+    try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+    catch (err) { window.scrollTo(0, top); }
+  });
+
+  /* 직접판매 집계 (관리부 맨 위) — data의 directsale에서 숫자를 채운다 */
+  function renderDirectSale(ds) {
+    if (!ds) return;
+    var cp = ds.coupang || {}, nv = ds.naver || {}, sl = ds.sales || {}, pdf = ds.pdf || {};
+    var products = (Number(cp.products) || 0) + (Number(nv.products) || 0);
+    var onSale = (Number(cp.on_sale) || 0) + (Number(nv.on_sale) || 0);
+    set('ds-products', num(products) + '종');
+    set('ds-products-sub', '쿠팡 ' + num(cp.products) + ' · 네이버 ' + num(nv.products));
+    set('ds-onsale', num(onSale) + '종');
+    set('ds-onsale-sub', '쿠팡 ' + num(cp.on_sale) + ' · 네이버 ' + num(nv.on_sale) + '<br>판매대기 ' + num(cp.waiting) + (cp.waiting_from ? ' (' + esc(String(cp.waiting_from).slice(5)) + ')' : ''));
+    set('ds-orders', num(cp.orders) + '건');
+    set('ds-orders-sub', '문의 ' + num(cp.inquiries) + '건' + (cp.checked_at ? ' · ' + esc(String(cp.checked_at).slice(5)) : ''));
+    set('ds-sales', num(sl.amount) + '원');
+    set('ds-sales-sub', '수익금 ' + num(sl.profit) + '원 · 판매수량 ' + num(sl.qty) + '개');
+    if (pdf.pages || pdf.rows) set('ds-pdf', '📄 12월 직접판매 PDF · ' + num(pdf.pages) + '쪽 ' + num(pdf.rows) + '행 (쿠팡 ' + num(pdf.coupang_rows) + ' · 네이버 ' + num(pdf.naver_rows) + ')' + (pdf.updated ? ' · ' + esc(String(pdf.updated).slice(5)) : ''));
+    if (ds.updated) set('ds-updated', '기준 ' + esc(ds.updated));
   }
 
   function render() {
@@ -1180,6 +1568,12 @@
     });
     set('sched-groups', html);
     set('sched-count', num(total) + '개');
+
+    /* AI 수익팀 · 6개 팀 조직도·시간표 */
+    renderAiTeam(DATA.aiteam || FALLBACK.aiteam);
+
+    /* 직접판매 집계 · 관리부 맨 위 */
+    renderDirectSale(DATA.directsale || FALLBACK.directsale);
 
     var snap = document.getElementById('snap-line');
     if (snap) {

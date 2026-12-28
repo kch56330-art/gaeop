@@ -730,6 +730,9 @@
   .leaf .lf-lock { display: none; margin-top: 5px; font-size: 11px; line-height: 1.3; color: var(--on-hero-quiet); }
   .leaf.is-locked .lf-stat { display: none; }
   .leaf.is-locked .lf-lock { display: block; }
+  .leaf.leaf-ai .lf-lock { display: none; margin-top: 3px; font-size: 11px; line-height: 1.3; color: var(--on-hero-quiet); }
+  .leaf.leaf-ai.is-locked .lf-lock { display: block; }
+  .leaf.leaf-ai.is-locked .lf-stat { display: none; }
   .archive { display: flex; flex-direction: column; gap: 7px; }
   .archive-head {
     appearance: none;
@@ -957,17 +960,18 @@
           <span class="lf-name">세상만물 커머스</span>
           <span class="lf-stat" id="leaf-commerce-stat"></span>
         </a>
-        <button class="leaf leaf-ai" id="leaf-aiteam" type="button" data-target="team-aiteam">
+        <button class="leaf leaf-ai is-locked" id="leaf-aiteam" type="button">
           <span class="lf-emoji" aria-hidden="true">🤖</span>
           <span class="lf-ai-t">
-            <span class="lf-tier">직속 스태프 · 잠금 없음</span>
+            <span class="lf-tier">직속 스태프 · 8019 잠금</span>
             <span class="lf-name">AI 수익팀 · 6개 팀 조직도</span>
             <span class="lf-stat" id="leaf-aiteam-stat"></span>
+            <span class="lf-lock">🔒 8019 잠금 · 눌러서 열기</span>
           </span>
           <svg class="glyph lf-ai-go" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </button>
       </div>
-      <p class="hero-hint">부서를 누르면 열립니다 · 1부 가업지게차·관리부는 비밀번호 확인 후 열려요</p>
+      <p class="hero-hint">부서를 누르면 열립니다 · 1부 가업지게차·관리부·AI 수익팀은 비밀번호 확인 후 열려요</p>
       <button class="relock-btn" id="relock-btn" type="button" hidden>🔒 다시 잠그기</button>
     </div>
   </section>
@@ -1101,7 +1105,7 @@
           <div class="srow"><span class="sk">아이템위너</span><span class="sv" id="t3-winner">—</span></div>
           <div class="srow"><span class="sk">문의</span><span class="sv" id="t3-inq">—</span></div>
           <div class="srow"><span class="sk">로켓그로스</span><span class="sv" id="t3-rocket">—</span></div>
-          <div class="srow"><span class="sk">스마트스토어</span><span class="sv">세상만물샵 37종 판매중<small>네이버 가격비교 ON · 쿠팡 37 · 네이버 37</small></span></div>
+          <div class="srow"><span class="sk">등록 상품</span><span class="sv">스마트스토어 241종 · 쿠팡 240종<small>스마트스토어 판매중 232종 · 판매중지 9종 · 12-28 21:08 기준</small></span></div>
           <div class="srow"><span class="sk">최근 확인</span><span class="sv" id="t3-checked">—</span></div>
         </div>
       </div>
@@ -1182,16 +1186,16 @@
         </div>
       </div>
     </details>
-    <!-- AI 수익팀 · 직속 스태프 (잠금 없음, 2026-12-29) -->
-    <details class="team" id="team-aiteam" data-team="aiteam">
+    <!-- AI 수익팀 · 직속 스태프 (관리부와 같은 8019 잠금, 2026-12-29) -->
+    <details class="team is-locked" id="team-aiteam" data-team="aiteam">
       <summary>
         <span class="t-top">
           <span class="t-open">
-            <svg class="glyph t-glyph" aria-hidden="true"><use href="#glyph-bot"></use></svg>
+            <svg class="glyph t-glyph" aria-hidden="true"><use id="aiteam-glyph-use" href="#glyph-lock"></use></svg>
             <span class="t-id">
               <span class="t-kicker">직속 스태프 · 수익 자동화</span>
               <span class="t-name">AI 수익팀</span>
-              <span class="t-go">6개 팀 조직도 · 담당 AI · 일일 시간표<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+              <span class="t-go"><span id="aiteam-go-text">🔒 8019 잠금 · 눌러서 열기</span><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
             </span>
           </span>
           <span class="t-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
@@ -1382,11 +1386,11 @@
   </div>
 </div>
 
-<script id="board-data" type="application/json">{"dispatch":{"month":12,"count":207,"hours":357.0,"amount":29320000,"cash_count":21,"cash_amount":2330000,"last_date":"2026-12-28","oen_total":{"count":60,"hours":157.0,"amount":12560000},"oen_2nd":{"count":19,"hours":50.0,"amount":4000000,"with_vat":4400000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-28","client":"오엔건설","amount":160000,"worker":"김차현"},{"date":"2026-12-28","client":"포스코이앤씨","amount":50000,"worker":"김차현"},{"date":"2026-12-28","client":"오엔건설","amount":80000,"worker":"김차현"}]},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":29,"synced":"2026-12-27 05:55","total_views":19986,"videos":120,"shorts":95,"longs":25,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"wing":{"checked_at":"2026-12-26 21:12","orders":0,"inquiries":0,"products":37,"options":80,"winner":73,"not_winner":7,"rocket":"검토중"},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"12-29 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"}],"schedules_total":28,"aiteam":{"updated":"2026-12-29 06:00","teams":[{"id":"plan","emoji":"🧠","name":"기획·소싱팀","role":"두뇌 · 무엇을 만들고 팔지 정한다","lead":"Gemini 3.1 Pro · Genspark · Meta Muse · 인스타 레퍼런스"},{"id":"film","emoji":"🎬","name":"실사영상·제작팀","role":"공장 · 사람처럼 연기하는 실사 클립","lead":"Flow 1,050크레딧 · Kling Pro · Dreamina 120크레딧 · Hedra"},{"id":"voice","emoji":"🎙","name":"성우·자막·편집팀","role":"편집실 · 목소리·자막·최종 mp4","lead":"Typecast · ElevenLabs · Suno · CapCut Pro · Vrew"},{"id":"sns","emoji":"📤","name":"업로드·SNS팀","role":"발사대 · 정해진 시간에 올린다","lead":"유튜브·틱톡·인스타·쓰레드 · Meta Muse · Clara AI"},{"id":"global","emoji":"🌍","name":"글로벌채널팀","role":"해외 · 언어·국경 없이","lead":"글로벌 유튜브(개설 중) · 논버벌 시리즈 · Vrew 번역"},{"id":"money","emoji":"💰","name":"정산·분석팀","role":"금고 · 새는 곳 막고 키운다","lead":"조회수 알림 · 쿠팡 윙 · 제휴 정산 · 구독 감시"}],"timetable":[{"t":"05:00~","w":"🧠🎬 오늘의 쇼츠·야담·상품 소재 점검 — 5시 회차 준비"},{"t":"06:00","w":"📤🌍 아침 쇼츠 3편 제작·업로드 (동네 사이다 2 + 상품·정보 1 + 글로벌 논버벌 1) · 틱톡·인스타 릴스 1건 · 쓰레드"},{"t":"08:30","w":"💰 출석체크 적립 — 지마켓 스마일캐시 · 알리 코인"},{"t":"09:00","w":"💰 유료구독 갱신 알림 · 📦 쿠팡 윙 주문·문의 1차"},{"t":"09~21시","w":"💰 쿠팡 윙 주문·문의 점검 — 11·13·15·17·19·21시 2시간마다"},{"t":"10:00 일","w":"🧠 인스타 주간 릴스 레퍼런스·성과 분석 (매주 일요일)"},{"t":"14:00","w":"🧠💰 쿠팡 윙·스마트스토어 신규 200종 자동 등록 (월~금 · 주 1,000종)"},{"t":"18:30","w":"📤🌍 저녁 쇼츠 3편 제작·업로드 · 틱톡·인스타 1건 · 쓰레드"},{"t":"20:30","w":"🎙📤 수면 야담 1편 — 15~25분 · 여성 낭독 · 해피엔딩 조선 야담"},{"t":"2시간마다","w":"💰 유튜브 조회수·구독자 알림"},{"t":"30분마다","w":"💰 지메일 결제·구독 차단 감시"},{"t":"상시","w":"🎬🎙🧠 대기열 소재 제작 (드라마·글로벌·실험 컷) · 새 AI 툴 테스트"}],"goal":"하루 산출 목표 · 쇼츠 6편(유튜브·틱톡·인스타) + 수면 야담 1편 + 글로벌 논버벌 1편 + 쿠팡 신규 200종 + 쓰레드 2회 — 유튜브 24시간 한도(약 10편)는 넘기지 않고 넘치면 pending_uploads로 이월","rule":"원칙 · 무료 범위부터 전부 돌린다 · 유료 결제는 금액·이유를 먼저 보고하고 승인 뒤에만 · 1부(가업지게차·관리부) 자동화는 그대로 병행"},"directsale":{"updated":"2026-12-28 21:08","coupang":{"products":240,"options":310,"on_sale":40,"on_sale_options":84,"waiting":200,"waiting_options":226,"waiting_from":"2026-12-29","orders":0,"inquiries":0,"checked_at":"2026-12-28 21:07"},"naver":{"products":241,"on_sale":232,"paused":9},"sales":{"qty":0,"amount":0,"profit":0},"pdf":{"pages":18,"rows":479,"coupang_rows":240,"naver_rows":239,"updated":"2026-12-28 15:30","file_id":"1tNzgENejJouzxWpxk6D-MISiMS4WpJdv"},"week":{"registered":221,"cap":1000}}}</script>
+<script id="board-data" type="application/json">{"aiteam":{"goal":"하루 산출 목표 · 쇼츠 6편(유튜브·틱톡·인스타) + 수면 야담 1편 + 글로벌 논버벌 1편 + 쿠팡 신규 200종 + 쓰레드 2회 — 유튜브 24시간 한도(약 10편)는 넘기지 않고 넘치면 pending_uploads로 이월","rule":"원칙 · 무료 범위부터 전부 돌린다 · 유료 결제는 금액·이유를 먼저 보고하고 승인 뒤에만 · 1부(가업지게차·관리부) 자동화는 그대로 병행","teams":[{"emoji":"🧠","id":"plan","lead":"Gemini 3.1 Pro · Genspark · Meta Muse · 인스타 레퍼런스","name":"기획·소싱팀","role":"두뇌 · 무엇을 만들고 팔지 정한다"},{"emoji":"🎬","id":"film","lead":"Flow 1,050크레딧 · Kling Pro · Dreamina 120크레딧 · Hedra","name":"실사영상·제작팀","role":"공장 · 사람처럼 연기하는 실사 클립"},{"emoji":"🎙","id":"voice","lead":"Typecast · ElevenLabs · Suno · CapCut Pro · Vrew","name":"성우·자막·편집팀","role":"편집실 · 목소리·자막·최종 mp4"},{"emoji":"📤","id":"sns","lead":"유튜브·틱톡·인스타·쓰레드 · Meta Muse · Clara AI","name":"업로드·SNS팀","role":"발사대 · 정해진 시간에 올린다"},{"emoji":"🌍","id":"global","lead":"글로벌 유튜브(개설 중) · 논버벌 시리즈 · Vrew 번역","name":"글로벌채널팀","role":"해외 · 언어·국경 없이"},{"emoji":"💰","id":"money","lead":"조회수 알림 · 쿠팡 윙 · 제휴 정산 · 구독 감시","name":"정산·분석팀","role":"금고 · 새는 곳 막고 키운다"}],"timetable":[{"t":"05:00~","w":"🧠🎬 오늘의 쇼츠·야담·상품 소재 점검 — 5시 회차 준비"},{"t":"06:00","w":"📤🌍 아침 쇼츠 3편 제작·업로드 (동네 사이다 2 + 상품·정보 1 + 글로벌 논버벌 1) · 틱톡·인스타 릴스 1건 · 쓰레드"},{"t":"08:30","w":"💰 출석체크 적립 — 지마켓 스마일캐시 · 알리 코인"},{"t":"09:00","w":"💰 유료구독 갱신 알림 · 📦 쿠팡 윙 주문·문의 1차"},{"t":"09~21시","w":"💰 쿠팡 윙 주문·문의 점검 — 11·13·15·17·19·21시 2시간마다"},{"t":"10:00 일","w":"🧠 인스타 주간 릴스 레퍼런스·성과 분석 (매주 일요일)"},{"t":"14:00","w":"🧠💰 쿠팡 윙·스마트스토어 신규 200종 자동 등록 (월~금 · 주 1,000종)"},{"t":"18:30","w":"📤🌍 저녁 쇼츠 3편 제작·업로드 · 틱톡·인스타 1건 · 쓰레드"},{"t":"20:30","w":"🎙📤 수면 야담 1편 — 15~25분 · 여성 낭독 · 해피엔딩 조선 야담"},{"t":"2시간마다","w":"💰 유튜브 조회수·구독자 알림"},{"t":"30분마다","w":"💰 지메일 결제·구독 차단 감시"},{"t":"상시","w":"🎬🎙🧠 대기열 소재 제작 (드라마·글로벌·실험 컷) · 새 AI 툴 테스트"}],"updated":"2026-12-29 06:00"},"directsale":{"coupang":{"checked_at":"2026-12-28 21:07","inquiries":0,"on_sale":40,"on_sale_options":84,"options":310,"orders":0,"products":240,"waiting":200,"waiting_from":"2026-12-29","waiting_options":226},"naver":{"on_sale":232,"paused":9,"products":241},"pdf":{"coupang_rows":240,"file_id":"1tNzgENejJouzxWpxk6D-MISiMS4WpJdv","naver_rows":239,"pages":18,"rows":479,"updated":"2026-12-28 15:30"},"sales":{"amount":0,"profit":0,"qty":0},"updated":"2026-12-28 21:08","week":{"cap":1000,"registered":221}},"dispatch":{"amount":29320000,"cash_amount":2330000,"cash_count":21,"count":207,"hours":357.0,"jio":{"amount":980000,"count":12,"hours":14.0,"with_vat":1078000},"last_date":"2026-12-28","month":12,"oen_2nd":{"amount":4000000,"count":19,"hours":50.0,"with_vat":4400000},"oen_total":{"amount":12560000,"count":60,"hours":157.0},"recent":[{"amount":160000,"client":"오엔건설","date":"2026-12-28","worker":"김차현"},{"amount":50000,"client":"포스코이앤씨","date":"2026-12-28","worker":"김차현"},{"amount":80000,"client":"오엔건설","date":"2026-12-28","worker":"김차현"}]},"schedules":[{"cadence":"15분마다","name":"12월 PDF 되돌림 감시","team":"gaeop"},{"cadence":"12-31 16:00","name":"다온산업 12월 작업확인서 말일 발송","team":"gaeop"},{"cadence":"매일 06:20","name":"달력 웹 일정 새로 고침","team":"gaeop"},{"cadence":"매월 18일 09:50","name":"두드림원 세금계산서 발행일 알림","team":"gaeop"},{"cadence":"5분마다","name":"수금 데이터 수금표 및 미수금 자동 반영","team":"gaeop"},{"cadence":"매월 18일 17:00 · 매월 21일 09:00","name":"오엔건설 1차 마감 명세서·계산서 처리","team":"gaeop"},{"cadence":"매월 31일 16:00","name":"오엔건설 말일 마감 명세서·계산서 처리","team":"gaeop"},{"cadence":"15분마다","name":"작업확인서 스캔 배차일보 자동 반영","team":"gaeop"},{"cadence":"매일 17:00","name":"저녁 5시 당일 메모 구분별 정리","team":"gaeop"},{"cadence":"15분마다","name":"지출 데이터 비용표 및 수금표 자동 반영","team":"gaeop"},{"cadence":"매일 20:30","name":"매일 밤 해피엔딩 수면 이야기","team":"media"},{"cadence":"매일 06:00·18:30","name":"매일 쓰레드 쿠팡 자동 포스팅","team":"media"},{"cadence":"2시간마다","name":"어머나 유튜브 조회수 30분 알림","team":"media"},{"cadence":"일요일 10:00","name":"인스타 주간 릴스 레퍼런스 성과 분석","team":"media"},{"cadence":"매일 14:00","name":"매일 쿠팡 윙 신규 상품 자동 등록","team":"commerce"},{"cadence":"매일 09~21시 2시간마다","name":"쿠팡 윙 주문·문의 확인","team":"commerce"},{"cadence":"2시간마다","name":"2027년 소상공인 정책자금 공고 감시","team":"admin"},{"cadence":"12-29 18:05","name":"성사꾼 예고시한 후속 법적진행","team":"admin"},{"cadence":"매일 06:17","name":"아침 브리핑","team":"admin"},{"cadence":"1시간마다","name":"알리익스프레스 제휴 심사 결과 감시","team":"admin"},{"cadence":"2027-01-13 14:00","name":"연라동 255-10 경매 결과 확인","team":"admin"},{"cadence":"2027-12-01 09:00","name":"오산 집 세입자 만기 통보 알림","team":"admin"},{"cadence":"12-31 10:00","name":"올리브영 쇼핑 큐레이터 재신청","team":"admin"},{"cadence":"매일 09:00","name":"유료구독 갱신일 사전 알림","team":"admin"},{"cadence":"30분마다","name":"지메일 결제·구독 차단 감시","team":"admin"},{"cadence":"2027-01-17 09:00","name":"클링 다음 결제일 해외결제 잠금 안내","team":"admin"},{"cadence":"30분마다","name":"하이퍼스쿨 해지 회신·반송 감시","team":"admin"},{"cadence":"6시간마다","name":"홍문동 경매 매각기일 감시","team":"admin"},{"cadence":"2027-01-11 09:00","name":"국민카드 5036 등록완료 확인","team":"other"},{"cadence":"매일 08:00","name":"글로벌 동물 쇼츠 자동 업로드","team":"other"},{"cadence":"매월 1일 00:10","name":"매월 1일 사무업무·배차일보 월별 폴더 전환","team":"other"},{"cadence":"매일 08:30","name":"매일 출석체크 적립","team":"other"},{"cadence":"15분마다","name":"지메일 세금계산서 자동 분류·저장","team":"other"}],"schedules_total":33,"wing":{"checked_at":"2026-12-28 21:07","inquiries":0,"not_winner":11,"options":310,"orders":0,"products":240,"rocket":"검토중","winner":73},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","longs":29,"shorts":109,"subscribers":31,"synced":"2026-12-29 05:55","top":[{"kind":"shorts","title":"미니드라마 2편 사이다 반전 2","views":2900},{"kind":"shorts","title":"사이다 미니드라마 1~3편 몰아보기","views":1600},{"kind":"shorts","title":"미니드라마 3편 사이다 완결 3","views":1500}],"total_views":21072,"videos":138}}</script>
 <script>
 (function () {
   /* 2026-12-27 차현님 최종 구조: 첫 화면 잠금 없음 — 현황판 바로 열림.
-     1부 가업지게차(직원 비번 8019·7115·6386)와 관리부(관리자 8019만)만 각자 모달로 잠근다. */
+     1부 가업지게차(직원 비번 8019·7115·6386)·관리부·AI 수익팀(관리자 8019만)만 각자 모달로 잠근다. */
 
   /* ───────────────────────── 현황판 렌더 ───────────────────────── */
   var FALLBACK = JSON.parse(document.getElementById('board-data').textContent);
@@ -1544,7 +1548,10 @@
     }
     if (cLeaf) cLeaf.classList.toggle('hot', hot);
     set('t3-fig', fig(num(w.products), '종'));
-    set('t3-cap', '쿠팡 윙 ' + num(w.products) + '종 · 스마트스토어 37종 판매중');
+    var ds0 = DATA.directsale || FALLBACK.directsale || {};
+    var dsNv0 = Number((ds0.naver || {}).products) || 0;
+    var dsCp0 = Number((ds0.coupang || {}).products) || Number(w.products) || 0;
+    set('t3-cap', dsNv0 ? ('스마트스토어 ' + num(dsNv0) + '종 · 쿠팡 ' + num(dsCp0) + '종') : ('쿠팡 윙 ' + num(w.products) + '종'));
     set('t3-products', num(w.products) + '종 · ' + num(w.options) + '옵션 판매중');
     set('t3-winner', num(w.winner) + ' / ' + num(w.products ? (w.winner || 0) + (w.not_winner || 0) : 0) + '<small>아님 ' + num(w.not_winner) + '</small>');
     set('t3-inq', num(w.inquiries) + '건');
@@ -1622,9 +1629,10 @@
     if (document.visibilityState === 'visible') pull(false);
   });
 
-  /* ── 잠금 2곳 (2026-12-27 차현님 최종 구조) ──
+  /* ── 잠금 3곳 (2026-12-29 AI 수익팀 8019 추가) ──
      · 1부 가업지게차: 직원 비밀번호(8019·7115·6386) → 통과하면 1부 카드 펼침·직원화면/배차일보 링크 활성
      · 관리부: 관리자 비밀번호(8019만, 7115·6386 거부) → 통과하면 카드 펼침·지원서류/소싱후보 단추 활성
+     · AI 수익팀: 관리자 비밀번호(8019만) → 관리부와 같은 8019, 이미 8019로 열린 세션이면 바로 열림
      · 2부 꿀템 미디어·3부 세상만물은 비번 없이 누구나 바로 열림 */
   (function () {
     var PIN_ADMIN = 3975321523; /* djb2('sawol-v1:8019') */
@@ -1641,7 +1649,7 @@
     var gateRemember = document.getElementById('gate-remember');
     var relockBtn = document.getElementById('relock-btn');
     if (!gate) return;
-    var mode = 'admin'; /* 'admin' | 'gaeop' */
+    var mode = 'admin'; /* 'admin' | 'gaeop' | 'aiteam' */
     var pin = '';
     var adminCard = document.getElementById('team-admin');
     var adminLeaf = document.getElementById('leaf-admin');
@@ -1654,13 +1662,21 @@
     var gaeopLink = gaeopCard ? gaeopCard.querySelector('.t-open') : null;
     var gaeopGo = document.getElementById('gaeop-go-text');
     var gaeopOpen = false;
+    var aiteamCard = document.getElementById('team-aiteam');
+    var aiteamLeaf = document.getElementById('leaf-aiteam');
+    var aiteamLink = aiteamCard ? aiteamCard.querySelector('.t-open') : null;
+    var aiteamGo = document.getElementById('aiteam-go-text');
+    var aiteamGlyph = document.getElementById('aiteam-glyph-use');
+    var aiteamOpen = false;
+    var unlocked8019 = false; /* 이 세션에서 8019를 넣어 열렸는지 — 관리부·AI 수익팀 공용 */
 
-    /* 이 기기에서 기억하기 (localStorage) — 1부·관리부 각각 따로 저장 */
+    /* 이 기기에서 기억하기 (localStorage) — 관리부·1부·AI 수익팀 각각 따로 저장 */
     var REMEMBER_ADMIN = 'sawol_remember_admin';
     var REMEMBER_GAEOP = 'sawol_remember_gaeop';
+    var REMEMBER_AI = 'sawol_remember_aiteam';
     function rememberGet(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
     function rememberSet(k, on) { try { if (on) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) {} }
-    function paintRelock() { if (relockBtn) relockBtn.hidden = !(adminOpen || gaeopOpen); }
+    function paintRelock() { if (relockBtn) relockBtn.hidden = !(adminOpen || gaeopOpen || aiteamOpen); }
 
     function djb2(str) {
       var h = 5381;
@@ -1677,6 +1693,7 @@
     function openGate(which) {
       mode = which;
       if (which === 'admin') setGateText('관리부 · 직속 스태프', '🛡️ 관리부', '관리자 비밀번호 4자리를 눌러 주세요');
+      else if (which === 'aiteam') setGateText('AI 수익팀 · 직속 스태프', '🤖 AI 수익팀', '관리자 비밀번호 4자리를 눌러 주세요');
       else setGateText('1부 · 본업', '🚜 가업지게차', '직원 비밀번호 4자리를 눌러 주세요');
       if (gateRemember) gateRemember.checked = false;
       reset();
@@ -1735,6 +1752,23 @@
       if (gaeopGo) gaeopGo.textContent = '🔒 비밀번호 필요 · 눌러서 열기';
       paintRelock();
     }
+    function unlockAiteam(scroll, noOpen) {
+      aiteamOpen = true;
+      if (aiteamCard) { aiteamCard.classList.remove('is-locked'); if (!noOpen) aiteamCard.open = true; }
+      if (aiteamLeaf) aiteamLeaf.classList.remove('is-locked');
+      if (aiteamGo) aiteamGo.textContent = '6개 팀 조직도 · 담당 AI · 일일 시간표';
+      if (aiteamGlyph) aiteamGlyph.setAttribute('href', '#glyph-bot');
+      paintRelock();
+      if (scroll && aiteamCard) scrollTo(aiteamCard);
+    }
+    function lockAiteam() {
+      aiteamOpen = false;
+      if (aiteamCard) { aiteamCard.classList.add('is-locked'); aiteamCard.open = false; }
+      if (aiteamLeaf) aiteamLeaf.classList.add('is-locked');
+      if (aiteamGo) aiteamGo.textContent = '🔒 8019 잠금 · 눌러서 열기';
+      if (aiteamGlyph) aiteamGlyph.setAttribute('href', '#glyph-lock');
+      paintRelock();
+    }
     function submit() {
       if (pin.length !== 4) return;
       var h = djb2('sawol-v1:' + pin);
@@ -1742,12 +1776,22 @@
       if (mode === 'admin') {
         if (h !== PIN_ADMIN) { fail(); return; }
         gate.hidden = true; document.body.style.overflow = ''; reset();
+        unlocked8019 = true;
         rememberSet(REMEMBER_ADMIN, keep);
         unlockAdmin(true);
+        /* 관리부와 같은 8019 — AI 수익팀도 바로 열린 세션으로 둔다 */
+        if (!aiteamOpen) unlockAiteam(false, true);
+      } else if (mode === 'aiteam') {
+        if (h !== PIN_ADMIN) { fail(); return; }
+        gate.hidden = true; document.body.style.overflow = ''; reset();
+        unlocked8019 = true;
+        rememberSet(REMEMBER_AI, keep);
+        unlockAiteam(true);
       } else {
         if (PIN_STAFF.indexOf(h) === -1) { fail(); return; }
         gate.hidden = true; document.body.style.overflow = ''; reset();
         rememberSet(REMEMBER_GAEOP, keep);
+        if (h === PIN_ADMIN) { unlocked8019 = true; if (!aiteamOpen) unlockAiteam(false, true); }
         unlockGaeop(true);
       }
     }
@@ -1780,7 +1824,7 @@
       });
     }
     if (adminLeaf) adminLeaf.addEventListener('click', function () {
-      if (!adminOpen) { openGate('admin'); return; }
+      if (!adminOpen) { if (unlocked8019) unlockAdmin(true); else openGate('admin'); return; }
       if (adminCard) { adminCard.open = true; scrollTo(adminCard); }
     });
 
@@ -1798,18 +1842,43 @@
       if (!gaeopOpen) { e.preventDefault(); openGate('gaeop'); }
     });
 
+    /* AI 수익팀 카드: 잠겨 있으면 펼치지 않고 8019 잠금 창을 띄운다 (관리부와 같은 8019) */
+    if (aiteamCard) {
+      aiteamCard.addEventListener('toggle', function () {
+        if (aiteamCard.open && !aiteamOpen) {
+          aiteamCard.open = false;
+          if (unlocked8019) unlockAiteam(true); else openGate('aiteam');
+        }
+      });
+      if (aiteamLink) aiteamLink.addEventListener('click', function (e) {
+        if (!aiteamOpen) { e.preventDefault(); if (unlocked8019) unlockAiteam(true); else openGate('aiteam'); }
+      });
+    }
+    /* 피라미드 AI 수익팀 잎: 이미 8019로 열린 세션이면 바로 열고, 아니면 8019 잠금 창 */
+    if (aiteamLeaf) aiteamLeaf.addEventListener('click', function () {
+      if (aiteamOpen) { if (aiteamCard) { aiteamCard.open = true; scrollTo(aiteamCard); } return; }
+      if (unlocked8019) { unlockAiteam(true); return; }
+      openGate('aiteam');
+    });
+
     if (relockBtn) relockBtn.addEventListener('click', function () {
       rememberSet(REMEMBER_ADMIN, false);
       rememberSet(REMEMBER_GAEOP, false);
+      rememberSet(REMEMBER_AI, false);
+      unlocked8019 = false;
       lockAdmin();
       lockGaeop();
+      lockAiteam();
     });
 
     lockAdmin();
     lockGaeop();
+    lockAiteam();
     /* 이 기기에서 기억해 둔 부서는 다음 방문·새로고침 때 자동으로 풀어 둔다 */
-    if (rememberGet(REMEMBER_ADMIN)) unlockAdmin(false, true);
+    if (rememberGet(REMEMBER_ADMIN)) { unlocked8019 = true; unlockAdmin(false, true); }
     if (rememberGet(REMEMBER_GAEOP)) unlockGaeop(false, true);
+    if (rememberGet(REMEMBER_AI)) { unlocked8019 = true; unlockAiteam(false, true); }
+    if (unlocked8019 && !aiteamOpen) unlockAiteam(false, true);
     paintRelock();
   })();
 

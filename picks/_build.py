@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("hera-homme-blue-essence-2set", "헤라 옴므 블루 에센스 기획 2종 세트, 1세트", "뷰티·건강", 36, 61110, 96000, None, "로켓배송",
+     "https://link.coupang.com/a/jRqDzcGPaC", "work/shorts-20261229-morning/coupang/1-hera.jpg"),
+    ("kimyoungjoo-winter-golf-pants-mp31", "김영주스포츠 남성 기모 본딩 골프 팬츠 겨울용 MP31", "겨울·방한", 70, 26450, 89000, None, "일반배송",
+     "https://link.coupang.com/a/jRqFnA8dq0", "work/shorts-20261229-morning/coupang/2-golfpants.jpg"),
+    ("merge-first-pen-eyeliner-coffee-bean-2", "머지 더 퍼스트 펜 아이라이너 0.5g, 커피번, 2개", "뷰티·건강", 50, 7900, 15800, None, "로켓배송",
+     "https://link.coupang.com/a/jRqGPV10mG", "work/shorts-20261229-morning/coupang/3-merge-eyeliner.jpg"),
+    ("tamsa-star-paper-cup-185-1000", "탐사 해달별 종이컵 185ml, 1개, 1000개입", "주방·욕실", 41, 10990, 18900, None, "로켓배송",
+     "https://link.coupang.com/a/jRqIgKIBk4", "work/shorts-20261229-morning/coupang/4-tamsa-cup.jpg"),
+    ("freelabel-cordless-vacuum-airgun-ls3000", "프리라벨 무선 차량용 진공 청소기 에어건, 블랙, LS-3000", "차량·생활", 25, 25900, 34800, None, "로켓배송",
+     "https://link.coupang.com/a/jRqJE1uPpk", "work/shorts-20261229-morning/coupang/5-freelabel-vac.jpg"),
     ("lifecombine-mens-belt-1plus1", "라이프컴바인 1+1 남성벨트 남자 허리띠 정장 가죽", "생활", 85, 9800, 65000, None, "일반배송",
      "https://link.coupang.com/a/jQCfwddiz6", "work/shorts-20261228-evening/coupang/1-belt.jpg"),
     ("kkotnara-sunsu-signature-3ply-27m-30", "깨끗한나라 순수 시그니처 천연펄프 3겹 롤화장지, 27m, 30개입, 1개", "주방·욕실", 53, 13100, 27900, None, "로켓배송",

@@ -814,6 +814,18 @@ section{padding:20px 0 4px}
 .btn.naver{background:#03c75a; box-shadow:0 2px 0 #029a46}
 .btn.naver:active{box-shadow:0 1px 0 #029a46}
 
+/* 🎯 영상 딥링크(?p=SSMW-xxx) — 그 상품을 맨 위 첫 카드로 크게 강조 */
+.deep-pin{display:none; padding:14px 0 2px}
+.deep-pin.show{display:block}
+.deep-pin .dp-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 0 10px; font-size:14.5px; font-weight:900; letter-spacing:-.3px}
+.deep-pin .dp-tag{background:var(--accent); color:#fff; font-size:11.5px; font-weight:900; padding:3px 8px; border-radius:999px}
+.deep-pin .grid{display:grid; grid-template-columns:minmax(0,1fr)}
+.deep-pin .card{width:100%; max-width:420px; margin:0 auto; border:3px solid var(--accent); box-shadow:0 10px 28px rgba(232,69,44,.26), 0 2px 6px rgba(16,24,40,.1)}
+.deep-pin .card .name{-webkit-line-clamp:4; font-size:16.5px; min-height:0}
+.deep-pin .card .price strong{font-size:26px}
+.deep-pin .card .btn{font-size:17px; padding:15px 8px; min-height:52px}
+.deep-pin .dp-arrow{text-align:center; font-size:13px; color:var(--accent); font-weight:900; margin:12px 0 0}
+
 /* 안내 */
 .note{margin:8px 0 0; font-size:12.5px; color:#4b5563; line-height:1.6; background:#fff; border:1px solid var(--line);
   border-radius:12px; padding:12px 14px}
@@ -906,6 +918,12 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 
 <main class="wrap">
 <p class="resultline" id="resultline" aria-live="polite"></p>
+
+  <section class="deep-pin" id="deepPin" aria-label="영상에서 소개한 상품">
+    <p class="dp-head"><span class="dp-tag">영상에서 소개한 상품</span> 아래 버튼을 누르면 바로 이동해요</p>
+    <div class="grid" id="deepGrid"></div>
+    <p class="dp-arrow">▼ 아래는 다른 상품들</p>
+  </section>
 
   <section id="ssmw" class="sec-own">
     <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
@@ -1016,6 +1034,33 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   var rline = document.getElementById('resultline');
   var state = {cat: '전체', kind: '', q: ''};
   var total = cards.length;
+  var pinned = null;
+  /* 🎯 영상 딥링크 ?p=SSMW-xxx → 그 상품을 맨 위 첫 카드로 크게 강조 (2026-12-29) */
+  (function(){
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('p') || ''; } catch (e) {}
+    if (!raw) {
+      var m = (location.hash || '').match(/#(?:p=)?([A-Za-z0-9_-]+)/i);
+      if (m) raw = m[1];
+    }
+    var key = String(raw || '').trim().replace(/^#/, '').toLowerCase();
+    if (!key) return;
+    var target = null;
+    for (var i = 0; i < cards.length; i++) {
+      if ((cards[i].id || '').toLowerCase() === key) { target = cards[i]; break; }
+    }
+    if (!target) return;
+    var pinSec = document.getElementById('deepPin');
+    var pinGrid = document.getElementById('deepGrid');
+    if (!pinSec || !pinGrid) return;
+    target.classList.add('pinned');
+    target.classList.remove('hide');
+    pinGrid.appendChild(target);
+    pinSec.classList.add('show');
+    pinned = target;
+    var nm = target.querySelector('.name');
+    if (nm) document.title = nm.textContent.trim().slice(0, 40) + ' | 꿀템 추천 상품 모음';
+  })();
   function apply(){
     var kw = state.q.trim().toLowerCase();
     var shown = 0;
@@ -1024,7 +1069,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
       var okCat = (state.cat === '전체') || (el.getAttribute('data-cat') === state.cat);
       var okKind = !state.kind || (el.getAttribute('data-kind') === state.kind);
       var okQ = !kw || (el.getAttribute('data-search') || '').indexOf(kw) !== -1;
-      var show = okCat && okKind && okQ;
+      var show = (pinned === el) || (okCat && okKind && okQ);
       el.classList.toggle('hide', !show);
       if (show) shown++;
     }
@@ -1035,6 +1080,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
       c.classList.toggle('on', on);
     }
     for (var s=0;s<secs.length;s++){
+      if (secs[s].classList.contains('deep-pin')) continue;
       secs[s].style.display = secs[s].querySelectorAll('.card:not(.hide)').length ? '' : 'none';
     }
     empty.classList.toggle('show', shown === 0);

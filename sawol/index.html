@@ -879,6 +879,99 @@
   @media (min-width: 480px) {
     .ds-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
+  /* ── 📺 미디어 전광판 (관리부, 2026-12-29) ── */
+  #media-board-btn { grid-column: 1 / -1; appearance: none; border: 0; cursor: pointer; }
+  .mb-card {
+    background: var(--fill);
+    border-radius: var(--r-in);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .mb-card > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 54px;
+    padding: 12px 14px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out;
+  }
+  .mb-card > summary::-webkit-details-marker { display: none; }
+  .mb-card > summary::marker { content: ""; }
+  .mb-card > summary:active { transform: scale(.985); }
+  .mb-head-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mb-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .mb-sub { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .mb-chev { display: inline-flex; color: var(--quiet); transition: transform 160ms ease-out; }
+  .mb-card[open] .mb-chev { transform: rotate(180deg); }
+  .mb-body { display: flex; flex-direction: column; gap: 12px; padding: 0 12px 14px; }
+  .mb-meta { margin: 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+  .mb-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .mb-tile { background: var(--card); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 1px; min-width: 0; box-shadow: inset 0 0 0 1px var(--line); }
+  .mb-tk { font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+  .mb-tv { font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .mb-tv small { font-size: 60%; font-weight: 600; color: var(--quiet); margin-left: 1px; }
+  .mb-tile > small { font-size: 11.5px; color: var(--quiet); line-height: 1.35; font-weight: 600; }
+  .mb-sec { display: flex; flex-direction: column; gap: 7px; }
+  .mb-h { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+  .mb-cap { margin: 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+  .mb-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .mb-table th, .mb-table td { padding: 8px 2px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .mb-thead th { border-top: 0; padding: 0 2px 5px; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .mb-table .c-num { text-align: center; white-space: nowrap; }
+  .mb-table .c-name { text-align: left; font-weight: 400; }
+  .mb-rowh { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .mb-rowh .mb-em { margin-right: 3px; }
+  .mb-rowh small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--quiet); line-height: 1.35; word-break: keep-all; }
+  .mb-table td.c-num { font-size: 13px; font-weight: 700; }
+  .mb-table td.c-num.zero { color: var(--faint); font-weight: 600; }
+  .mb-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.65; white-space: nowrap; background: var(--card); }
+  .mb-badge.on { color: var(--green); box-shadow: inset 0 0 0 1px currentColor; }
+  .mb-badge.wip { color: var(--amber); box-shadow: inset 0 0 0 1px currentColor; }
+  .mb-badge.done { color: var(--quiet); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .mb-badge.wait { color: var(--faint); box-shadow: inset 0 0 0 1px var(--line); }
+  .mb-plats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mb-plat { background: var(--card); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 3px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+  .mb-plat-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mb-plat-n { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .mb-plat-h a { font-size: 12px; color: var(--quiet); text-decoration: none; word-break: break-all; }
+  .mb-plat-main { display: flex; align-items: baseline; gap: 4px; }
+  .mb-plat-main b { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .mb-plat-main span { font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .mb-plat-l { display: flex; flex-direction: column; gap: 2px; margin-top: 1px; }
+  .mb-pl-lrow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; line-height: 1.45; }
+  .mb-pl-lrow .k { flex: 0 0 auto; color: var(--quiet); }
+  .mb-pl-lrow .v { text-align: right; font-weight: 700; }
+  .mb-plat-x { margin: 2px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .mb-plat-m { margin: 2px 0 0; font-size: 11px; color: var(--faint); line-height: 1.4; }
+  .mb-regs { display: flex; flex-direction: column; gap: 8px; }
+  .mb-reg { background: var(--card); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+  .mb-reg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; }
+  .mb-reg-h b { font-size: 13.5px; font-weight: 800; }
+  .mb-reg-h span { font-size: 11.5px; color: var(--quiet); }
+  .mb-bars { display: flex; flex-direction: column; gap: 4px; }
+  .mb-bar { display: grid; grid-template-columns: 6.8em minmax(0, 1fr) 3.8em; align-items: center; gap: 7px; }
+  .mb-bn { font-size: 12.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb-bt { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .mb-bt i { display: block; height: 100%; border-radius: 999px; background: var(--text); opacity: .78; }
+  .mb-bp { font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .mb-reg-s { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .mb-reg-s b { color: var(--text); font-weight: 700; }
+  .mb-reg-x { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+  .mb-reg-x div { display: flex; gap: 6px; font-size: 12px; line-height: 1.45; }
+  .mb-reg-x .k { flex: 0 0 2.6em; color: var(--quiet); }
+  .mb-reg-x .v { flex: 1 1 auto; min-width: 0; }
+  .mb-reg-note { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  @media (min-width: 480px) {
+    .mb-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 720px) {
+    .mb-plats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mb-regs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -1183,9 +1276,40 @@
         </div>
 
         <div class="links" id="admin-actions">
+          <button class="lbtn primary" type="button" id="media-board-btn">📺 미디어 전광판</button>
           <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn primary" href="../picks/sourcing.html" target="_blank" rel="noopener noreferrer">📥 소싱후보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
+
+        <!-- 📺 미디어 전광판 (관리부 · 누르면 펼침) -->
+        <details class="mb-card" id="media-board-card">
+          <summary>
+            <span class="mb-head-l">
+              <span class="mb-title">📺 미디어 전광판</span>
+              <span class="mb-sub" id="mb-summary">부문별 영상 · 플랫폼 채널 · 나라별 시청자</span>
+            </span>
+            <span class="mb-chev" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+          </summary>
+          <div class="mb-body">
+            <p class="mb-meta" id="mb-meta">기준 —</p>
+            <div class="mb-tiles" id="mb-tiles"></div>
+            <section class="mb-sec" aria-labelledby="mb-h-series">
+              <h3 class="mb-h" id="mb-h-series">① 부문별 영상 현황표</h3>
+              <div id="mb-series"></div>
+              <p class="mb-cap" id="mb-series-note"></p>
+            </section>
+            <section class="mb-sec" aria-labelledby="mb-h-plat">
+              <h3 class="mb-h" id="mb-h-plat">② 플랫폼 · 채널별 현황</h3>
+              <div class="mb-plats" id="mb-plats"></div>
+            </section>
+            <section class="mb-sec" aria-labelledby="mb-h-reg">
+              <h3 class="mb-h" id="mb-h-reg">③ 나라별(지역별) 시청자 · 조회수</h3>
+              <div class="mb-regs" id="mb-regs"></div>
+              <p class="mb-cap" id="mb-reg-updated"></p>
+            </section>
+          </div>
+        </details>
+
       </div>
     </details>
     <!-- AI 수익팀 · 직속 스태프 (관리부와 같은 8019 잠금, 2026-12-29) -->
@@ -1389,7 +1513,7 @@
   </div>
 </div>
 
-<script id="board-data" type="application/json">{"aiteam":{"goal":"하루 산출 목표 · 쇼츠 6편(유튜브·틱톡·인스타) + 수면 야담 1편 + 글로벌 논버벌 1편 + 쿠팡 신규 200종 + 쓰레드 2회 — 유튜브 24시간 한도(약 10편)는 넘기지 않고 넘치면 pending_uploads로 이월","rule":"원칙 · 무료 범위부터 전부 돌린다 · 유료 결제는 금액·이유를 먼저 보고하고 승인 뒤에만 · 1부(가업지게차·관리부) 자동화는 그대로 병행","teams":[{"emoji":"🧠","id":"plan","lead":"Gemini 3.1 Pro · Genspark · Meta Muse · 인스타 레퍼런스","name":"기획·소싱팀","role":"두뇌 · 무엇을 만들고 팔지 정한다"},{"emoji":"🎬","id":"film","lead":"Flow 1,050크레딧 · Kling Pro · Dreamina 120크레딧 · Hedra","name":"실사영상·제작팀","role":"공장 · 사람처럼 연기하는 실사 클립"},{"emoji":"🎙","id":"voice","lead":"Typecast · ElevenLabs · Suno · CapCut Pro · Vrew","name":"성우·자막·편집팀","role":"편집실 · 목소리·자막·최종 mp4"},{"emoji":"📤","id":"sns","lead":"유튜브·틱톡·인스타·쓰레드 · Meta Muse · Clara AI","name":"업로드·SNS팀","role":"발사대 · 정해진 시간에 올린다"},{"emoji":"🌍","id":"global","lead":"Critter Riders(@critterriders) · 논버벌 시리즈 · 16개 언어 자막 · Vrew 번역","name":"글로벌채널팀","role":"해외 · 언어·국경 없이"},{"emoji":"💰","id":"money","lead":"조회수 알림 · 쿠팡 윙 · 제휴 정산 · 구독 감시","name":"정산·분석팀","role":"금고 · 새는 곳 막고 키운다"}],"timetable":[{"t":"05:00~","w":"🧠🎬 오늘의 쇼츠·야담·상품 소재 점검 — 5시 회차 준비"},{"t":"06:00","w":"📤🌍 아침 쇼츠 3편 제작·업로드 (동네 사이다 2 + 상품·정보 1 + 글로벌 논버벌 1) · 틱톡·인스타 릴스 1건 · 쓰레드"},{"t":"08:30","w":"💰 출석체크 적립 — 지마켓 스마일캐시 · 알리 코인"},{"t":"09:00","w":"💰 유료구독 갱신 알림 · 📦 쿠팡 윙 주문·문의 1차"},{"t":"09~21시","w":"💰 쿠팡 윙 주문·문의 점검 — 11·13·15·17·19·21시 2시간마다"},{"t":"10:00 일","w":"🧠 인스타 주간 릴스 레퍼런스·성과 분석 (매주 일요일)"},{"t":"14:00","w":"🧠💰 쿠팡 윙·스마트스토어 신규 200종 자동 등록 (월~금 · 주 1,000종)"},{"t":"18:30","w":"📤🌍 저녁 쇼츠 3편 제작·업로드 · 틱톡·인스타 1건 · 쓰레드"},{"t":"20:30","w":"🎙📤 수면 야담 1편 — 15~25분 · 여성 낭독 · 해피엔딩 조선 야담"},{"t":"2시간마다","w":"💰 유튜브 조회수·구독자 알림"},{"t":"30분마다","w":"💰 지메일 결제·구독 차단 감시"},{"t":"상시","w":"🎬🎙🧠 대기열 소재 제작 (드라마·글로벌·실험 컷) · 새 AI 툴 테스트"}],"updated":"2026-12-29 13:30"},"directsale":{"coupang":{"checked_at":"2026-12-29 11:16","inquiries":0,"on_sale":240,"on_sale_options":310,"options":310,"orders":0,"products":240,"waiting":0,"waiting_options":0},"naver":{"on_sale":232,"paused":9,"products":241},"pdf":{"coupang_rows":240,"file_id":"1tNzgENejJouzxWpxk6D-MISiMS4WpJdv","naver_rows":239,"pages":18,"rows":479,"updated":"2026-12-28 15:30"},"sales":{"amount":0,"profit":0,"qty":0},"updated":"2026-12-29 11:16","week":{"cap":1000,"registered":221}},"dispatch":{"month":12,"count":212,"hours":368.0,"amount":30170000,"cash_count":22,"cash_amount":2410000,"last_date":"2026-12-29","oen_total":{"count":62,"hours":165.0,"amount":13200000},"oen_2nd":{"count":21,"hours":58.0,"amount":4640000,"with_vat":5104000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-29","client":"신승에프앤티","amount":80000,"worker":"김영건"},{"date":"2026-12-29","client":"현금","amount":80000,"worker":"김영건"},{"date":"2026-12-29","client":"오엔건설","amount":480000,"worker":"김차현"}]},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"2027-01-06 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"},{"team":"other","name":"국민카드 5036 등록완료 확인","cadence":"2027-01-11 09:00"},{"team":"other","name":"글로벌 동물 쇼츠 자동 업로드","cadence":"매일 08:00"},{"team":"other","name":"매월 1일 사무업무·배차일보 월별 폴더 전환","cadence":"매월 1일 00:10"},{"team":"other","name":"매일 출석체크 적립","cadence":"매일 08:30"},{"team":"other","name":"지게차 서류 만료일 알림","cadence":"매일 09:00"},{"team":"other","name":"지메일 세금계산서 자동 분류·저장","cadence":"15분마다"}],"schedules_total":34,"wing":{"checked_at":"2026-12-29 11:16","orders":0,"inquiries":0,"products":240,"options":310,"winner":244,"not_winner":58,"rocket":"검토중"},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":31,"synced":"2026-12-29 09:55","total_views":21161,"videos":141,"shorts":112,"longs":29,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]}}</script>
+<script id="board-data" type="application/json">{"aiteam":{"goal":"하루 산출 목표 · 쇼츠 6편(유튜브·틱톡·인스타) + 수면 야담 1편 + 글로벌 논버벌 1편 + 쿠팡 신규 200종 + 쓰레드 2회 — 유튜브 24시간 한도(약 10편)는 넘기지 않고 넘치면 pending_uploads로 이월","rule":"원칙 · 무료 범위부터 전부 돌린다 · 유료 결제는 금액·이유를 먼저 보고하고 승인 뒤에만 · 1부(가업지게차·관리부) 자동화는 그대로 병행","teams":[{"emoji":"🧠","id":"plan","lead":"Gemini 3.1 Pro · Genspark · Meta Muse · 인스타 레퍼런스","name":"기획·소싱팀","role":"두뇌 · 무엇을 만들고 팔지 정한다"},{"emoji":"🎬","id":"film","lead":"Flow 1,050크레딧 · Kling Pro · Dreamina 120크레딧 · Hedra","name":"실사영상·제작팀","role":"공장 · 사람처럼 연기하는 실사 클립"},{"emoji":"🎙","id":"voice","lead":"Typecast · ElevenLabs · Suno · CapCut Pro · Vrew","name":"성우·자막·편집팀","role":"편집실 · 목소리·자막·최종 mp4"},{"emoji":"📤","id":"sns","lead":"유튜브·틱톡·인스타·쓰레드 · Meta Muse · Clara AI","name":"업로드·SNS팀","role":"발사대 · 정해진 시간에 올린다"},{"emoji":"🌍","id":"global","lead":"Critter Riders(@critterriders) · 논버벌 시리즈 · 16개 언어 자막 · Vrew 번역","name":"글로벌채널팀","role":"해외 · 언어·국경 없이"},{"emoji":"💰","id":"money","lead":"조회수 알림 · 쿠팡 윙 · 제휴 정산 · 구독 감시","name":"정산·분석팀","role":"금고 · 새는 곳 막고 키운다"}],"timetable":[{"t":"05:00~","w":"🧠🎬 오늘의 쇼츠·야담·상품 소재 점검 — 5시 회차 준비"},{"t":"06:00","w":"📤🌍 아침 쇼츠 3편 제작·업로드 (동네 사이다 2 + 상품·정보 1 + 글로벌 논버벌 1) · 틱톡·인스타 릴스 1건 · 쓰레드"},{"t":"08:30","w":"💰 출석체크 적립 — 지마켓 스마일캐시 · 알리 코인"},{"t":"09:00","w":"💰 유료구독 갱신 알림 · 📦 쿠팡 윙 주문·문의 1차"},{"t":"09~21시","w":"💰 쿠팡 윙 주문·문의 점검 — 11·13·15·17·19·21시 2시간마다"},{"t":"10:00 일","w":"🧠 인스타 주간 릴스 레퍼런스·성과 분석 (매주 일요일)"},{"t":"14:00","w":"🧠💰 쿠팡 윙·스마트스토어 신규 200종 자동 등록 (월~금 · 주 1,000종)"},{"t":"18:30","w":"📤🌍 저녁 쇼츠 3편 제작·업로드 · 틱톡·인스타 1건 · 쓰레드"},{"t":"20:30","w":"🎙📤 수면 야담 1편 — 15~25분 · 여성 낭독 · 해피엔딩 조선 야담"},{"t":"2시간마다","w":"💰 유튜브 조회수·구독자 알림"},{"t":"30분마다","w":"💰 지메일 결제·구독 차단 감시"},{"t":"상시","w":"🎬🎙🧠 대기열 소재 제작 (드라마·글로벌·실험 컷) · 새 AI 툴 테스트"}],"updated":"2026-12-29 13:30"},"directsale":{"coupang":{"checked_at":"2026-12-29 11:16","inquiries":0,"on_sale":240,"on_sale_options":310,"options":310,"orders":0,"products":240,"waiting":0,"waiting_options":0},"naver":{"on_sale":232,"paused":9,"products":241},"pdf":{"coupang_rows":240,"file_id":"1tNzgENejJouzxWpxk6D-MISiMS4WpJdv","naver_rows":239,"pages":18,"rows":479,"updated":"2026-12-28 15:30"},"sales":{"amount":0,"profit":0,"qty":0},"updated":"2026-12-29 11:16","week":{"cap":1000,"registered":221}},"dispatch":{"month":12,"count":212,"hours":368.0,"amount":30170000,"cash_count":22,"cash_amount":2410000,"last_date":"2026-12-29","oen_total":{"count":62,"hours":165.0,"amount":13200000},"oen_2nd":{"count":21,"hours":58.0,"amount":4640000,"with_vat":5104000},"jio":{"count":12,"hours":14.0,"amount":980000,"with_vat":1078000},"recent":[{"date":"2026-12-29","client":"신승에프앤티","amount":80000,"worker":"김영건"},{"date":"2026-12-29","client":"현금","amount":80000,"worker":"김영건"},{"date":"2026-12-29","client":"오엔건설","amount":480000,"worker":"김차현"}]},"schedules":[{"team":"gaeop","name":"12월 PDF 되돌림 감시","cadence":"15분마다"},{"team":"gaeop","name":"다온산업 12월 작업확인서 말일 발송","cadence":"12-31 16:00"},{"team":"gaeop","name":"달력 웹 일정 새로 고침","cadence":"매일 06:20"},{"team":"gaeop","name":"두드림원 세금계산서 발행일 알림","cadence":"매월 18일 09:50"},{"team":"gaeop","name":"수금 데이터 수금표 및 미수금 자동 반영","cadence":"5분마다"},{"team":"gaeop","name":"오엔건설 1차 마감 명세서·계산서 처리","cadence":"매월 18일 17:00 · 매월 21일 09:00"},{"team":"gaeop","name":"오엔건설 말일 마감 명세서·계산서 처리","cadence":"매월 31일 16:00"},{"team":"gaeop","name":"작업확인서 스캔 배차일보 자동 반영","cadence":"15분마다"},{"team":"gaeop","name":"저녁 5시 당일 메모 구분별 정리","cadence":"매일 17:00"},{"team":"gaeop","name":"지출 데이터 비용표 및 수금표 자동 반영","cadence":"15분마다"},{"team":"media","name":"매일 밤 해피엔딩 수면 이야기","cadence":"매일 20:30"},{"team":"media","name":"매일 쓰레드 쿠팡 자동 포스팅","cadence":"매일 06:00·18:30"},{"team":"media","name":"어머나 유튜브 조회수 30분 알림","cadence":"2시간마다"},{"team":"media","name":"인스타 주간 릴스 레퍼런스 성과 분석","cadence":"일요일 10:00"},{"team":"commerce","name":"매일 쿠팡 윙 신규 상품 자동 등록","cadence":"매일 14:00"},{"team":"commerce","name":"쿠팡 윙 주문·문의 확인","cadence":"매일 09~21시 2시간마다"},{"team":"admin","name":"2027년 소상공인 정책자금 공고 감시","cadence":"2시간마다"},{"team":"admin","name":"성사꾼 예고시한 후속 법적진행","cadence":"2027-01-06 18:05"},{"team":"admin","name":"아침 브리핑","cadence":"매일 06:17"},{"team":"admin","name":"알리익스프레스 제휴 심사 결과 감시","cadence":"1시간마다"},{"team":"admin","name":"연라동 255-10 경매 결과 확인","cadence":"2027-01-13 14:00"},{"team":"admin","name":"오산 집 세입자 만기 통보 알림","cadence":"2027-12-01 09:00"},{"team":"admin","name":"올리브영 쇼핑 큐레이터 재신청","cadence":"12-31 10:00"},{"team":"admin","name":"유료구독 갱신일 사전 알림","cadence":"매일 09:00"},{"team":"admin","name":"지메일 결제·구독 차단 감시","cadence":"30분마다"},{"team":"admin","name":"클링 다음 결제일 해외결제 잠금 안내","cadence":"2027-01-17 09:00"},{"team":"admin","name":"하이퍼스쿨 해지 회신·반송 감시","cadence":"30분마다"},{"team":"admin","name":"홍문동 경매 매각기일 감시","cadence":"6시간마다"},{"team":"other","name":"국민카드 5036 등록완료 확인","cadence":"2027-01-11 09:00"},{"team":"other","name":"글로벌 동물 쇼츠 자동 업로드","cadence":"매일 08:00"},{"team":"other","name":"매월 1일 사무업무·배차일보 월별 폴더 전환","cadence":"매월 1일 00:10"},{"team":"other","name":"매일 출석체크 적립","cadence":"매일 08:30"},{"team":"other","name":"지게차 서류 만료일 알림","cadence":"매일 09:00"},{"team":"other","name":"지메일 세금계산서 자동 분류·저장","cadence":"15분마다"}],"schedules_total":34,"wing":{"checked_at":"2026-12-29 11:16","orders":0,"inquiries":0,"products":240,"options":310,"winner":244,"not_winner":58,"rocket":"검토중"},"youtube":{"channel":"꿀템","handle":"@chahyun_pick26","subscribers":31,"synced":"2026-12-29 19:55","total_views":21369,"videos":144,"shorts":115,"longs":29,"top":[{"title":"미니드라마 2편 사이다 반전 2","views":2900,"kind":"shorts"},{"title":"사이다 미니드라마 1~3편 몰아보기","views":1600,"kind":"shorts"},{"title":"미니드라마 3편 사이다 완결 3","views":1500,"kind":"shorts"}]},"media":{"updated":"2026-12-29 19:55","measured":"2026-12-29 20:00","summary":{"videos":146,"views":21383,"followers":38,"channels":4,"videos_note":"꿀템 144 · 크리터 2","views_note":"꿀템 21,369 · 크리터 14","followers_note":"유튜브 31 · 틱톡 5 · 인스타 2","channels_note":"유튜브 2 · 틱톡 1 · 인스타 1","critter_videos":2},"summary_note":"유튜브 편수·조회수는 2시간마다 자동 갱신 · 플랫폼·국가 수치는 실측 시각 기준","series":[{"id":"cider","emoji":"🎭","name":"동네 사이다","count":39,"views":12281,"status":"가동","state":"on","cadence":"매일 06:00·18:30","note":"사이다 미니드라마 쇼츠 + 당찬 며느리 세로 드라마 2편"},{"id":"bally","emoji":"💡","name":"바이럴/꿀팁","count":30,"views":3295,"status":"가동","state":"on","cadence":"매일 06:00·18:30","note":"팩트체크·정보·감동 썰 쇼츠 + AI 10분 다큐 1편"},{"id":"product","emoji":"🛍️","name":"상품/꿀템","count":42,"views":3647,"status":"가동","state":"on","cadence":"매일 06:00·18:30","note":"세상만물 직접판매 · 쿠팡 파트너스 상품 쇼츠"},{"id":"era","emoji":"🎬","name":"이재우 시대극","count":19,"views":1319,"status":"완결","state":"done","cadence":"15화 완결 · 12-28","note":"실사 시대극 1~15화 + 1~3화 합본 + 명장면·감성 클립 3편"},{"id":"yadam","emoji":"🌙","name":"달빛 조선 야담","count":10,"views":312,"status":"가동","state":"on","cadence":"매일 20:30","note":"수면 야담 · 10화까지 공개(12-28) · 여성 낭독"},{"id":"animal","emoji":"🌍","name":"글로벌 동물","count":2,"views":14,"status":"가동","state":"on","cadence":"매일 08:00","note":"Critter Riders @critterriders · 16개 언어 자막"},{"id":"health","emoji":"💧","name":"건강","count":0,"views":0,"status":"제작 중","state":"wip","cadence":"매일 17:00 공개 예정","note":"1화 「물」 완성 · 컨펌 대기 (건강 팩트체크 쇼츠 4편은 바이럴/꿀팁에 포함)"},{"id":"goldensea","emoji":"🌊","name":"AI 금빛 바다","count":0,"views":0,"status":"제작 중","state":"wip","cadence":"매일 1편 예정","note":"1화 「피클」 완성 · 컨펌 대기"},{"id":"school","emoji":"🏫","name":"학교 사이다","count":4,"views":515,"status":"가동","state":"on","cadence":"동네 사이다 회차에 번갈아","note":"학폭·학교 사이다 미니드라마"},{"id":"koreadaily","emoji":"🇰🇷","name":"글로벌 한국일상","count":0,"views":0,"status":"제작 중","state":"wip","cadence":"매일 2편 예정","note":"1화 「새벽배송·당일배송」 제작 중"}],"series_note":"편수·조회수 = 유튜브 @chahyun_pick26 공개 영상(유튜브 조회수 노트 자동) + Critter Riders 실측 · 건강 팩트체크 쇼츠 4편은 바이럴/꿀팁에 포함 · 제작 현황은 예약·핸드오프 기록 기준(2026-12-29 20:00)","platforms":[{"id":"yt_main","emoji":"▶️","name":"유튜브 · 꿀템","handle":"@chahyun_pick26","url":"https://www.youtube.com/@chahyun_pick26","auto":true,"big_label":"구독자","big_unit":"명","extra":"지난 28일 조회수 2.2만회 · 시청 시간 105.3시간 · 48시간 878회 · 월간 시청자 6.9천명","measured":"2026-12-29 19:55","note":"YouTube Studio 채널 통계(지난 28일 12-01~12-28) · 구독자·편수·조회수는 조회수 노트 자동","big_value":"31","follower_num":31,"lines":[["공개 영상","144편 (쇼츠 115 · 긴 영상 29)"],["누적 조회수","21,369회"]]},{"id":"critterriders","emoji":"🦊","name":"유튜브 · Critter Riders","handle":"@critterriders","url":"https://www.youtube.com/@critterriders","auto":false,"big_label":"구독자","big_value":"0","big_unit":"명","follower_num":0,"lines":[["공개 영상","2편"],["조회수 (지난 28일)","14회"],["48시간 조회수","14회"]],"extra":"매일 08:00 업로드 · 16개 언어 자막 · 채널 번역 19종 · 올린 2편 합계 14회(고양이 스포츠바이크 11 · 여우 스케이트보드 3)","measured":"2026-12-29 19:56","note":"YouTube Studio 채널 통계(지난 28일 12-01~12-28) 실측"},{"id":"tiktok","emoji":"🎵","name":"틱톡 · 어머나","handle":"@eomeona_pick","url":"https://www.tiktok.com/@eomeona_pick","auto":false,"big_label":"팔로워","big_value":"5","big_unit":"명","follower_num":5,"lines":[["공개 영상","107편"],["조회수 합계","8,780회"],["좋아요","30"]],"extra":"팔로잉 11 · 지난 7일 동영상 조회수 3.5K · 총 시청자 3.9K(새 시청자 3.3K)","measured":"2026-12-29 19:56","note":"틱톡 프로필 그리드 107편 조회수 합계 · TikTok Studio 분석(지난 7일 12-22~12-28) 실측"},{"id":"instagram","emoji":"📸","name":"인스타그램 · 지평선","handle":"@kch56330","url":"https://www.instagram.com/kch56330/","auto":false,"big_label":"팔로워","big_value":"2","big_unit":"명","follower_num":2,"lines":[["게시물","5개"],["최근 30일 계정 조회수","0회"],["조회수 인기 콘텐츠","릴스 213회 · 12-28"]],"extra":"팔로우 35 · 반응 0 · 프로필 방문 0 (최근 30일 계정 인사이트)","measured":"2026-12-29 19:56","note":"인스타그램 프로페셔널 대시보드 실측"}],"regions":{"updated":"2026-12-29 20:00","blocks":[{"id":"yt_main","title":"유튜브 · 꿀템","handle":"@chahyun_pick26","period":"지난 28일 · 2026-12-01~12-28 · 조회수 기준","total":"2.2만회","items":[{"name":"대한민국","pct":91.2},{"name":"미국","pct":1.6},{"name":"멕시코","pct":0.3},{"name":"베트남","pct":0.2},{"name":"인도네시아","pct":0.2}],"subs":[{"label":"Shorts","text":"대한민국 92.2% · 미국 1.8% · 멕시코 0.3% · 베트남 0.2% · 인도네시아 0.2%"},{"label":"동영상","text":"대한민국 79.1% (나머지 4% 미만)"}],"extra":[{"k":"연령","v":"만 65세 이상 46.7% · 55~64세 23.7% · 45~54세 14.2% · 35~44세 8.2% · 25~34세 7.3%"},{"k":"성별","v":"남성 65.8% · 여성 34.2%"},{"k":"기기","v":"휴대전화 84.4% · 컴퓨터 7.8% · TV 5.7% · 태블릿 2.0%"},{"k":"유입","v":"탐색 기능 55% · 추천 동영상 33% · YouTube 검색 4%"}],"note":""},{"id":"tiktok","title":"틱톡 · 어머나","handle":"@eomeona_pick","period":"지난 7일 · 2026-12-22~12-28 · 시청자 위치","total":"총 시청자 3.9K · 새 시청자 3.3K","items":[{"name":"독일","pct":49.3},{"name":"영국","pct":16.8},{"name":"대한민국","pct":10.6},{"name":"프랑스","pct":4.1},{"name":"이탈리아","pct":1.7},{"name":"레위니옹","pct":1.5},{"name":"네덜란드","pct":1.4},{"name":"미국","pct":1.3},{"name":"가나","pct":1.2},{"name":"라트비아","pct":1.2}],"subs":[],"extra":[{"k":"연령","v":"55세 이상 42.4% · 45~54세 18.9% · 25~34세 17.2% · 35~44세 16.6% · 18~24세 4.9%"},{"k":"성별","v":"남성 68% · 여성 32%"},{"k":"유입","v":"추천 89.2% · 검색 10.7%"}],"note":"TikTok Studio 분석 · 위치 ‘기타’ 10.9%는 생략"},{"id":"critterriders","title":"유튜브 · Critter Riders","handle":"@critterriders","period":"지난 28일 · 조회수 14회","total":"","items":[],"subs":[],"extra":[],"note":"데이터 불충분 — 조회수 14회(공개 2편)로 국가별 통계가 표시되지 않음"},{"id":"instagram","title":"인스타그램 · 지평선","handle":"@kch56330","period":"최근 30일","total":"","items":[],"subs":[],"extra":[],"note":"수집 대기 — 팔로워 2명, 국가별 시청자 인사이트 없음"}]}}}</script>
 <script>
 (function () {
   /* 2026-12-27 차현님 최종 구조: 첫 화면 잠금 없음 — 현황판 바로 열림.
@@ -1500,6 +1624,77 @@
     if (ds.updated) set('ds-updated', '기준 ' + esc(ds.updated));
   }
 
+  /* 📺 미디어 전광판 — data의 media에서 부문별 표·플랫폼·지역을 그린다 */
+  function renderMedia(m) {
+    if (!m) return;
+    var sm = m.summary || {};
+    if (m.updated || m.measured) {
+      set('mb-meta', '기준 ' + esc(m.updated || '—') + ' · 플랫폼 실측 ' + esc(m.measured || '—') + (m.summary_note ? ' · ' + esc(m.summary_note) : ''));
+    }
+    set('mb-summary', '공개 ' + num(sm.videos) + '편 · 조회 ' + num(sm.views) + '회 · 구독·팔로워 ' + num(sm.followers) + '명 · 채널 ' + num(sm.channels) + '개');
+    set('mb-tiles',
+      '<div class="mb-tile"><span class="mb-tk">유튜브 공개 영상</span><b class="mb-tv">' + num(sm.videos) + '<small>편</small></b><small>' + esc(sm.videos_note || '') + '</small></div>' +
+      '<div class="mb-tile"><span class="mb-tk">유튜브 누적 조회수</span><b class="mb-tv">' + num(sm.views) + '<small>회</small></b><small>' + esc(sm.views_note || '') + '</small></div>' +
+      '<div class="mb-tile"><span class="mb-tk">구독 · 팔로워</span><b class="mb-tv">' + num(sm.followers) + '<small>명</small></b><small>' + esc(sm.followers_note || '') + '</small></div>' +
+      '<div class="mb-tile"><span class="mb-tk">채널</span><b class="mb-tv">' + num(sm.channels) + '<small>개</small></b><small>' + esc(sm.channels_note || '') + '</small></div>'
+    );
+
+    var stateCls = { on: 'on', wip: 'wip', done: 'done' };
+    var srows = (m.series || []).map(function (s) {
+      var cls = stateCls[s.state] || 'wait';
+      var zero = !s.count ? ' zero' : '';
+      var subline = [s.cadence, s.note].filter(Boolean).join(' · ');
+      return '<tr>' +
+        '<th scope="row" class="c-name"><span class="mb-rowh"><span class="mb-em" aria-hidden="true">' + esc(s.emoji) + '</span>' + esc(s.name) + '<small>' + esc(subline) + '</small></span></th>' +
+        '<td class="c-num' + zero + '">' + num(s.count) + '편</td>' +
+        '<td class="c-num' + zero + '">' + (s.count ? num(s.views) + '회' : '—') + '</td>' +
+        '<td class="c-num"><span class="mb-badge ' + cls + '">' + esc(s.status) + '</span></td>' +
+        '</tr>';
+    }).join('');
+    set('mb-series',
+      '<table class="mb-table">' +
+      '<colgroup><col style="width:45%"><col style="width:16%"><col style="width:23%"><col style="width:16%"></colgroup>' +
+      '<thead><tr class="mb-thead"><th class="c-name" scope="col">부문</th><th class="c-num" scope="col">편수</th><th class="c-num" scope="col">조회수</th><th class="c-num" scope="col">상태</th></tr></thead>' +
+      '<tbody>' + srows + '</tbody></table>'
+    );
+    set('mb-series-note', esc(m.series_note || ''));
+
+    set('mb-plats', (m.platforms || []).map(function (p) {
+      var lines = (p.lines || []).map(function (l) {
+        return '<div class="mb-pl-lrow"><span class="k">' + esc(l[0]) + '</span><span class="v">' + esc(l[1]) + '</span></div>';
+      }).join('');
+      return '<div class="mb-plat">' +
+        '<div class="mb-plat-h"><span class="mb-plat-n">' + esc((p.emoji ? p.emoji + ' ' : '') + p.name) + '</span>' +
+        '<a href="' + esc(p.url || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle || '') + '</a></div>' +
+        '<div class="mb-plat-main"><b>' + esc(p.big_value) + '</b><span>' + esc(p.big_unit || '') + ' ' + esc(p.big_label || '') + '</span></div>' +
+        (lines ? '<div class="mb-plat-l">' + lines + '</div>' : '') +
+        (p.extra ? '<p class="mb-plat-x">' + esc(p.extra) + '</p>' : '') +
+        '<p class="mb-plat-m">실측 ' + esc(p.measured || '—') + ' · ' + esc(p.note || '') + '</p>' +
+        '</div>';
+    }).join(''));
+
+    var reg = m.regions || {};
+    set('mb-regs', (reg.blocks || []).map(function (b) {
+      var bars = (b.items || []).map(function (it) {
+        var w = Math.max(0, Math.min(100, Number(it.pct) || 0));
+        return '<div class="mb-bar"><span class="mb-bn">' + esc(it.name) + '</span><span class="mb-bt"><i style="width:' + w + '%"></i></span><b class="mb-bp">' + esc(String(it.pct)) + '%</b></div>';
+      }).join('');
+      var subs = (b.subs || []).map(function (x) {
+        return '<p class="mb-reg-s"><b>' + esc(x.label) + '</b> ' + esc(x.text) + '</p>';
+      }).join('');
+      var extra = (b.extra || []).map(function (x) {
+        return '<div><span class="k">' + esc(x.k) + '</span><span class="v">' + esc(x.v) + '</span></div>';
+      }).join('');
+      return '<div class="mb-reg">' +
+        '<div class="mb-reg-h"><b>' + esc(b.title) + '</b><span>' + esc([b.handle, b.period, b.total].filter(Boolean).join(' · ')) + '</span></div>' +
+        (bars ? '<div class="mb-bars">' + bars + '</div>' : '') +
+        subs + (extra ? '<div class="mb-reg-x">' + extra + '</div>' : '') +
+        (b.note ? '<p class="mb-reg-note">' + esc(b.note) + '</p>' : '') +
+        '</div>';
+    }).join(''));
+    if (reg.updated) set('mb-reg-updated', '지역 · 시청자 수치 실측 ' + esc(reg.updated));
+  }
+
   function render() {
     var d = DATA.dispatch || {};
     var y = DATA.youtube || {};
@@ -1585,6 +1780,9 @@
     /* 직접판매 집계 · 관리부 맨 위 */
     renderDirectSale(DATA.directsale || FALLBACK.directsale);
 
+    /* 📺 미디어 전광판 · 관리부 */
+    renderMedia(DATA.media || FALLBACK.media);
+
     var snap = document.getElementById('snap-line');
     if (snap) {
       snap.textContent = '기준 · 배차일보 ' + (d.last_date ? md(d.last_date) : '—') + ' · 유튜브 ' + (y.synced || '—') + ' · 쿠팡 윙 ' + (w.checked_at || '—');
@@ -1602,6 +1800,17 @@
       try { window.scrollTo({ top: top, behavior: 'smooth' }); }
       catch (e) { window.scrollTo(0, top); }
     });
+  });
+
+  /* 📺 미디어 전광판 버튼: 카드를 펼치고 그 위치로 내려간다 */
+  var mbBtn = document.getElementById('media-board-btn');
+  if (mbBtn) mbBtn.addEventListener('click', function () {
+    var card = document.getElementById('media-board-card');
+    if (!card) return;
+    card.open = true;
+    var top = card.getBoundingClientRect().top + window.pageYOffset - 10;
+    try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, top); }
   });
 
   /* 새로 고침: data.json 에 새 스냅샷이 있으면 다시 그린다 */

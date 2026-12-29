@@ -13,6 +13,16 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("idiyeo-coffee-mix-goldblend-100", "이디야 더 진한 스페셜 골드블렌드 커피믹스, 12g, 100개입, 1개", "먹거리", 48, 12920, 24900, None, "로켓배송",
+     "https://link.coupang.com/a/jSi81ml2fQ", "work/shorts-20261229-evening/coupang/1-idiya-coffee.jpg"),
+    ("remong-allergy-care-blanket-set", "르몽스 먼지없는 알러지케어 차렵이불 세트, 이불+베개커버 세트", "겨울·방한", 39, 47120, 77670, None, "로켓배송",
+     "https://link.coupang.com/a/jSjaiBZbVc", "work/shorts-20261229-evening/coupang/2-remong-blanket.jpg"),
+    ("doble-antibacterial-cutting-board-salmon", "도블레 칼집나지 않는 항균도마, 살몬, 1개", "주방·욕실", 68, 10050, 32000, None, "로켓배송",
+     "https://link.coupang.com/a/jSjbj2X0xM", "work/shorts-20261229-evening/coupang/3-doble-board.jpg"),
+    ("toesliving-steel-storage-rack-black-a", "투에스리빙 튼튼한 이동식 철제 수납 행거, 블랙A", "정리·수납", 33, 22320, 33500, None, "로켓배송",
+     "https://link.coupang.com/a/jSjcpKnGA8", "work/shorts-20261229-evening/coupang/4-toesliving-rack.jpg"),
+    ("hairsentic-seamless-hair-ties-500", "헤어센틱 짱짱한 무매듭 여성 머리끈 500개+파우치 5개", "생활", 82, 8900, 50000, None, "로켓배송",
+     "https://link.coupang.com/a/jSjdtnv7mK", "work/shorts-20261229-evening/coupang/5-hairsentic-bands.jpg"),
     ("hera-homme-blue-essence-2set", "헤라 옴므 블루 에센스 기획 2종 세트, 1세트", "뷰티·건강", 36, 61110, 96000, None, "로켓배송",
      "https://link.coupang.com/a/jRqDzcGPaC", "work/shorts-20261229-morning/coupang/1-hera.jpg"),
     ("kimyoungjoo-winter-golf-pants-mp31", "김영주스포츠 남성 기모 본딩 골프 팬츠 겨울용 MP31", "겨울·방한", 70, 26450, 89000, None, "일반배송",
@@ -1187,7 +1197,7 @@ SSMW = [
      "https://www.coupang.com/vp/products/9884429479?itemId=29614906800&vendorItemId=96517174017",
      "work/sesang-manmul/images/coupang/p32_main_1000.jpg",
      "https://smartstore.naver.com/sesangmanmulshop/products/13972242120"),
-    ("ssmw-031", "비누 그라인더 원터치 가루 비누 디스펜서 고체 비누 갈이 무타공 벽걸이 받침대 (화이트)", "주방·욕실", 19900,
+    ("ssmw-031", "비누 그라인더 원터치 가루 비누 디스펜서 고체 비누 갈이 무타공 벽걸이 받침대 (화이트)", "주방·욕실", 19100,
      "https://www.coupang.com/vp/products/8859079908?itemId=25831348872&vendorItemId=96517188272",
      "work/sesang-manmul/images/coupang/p33_main_1000.jpg",
      "https://smartstore.naver.com/sesangmanmulshop/products/13972253504"),
@@ -1299,6 +1309,10 @@ SSMW = [
 
 # 알리익스프레스 제휴 (2026-12-19 오후)
 ALI = [
+    ("ali-stainless-chopstick-holder", "스테인리스 젓가락 수저통 벽걸이 (무타공 · 물빠짐 바구니 · 주방 수납 · 1개)", "주방·욕실", None, 4040, 8596, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c3ti0qN6", "work/shorts-20261229-evening/ali/ali-chopstick-holder.png"),
+    ("ali-wheeled-laundry-storage-cart", "바퀴 달린 이동식 세탁물 수거 카트 (다용도 수납 바구니 · 요가매트·장난감 정리 · 화이트·블랙)", "정리·수납", None, 7720, 16083, "알리", "무료배송",
+     "https://s.click.aliexpress.com/e/_c4FumRba", "work/shorts-20261229-evening/ali/ali-laundry-cart.png"),
     ("ali-stainless-washbasin-hook", "스테인리스 세면대 대야 걸이 (무타공 · 1/2/4/6Pcs · 주방·욕실 · 대야·행주 걸이)", "주방·욕실", None, 2480, 5061, "알리", "무료배송",
      "https://s.click.aliexpress.com/e/_c4MCacO8", "work/shorts-20261229-morning/ali/ali-washbasin-hook.png"),
     ("ali-hanging-cup-drying-rack", "행잉 컵 건조 걸이대 (물병·머그컵 걸이 · 후크 포함 · 주방·욕실 수납)", "주방·욕실", None, 2120, 4224, "알리", "무료배송",

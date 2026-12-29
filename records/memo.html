@@ -170,15 +170,15 @@
   .card { position: relative; }
   .bot-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .del-stamp {
-    position: absolute; left: 50%; top: 46%; z-index: 4;
-    transform: translate(-50%, -50%) rotate(-12deg);
-    color: #dc2626; border: 3px solid #dc2626; border-radius: 10px;
-    box-shadow: 0 0 0 2px rgba(255,255,255,0.85), inset 0 0 0 2px rgba(220,38,38,0.35);
-    background: rgba(255,255,255,0.78);
+    display: inline-block; margin-left: auto; margin-right: 8px;
+    transform: rotate(-8deg);
+    color: #dc2626; border: 2.5px solid #dc2626; border-radius: 7px;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,0.85), inset 0 0 0 1.5px rgba(220,38,38,0.35);
+    background: rgba(255,255,255,0.88);
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
-    font-size: 34px; font-weight: 900; letter-spacing: 8px;
-    padding: 3px 10px 3px 18px; line-height: 1.12; white-space: nowrap;
-    pointer-events: none; opacity: 0.94;
+    font-size: 16px; font-weight: 900; letter-spacing: 3px;
+    padding: 1px 7px 1px 10px; line-height: 1.15; white-space: nowrap;
+    pointer-events: none; opacity: 0.94; vertical-align: middle;
   }
   .is-deleted .card-body { opacity: 0.62; }
   .del-btn {
@@ -745,10 +745,10 @@ function paint() {
       title: r.title || '', cat: (CAT[r.cat] ? r.cat : '기타') }) - 1;
     const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
     return '<article class="card ' + c.cls + (r.pending ? ' pending-card' : '') + (mk ? ' is-deleted' : '') + '">'
-      + (mk ? '<div class="del-stamp" aria-label="삭제">삭제</div>' : '')
       + '<div class="card-body">'
       + '<div class="card-top"><span><span class="entry-badge ' + c.cls + '">' + c.label + '</span>'
       + (r.pending ? '<span class="pending-pill">방금 올림 · 반영 대기</span>' : '') + '</span>'
+      + (mk ? '<span class="del-stamp" aria-label="삭제">삭제</span>' : '')
       + '<span class="memo-time">' + hm(r.at) + '</span></div>'
       + '<div class="memo-title">' + esc(r.title || '메모') + '</div>'
       + (showBody ? '<p class="memo-text">' + esc(body) + '</p>' : '')

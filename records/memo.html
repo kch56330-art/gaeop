@@ -166,6 +166,65 @@
   }
   .card.pending-card { border-color: var(--accent); background: var(--accent-soft); }
 
+  /* v49 (2026-12-29): 빨간 '삭제' 도장 — 원본은 그대로 두고 표시만. 카드 맨 아래 '삭제' 누르면 '삭제하시겠습니까?' 확인 */
+  .card { position: relative; }
+  .bot-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .del-stamp {
+    position: absolute; left: 50%; top: 46%; z-index: 4;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    color: #dc2626; border: 3px solid #dc2626; border-radius: 10px;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.85), inset 0 0 0 2px rgba(220,38,38,0.35);
+    background: rgba(255,255,255,0.78);
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 34px; font-weight: 900; letter-spacing: 8px;
+    padding: 3px 10px 3px 18px; line-height: 1.12; white-space: nowrap;
+    pointer-events: none; opacity: 0.94;
+  }
+  .is-deleted .card-body { opacity: 0.62; }
+  .del-btn {
+    display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+    border: 1px solid #fecaca; background: #fff1f2; color: #dc2626;
+    font-size: 12px; font-weight: 800; padding: 7px 11px; border-radius: 9px;
+    cursor: pointer; line-height: 1.2; white-space: nowrap;
+  }
+  .del-btn:active { opacity: 0.75; }
+  .del-btn.undo { border-color: var(--line); background: var(--surface-2); color: var(--ink); }
+  @media (prefers-color-scheme: dark) {
+    .del-stamp { color: #ff5a5a; border-color: #ff5a5a; background: rgba(20,8,8,0.72); box-shadow: 0 0 0 2px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,90,90,0.35); }
+    .del-btn { background: #3b1620; border-color: #7f1d1d; color: #fca5a5; }
+  }
+  /* v49: '삭제하시겠습니까?' 확인 모달 */
+  .del-modal {
+    position: fixed; inset: 0; z-index: 300; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(6,12,24,0.55);
+  }
+  .del-modal.on { display: flex; }
+  .del-modal-box {
+    width: 100%; max-width: 340px; background: var(--surface); color: var(--ink);
+    border-radius: 18px; padding: 22px 18px 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  .del-modal-msg { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .del-modal-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 8px; line-height: 1.5; word-break: keep-all; }
+  .del-modal-btns { display: flex; gap: 8px; margin-top: 18px; }
+  .del-modal-btns button {
+    flex: 1; height: 46px; border-radius: 12px; font-size: 15px; font-weight: 800;
+    cursor: pointer; border: 1px solid var(--line);
+  }
+  .del-modal-cancel { background: var(--surface-2); color: var(--ink); }
+  .del-modal-ok { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .del-modal-btns button:active { opacity: 0.8; }
+  .del-toast {
+    position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px); z-index: 200;
+    background: #dc2626; color: #fff; font-size: 14px; font-weight: 800;
+    padding: 10px 22px; border-radius: 999px; box-shadow: 0 6px 20px rgba(220,38,38,0.35);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+    white-space: nowrap;
+  }
+  .del-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
   .sync-bar {
     position: fixed; left: 0; right: 0; bottom: 0;
     background: var(--surface); border-top: 1px solid var(--line);
@@ -189,8 +248,8 @@
 <div class="wrap">
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
-    <a class="back-home" href="./?v=66">📋 작업확인서</a>
-    <a class="back-home" href="./receipt.html?v=41">🧾 영수증</a>
+    <a class="back-home" href="./?v=67">📋 작업확인서</a>
+    <a class="back-home" href="./receipt.html?v=42">🧾 영수증</a>
     <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
   </div>
 
@@ -399,10 +458,212 @@
     },
     items: compute
   };
+
+  /* ===== v49 (2026-12-29): 빨간 '삭제' 도장(원본 보존) =====
+     정리 목록에서 '삭제'를 두 번 누르면(1차: '한 번 더 누르면 삭제' 3초 대기 → 2차: '삭제됨' 말풍선)
+     항목·드라이브 파일은 지우지 않고 카드/사진 위에 빨간 '삭제' 도장만 찍는다. '삭제 취소'로 도장을 지운다.
+     - 이 폰 localStorage('gaeop_deleted_marks_v1')에 즉시 저장 → 0초 지연 표시
+     - Apps Script doGet(action=get_marks / mark_delete) JSONP 로 다른 폰과도 공유
+     - 드라이브 저장 파일: 월별 정리 폴더(memo_general) 안 deleted_marks.json */
+  var MARK_LS = 'gaeop_deleted_marks_v1';
+  var M = { kind: '', opts: {}, marks: {}, tried: false, toastTimer: null };
+
+  function readLocalMarks() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(MARK_LS) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.marks && typeof o.marks === 'object') o = o.marks;   /* {marks:{...}} 모양도 받아 준다 */
+    return o;
+  }
+  function writeLocalMarks() {
+    try { localStorage.setItem(MARK_LS, JSON.stringify(M.marks)); } catch (e) {}
+  }
+  function normTxt(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  /* 한 항목의 이름표 — 드라이브 파일ID(fid)가 있으면 그것, 작업확인서 정적 사진은 파일 이름,
+     그것도 없으면 올린 시각(+메모 구분·제목 / 등록자·제목)으로 만든다. */
+  function markKey(kind, it) {
+    if (it.fid) return kind + ':f:' + it.fid;
+    if (kind === 'work_sheet' && it.f) return kind + ':n:' + it.f;
+    var t = it.up || it.at || '';
+    if (kind === 'memo') return kind + ':t:' + t + '|' + normTxt(it.cat || it.category || '') + '|' + normTxt(it.title || '');
+    return kind + ':t:' + t + '|' + normTxt(it.staff || '') + '|' + normTxt(it.title || '');
+  }
+
+  /* 도장이 찍힌 항목인지 — 이름표가 바로 맞으면 그 도장, 아니면(방금 올림 → 15분 뒤 정적 목록으로 옮겨간 건)
+     같은 종류·올린 시각 ±2분 안에서 같은 사람(메모는 같은 제목)인 도장을 찾는다. */
+  function findMark(kind, it) {
+    if (!it) return null;
+    var marks = M.marks;
+    var k = markKey(kind, it);
+    if (marks[k]) return marks[k];
+    if (it.fid && marks[kind + ':f:' + it.fid]) return marks[kind + ':f:' + it.fid];
+    var up = parseMin(it.up || it.at || '');
+    if (up == null) return null;
+    var best = null, bestGap = 2 * 60000 + 1;
+    for (var mk in marks) {
+      if (!Object.prototype.hasOwnProperty.call(marks, mk)) continue;
+      var m = marks[mk];
+      if (!m || m.kind !== kind) continue;
+      if (m.fid && it.fid && String(m.fid) !== String(it.fid)) continue;
+      var mu = parseMin(m.up || m.at || '');
+      if (mu == null) continue;
+      var gap = Math.abs(mu - up);
+      if (gap > 2 * 60000) continue;
+      if (kind === 'memo') {
+        if (normTxt(m.title) !== normTxt(it.title)) continue;
+      } else if (m.staff && it.staff && normTxt(m.staff) !== normTxt(it.staff)) {
+        continue;
+      }
+      if (gap < bestGap) { bestGap = gap; best = m; }
+    }
+    return best;
+  }
+
+  function jsonpMark(params, done) {
+    var cbName = 'gaeopMark_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cbName + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function sendMark(m, undo) {
+    var q = '&action=mark_delete'
+      + '&k=' + encodeURIComponent(m.k)
+      + '&kind=' + encodeURIComponent(m.kind)
+      + '&at=' + encodeURIComponent(m.at || '')
+      + '&up=' + encodeURIComponent(m.up || '')
+      + '&staff=' + encodeURIComponent(m.staff || '')
+      + '&title=' + encodeURIComponent(m.title || '')
+      + '&fid=' + encodeURIComponent(m.fid || '')
+      + (undo ? '&undo=1' : '');
+    jsonpMark(q, function (res) {
+      if (res && res.ok && !undo && M.marks[m.k] === m) { m.s = 1; writeLocalMarks(); }
+    });
+  }
+
+  function fetchMarks() {
+    if (M.tried) return;
+    M.tried = true;
+    jsonpMark('&action=get_marks', function (res) {
+      if (!res || !res.ok || !res.marks) return;
+      var remote = res.marks, loc = M.marks, changed = false;
+      /* 서버에 없는 '이미 올라간(s=1)' 표시는 다른 폰에서 취소한 것 → 지운다 */
+      for (var k in loc) {
+        if (!Object.prototype.hasOwnProperty.call(loc, k)) continue;
+        if (loc[k] && loc[k].s === 1 && !remote[k]) { delete loc[k]; changed = true; }
+      }
+      for (var rk in remote) {
+        if (!Object.prototype.hasOwnProperty.call(remote, rk)) continue;
+        var cur = loc[rk];
+        if (!cur || cur.s !== 0) {
+          var rm = remote[rk];
+          if (rm) { rm.s = 1; loc[rk] = rm; changed = true; }
+        }
+      }
+      if (changed) { writeLocalMarks(); if (M.opts.onChange) M.opts.onChange(); }
+    });
+  }
+
+  function showToast(text) {
+    var el = document.getElementById('delToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'delToast';
+      el.className = 'del-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (M.toastTimer) clearTimeout(M.toastTimer);
+    M.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* v49: '삭제' 단추 → '삭제하시겠습니까?' 확인 모달 → 확인하면 '삭제됨' 말풍선 + 빨간 도장.
+     되돌리기 쉬운 일이지만 손이 미끄러지지 않게 취소가 왼쪽·큰 회색, 삭제는 오른쪽·빨강으로 둔다. */
+  function confirmAndMark(it) {
+    var old = document.getElementById('delModal');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var ov = document.createElement('div');
+    ov.id = 'delModal';
+    ov.className = 'del-modal on';
+    ov.innerHTML = '<div class="del-modal-box" role="dialog" aria-modal="true" aria-label="삭제 확인">'
+      + '<div class="del-modal-msg">삭제하시겠습니까?</div>'
+      + '<div class="del-modal-sub">원본 사진과 드라이브 파일은 그대로 두고, 목록 위에 빨간 \'삭제\' 도장만 찍습니다.</div>'
+      + '<div class="del-modal-btns"><button type="button" class="del-modal-cancel">취소</button>'
+      + '<button type="button" class="del-modal-ok">🗑 삭제</button></div></div>';
+    document.body.appendChild(ov);
+    function close() {
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.closest('.del-modal-cancel')) { close(); return; }
+      if (e.target.closest('.del-modal-ok')) { close(); window.GaeopMarks.mark(it); }
+    });
+    document.addEventListener('keydown', onKey);
+  }
+
+  window.GaeopMarks = {
+    init: function (kind, opts) {
+      M.kind = kind;
+      M.opts = opts || {};
+      M.marks = readLocalMarks();
+      setTimeout(fetchMarks, 30);
+    },
+    check: function (it) { return findMark(M.kind, it) || null; },
+    confirmAndMark: confirmAndMark,
+    keyOf: function (it) { return markKey(M.kind, it); },
+    /* 빨간 도장 찍기 — 즉시 localStorage 저장 → 0초 지연 표시 → 서버로 보내 다른 폰과 공유 */
+    mark: function (it) {
+      if (!M.kind || !it) return null;
+      var k = markKey(M.kind, it);
+      var m = {
+        k: k, kind: M.kind, at: nowKstMin(), up: it.up || it.at || '',
+        staff: it.staff || '', title: it.title || '', fid: it.fid || '', s: 0
+      };
+      M.marks[k] = m;
+      writeLocalMarks();
+      if (M.opts.onChange) M.opts.onChange();
+      sendMark(m, false);
+      showToast('삭제됨');
+      return m;
+    },
+    /* 도장 지우기(삭제 취소) — 원본은 언제나 그대로 있다 */
+    unmark: function (it) {
+      if (!M.kind || !it) return false;
+      var m = findMark(M.kind, it);
+      if (!m) return false;
+      delete M.marks[m.k];
+      writeLocalMarks();
+      if (M.opts.onChange) M.opts.onChange();
+      sendMark(m, true);
+      showToast('삭제 취소됨');
+      return true;
+    },
+    toast: showToast
+  };
 })();
 </script>
 <script>
-const DATA = {"asOf":"2026-12-29 11:56","folders":{"수금메모":"1U0EYkkech1ZREOYsI8rAWPISpXIJje3r","지출메모":"1bloXeitZXUcP7iY0yU4IZvMi8HUNeurz","월별정리":"1zld4ESSdTeWGy9U7M_ojvuhIROuH0qsB"},"memos":[{"cat":"work_sheet","title":"현금","body":"쌍용건재뒤 주택(명가의아침)\n[등록자: 김영건]","at":"2026-12-29 10:05","file":"2026-12-29_현금_메모.txt","fid":"1wP2KsJ8bRk1O-X5m82vbxgZjUVwFNcSN","folder":"월별정리"},{"cat":"매출","title":"12_24대광건영 컨테이너이동1시간","body":"[등록자: 김차현]","at":"2026-12-28 09:19","file":"2026-12-28_12_24대광건영 컨테이너이동1시간.txt","fid":"1nUfNet9jJ0tPOOSBa9A6gTAHE97LfUR3","folder":"월별정리"},{"cat":"매출","title":"현금","body":"가업동마을 기름통상차, 지게차운반 8만원\n[등록자: 김영건]","at":"2026-12-25 12:21","file":"2026-12-25_현금.txt","fid":"19KyxKtEkLiaGIO2WS1iMZOQ_s89ywDrz","folder":"월별정리"},{"cat":"수입","title":"수입 000원","body":"12/25 삼보싸인3건\n240.000원지급\n[등록자: 권철오]","at":"2026-12-25 10:27","file":"2026-12-25_수입 000원.txt","fid":"10VrqtpEecrrQpmhO6ovGU0NpKeMmLgG6","folder":"수금메모"},{"cat":"매출","title":"현금","body":"신세계 아울렛 자재하차 10만원\n[등록자: 김영건]","at":"2026-12-24 18:20","file":"2026-12-24_현금.txt","fid":"1U1dkOv3gymYXtnZokjtxPSjuxLU-GxLu","folder":"월별정리"},{"cat":"수입","title":"12_24 금강호이스트 64만원","body":"[등록자: 김차현]","at":"2026-12-24 16:32","file":"2026-12-24_12_24 금강호이스트 64만원.txt","fid":"1clqqG5he__XmgY-dY2PT4ko9mwaomCf4","folder":"수금메모"},{"cat":"수입","title":"넥스로지텍","body":"12.23 44만원\n[등록자: 김영건]","at":"2026-12-23 17:58","file":"2026-12-23_넥스로지텍.txt","fid":"15Zfodtu4iA0YMne_NusRm-gNPnSicBxY","folder":"수금메모"},{"cat":"예약","title":"12_24일9시 서한디앤씨","body":"[등록자: 김차현]","at":"2026-12-23 16:42","file":"2026-12-23_12_24일9시 서한디앤씨.txt","fid":"13FCsI32-8Dz2NIee9d3Nbs54qJ4ZOKkH","folder":"월별정리"},{"cat":"수입","title":"수입 000원","body":"동양자원(오계리 콘테이너상차\n150.000원입금\n[등록자: 권철오]","at":"2026-12-23 15:51","file":"2026-12-23_수입 000원.txt","fid":"1wc56mACSUKDE5DCDeLniFeh4jVARAWSx","folder":"수금메모"},{"cat":"수입","title":"수입 000원","body":"채움카 폐차상차\n80.000원입금\n린도\n200.000원입금\n[등록자: 권철오]","at":"2026-12-23 15:47","file":"2026-12-23_수입 000원.txt","fid":"1uMW2v3Wc8i0MzxkGaocNtIO5xHFTKJF4","folder":"수금메모"},{"cat":"수입","title":"현금","body":"벽돌하차운반 10만원 연라3길11\n[등록자: 김영건]","at":"2026-12-23 13:22","file":"2026-12-23_현금.txt","fid":"146A8ZpOCh7SSceiE5ndOT9ygJrmH0Na7","folder":"수금메모"},{"cat":"기타","title":"현금","body":"여주초교 복합시설\n[등록자: 김영건]","at":"2026-12-23 10:30","file":"2026-12-23_현금_메모.txt","fid":"171n9S60lVJRRZccH3JVKitZ9_Z5Pe_SF","folder":"월별정리"},{"cat":"수입","title":"12/23 선정산","body":"김영건 지급\n김차현 500만원받음\n권철오 450만원받음\n[등록자: 김차현]","at":"2026-12-23 06:48","file":"2026-12-23_12_23 선정산.txt","fid":"1uwXoHZ1G1Ov55hwn22I7yn6qrX3dy9ba","folder":"수금메모"},{"cat":"예약","title":"23일 9시경 채움렌트카 차상차","body":"[등록자: 김차현]","at":"2026-12-22 21:03","file":"2026-12-22_23일 9시경 채움렌트카 차상차.txt","fid":"18A0ywBTd0O_9Uz1CU3tAHF8a_Bi5oyZ4","folder":"월별정리"},{"cat":"예약","title":"12_23일9시 여주초.엘베하차","body":"[등록자: 김차현]","at":"2026-12-22 17:08","file":"2026-12-22_12_23일9시 여주초.엘베하차.txt","fid":"1uJw7531i2o1Y3S0waVUfMHabkl4bjVBn","folder":"월별정리"},{"cat":"수입","title":"오엔건설","body":"22일 1400만원\n[등록자: 김영건]","at":"2026-12-22 15:42","file":"2026-12-22_오엔건설.txt","fid":"1GHbhJT84qf3_oCcR_odG7q4sRrHbxuJU","folder":"수금메모"},{"cat":"수입","title":"수금 삼보이엔씨 136만원","body":"[등록자: 김차현]","at":"2026-12-21 16:03","file":"2026-12-21_수금 삼보이엔씨 136만원.txt","fid":"1ACZSS0pjsShDbgQ-Fhny5JDx6MAN77hD","folder":"수금메모"},{"cat":"수입","title":"에이치케이안전","body":"21일 24만원\n[등록자: 김영건]","at":"2026-12-21 15:35","file":"2026-12-21_에이치케이안전.txt","fid":"1KYhRfFp-U6dx2ydUymb20hsdGldvHLSg","folder":"수금메모"},{"cat":"기타","title":"현금","body":"썬밸리호텔\n[등록자: 김영건]","at":"2026-12-21 11:13","file":"2026-12-21_현금_메모.txt","fid":"1KvbCeZkra7th7et8B0GWEWv_VBhNNgGZ","folder":"월별정리"},{"cat":"예약","title":"12_22일07시 여주초.대영석건","body":"[등록자: 김차현]","at":"2026-12-21 10:48","file":"2026-12-21_12_22일07시 여주초.대영석건.txt","fid":"15PDie4j15pmYbpO5_gogRdLERA6h4vll","folder":"월별정리"},{"cat":"수입","title":"더지음건축","body":"21일 32만원 이마트물류센터\n[등록자: 김영건]","at":"2026-12-21 10:29","file":"2026-12-21_더지음건축.txt","fid":"1KLc9zRwm_FLFQSLhZmPGQVfpUMBTClGI","folder":"수금메모"},{"cat":"지출","title":"지급 오학지게차.넥스로지텍 36만원","body":"[등록자: 김차현]","at":"2026-12-19 19:58","file":"2026-12-19_지급 오학지게차.넥스로지텍 36만원.txt","fid":"1z5G38PQsPjFuL9BybFosH9CdwPPR2u2B","folder":"지출메모"},{"cat":"수입","title":"현금","body":"쌍용건재 벽돌레미탈 여주cc 8만원\n[등록자: 김영건]","at":"2026-12-19 11:01","file":"2026-12-19_현금.txt","fid":"14s3XpgxkKI--nswe0tvfrQXuL_bZLoxO","folder":"수금메모"},{"cat":"예약","title":"여주cc 08시","body":"[등록자: 김차현]","at":"2026-12-18 17:36","file":"2026-12-18_여주cc 08시.txt","fid":"1ktdF0x9piQfn8BRv47526pG0F5uR9spU","folder":"월별정리"},{"cat":"지출","title":"배출기.스카이15만원","body":"[등록자: 김차현]","at":"2026-12-18 17:34","file":"2026-12-18_배출기.스카이15만원.txt","fid":"1Csq117WptzTIv5a5Ke5XyuTrcTIA_wBj","folder":"지출메모"},{"cat":"수입","title":"성실철거","body":"17일 신세계아울렛 10만원","at":"2026-12-18 12:10","file":"2026-12-18_성실철거.txt","fid":"1hWwPgu335tLu3NZVCxD4heaqRVVE47hH","folder":"수금메모"},{"cat":"수입","title":"현금","body":"17일 월드스틸 (여주cc) 8만원","at":"2026-12-18 12:09","file":"2026-12-18_현금.txt","fid":"18fd1gCW1R8WZ1eEnkmpt5zdQdMyx0fyc","folder":"수금메모"},{"cat":"지출","title":"오학지게차 넥스로지텍 24만원김차헌","body":"","at":"2026-12-17 15:50","file":"2026-12-17_오학지게차 넥스로지텍 24만원김차헌.txt","fid":"1hHvyahwE4VF8zu5rNgx8oipV13hfOYVC","folder":"지출메모"},{"cat":"지출","title":"오학지게차.서한디앤씨16만원김차현","body":"","at":"2026-12-17 12:16","file":"2026-12-17_오학지게차.서한디앤씨16만원김차현.txt","fid":"1sBnC-qDptImQtCJWnkaNOlw_bNF7eCus","folder":"지출메모"},{"cat":"예약","title":"17일08시여주cc","body":"","at":"2026-12-16 16:58","file":"2026-12-16_17일08시여주cc.txt","fid":"1YiVEaBir6Cjo78qud5A63FrFl8VD5xG_","folder":"월별정리"},{"cat":"예약","title":"17일07시30서한디앤씨","body":"","at":"2026-12-16 16:57","file":"2026-12-16_17일07시30서한디앤씨.txt","fid":"1CODAIJplgOEPHJEr0_cwv3bTcGRnx71m","folder":"월별정리"},{"cat":"예약","title":"17일07시 아울렛 성실철거건자재하차","body":"10만원","at":"2026-12-16 11:17","file":"2026-12-16_17일07시 아울렛 성실철거건자재하차.txt","fid":"1gqOnacs39mPLDLIbPZHbwiXIqe9KTWF7","folder":"월별정리"},{"cat":"지출","title":"지급 오학 지게차 대영유리 김차현","body":"","at":"2026-12-16 09:50","file":"2026-12-16_지급 오학 지게차 대영유리 김차현.txt","fid":"1QCWlaDlFmHBx4p2iSFJ-SxntkGwKyT8b","folder":"지출메모"},{"cat":"예약","title":"16일 신의실업 7시 예약 .","body":"","at":"2026-12-15 12:58","file":"2026-12-15_16일 신의실업 7시 예약 ..txt","fid":"1uC3dyCiu6wZUs0wS6pEh_pxiu4HHwvTJ","folder":"월별정리"},{"cat":"지출","title":"지급 오학지게차 가온이엔씨 8만원 김차현","body":"","at":"2026-12-15 11:08","file":"2026-12-15_지급 오학지게차 가온이엔씨 8만원 김차현.txt","fid":"1LOzfQN8i8xxWACcTHHRxLucbvagQAUBx","folder":"지출메모"},{"cat":"기타","title":"천남리199-9(에셈컴퍼니)","body":"상호명:동양비엔에프\n배터리 설치작업","at":"2026-12-15 11:06","file":"2026-12-15_천남리199-9(에셈컴퍼니)_메모.txt","fid":"1zKG9BudzJ5ArxcJNWQyoKToV6PCfVuqc","folder":"월별정리"},{"cat":"예약","title":"15일 07시 신승에프앤티","body":"","at":"2026-12-14 16:36","file":"2026-12-14_15일 07시 신승에프앤티.txt","fid":"1FQlwUoynqWoj76cNao1fkXSpbhOtAba9","folder":"월별정리"},{"cat":"예약","title":"08시 가온 빔하차.더원현장","body":"","at":"2026-12-14 16:35","file":"2026-12-14_08시 가온 빔하차.더원현장.txt","fid":"1lkMp8Qd8oZKdhtvH3cV7dw6_0CdBMq7l","folder":"월별정리"},{"cat":"수입","title":"12/12. 지오철근2시간","body":"12/12. 지오철근2시간\n오학지게차","at":"2026-12-14 16:05","file":"2026-12-14_수입 메모.txt","fid":"1oGu4Jq7vdrn_aFKmE4Ch76ZoJjdCains","folder":"수금메모"},{"cat":"수입","title":"신아07_00","body":"","at":"2026-12-14 16:04","file":"2026-12-14_신아07_00.txt","fid":"1Goh88ZNftVlbJSv0Fowzu1cUjA91AsOf","folder":"수금메모"},{"cat":"수입","title":"15일 07_00신아 파이프","body":"","at":"2026-12-14 13:58","file":"2026-12-14_15일 07_00신아 파이프.txt","fid":"1BWMLxuyA0ZePSKzJyYtOpCiXufSnQZ7n","folder":"수금메모"},{"cat":"기타","title":"연라동300","body":"13시 태양광자재하차","at":"2026-12-14 13:20","file":"2026-12-14_연라동300_메모.txt","fid":"1pT_sJSIlALSYA-SlxDXKgqMYC74dCPxX","folder":"월별정리"},{"cat":"수입","title":"선광이엔지 8만원 김차현 카드입금","body":"선광이엔지 8만원 김차현 카드입금","at":"2026-12-13 21:30","file":"2026-12-13_수금.txt","fid":"1GpoLJw9-GyHEAKedm8SHKLuXLyq2Y9i5","folder":"수금메모"},{"cat":"지출","title":"오학지게차-지오건설-김차현","body":"오학지게차-지오건설-김차현","at":"2026-12-12 19:18","file":"2026-12-12_지급.txt","fid":"16FgGrLXl_F_JoLeZpQfssIxEG6DdzMgU","folder":"지출메모"},{"cat":"수입","title":"더원종합건설 16만원","body":"12/11\n더원종합건설 16만원\n김차현","at":"2026-12-12 14:21","file":"2026-12-12_수금.txt","fid":"1EtMVCH969t3OUUS16yeO527PJzhm8jtj","folder":"수금메모"},{"cat":"수입","title":"더원종합건설 24만원","body":"12/11\n더원종합건설 24만원\n김차현","at":"2026-12-12 14:20","file":"2026-12-12_수금.txt","fid":"1YkbJ1jggcPDNzBMMfVG5s82g0RP-VJUs","folder":"수금메모"},{"cat":"수입","title":"수금","body":"[Web발신]\n2026/12/11 15:51\n입금 264,000원\n잔액 1,349,102원\n(주)더원종합건설\n077***80904015\n기업","at":"2026-12-12 14:18","file":"2026-12-12_수금.txt","fid":"1iZ8MSK3tBIswoN7qtMaPtS-LrTvmsuFt","folder":"수금메모"},{"cat":"수입","title":"12.11 수금 영이엔씨 8만원","body":"","at":"2026-12-11 20:03","file":"2026-12-11_12.11 수금 영이엔씨 8만원.txt","fid":"1h0svE7ZgzpAkwSHz1DuS7X1TmCMRCG7S","folder":"수금메모"},{"cat":"수입","title":"12월 10일 지티일레콘 8만원 김차현","body":"12월 10일 지티일레콘 8만원 김차현","at":"2026-12-11 06:08","file":"2026-12-11_수금.txt","fid":"18KzhSXgFbO24d2YQfKN5_X6Jz_hKfO6j","folder":"수금메모"},{"cat":"수입","title":"12월 10일 신승에프앤티 24만원김차현","body":"12월 10일 신승에프앤티 24만원김차현","at":"2026-12-11 05:38","file":"2026-12-11_수금.txt","fid":"1hEqSAU-Z5lY5dKPrmzGG-aG9_p4Hl79D","folder":"수금메모"},{"cat":"수입","title":"12.9 영이엔씨 8만원","body":"12.9 영이엔씨 8만원","at":"2026-12-09 13:09","file":"12.9 영이엔씨 8만원.txt","fid":"1poU6ZFqKdy7ET6hoSLfTAHIvDNaecRK4","folder":"수금메모"},{"cat":"지출","title":"비용 12/4일","body":"비용\n12/4일 오학지게차-금강 24만원 김차현","at":"2026-12-04 13:26","file":"비용 12/4일.txt","fid":"1D9bfkJUoVZ6Nc09XHhBtVaHMyn_XzcWM","folder":"지출메모"},{"cat":"지출","title":"비용 12월2일","body":"비용\n12월2일 오학지게차-서한디앤씨,천년건설 16만원 김차현","at":"2026-12-02 13:25","file":"비용 12월2일.txt","fid":"1v-Baq99-dy3NnWvw6D-vW9-7UhPzAmsb","folder":"지출메모"},{"cat":"지출","title":"지출 12/1","body":"지출\n12/1 삼보3시간싸인분\n240,000\n삼보 축의금\n200,000\n권철오","at":"2026-12-01 21:00","file":"지출 12/1.txt","fid":"1m01_uVoexU0dEpi195nvWLRR19L8Zxr0","folder":"지출메모"},{"cat":"수입","title":"12/1 탑이엔씨","body":"12/1 탑이엔씨 560,000권철오\n\n넥스로지텍\n500,000 김영건","at":"2026-12-01 20:57","file":"12/1 탑이엔씨.txt","fid":"1s8rCZBmHVvTPB7eIKM4TVvXn8WQ9rUvi","folder":"수금메모"},{"cat":"수입","title":"12월 1일 유광토건","body":"12월 1일 유광토건 160,000 김차현 \n12월 3일 신의실업 960,000 김차현","at":"2026-12-01 11:32","file":"12월 1일 유광토건.txt","fid":"1uZvV7LS8-PW-YB6_A_tLXVgGPOxAwkHt","folder":"수금메모"},{"cat":"수입","title":"수금 12/1동화케이팅","body":"수금\n12/1동화케이팅 16만원 김영건\n\n12/2 와이에스테크\n32만원 권철오","at":"2026-12-01 01:27","file":"수금 12/1동화케이팅.txt","fid":"1odzggDszzg4tUiVzY2wX4DuzuogiZ5tR","folder":"수금메모"}]};
+const DATA = {"asOf":"2026-12-29 12:33","folders":{"수금메모":"1U0EYkkech1ZREOYsI8rAWPISpXIJje3r","지출메모":"1bloXeitZXUcP7iY0yU4IZvMi8HUNeurz","월별정리":"1zld4ESSdTeWGy9U7M_ojvuhIROuH0qsB"},"memos":[{"cat":"work_sheet","title":"현금","body":"쌍용건재뒤 주택(명가의아침)\n[등록자: 김영건]","at":"2026-12-29 10:05","file":"2026-12-29_현금_메모.txt","fid":"1wP2KsJ8bRk1O-X5m82vbxgZjUVwFNcSN","folder":"월별정리"},{"cat":"매출","title":"12_24대광건영 컨테이너이동1시간","body":"[등록자: 김차현]","at":"2026-12-28 09:19","file":"2026-12-28_12_24대광건영 컨테이너이동1시간.txt","fid":"1nUfNet9jJ0tPOOSBa9A6gTAHE97LfUR3","folder":"월별정리"},{"cat":"매출","title":"현금","body":"가업동마을 기름통상차, 지게차운반 8만원\n[등록자: 김영건]","at":"2026-12-25 12:21","file":"2026-12-25_현금.txt","fid":"19KyxKtEkLiaGIO2WS1iMZOQ_s89ywDrz","folder":"월별정리"},{"cat":"수입","title":"수입 000원","body":"12/25 삼보싸인3건\n240.000원지급\n[등록자: 권철오]","at":"2026-12-25 10:27","file":"2026-12-25_수입 000원.txt","fid":"10VrqtpEecrrQpmhO6ovGU0NpKeMmLgG6","folder":"수금메모"},{"cat":"매출","title":"현금","body":"신세계 아울렛 자재하차 10만원\n[등록자: 김영건]","at":"2026-12-24 18:20","file":"2026-12-24_현금.txt","fid":"1U1dkOv3gymYXtnZokjtxPSjuxLU-GxLu","folder":"월별정리"},{"cat":"수입","title":"12_24 금강호이스트 64만원","body":"[등록자: 김차현]","at":"2026-12-24 16:32","file":"2026-12-24_12_24 금강호이스트 64만원.txt","fid":"1clqqG5he__XmgY-dY2PT4ko9mwaomCf4","folder":"수금메모"},{"cat":"수입","title":"넥스로지텍","body":"12.23 44만원\n[등록자: 김영건]","at":"2026-12-23 17:58","file":"2026-12-23_넥스로지텍.txt","fid":"15Zfodtu4iA0YMne_NusRm-gNPnSicBxY","folder":"수금메모"},{"cat":"예약","title":"12_24일9시 서한디앤씨","body":"[등록자: 김차현]","at":"2026-12-23 16:42","file":"2026-12-23_12_24일9시 서한디앤씨.txt","fid":"13FCsI32-8Dz2NIee9d3Nbs54qJ4ZOKkH","folder":"월별정리"},{"cat":"수입","title":"수입 000원","body":"동양자원(오계리 콘테이너상차\n150.000원입금\n[등록자: 권철오]","at":"2026-12-23 15:51","file":"2026-12-23_수입 000원.txt","fid":"1wc56mACSUKDE5DCDeLniFeh4jVARAWSx","folder":"수금메모"},{"cat":"수입","title":"수입 000원","body":"채움카 폐차상차\n80.000원입금\n린도\n200.000원입금\n[등록자: 권철오]","at":"2026-12-23 15:47","file":"2026-12-23_수입 000원.txt","fid":"1uMW2v3Wc8i0MzxkGaocNtIO5xHFTKJF4","folder":"수금메모"},{"cat":"수입","title":"현금","body":"벽돌하차운반 10만원 연라3길11\n[등록자: 김영건]","at":"2026-12-23 13:22","file":"2026-12-23_현금.txt","fid":"146A8ZpOCh7SSceiE5ndOT9ygJrmH0Na7","folder":"수금메모"},{"cat":"기타","title":"현금","body":"여주초교 복합시설\n[등록자: 김영건]","at":"2026-12-23 10:30","file":"2026-12-23_현금_메모.txt","fid":"171n9S60lVJRRZccH3JVKitZ9_Z5Pe_SF","folder":"월별정리"},{"cat":"수입","title":"12/23 선정산","body":"김영건 지급\n김차현 500만원받음\n권철오 450만원받음\n[등록자: 김차현]","at":"2026-12-23 06:48","file":"2026-12-23_12_23 선정산.txt","fid":"1uwXoHZ1G1Ov55hwn22I7yn6qrX3dy9ba","folder":"수금메모"},{"cat":"예약","title":"23일 9시경 채움렌트카 차상차","body":"[등록자: 김차현]","at":"2026-12-22 21:03","file":"2026-12-22_23일 9시경 채움렌트카 차상차.txt","fid":"18A0ywBTd0O_9Uz1CU3tAHF8a_Bi5oyZ4","folder":"월별정리"},{"cat":"예약","title":"12_23일9시 여주초.엘베하차","body":"[등록자: 김차현]","at":"2026-12-22 17:08","file":"2026-12-22_12_23일9시 여주초.엘베하차.txt","fid":"1uJw7531i2o1Y3S0waVUfMHabkl4bjVBn","folder":"월별정리"},{"cat":"수입","title":"오엔건설","body":"22일 1400만원\n[등록자: 김영건]","at":"2026-12-22 15:42","file":"2026-12-22_오엔건설.txt","fid":"1GHbhJT84qf3_oCcR_odG7q4sRrHbxuJU","folder":"수금메모"},{"cat":"수입","title":"수금 삼보이엔씨 136만원","body":"[등록자: 김차현]","at":"2026-12-21 16:03","file":"2026-12-21_수금 삼보이엔씨 136만원.txt","fid":"1ACZSS0pjsShDbgQ-Fhny5JDx6MAN77hD","folder":"수금메모"},{"cat":"수입","title":"에이치케이안전","body":"21일 24만원\n[등록자: 김영건]","at":"2026-12-21 15:35","file":"2026-12-21_에이치케이안전.txt","fid":"1KYhRfFp-U6dx2ydUymb20hsdGldvHLSg","folder":"수금메모"},{"cat":"기타","title":"현금","body":"썬밸리호텔\n[등록자: 김영건]","at":"2026-12-21 11:13","file":"2026-12-21_현금_메모.txt","fid":"1KvbCeZkra7th7et8B0GWEWv_VBhNNgGZ","folder":"월별정리"},{"cat":"예약","title":"12_22일07시 여주초.대영석건","body":"[등록자: 김차현]","at":"2026-12-21 10:48","file":"2026-12-21_12_22일07시 여주초.대영석건.txt","fid":"15PDie4j15pmYbpO5_gogRdLERA6h4vll","folder":"월별정리"},{"cat":"수입","title":"더지음건축","body":"21일 32만원 이마트물류센터\n[등록자: 김영건]","at":"2026-12-21 10:29","file":"2026-12-21_더지음건축.txt","fid":"1KLc9zRwm_FLFQSLhZmPGQVfpUMBTClGI","folder":"수금메모"},{"cat":"지출","title":"지급 오학지게차.넥스로지텍 36만원","body":"[등록자: 김차현]","at":"2026-12-19 19:58","file":"2026-12-19_지급 오학지게차.넥스로지텍 36만원.txt","fid":"1z5G38PQsPjFuL9BybFosH9CdwPPR2u2B","folder":"지출메모"},{"cat":"수입","title":"현금","body":"쌍용건재 벽돌레미탈 여주cc 8만원\n[등록자: 김영건]","at":"2026-12-19 11:01","file":"2026-12-19_현금.txt","fid":"14s3XpgxkKI--nswe0tvfrQXuL_bZLoxO","folder":"수금메모"},{"cat":"예약","title":"여주cc 08시","body":"[등록자: 김차현]","at":"2026-12-18 17:36","file":"2026-12-18_여주cc 08시.txt","fid":"1ktdF0x9piQfn8BRv47526pG0F5uR9spU","folder":"월별정리"},{"cat":"지출","title":"배출기.스카이15만원","body":"[등록자: 김차현]","at":"2026-12-18 17:34","file":"2026-12-18_배출기.스카이15만원.txt","fid":"1Csq117WptzTIv5a5Ke5XyuTrcTIA_wBj","folder":"지출메모"},{"cat":"수입","title":"성실철거","body":"17일 신세계아울렛 10만원","at":"2026-12-18 12:10","file":"2026-12-18_성실철거.txt","fid":"1hWwPgu335tLu3NZVCxD4heaqRVVE47hH","folder":"수금메모"},{"cat":"수입","title":"현금","body":"17일 월드스틸 (여주cc) 8만원","at":"2026-12-18 12:09","file":"2026-12-18_현금.txt","fid":"18fd1gCW1R8WZ1eEnkmpt5zdQdMyx0fyc","folder":"수금메모"},{"cat":"지출","title":"오학지게차 넥스로지텍 24만원김차헌","body":"","at":"2026-12-17 15:50","file":"2026-12-17_오학지게차 넥스로지텍 24만원김차헌.txt","fid":"1hHvyahwE4VF8zu5rNgx8oipV13hfOYVC","folder":"지출메모"},{"cat":"지출","title":"오학지게차.서한디앤씨16만원김차현","body":"","at":"2026-12-17 12:16","file":"2026-12-17_오학지게차.서한디앤씨16만원김차현.txt","fid":"1sBnC-qDptImQtCJWnkaNOlw_bNF7eCus","folder":"지출메모"},{"cat":"예약","title":"17일08시여주cc","body":"","at":"2026-12-16 16:58","file":"2026-12-16_17일08시여주cc.txt","fid":"1YiVEaBir6Cjo78qud5A63FrFl8VD5xG_","folder":"월별정리"},{"cat":"예약","title":"17일07시30서한디앤씨","body":"","at":"2026-12-16 16:57","file":"2026-12-16_17일07시30서한디앤씨.txt","fid":"1CODAIJplgOEPHJEr0_cwv3bTcGRnx71m","folder":"월별정리"},{"cat":"예약","title":"17일07시 아울렛 성실철거건자재하차","body":"10만원","at":"2026-12-16 11:17","file":"2026-12-16_17일07시 아울렛 성실철거건자재하차.txt","fid":"1gqOnacs39mPLDLIbPZHbwiXIqe9KTWF7","folder":"월별정리"},{"cat":"지출","title":"지급 오학 지게차 대영유리 김차현","body":"","at":"2026-12-16 09:50","file":"2026-12-16_지급 오학 지게차 대영유리 김차현.txt","fid":"1QCWlaDlFmHBx4p2iSFJ-SxntkGwKyT8b","folder":"지출메모"},{"cat":"예약","title":"16일 신의실업 7시 예약 .","body":"","at":"2026-12-15 12:58","file":"2026-12-15_16일 신의실업 7시 예약 ..txt","fid":"1uC3dyCiu6wZUs0wS6pEh_pxiu4HHwvTJ","folder":"월별정리"},{"cat":"지출","title":"지급 오학지게차 가온이엔씨 8만원 김차현","body":"","at":"2026-12-15 11:08","file":"2026-12-15_지급 오학지게차 가온이엔씨 8만원 김차현.txt","fid":"1LOzfQN8i8xxWACcTHHRxLucbvagQAUBx","folder":"지출메모"},{"cat":"기타","title":"천남리199-9(에셈컴퍼니)","body":"상호명:동양비엔에프\n배터리 설치작업","at":"2026-12-15 11:06","file":"2026-12-15_천남리199-9(에셈컴퍼니)_메모.txt","fid":"1zKG9BudzJ5ArxcJNWQyoKToV6PCfVuqc","folder":"월별정리"},{"cat":"예약","title":"15일 07시 신승에프앤티","body":"","at":"2026-12-14 16:36","file":"2026-12-14_15일 07시 신승에프앤티.txt","fid":"1FQlwUoynqWoj76cNao1fkXSpbhOtAba9","folder":"월별정리"},{"cat":"예약","title":"08시 가온 빔하차.더원현장","body":"","at":"2026-12-14 16:35","file":"2026-12-14_08시 가온 빔하차.더원현장.txt","fid":"1lkMp8Qd8oZKdhtvH3cV7dw6_0CdBMq7l","folder":"월별정리"},{"cat":"수입","title":"12/12. 지오철근2시간","body":"12/12. 지오철근2시간\n오학지게차","at":"2026-12-14 16:05","file":"2026-12-14_수입 메모.txt","fid":"1oGu4Jq7vdrn_aFKmE4Ch76ZoJjdCains","folder":"수금메모"},{"cat":"수입","title":"신아07_00","body":"","at":"2026-12-14 16:04","file":"2026-12-14_신아07_00.txt","fid":"1Goh88ZNftVlbJSv0Fowzu1cUjA91AsOf","folder":"수금메모"},{"cat":"수입","title":"15일 07_00신아 파이프","body":"","at":"2026-12-14 13:58","file":"2026-12-14_15일 07_00신아 파이프.txt","fid":"1BWMLxuyA0ZePSKzJyYtOpCiXufSnQZ7n","folder":"수금메모"},{"cat":"기타","title":"연라동300","body":"13시 태양광자재하차","at":"2026-12-14 13:20","file":"2026-12-14_연라동300_메모.txt","fid":"1pT_sJSIlALSYA-SlxDXKgqMYC74dCPxX","folder":"월별정리"},{"cat":"수입","title":"선광이엔지 8만원 김차현 카드입금","body":"선광이엔지 8만원 김차현 카드입금","at":"2026-12-13 21:30","file":"2026-12-13_수금.txt","fid":"1GpoLJw9-GyHEAKedm8SHKLuXLyq2Y9i5","folder":"수금메모"},{"cat":"지출","title":"오학지게차-지오건설-김차현","body":"오학지게차-지오건설-김차현","at":"2026-12-12 19:18","file":"2026-12-12_지급.txt","fid":"16FgGrLXl_F_JoLeZpQfssIxEG6DdzMgU","folder":"지출메모"},{"cat":"수입","title":"더원종합건설 16만원","body":"12/11\n더원종합건설 16만원\n김차현","at":"2026-12-12 14:21","file":"2026-12-12_수금.txt","fid":"1EtMVCH969t3OUUS16yeO527PJzhm8jtj","folder":"수금메모"},{"cat":"수입","title":"더원종합건설 24만원","body":"12/11\n더원종합건설 24만원\n김차현","at":"2026-12-12 14:20","file":"2026-12-12_수금.txt","fid":"1YkbJ1jggcPDNzBMMfVG5s82g0RP-VJUs","folder":"수금메모"},{"cat":"수입","title":"수금","body":"[Web발신]\n2026/12/11 15:51\n입금 264,000원\n잔액 1,349,102원\n(주)더원종합건설\n077***80904015\n기업","at":"2026-12-12 14:18","file":"2026-12-12_수금.txt","fid":"1iZ8MSK3tBIswoN7qtMaPtS-LrTvmsuFt","folder":"수금메모"},{"cat":"수입","title":"12.11 수금 영이엔씨 8만원","body":"","at":"2026-12-11 20:03","file":"2026-12-11_12.11 수금 영이엔씨 8만원.txt","fid":"1h0svE7ZgzpAkwSHz1DuS7X1TmCMRCG7S","folder":"수금메모"},{"cat":"수입","title":"12월 10일 지티일레콘 8만원 김차현","body":"12월 10일 지티일레콘 8만원 김차현","at":"2026-12-11 06:08","file":"2026-12-11_수금.txt","fid":"18KzhSXgFbO24d2YQfKN5_X6Jz_hKfO6j","folder":"수금메모"},{"cat":"수입","title":"12월 10일 신승에프앤티 24만원김차현","body":"12월 10일 신승에프앤티 24만원김차현","at":"2026-12-11 05:38","file":"2026-12-11_수금.txt","fid":"1hEqSAU-Z5lY5dKPrmzGG-aG9_p4Hl79D","folder":"수금메모"},{"cat":"수입","title":"12.9 영이엔씨 8만원","body":"12.9 영이엔씨 8만원","at":"2026-12-09 13:09","file":"12.9 영이엔씨 8만원.txt","fid":"1poU6ZFqKdy7ET6hoSLfTAHIvDNaecRK4","folder":"수금메모"},{"cat":"지출","title":"비용 12/4일","body":"비용\n12/4일 오학지게차-금강 24만원 김차현","at":"2026-12-04 13:26","file":"비용 12/4일.txt","fid":"1D9bfkJUoVZ6Nc09XHhBtVaHMyn_XzcWM","folder":"지출메모"},{"cat":"지출","title":"비용 12월2일","body":"비용\n12월2일 오학지게차-서한디앤씨,천년건설 16만원 김차현","at":"2026-12-02 13:25","file":"비용 12월2일.txt","fid":"1v-Baq99-dy3NnWvw6D-vW9-7UhPzAmsb","folder":"지출메모"},{"cat":"지출","title":"지출 12/1","body":"지출\n12/1 삼보3시간싸인분\n240,000\n삼보 축의금\n200,000\n권철오","at":"2026-12-01 21:00","file":"지출 12/1.txt","fid":"1m01_uVoexU0dEpi195nvWLRR19L8Zxr0","folder":"지출메모"},{"cat":"수입","title":"12/1 탑이엔씨","body":"12/1 탑이엔씨 560,000권철오\n\n넥스로지텍\n500,000 김영건","at":"2026-12-01 20:57","file":"12/1 탑이엔씨.txt","fid":"1s8rCZBmHVvTPB7eIKM4TVvXn8WQ9rUvi","folder":"수금메모"},{"cat":"수입","title":"12월 1일 유광토건","body":"12월 1일 유광토건 160,000 김차현 \n12월 3일 신의실업 960,000 김차현","at":"2026-12-01 11:32","file":"12월 1일 유광토건.txt","fid":"1uZvV7LS8-PW-YB6_A_tLXVgGPOxAwkHt","folder":"수금메모"},{"cat":"수입","title":"수금 12/1동화케이팅","body":"수금\n12/1동화케이팅 16만원 김영건\n\n12/2 와이에스테크\n32만원 권철오","at":"2026-12-01 01:27","file":"수금 12/1동화케이팅.txt","fid":"1odzggDszzg4tUiVzY2wX4DuzuogiZ5tR","folder":"수금메모"}]};
 const FD = DATA.folders || {};
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 const FOLDER_URL = id => 'https://drive.google.com/drive/folders/' + id;
@@ -410,6 +671,21 @@ const CAT = { '수입': { cls: 'in', label: '수입' }, '지출': { cls: 'out', 
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 let selCat = '전체', q = '';
+/* v49: 빨간 '삭제' 도장 — 지금 화면 항목(curItems) */
+let curItems = [];
+function delBtnHtml(idx, marked) {
+  return marked
+    ? '<button class="del-btn undo" type="button" data-delx="' + idx + '">↺ 삭제 취소</button>'
+    : '<button class="del-btn" type="button" data-delx="' + idx + '">🗑 삭제</button>';
+}
+/* '삭제' 누름 → '삭제하시겠습니까?' 모달 → 확인하면 '삭제됨' 말풍선 + 빨간 도장 (원본 보존) */
+function handleDel(btn) {
+  const idx = parseInt(btn.dataset.delx, 10);
+  const item = curItems[idx];
+  if (!item || !window.GaeopMarks) return;
+  if (GaeopMarks.check(item)) { GaeopMarks.unmark(item); return; }
+  GaeopMarks.confirmAndMark(item);
+}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const md = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + parseInt(String(d).slice(8, 10), 10) + '일';
@@ -419,6 +695,7 @@ const catOf = c => CAT[c] || CAT['기타'];
 
 function paint() {
   /* v48: 방금 올림 · 반영 대기 — 이 폰(localStorage)·다른 폰(Apps Script)에서 방금 저장한 메모를 맨 위에 */
+  curItems = [];
   const pendAll = (window.GaeopPending ? GaeopPending.items() : []).map(it => ({
     cat: (it.cat && CAT[it.cat]) ? it.cat : '기타',
     title: it.title || '', body: it.body || '', at: it.at,
@@ -464,7 +741,12 @@ function paint() {
     const c = catOf(r.cat);
     const body = (r.body || '').trim();
     const showBody = body && body.replace(/\s+/g, ' ').trim() !== (r.title || '').replace(/\s+/g, ' ').trim();
-    return '<article class="card ' + c.cls + (r.pending ? ' pending-card' : '') + '"><div class="card-body">'
+    const idx = curItems.push({ kind: 'memo', fid: r.fid || '', up: r.at || '', at: r.at || '', staff: r.staff || '',
+      title: r.title || '', cat: (CAT[r.cat] ? r.cat : '기타') }) - 1;
+    const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
+    return '<article class="card ' + c.cls + (r.pending ? ' pending-card' : '') + (mk ? ' is-deleted' : '') + '">'
+      + (mk ? '<div class="del-stamp" aria-label="삭제">삭제</div>' : '')
+      + '<div class="card-body">'
       + '<div class="card-top"><span><span class="entry-badge ' + c.cls + '">' + c.label + '</span>'
       + (r.pending ? '<span class="pending-pill">방금 올림 · 반영 대기</span>' : '') + '</span>'
       + '<span class="memo-time">' + hm(r.at) + '</span></div>'
@@ -472,7 +754,8 @@ function paint() {
       + (showBody ? '<p class="memo-text">' + esc(body) + '</p>' : '')
       + '<div class="card-bot"><span class="src">' + (r.pending && r.staff ? '👤 ' + esc(r.staff) + ' · ' : '')
       + esc(r.folder || '') + (r.folder && r.file ? ' · ' : '') + esc(r.file || '') + '</span>'
-      + (r.fid ? '<a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' : '')
+      + '<span class="bot-right">' + (r.fid ? '<a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' : '')
+      + delBtnHtml(idx, mk) + '</span>'
       + '</div></div></article>';
   };
 
@@ -501,6 +784,8 @@ function stat(label, val, sub) {
 }
 
 document.addEventListener('click', e => {
+  const delb = e.target.closest('[data-delx]');
+  if (delb) { handleDel(delb); return; }
   const chip = e.target.closest('.chip');
   if (chip && chip.dataset.cat) { selCat = chip.dataset.cat; paint(); }
 });
@@ -511,6 +796,9 @@ if (window.GaeopPending) {
     staticMemos: () => DATA.memos || [],
     onChange: paint
   });
+}
+if (window.GaeopMarks) {
+  GaeopMarks.init('memo', { onChange: paint });
 }
 paint();
 

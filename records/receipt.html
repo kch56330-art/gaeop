@@ -162,6 +162,66 @@
   }
   .card.pending-card { border-color: var(--accent); }
 
+  /* v49 (2026-12-29): 빨간 '삭제' 도장 — 원본은 그대로 두고 표시만. 카드 맨 아래 '삭제' 두 번 누르면 삭제 */
+  .bot-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .del-stamp {
+    position: absolute; left: 50%; top: 50%; z-index: 4;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    color: #dc2626; border: 3px solid #dc2626; border-radius: 10px;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.85), inset 0 0 0 2px rgba(220,38,38,0.35);
+    background: rgba(255,255,255,0.78);
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 34px; font-weight: 900; letter-spacing: 8px;
+    padding: 3px 10px 3px 18px; line-height: 1.12; white-space: nowrap;
+    pointer-events: none; opacity: 0.94;
+  }
+  .is-deleted .shot img { opacity: 0.55; filter: grayscale(0.45); }
+  .is-deleted .card-body { opacity: 0.62; }
+  .del-btn {
+    display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+    border: 1px solid #fecaca; background: #fff1f2; color: #dc2626;
+    font-size: 12px; font-weight: 800; padding: 7px 11px; border-radius: 9px;
+    cursor: pointer; line-height: 1.2; white-space: nowrap;
+  }
+  .del-btn:active { opacity: 0.75; }
+  .del-btn.undo { border-color: var(--line); background: var(--surface-2); color: var(--ink); }
+  @media (prefers-color-scheme: dark) {
+    .del-stamp { color: #ff5a5a; border-color: #ff5a5a; background: rgba(20,8,8,0.72); box-shadow: 0 0 0 2px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,90,90,0.35); }
+    .is-deleted .shot img { opacity: 0.5; }
+    .del-btn { background: #3b1620; border-color: #7f1d1d; color: #fca5a5; }
+  }
+  /* v49: '삭제하시겠습니까?' 확인 모달 */
+  .del-modal {
+    position: fixed; inset: 0; z-index: 300; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(6,12,24,0.55);
+  }
+  .del-modal.on { display: flex; }
+  .del-modal-box {
+    width: 100%; max-width: 340px; background: var(--surface); color: var(--ink);
+    border-radius: 18px; padding: 22px 18px 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  .del-modal-msg { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .del-modal-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 8px; line-height: 1.5; word-break: keep-all; }
+  .del-modal-btns { display: flex; gap: 8px; margin-top: 18px; }
+  .del-modal-btns button {
+    flex: 1; height: 46px; border-radius: 12px; font-size: 15px; font-weight: 800;
+    cursor: pointer; border: 1px solid var(--line);
+  }
+  .del-modal-cancel { background: var(--surface-2); color: var(--ink); }
+  .del-modal-ok { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .del-modal-btns button:active { opacity: 0.8; }
+  .del-toast {
+    position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px); z-index: 200;
+    background: #dc2626; color: #fff; font-size: 14px; font-weight: 800;
+    padding: 10px 22px; border-radius: 999px; box-shadow: 0 6px 20px rgba(220,38,38,0.35);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+    white-space: nowrap;
+  }
+  .del-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
   .lb {
     position: fixed; inset: 0; z-index: 100; display: none;
     background: #060c18;
@@ -193,8 +253,8 @@
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
     <a class="back-home" href="../index.html?staff=1">📷 스캔으로</a>
-    <a class="back-home" href="./?v=66">📋 작업확인서</a>
-    <a class="back-home" href="./memo.html?v=45">📝 메모</a>
+    <a class="back-home" href="./?v=67">📋 작업확인서</a>
+    <a class="back-home" href="./memo.html?v=46">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
   </div>
 
@@ -415,10 +475,212 @@
     },
     items: compute
   };
+
+  /* ===== v49 (2026-12-29): 빨간 '삭제' 도장(원본 보존) =====
+     정리 목록에서 '삭제'를 두 번 누르면(1차: '한 번 더 누르면 삭제' 3초 대기 → 2차: '삭제됨' 말풍선)
+     항목·드라이브 파일은 지우지 않고 카드/사진 위에 빨간 '삭제' 도장만 찍는다. '삭제 취소'로 도장을 지운다.
+     - 이 폰 localStorage('gaeop_deleted_marks_v1')에 즉시 저장 → 0초 지연 표시
+     - Apps Script doGet(action=get_marks / mark_delete) JSONP 로 다른 폰과도 공유
+     - 드라이브 저장 파일: 월별 정리 폴더(memo_general) 안 deleted_marks.json */
+  var MARK_LS = 'gaeop_deleted_marks_v1';
+  var M = { kind: '', opts: {}, marks: {}, tried: false, toastTimer: null };
+
+  function readLocalMarks() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(MARK_LS) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.marks && typeof o.marks === 'object') o = o.marks;   /* {marks:{...}} 모양도 받아 준다 */
+    return o;
+  }
+  function writeLocalMarks() {
+    try { localStorage.setItem(MARK_LS, JSON.stringify(M.marks)); } catch (e) {}
+  }
+  function normTxt(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  /* 한 항목의 이름표 — 드라이브 파일ID(fid)가 있으면 그것, 작업확인서 정적 사진은 파일 이름,
+     그것도 없으면 올린 시각(+메모 구분·제목 / 등록자·제목)으로 만든다. */
+  function markKey(kind, it) {
+    if (it.fid) return kind + ':f:' + it.fid;
+    if (kind === 'work_sheet' && it.f) return kind + ':n:' + it.f;
+    var t = it.up || it.at || '';
+    if (kind === 'memo') return kind + ':t:' + t + '|' + normTxt(it.cat || it.category || '') + '|' + normTxt(it.title || '');
+    return kind + ':t:' + t + '|' + normTxt(it.staff || '') + '|' + normTxt(it.title || '');
+  }
+
+  /* 도장이 찍힌 항목인지 — 이름표가 바로 맞으면 그 도장, 아니면(방금 올림 → 15분 뒤 정적 목록으로 옮겨간 건)
+     같은 종류·올린 시각 ±2분 안에서 같은 사람(메모는 같은 제목)인 도장을 찾는다. */
+  function findMark(kind, it) {
+    if (!it) return null;
+    var marks = M.marks;
+    var k = markKey(kind, it);
+    if (marks[k]) return marks[k];
+    if (it.fid && marks[kind + ':f:' + it.fid]) return marks[kind + ':f:' + it.fid];
+    var up = parseMin(it.up || it.at || '');
+    if (up == null) return null;
+    var best = null, bestGap = 2 * 60000 + 1;
+    for (var mk in marks) {
+      if (!Object.prototype.hasOwnProperty.call(marks, mk)) continue;
+      var m = marks[mk];
+      if (!m || m.kind !== kind) continue;
+      if (m.fid && it.fid && String(m.fid) !== String(it.fid)) continue;
+      var mu = parseMin(m.up || m.at || '');
+      if (mu == null) continue;
+      var gap = Math.abs(mu - up);
+      if (gap > 2 * 60000) continue;
+      if (kind === 'memo') {
+        if (normTxt(m.title) !== normTxt(it.title)) continue;
+      } else if (m.staff && it.staff && normTxt(m.staff) !== normTxt(it.staff)) {
+        continue;
+      }
+      if (gap < bestGap) { bestGap = gap; best = m; }
+    }
+    return best;
+  }
+
+  function jsonpMark(params, done) {
+    var cbName = 'gaeopMark_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cbName + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function sendMark(m, undo) {
+    var q = '&action=mark_delete'
+      + '&k=' + encodeURIComponent(m.k)
+      + '&kind=' + encodeURIComponent(m.kind)
+      + '&at=' + encodeURIComponent(m.at || '')
+      + '&up=' + encodeURIComponent(m.up || '')
+      + '&staff=' + encodeURIComponent(m.staff || '')
+      + '&title=' + encodeURIComponent(m.title || '')
+      + '&fid=' + encodeURIComponent(m.fid || '')
+      + (undo ? '&undo=1' : '');
+    jsonpMark(q, function (res) {
+      if (res && res.ok && !undo && M.marks[m.k] === m) { m.s = 1; writeLocalMarks(); }
+    });
+  }
+
+  function fetchMarks() {
+    if (M.tried) return;
+    M.tried = true;
+    jsonpMark('&action=get_marks', function (res) {
+      if (!res || !res.ok || !res.marks) return;
+      var remote = res.marks, loc = M.marks, changed = false;
+      /* 서버에 없는 '이미 올라간(s=1)' 표시는 다른 폰에서 취소한 것 → 지운다 */
+      for (var k in loc) {
+        if (!Object.prototype.hasOwnProperty.call(loc, k)) continue;
+        if (loc[k] && loc[k].s === 1 && !remote[k]) { delete loc[k]; changed = true; }
+      }
+      for (var rk in remote) {
+        if (!Object.prototype.hasOwnProperty.call(remote, rk)) continue;
+        var cur = loc[rk];
+        if (!cur || cur.s !== 0) {
+          var rm = remote[rk];
+          if (rm) { rm.s = 1; loc[rk] = rm; changed = true; }
+        }
+      }
+      if (changed) { writeLocalMarks(); if (M.opts.onChange) M.opts.onChange(); }
+    });
+  }
+
+  function showToast(text) {
+    var el = document.getElementById('delToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'delToast';
+      el.className = 'del-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (M.toastTimer) clearTimeout(M.toastTimer);
+    M.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* v49: '삭제' 단추 → '삭제하시겠습니까?' 확인 모달 → 확인하면 '삭제됨' 말풍선 + 빨간 도장.
+     되돌리기 쉬운 일이지만 손이 미끄러지지 않게 취소가 왼쪽·큰 회색, 삭제는 오른쪽·빨강으로 둔다. */
+  function confirmAndMark(it) {
+    var old = document.getElementById('delModal');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var ov = document.createElement('div');
+    ov.id = 'delModal';
+    ov.className = 'del-modal on';
+    ov.innerHTML = '<div class="del-modal-box" role="dialog" aria-modal="true" aria-label="삭제 확인">'
+      + '<div class="del-modal-msg">삭제하시겠습니까?</div>'
+      + '<div class="del-modal-sub">원본 사진과 드라이브 파일은 그대로 두고, 목록 위에 빨간 \'삭제\' 도장만 찍습니다.</div>'
+      + '<div class="del-modal-btns"><button type="button" class="del-modal-cancel">취소</button>'
+      + '<button type="button" class="del-modal-ok">🗑 삭제</button></div></div>';
+    document.body.appendChild(ov);
+    function close() {
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.closest('.del-modal-cancel')) { close(); return; }
+      if (e.target.closest('.del-modal-ok')) { close(); window.GaeopMarks.mark(it); }
+    });
+    document.addEventListener('keydown', onKey);
+  }
+
+  window.GaeopMarks = {
+    init: function (kind, opts) {
+      M.kind = kind;
+      M.opts = opts || {};
+      M.marks = readLocalMarks();
+      setTimeout(fetchMarks, 30);
+    },
+    check: function (it) { return findMark(M.kind, it) || null; },
+    confirmAndMark: confirmAndMark,
+    keyOf: function (it) { return markKey(M.kind, it); },
+    /* 빨간 도장 찍기 — 즉시 localStorage 저장 → 0초 지연 표시 → 서버로 보내 다른 폰과 공유 */
+    mark: function (it) {
+      if (!M.kind || !it) return null;
+      var k = markKey(M.kind, it);
+      var m = {
+        k: k, kind: M.kind, at: nowKstMin(), up: it.up || it.at || '',
+        staff: it.staff || '', title: it.title || '', fid: it.fid || '', s: 0
+      };
+      M.marks[k] = m;
+      writeLocalMarks();
+      if (M.opts.onChange) M.opts.onChange();
+      sendMark(m, false);
+      showToast('삭제됨');
+      return m;
+    },
+    /* 도장 지우기(삭제 취소) — 원본은 언제나 그대로 있다 */
+    unmark: function (it) {
+      if (!M.kind || !it) return false;
+      var m = findMark(M.kind, it);
+      if (!m) return false;
+      delete M.marks[m.k];
+      writeLocalMarks();
+      if (M.opts.onChange) M.opts.onChange();
+      sendMark(m, true);
+      showToast('삭제 취소됨');
+      return true;
+    },
+    toast: showToast
+  };
 })();
 </script>
 <script>
-const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-29 12:20"};
+const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-29 12:33"};
 const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 
@@ -432,6 +694,21 @@ const dateLabel = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + dayOf(d) +
 const upLabel = u => u ? parseInt(u.slice(5, 7), 10) + '/' + parseInt(u.slice(8, 10), 10) + ' ' + u.slice(11, 16) : '';
 
 let shots = [], shotIdx = -1;
+/* v49: 빨간 '삭제' 도장 — 지금 화면 항목(curItems) */
+let curItems = [];
+function delBtnHtml(idx, marked) {
+  return marked
+    ? '<button class="del-btn undo" type="button" data-delx="' + idx + '">↺ 삭제 취소</button>'
+    : '<button class="del-btn" type="button" data-delx="' + idx + '">🗑 삭제</button>';
+}
+/* '삭제' 누름 → '삭제하시겠습니까?' 모달 → 확인하면 '삭제됨' 말풍선 + 빨간 도장 (원본 보존) */
+function handleDel(btn) {
+  const idx = parseInt(btn.dataset.delx, 10);
+  const item = curItems[idx];
+  if (!item || !window.GaeopMarks) return;
+  if (GaeopMarks.check(item)) { GaeopMarks.unmark(item); return; }
+  GaeopMarks.confirmAndMark(item);
+}
 function openShot(src, cap) {
   shotIdx = shots.findIndex(s => s.src === src);
   if (shotIdx < 0) { shots.push({src, cap}); shotIdx = shots.length - 1; }
@@ -455,6 +732,7 @@ function stepShot(d) {
 
 function paint() {
   const rows = DATA.rows;
+  curItems = [];
   $('folderLink').href = FOLDER;
 
   const dates = Array.from(new Set(rows.map(r => r.d))).sort((a, b) => b.localeCompare(a));
@@ -513,14 +791,17 @@ function paint() {
     PEND.forEach(it => {
       const cap = '방금 올림 · ' + upLabel(it.at) + (it.staff ? ' · ' + it.staff : '') + (it.title ? ' · ' + it.title : '');
       shots.push({src: it.image, cap});
-      html += '<article class="card pending-card">'
+      const idx = curItems.push({ kind: 'receipt', fid: it.fid || '', up: it.at || '', at: it.at || '', staff: it.staff || '', title: it.title || '' }) - 1;
+      const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
+      html += '<article class="card pending-card' + (mk ? ' is-deleted' : '') + '">'
         + '<button class="shot" type="button" data-src="' + it.image + '" data-cap="' + esc(cap) + '">'
         + '<img src="' + it.image + '" alt="방금 올린 영수증">'
-        + '<span class="zoom">🔍 크게 보기</span></button>'
+        + '<span class="zoom">🔍 크게 보기</span>'
+        + (mk ? '<span class="del-stamp" aria-label="삭제">삭제</span>' : '') + '</button>'
         + '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(it.title || '영수증') + '</div>'
         + (it.staff ? '<span class="worker-pill">' + esc(it.staff) + '</span>' : '') + '</div>'
         + (it.note ? '<div class="work-desc">' + esc(it.note) + '</div>' : '')
-        + '<div class="card-bot"><span>' + upLabel(it.at) + ' 올림</span><span class="pending-pill">방금 올림 · 반영 대기</span></div>'
+        + '<div class="card-bot"><span>' + upLabel(it.at) + ' 올림</span><span class="bot-right"><span class="pending-pill">방금 올림 · 반영 대기</span>' + delBtnHtml(idx, mk) + '</span></div>'
         + '</div></article>';
     });
     html += '</div>';
@@ -534,15 +815,18 @@ function paint() {
       const src = 'imgs/' + r.img;
       const cap = dateLabel(r.d) + ' ' + r.m + ' / ' + r.p + ' / ' + num(r.a) + '원';
       shots.push({src, cap});
-      html += '<article class="card">'
+      const idx = curItems.push({ kind: 'receipt', fid: r.fid || '', up: r.up || '', at: '', staff: r.p || '', title: r.m || '' }) - 1;
+      const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
+      html += '<article class="card' + (mk ? ' is-deleted' : '') + '">'
         + '<button class="shot" type="button" data-src="' + src + '" data-cap="' + esc(cap) + '">'
         + '<img src="' + src + '" alt="' + esc(r.m) + ' 영수증" loading="lazy">'
-        + '<span class="zoom">🔍 크게 보기</span></button>'
+        + '<span class="zoom">🔍 크게 보기</span>'
+        + (mk ? '<span class="del-stamp" aria-label="삭제">삭제</span>' : '') + '</button>'
         + '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(r.m) + '</div>'
         + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
         + '<div class="work-desc">' + esc(r.x) + (r.n ? ' · ' + esc(r.n) : '') + '</div>'
         + '<div class="card-bot"><span>' + (r.t ? esc(r.t) + ' 결제 · ' : '') + '<span class="amt">' + num(r.a) + '원</span></span>'
-        + '<a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a></div>'
+        + '<span class="bot-right"><a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' + delBtnHtml(idx, mk) + '</span></div>'
         + '</div></article>';
     });
     html += '</div>';
@@ -562,6 +846,8 @@ document.addEventListener('click', e => {
     paint();
     return;
   }
+  const delb = e.target.closest('[data-delx]');
+  if (delb) { handleDel(delb); return; }
   const shot = e.target.closest('[data-src]');
   if (shot) { openShot(shot.dataset.src, shot.dataset.cap); return; }
 });
@@ -584,6 +870,9 @@ if (window.GaeopPending) {
     staticFids: () => { const o = {}; DATA.rows.forEach(r => { if (r.fid) o[r.fid] = 1; }); return o; },
     onChange: paint
   });
+}
+if (window.GaeopMarks) {
+  GaeopMarks.init('receipt', { onChange: paint });
 }
 paint();
 

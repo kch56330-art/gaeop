@@ -13,6 +13,8 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("gmktec-nucbox-k12-r7h255-16-512gb", "GMKtec NucBox K12 미니PC AMD 라이젠 7 H 255 (16GB · 512GB · 윈도우 11 프로 · 라데온 780M)", "디지털·가전", 23, 999000, 1299000, None, "로켓배송",
+     "https://link.coupang.com/a/jS2caSlPwG", "work/shorts-gmktec-k12-20261230/img/gm_1.495_1.jpg"),
     ("aurzen-zip-tri-fold-projector", "AURZEN ZIP 3단 접이식 미니 빔프로젝터 (그레이 · 280g · 720p DLP · 100 ANSI 루멘 · 내장배터리)", "디지털·가전", None, 656200, None, None, "무료배송",
      "https://link.coupang.com/a/jS2Wbb5SUe", "work/shorts-aurzen-zip-20261230/img/aurzen_main_600.jpg"),
     ("idiyeo-coffee-mix-goldblend-100", "이디야 더 진한 스페셜 골드블렌드 커피믹스, 12g, 100개입, 1개", "먹거리", 48, 12920, 24900, None, "로켓배송",

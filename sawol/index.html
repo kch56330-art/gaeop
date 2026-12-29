@@ -1253,6 +1253,35 @@
           <p class="ds-pdf" id="ds-pdf">📄 12월 직접판매 PDF · 18쪽 482행 (쿠팡 241 · 네이버 241) · 12-29 20:40</p>
         </div>
 
+        <!-- 📺 미디어 전광판 (관리부 · 직접판매 집계 바로 아래 기본 펼침) -->
+        <details class="mb-card" id="media-board-card" open>
+          <summary>
+            <span class="mb-head-l">
+              <span class="mb-title">📺 미디어 전광판</span>
+              <span class="mb-sub" id="mb-summary">부문별 영상 · 플랫폼 채널 · 나라별 시청자</span>
+            </span>
+            <span class="mb-chev" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+          </summary>
+          <div class="mb-body">
+            <p class="mb-meta" id="mb-meta">기준 —</p>
+            <div class="mb-tiles" id="mb-tiles"></div>
+            <section class="mb-sec" aria-labelledby="mb-h-series">
+              <h3 class="mb-h" id="mb-h-series">① 부문별 영상 현황표</h3>
+              <div id="mb-series"></div>
+              <p class="mb-cap" id="mb-series-note"></p>
+            </section>
+            <section class="mb-sec" aria-labelledby="mb-h-plat">
+              <h3 class="mb-h" id="mb-h-plat">② 플랫폼 · 채널별 현황</h3>
+              <div class="mb-plats" id="mb-plats"></div>
+            </section>
+            <section class="mb-sec" aria-labelledby="mb-h-reg">
+              <h3 class="mb-h" id="mb-h-reg">③ 나라별(지역별) 시청자 · 조회수</h3>
+              <div class="mb-regs" id="mb-regs"></div>
+              <p class="mb-cap" id="mb-reg-updated"></p>
+            </section>
+          </div>
+        </details>
+
         <!-- 직접판매 현황판 -->
         <div class="ds-board">
           <h3 class="aisec">🛒 직접판매 현황판</h3>
@@ -1280,35 +1309,6 @@
           <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn primary" href="../picks/sourcing.html" target="_blank" rel="noopener noreferrer">📥 소싱후보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
-
-        <!-- 📺 미디어 전광판 (관리부 · 누르면 펼침) -->
-        <details class="mb-card" id="media-board-card">
-          <summary>
-            <span class="mb-head-l">
-              <span class="mb-title">📺 미디어 전광판</span>
-              <span class="mb-sub" id="mb-summary">부문별 영상 · 플랫폼 채널 · 나라별 시청자</span>
-            </span>
-            <span class="mb-chev" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
-          </summary>
-          <div class="mb-body">
-            <p class="mb-meta" id="mb-meta">기준 —</p>
-            <div class="mb-tiles" id="mb-tiles"></div>
-            <section class="mb-sec" aria-labelledby="mb-h-series">
-              <h3 class="mb-h" id="mb-h-series">① 부문별 영상 현황표</h3>
-              <div id="mb-series"></div>
-              <p class="mb-cap" id="mb-series-note"></p>
-            </section>
-            <section class="mb-sec" aria-labelledby="mb-h-plat">
-              <h3 class="mb-h" id="mb-h-plat">② 플랫폼 · 채널별 현황</h3>
-              <div class="mb-plats" id="mb-plats"></div>
-            </section>
-            <section class="mb-sec" aria-labelledby="mb-h-reg">
-              <h3 class="mb-h" id="mb-h-reg">③ 나라별(지역별) 시청자 · 조회수</h3>
-              <div class="mb-regs" id="mb-regs"></div>
-              <p class="mb-cap" id="mb-reg-updated"></p>
-            </section>
-          </div>
-        </details>
 
       </div>
     </details>

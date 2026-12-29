@@ -2521,6 +2521,11 @@
       var defaultTitle = category ? category + ' 메모' : labels[kind];
       var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
       var note = document.getElementById('entryNote').value.trim();
+      /* v50 (2026-12-29): 현금은 개인 수입이라 3인 공동 '수입(수금)'으로 저장 원천 차단 */
+      if (kind === 'memo' && category === '수입' && /현금/.test(title + ' ' + note)) {
+        alert('현금은 개인 수입이라 "수입(수금)"으로 저장할 수 없습니다.\n구분을 "매출"로 바꿔서 저장해 주세요!');
+        return;
+      }
       /* v38: 편집자·직원 구분 없이 그대로 보낸다 — 사월이가 5분 안에 자동으로 반영한다 */
       var entry = makeEntry(kind, pendingImageData, title, note, category);
       var saved = storeEntry(entry);

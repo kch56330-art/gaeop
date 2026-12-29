@@ -153,6 +153,15 @@
   }
   .sync-link.alt { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
 
+  /* v48: 방금 올림 · 반영 대기 — 15분 자동 정리를 기다리지 않고 맨 위에 바로 */
+  .pending-group { margin-bottom: 12px; }
+  .pending-group .day-head { color: var(--accent); }
+  .pending-pill {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .card.pending-card { border-color: var(--accent); }
+
   .lb {
     position: fixed; inset: 0; z-index: 100; display: none;
     background: #060c18;
@@ -184,8 +193,8 @@
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
     <a class="back-home" href="../index.html?staff=1">📷 스캔으로</a>
-    <a class="back-home" href="./?v=40">📋 작업확인서</a>
-    <a class="back-home" href="./memo.html?v=44">📝 메모</a>
+    <a class="back-home" href="./?v=66">📋 작업확인서</a>
+    <a class="back-home" href="./memo.html?v=45">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
   </div>
 
@@ -228,8 +237,188 @@
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
+<script>/* v48 (2026-12-29): '방금 올림 · 반영 대기'
+   직원화면에서 저장(✅ 저장됨)한 작업확인서·영수증·메모를 15분 자동 정리(build2.py)를 기다리지 않고
+   각 정리 화면 맨 위에 바로 보이게 한다.
+  ① 이 폰에서 방금 올린 것 — 직원화면이 localStorage('gaeop_staff_entries_v1')에 남긴 사진·글
+  ② 다른 폰에서 방금 올린 것 — Apps Script 웹앱 doGet(action=recent)을 JSONP로 불러 받은 목록
+   둘을 합쳐 정적 목록(DATA)에 아직 없는 것만 보여 준다. 15분 뒤 빌드가 DATA에 넣으면 같은 시각(±1분)으로
+   알아보고 대기 목록에서 저절로 빠지므로 목록에 두 번 보이지 않는다.
+  ※ 이 파일은 work/records/build2.py · build_memo.py 가 템플릿의 PENDING_JS 표시 자리에 통째로 넣는다. */
+(function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var LS_KEY = 'gaeop_staff_entries_v1';
+  var MAX_AGE_MS = 24 * 60 * 60 * 1000;      /* 하루 넘은 대기 건은 보여 주지 않는다 */
+  var CAT_KEYS = ['수입', '지출', '매출', '예약', '기타'];
+
+  var S = { kind: '', opts: {}, remote: null, tried: false, lastFetch: 0 };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 'YYYY-MM-DD HH:MM' (한국시간) → UTC 기준 분(ms). 비교·뺄셈용 */
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function fmtMin(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function nowKstMin() { return fmtMin(Date.now() + 9 * 3600 * 1000); }
+  function shiftMin(s, delta) {
+    var ms = parseMin(s);
+    return ms == null ? '' : fmtMin(ms + delta * 60000);
+  }
+  function normCat(c) { return CAT_KEYS.indexOf(c) >= 0 ? c : '기타'; }
+
+  function localEntries() {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { arr = null; }
+    return Object.prototype.toString.call(arr) === '[object Array]' ? arr : [];
+  }
+
+  function normItem(e, from) {
+    if (S.kind === 'memo') {
+      return {
+        kind: 'memo', at: String(e.created_at || e.at || '').slice(0, 16), cat: e.category || e.cat || '기타',
+        title: e.title || '', body: (e.note != null ? e.note : (e.body || '')),
+        staff: e.staff || '', fid: e.fid || '', folder: e.folder || '', file: e.file || '',
+        image: '', from: from, id: e.id || e.fid || ''
+      };
+    }
+    return {
+      kind: S.kind, at: String(e.created_at || e.at || '').slice(0, 16), title: e.title || '', note: e.note || '',
+      staff: e.staff || '', fid: e.fid || '', image: e.image || '', from: from, id: e.id || e.fid || ''
+    };
+  }
+
+  /* 정적 목록(DATA)에 아직 없는 '방금 올린 것'만 골라 최신순으로 돌려준다 */
+  function compute() {
+    if (!S.kind) return [];
+    var now = parseMin(nowKstMin());
+    var locals = [];
+    localEntries().forEach(function (e) {
+      if (!e || e.kind !== S.kind) return;
+      var it = normItem(e, 'local');
+      var t = parseMin(it.at);
+      if (t == null || now - t > MAX_AGE_MS || t - now > 10 * 60000) return;
+      if (S.kind !== 'memo' && !it.image) return;
+      locals.push(it);
+    });
+    var remotes = [];
+    if (S.remote && S.remote.items) {
+      S.remote.items.forEach(function (r) {
+        if (!r || r.kind !== S.kind) return;
+        var it = normItem(r, 'remote');
+        var t = parseMin(it.at);
+        if (t == null || now - t > MAX_AGE_MS) return;
+        if (S.kind !== 'memo' && !it.image) return;
+        /* 이 폰에서 올린 것이 이미 있으면(localStorage) 그쪽을 쓴다 — 같은 사람·같은 제목에 시각이 같거나 1분 경계를 넘은 경우)
+           (다른 사람이 다른 시각에 올린 건 절대 합치지 않는다: 앞뒤 1분이라도 staff·title 이 다르면 다른 건) */
+        for (var i = 0; i < locals.length; i++) {
+          var lt = parseMin(locals[i].at);
+          if (lt != null && Math.abs(lt - t) <= 60000
+              && String(locals[i].staff || '') === String(it.staff || '')
+              && String(locals[i].title || '') === String(it.title || '')) return;
+        }
+        remotes.push(it);
+      });
+    }
+    var all = locals.concat(remotes);
+    all.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+
+    var kept = [];
+    if (S.kind === 'memo') {
+      var sc = {};
+      (S.opts.staticMemos ? S.opts.staticMemos() : []).forEach(function (m) {
+        var k = String(m.at || '').slice(0, 16) + '|' + normCat(m.cat);
+        sc[k] = (sc[k] || 0) + 1;
+      });
+      all.forEach(function (it) {
+        var k = String(it.at || '').slice(0, 16) + '|' + normCat(it.cat);
+        if (sc[k] > 0) { sc[k] -= 1; return; }
+        kept.push(it);
+      });
+    } else {
+      var su = (S.opts.staticUps ? S.opts.staticUps() : []).map(parseMin)
+        .filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
+      var sf = S.opts.staticFids ? S.opts.staticFids() : {};
+      var used = [];
+      var rest = [];
+      /* 1차: 같은 드라이브 파일(fid)이거나 같은 분에 올라간 건은 이미 반영됨 */
+      all.forEach(function (it) {
+        if (it.fid && sf[it.fid]) return;
+        var pm = parseMin(it.at);
+        if (pm != null) {
+          for (var i = 0; i < su.length; i++) {
+            if (!used[i] && su[i] === pm) { used[i] = true; return; }
+          }
+        }
+        rest.push(it);
+      });
+      /* 2차: 저장 누른 분과 드라이브 생성 분이 1분 경계를 넘은 건만 |1분| 이내로 짝짓는다 */
+      rest.forEach(function (it) {
+        var pm = parseMin(it.at);
+        if (pm != null) {
+          for (var i = 0; i < su.length; i++) {
+            if (!used[i] && Math.abs(su[i] - pm) <= 60000) { used[i] = true; return; }
+          }
+        }
+        kept.push(it);
+      });
+    }
+    kept.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    return kept;
+  }
+
+  function fetchRemote() {
+    if (S.tried) return;
+    S.tried = true;
+    S.lastFetch = Date.now();
+    var base = S.opts.builtAt ? S.opts.builtAt() : '';
+    if (!base) return;
+    var since = shiftMin(base, -5) || base;
+    var cbName = 'gaeopRecent_' + Math.floor(Math.random() * 1e9);
+    var done = false;
+    var script = document.createElement('script');
+    var timer = setTimeout(function () { finish(null); }, 15000);
+    function finish(res) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script && script.parentNode) script.parentNode.removeChild(script);
+      if (res && res.ok && res.items) {
+        S.remote = res;
+        if (S.opts.onChange) S.opts.onChange();
+      }
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN)
+      + '&action=recent&kinds=' + encodeURIComponent(S.kind)
+      + '&since=' + encodeURIComponent(since)
+      + '&cb=' + cbName + '&t=' + Date.now();
+    document.head.appendChild(script);
+  }
+
+  window.GaeopPending = {
+    init: function (kind, opts) {
+      S.kind = kind;
+      S.opts = opts || {};
+      setTimeout(fetchRemote, 30);
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted && S.opts.onChange) S.opts.onChange();
+      });
+    },
+    items: compute
+  };
+})();
+</script>
 <script>
-const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn"};
+const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-29 12:16"};
 const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 
@@ -239,6 +428,8 @@ const num = v => Number(v || 0).toLocaleString('ko-KR');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const dayOf = d => parseInt(String(d).slice(8, 10), 10);
 const dateLabel = d => parseInt(String(d).slice(5, 7), 10) + '월 ' + dayOf(d) + '일';
+/* '2026-12-15 16:40' -> '12/15 16:40' */
+const upLabel = u => u ? parseInt(u.slice(5, 7), 10) + '/' + parseInt(u.slice(8, 10), 10) + ' ' + u.slice(11, 16) : '';
 
 let shots = [], shotIdx = -1;
 function openShot(src, cap) {
@@ -291,12 +482,20 @@ function paint() {
 
   const amount = filtered.reduce((s, r) => s + (Number(r.a) || 0), 0);
   const people = Array.from(new Set(filtered.map(r => r.p)));
+
+  /* v48: 방금 올림 · 반영 대기 — 저장하자마자 정리 목록 맨 위에 보인다 (15분 빌드가 넣으면 저절로 빠진다) */
+  const PEND = (selDate === '전체' && selWho === '전체' && window.GaeopPending)
+    ? GaeopPending.items().filter(it => {
+        if (!key) return true;
+        return [it.title, it.note, it.staff, '방금'].join(' ').toLowerCase().includes(key);
+      })
+    : [];
   $('statsRow').innerHTML =
-      stat('올린 영수증', filtered.length + '장', '실제 사진')
+      stat('올린 영수증', (filtered.length + PEND.length) + '장', PEND.length ? '실제 사진 · 방금 ' + PEND.length + '장 포함' : '실제 사진')
     + stat('합계 금액', num(amount) + '원', people.length ? people.join(' · ') : '—');
 
   const area = $('contentArea');
-  if (!filtered.length) {
+  if (!filtered.length && !PEND.length) {
     area.innerHTML = '<div class="empty">조건에 맞는 영수증이 없어요.</div>';
     shots = [];
     return;
@@ -308,6 +507,24 @@ function paint() {
 
   shots = [];
   let html = '';
+  if (PEND.length) {
+    html += '<div class="day-group pending-group"><div class="day-head"><span>🆕 방금 올림 · 반영 대기</span>'
+      + '<span class="dh-sub">' + PEND.length + '장 · 15분 안에 자동 정리</span></div>';
+    PEND.forEach(it => {
+      const cap = '방금 올림 · ' + upLabel(it.at) + (it.staff ? ' · ' + it.staff : '') + (it.title ? ' · ' + it.title : '');
+      shots.push({src: it.image, cap});
+      html += '<article class="card pending-card">'
+        + '<button class="shot" type="button" data-src="' + it.image + '" data-cap="' + esc(cap) + '">'
+        + '<img src="' + it.image + '" alt="방금 올린 영수증">'
+        + '<span class="zoom">🔍 크게 보기</span></button>'
+        + '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(it.title || '영수증') + '</div>'
+        + (it.staff ? '<span class="worker-pill">' + esc(it.staff) + '</span>' : '') + '</div>'
+        + (it.note ? '<div class="work-desc">' + esc(it.note) + '</div>' : '')
+        + '<div class="card-bot"><span>' + upLabel(it.at) + ' 올림</span><span class="pending-pill">방금 올림 · 반영 대기</span></div>'
+        + '</div></article>';
+    });
+    html += '</div>';
+  }
   dkeys.forEach(d => {
     const list = byDate[d];
     const amt = list.reduce((s, r) => s + (Number(r.a) || 0), 0);
@@ -360,6 +577,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') stepShot(-1);
   if (e.key === 'ArrowRight') stepShot(1);
 });
+if (window.GaeopPending) {
+  GaeopPending.init('receipt', {
+    builtAt: () => DATA.builtAt || '',
+    staticUps: () => DATA.rows.filter(r => r.up).map(r => r.up),
+    staticFids: () => { const o = {}; DATA.rows.forEach(r => { if (r.fid) o[r.fid] = 1; }); return o; },
+    onChange: paint
+  });
+}
 paint();
 
 /* v35: 폰의 되돌리기를 한 번 누르면 바탕화면으로 나가지 않고 직원 메뉴로 돌아간다.

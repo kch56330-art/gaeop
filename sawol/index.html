@@ -1251,7 +1251,6 @@
           <div class="mb-head">
             <div class="mb-head-l">
               <span class="mb-title">📺 미디어 전광판</span>
-              <span class="mb-sub" id="mb-summary">부문별 영상 · 플랫폼 채널 · 나라별 시청자</span>
             </div>
           </div>
           <div class="mb-body">
@@ -1647,9 +1646,8 @@
     if (!m) return;
     var sm = m.summary || {};
     if (m.updated || m.measured) {
-      set('mb-meta', '기준 ' + esc(m.updated || '—') + ' · 플랫폼 실측 ' + esc(m.measured || '—') + (m.summary_note ? ' · ' + esc(m.summary_note) : ''));
+      set('mb-meta', '기준 ' + esc(m.updated || m.measured || '—'));
     }
-    set('mb-summary', '공개 ' + num(sm.videos) + '편 · 조회 ' + num(sm.views) + '회 · 구독·팔로워 ' + num(sm.followers) + '명 · 채널 ' + num(sm.channels) + '개');
     set('mb-tiles',
       '<div class="mb-tile"><span class="mb-tk">유튜브 공개 영상</span><b class="mb-tv">' + num(sm.videos) + '<small>편</small></b><small>' + esc(sm.videos_note || '') + '</small></div>' +
       '<div class="mb-tile"><span class="mb-tk">유튜브 누적 조회수</span><b class="mb-tv">' + num(sm.views) + '<small>회</small></b><small>' + esc(sm.views_note || '') + '</small></div>' +

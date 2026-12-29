@@ -13,6 +13,8 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("aurzen-zip-tri-fold-projector", "AURZEN ZIP 3단 접이식 미니 빔프로젝터 (그레이 · 280g · 720p DLP · 100 ANSI 루멘 · 내장배터리)", "디지털·가전", None, 656200, None, None, "무료배송",
+     "https://link.coupang.com/a/jS2Wbb5SUe", "work/shorts-aurzen-zip-20261230/img/aurzen_main_600.jpg"),
     ("idiyeo-coffee-mix-goldblend-100", "이디야 더 진한 스페셜 골드블렌드 커피믹스, 12g, 100개입, 1개", "먹거리", 48, 12920, 24900, None, "로켓배송",
      "https://link.coupang.com/a/jSi81ml2fQ", "work/shorts-20261229-evening/coupang/1-idiya-coffee.jpg"),
     ("remong-allergy-care-blanket-set", "르몽스 먼지없는 알러지케어 차렵이불 세트, 이불+베개커버 세트", "겨울·방한", 39, 47120, 77670, None, "로켓배송",

@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <!-- v37: maximum-scale=1.0 / user-scalable=no 를 빼서 핀치 확대·두 손가락 확대를 정상 동작시킨다(확대가 고정되면 상단 버튼이 화면 밖으로 잘려 보임) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>가업지게차 | 여주 지게차 임대 · 상하차 · 자재이동</title>
   <meta name="description" content="경기도 여주시 전지역 지게차 임대, 전동지게차, 3톤~7톤 지게차, 상하차 작업 및 자재 이동 전문 가업지게차입니다. 배차 문의 010-3328-4001" />
   <meta name="keywords" content="가업지게차, 여주 지게차, 여주 지게차 임대, 여주시 지게차, 오학동 지게차, 전동지게차, 3톤 지게차, 상하차, 자재이동" />
@@ -145,19 +146,33 @@
       .hero-photo { order: 2; position: absolute; top: 0; right: -120px; bottom: 0; width: 62%; height: auto; }
     }
     /* Mobile: 헤더가 한 줄에 들어가도록 축소 (작은 화면에서 페이지 전체가 zoom-out 되던 문제 수정) */
+    /* v37: 360px 폰에서 '📸 갤러리'·'직원 입장'이 화면 오른쪽 밖으로 잘리던 문제 수정.
+       로고·패딩·gap·글자 크기를 줄이고 버튼 높이를 맞춰 360px 에서도 세 버튼이 한 줄에 여유 있게 들어간다.
+       touch-action: manipulation 으로 버튼을 두 번 눌렀을 때 확대되지 않게 한다. */
+    .header-actions > * { display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; }
     @media (max-width: 540px) {
       .nav { display: none; }
-      .header-inner { padding: 10px 12px; gap: 6px; }
-      /* v36: 두 배로 커진 로고(64px)에 맞춰 이름·단추를 조금 줄여 한 줄에 가지런히 둔다 */
-      .brand { font-size: 15px; gap: 8px; min-width: 0; }
-      .brand img { width: 64px; height: 64px; }
+      .header-inner { padding: 8px 10px; gap: 6px; }
+      .brand { font-size: 15px; gap: 6px; min-width: 0; }
+      .brand img { width: 52px; height: 52px; }
       .brand span { white-space: nowrap; }
-      .header-actions { gap: 5px; min-width: 0; flex-shrink: 1; }
-      .btn-staff, .btn-header { font-size: 11px; padding: 8px 7px; }
+      .header-actions { gap: 4px; min-width: 0; flex-shrink: 1; }
+      .btn-staff, .btn-header { font-size: 11px; padding: 7px 6px; min-height: 32px; line-height: 1.2; }
     }
-    /* 아주 좁은 화면(320~400px): 커진 로고만 남기고 버튼 3개는 그대로 한 줄 유지 */
-    @media (max-width: 400px) {
+    /* 541~659px: 메뉴와 로고·버튼 3개가 한 줄에 다 들어가지 못해 오른쪽 단추가 넘치던 구간 */
+    @media (max-width: 659px) {
+      .nav { display: none; }
+    }
+    /* 좁은 폰(460px 이하): 로고만 남기고 버튼 3개는 그대로 한 줄 유지 */
+    @media (max-width: 460px) {
       .brand span { display: none; }
+    }
+    /* 아주 좁은 화면(360px 이하): 360px 폰에서도 버튼 3개가 잘리지 않게 한 번 더 줄인다 */
+    @media (max-width: 360px) {
+      .header-inner { padding: 8px 8px; gap: 4px; }
+      .brand img { width: 44px; height: 44px; }
+      .header-actions { gap: 3px; }
+      .btn-staff, .btn-header { font-size: 10.5px; padding: 7px 5px; min-height: 30px; }
     }
 
     /* Sections */

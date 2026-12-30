@@ -564,6 +564,60 @@
   .composer-card.saved-waiting > *:not(.composer-preview-wrap) { pointer-events: none; opacity: 0.55; }
   .composer-card.saved-waiting .composer-preview-wrap { pointer-events: none; }
   .btn-submit:disabled, .btn-save-all:disabled { opacity: 0.6; cursor: default; }
+
+  /* ================= v44 (2026-12-31) =================
+     · 스캔(촬영) 버튼 바로 아래 큰 ['🖼️ 갤러리에서 가져오기'] 버튼 — 카톡·문자로 받은 사진·PDF를 바로 고른다
+     · 메모 '기타' 안의 지원서류 세부 항목 선택 + '＋ 항목 추가'(직접 추가한 항목은 이 기기에 저장)
+     · '차량등록증'을 고르면 차량 점검·엔진오일 교환 기록 칸
+     · PDF는 파일명 카드로 미리보기 */
+  .camera-controls { flex-direction: column; gap: 10px; }
+  .camera-controls-main { display: flex; align-items: center; justify-content: space-around; gap: 12px; width: 100%; }
+  .cam-alt-spacer { width: 72px; flex-shrink: 0; }
+  .camera-gallery-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+    background: #fff; color: #0f172a; border: 2px solid var(--orange); border-radius: 12px;
+    padding: 14px 16px; font: inherit; font-size: 16px; font-weight: 900; line-height: 1.2;
+    cursor: pointer; text-align: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  .camera-gallery-btn:active { background: #fff1ed; transform: scale(0.99); }
+  .camera-gallery-sub { font-size: 12px; font-weight: 800; color: #64748b; }
+
+  .memo-subtype-chip { display: inline-flex; align-items: stretch; max-width: 100%; border: 1.5px solid #cbd5e1; border-radius: 999px; background: #fff; overflow: hidden; }
+  .memo-subtype-chip.active { border-color: var(--orange); background: #fff1ed; box-shadow: 0 1px 4px rgba(249, 115, 22, 0.25); }
+  .memo-subtype-main { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; background: transparent; border: 0; color: #1e293b; padding: 8px 13px; font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.25; cursor: pointer; text-align: left; }
+  .memo-subtype-chip.active .memo-subtype-main { color: #c2410c; font-weight: 800; }
+  .memo-subtype-hint { display: block; font-size: 10.5px; font-weight: 600; color: #64748b; }
+  .memo-subtype-chip.active .memo-subtype-hint { color: #9a3412; }
+  .memo-subtype-del { border: 0; border-left: 1px solid #e2e8f0; background: #f8fafc; color: #b91c1c; font: inherit; font-size: 16px; font-weight: 900; line-height: 1; padding: 0 10px; cursor: pointer; }
+  .memo-subtype-add { border: 1.5px dashed #94a3b8; background: #fff; color: #334155; border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .memo-subtype-add:active { background: #f1f5f9; }
+  .memo-subtype-addrow { display: none; gap: 6px; align-items: center; }
+  .memo-subtype-addrow.show { display: flex; }
+  .memo-subtype-addrow input { flex: 1 1 auto; min-width: 0; }
+  .memo-subtype-addrow button { flex-shrink: 0; border: 0; border-radius: 8px; padding: 11px 13px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .memo-subtype-save { background: var(--orange); color: #fff; }
+  .memo-subtype-cancel { background: #e2e8f0; color: #334155; }
+  .memo-doc-selected { display: none; font-size: 12.5px; font-weight: 800; color: #c2410c; background: #fff7ed; border: 1px solid #fdba74; border-radius: 7px; padding: 7px 10px; line-height: 1.4; word-break: break-all; }
+  .memo-doc-selected.show { display: block; }
+  .memo-vehicle { display: none; flex-direction: column; gap: 8px; background: #fff; border: 1.5px solid #fdba74; border-radius: 9px; padding: 10px; }
+  .memo-vehicle.show { display: flex; }
+  .memo-vehicle-title { font-size: 12.5px; font-weight: 800; color: #9a3412; line-height: 1.35; }
+  .memo-vehicle-grid { display: flex; flex-direction: column; gap: 8px; }
+  .memo-vehicle-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .memo-vehicle-field label { font-size: 11.5px; font-weight: 700; color: #475569; }
+  .memo-vehicle-field input { padding: 8px 10px; }
+  .memo-vehicle-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .memo-vehicle-quick button { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .memo-vehicle-quick button.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .memo-vehicle-tip { font-size: 11px; color: #64748b; line-height: 1.45; }
+  .composer-filecard { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px 14px; background: #f8fafc; text-align: center; }
+  .composer-filecard.show { display: flex; }
+  .composer-filecard .cfc-icon { font-size: 40px; line-height: 1; }
+  .composer-filecard .cfc-name { font-size: 14.5px; font-weight: 800; color: #0f172a; word-break: break-all; }
+  .composer-filecard .cfc-sub { font-size: 12px; font-weight: 600; color: #64748b; }
+  .entry-badge.doc { background: #fff7ed; color: #9a3412; }
+  .entry-filethumb { width: 68px; height: 68px; border-radius: 7px; flex-shrink: 0; background: #f1f5f9; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 22px; line-height: 1; }
+  .entry-filethumb span { font-size: 9.5px; font-weight: 700; color: #475569; max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -665,9 +719,9 @@
   <input id="fallbackFileInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFallbackFile(this)" />
   <!-- v20: 사진 선택은 카메라가 아니라 갤러리(사진첩)가 열리도록 capture 속성 없는 입력을 따로 둔다 -->
   <!-- v21: 갤러리에서 사진을 여러 장 한 번에 고를 수 있게 multiple 을 붙인다(여러 장이면 차례로 등록) -->
-  <input id="galleryFileInput" type="file" accept="image/*" multiple style="display:none" onchange="handleFallbackFile(this)" />
+  <input id="galleryFileInput" type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="handleFallbackFile(this)" />
   <!-- v24: 메모(기타)에 사업자등록증 사진 1장을 붙일 때 쓰는 입력(갤러리/파일에서 고른다) -->
-  <input id="memoPhotoInput" type="file" accept="image/*" style="display:none" onchange="handleMemoPhoto(this)" />
+  <input id="memoPhotoInput" type="file" accept="image/*,application/pdf" style="display:none" onchange="handleMemoPhoto(this)" />
 
   <!-- PIN Modal -->
   <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closePinModal()">
@@ -689,7 +743,7 @@
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
         <span id="staffNameBadge" class="staff-name-badge" aria-label="지금 로그인한 직원"></span>
-        <span class="staff-ver" aria-label="화면 버전 43">v43</span>
+        <span class="staff-ver" aria-label="화면 버전 44">v44</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -728,6 +782,11 @@
         </a>
         <div id="composerPreviewWrap" class="composer-preview-wrap">
           <img id="composerPreview" class="composer-preview" alt="미리보기" />
+          <div id="composerFileCard" class="composer-filecard">
+            <div class="cfc-icon">📄</div>
+            <div class="cfc-name" id="composerFileName">문서.pdf</div>
+            <div class="cfc-sub">PDF 파일 · 저장하면 그대로 드라이브에 올라가요</div>
+          </div>
         </div>
         <div id="scanFlatNote" class="scan-flat-note">
           <span id="scanFlatText">✅ 문서를 자동으로 찾아 반듯하게 폈어요.</span>
@@ -759,16 +818,39 @@
             <option value="기타">기타 (사업자등록증 등)</option>
           </select>
           <div id="memoEtcTools" class="memo-etc-tools">
-            <div class="memo-etc-label">사업자등록증 쓸 때 (제목·공급자·사진)</div>
-            <div class="memo-chip-row">
-              <button type="button" class="memo-chip" onclick="setMemoTitle('사업자등록증', this)">🏢 사업자등록증</button>
+            <div class="memo-etc-label">📁 지원서류 종류 — 고르면 지원서류 폴더로 자동 정리돼요</div>
+            <div id="memoSubtypeRow" class="memo-chip-row"><!-- v44: 지원서류 세부 항목 칩 (기본 + ＋ 항목 추가) --></div>
+            <div id="memoSubtypeAddRow" class="memo-subtype-addrow">
+              <input id="memoSubtypeInput" type="text" maxlength="24" placeholder="새 서류 항목 이름 (예: 보험증)" aria-label="새 서류 항목 이름" onkeydown="if(event.key==='Enter'){event.preventDefault();addMemoSubtype();}" />
+              <button type="button" class="memo-subtype-save" onclick="addMemoSubtype()">추가</button>
+              <button type="button" class="memo-subtype-cancel" onclick="cancelAddMemoSubtype()">취소</button>
             </div>
-            <div class="memo-chip-row">
+            <div id="memoDocSelected" class="memo-doc-selected"></div>
+            <div id="memoSupplierRow" class="memo-chip-row" style="display:none;">
               <button type="button" class="memo-chip memo-supplier" onclick="applySupplierChip('김차현', this)">김차현</button>
               <button type="button" class="memo-chip memo-supplier" onclick="applySupplierChip('권철오', this)">권철오</button>
               <button type="button" class="memo-chip memo-supplier" onclick="applySupplierChip('김영건', this)">김영건</button>
             </div>
-            <label for="memoPhotoInput" class="memo-photo-btn">📷 사진 붙이기 (사업자등록증 1장)</label>
+            <div id="memoVehicleFields" class="memo-vehicle">
+              <div class="memo-vehicle-title">🚜 차량 점검 · 엔진오일 교환 기록 (다음 교환일을 놓치지 않게 매일 09:00 알림으로 알려 줘요)</div>
+              <div class="memo-vehicle-quick">
+                <button type="button" onclick="setVehicleQuick('8019', this)">8019</button>
+                <button type="button" onclick="setVehicleQuick('7115', this)">7115</button>
+                <button type="button" onclick="setVehicleQuick('6386', this)">6386</button>
+                <button type="button" onclick="setVehicleQuick('5910', this)">5910</button>
+              </div>
+              <div class="memo-vehicle-grid">
+                <div class="memo-vehicle-field"><label for="vehName">차량번호 / 장비명</label><input id="vehName" type="text" placeholder="예: 8019 (경기04보5910)" /></div>
+                <div class="memo-vehicle-field"><label for="vehOil">엔진오일 종류</label><input id="vehOil" type="text" placeholder="예: 10W-30" /></div>
+                <div class="memo-vehicle-field"><label for="vehLast">마지막 교환일</label><input id="vehLast" type="date" onchange="suggestNextOilDate()" /></div>
+                <div class="memo-vehicle-field"><label for="vehNext">다음 교환 예정일</label><input id="vehNext" type="date" /></div>
+                <div class="memo-vehicle-field"><label for="vehOdo">현재 가동시간/km (선택)</label><input id="vehOdo" type="text" placeholder="예: 1,250h" /></div>
+                <div class="memo-vehicle-field"><label for="vehNextOdo">예정 가동시간/km (선택)</label><input id="vehNextOdo" type="text" placeholder="예: 1,500h" /></div>
+                <div class="memo-vehicle-field"><label for="vehMemo">정비 / 부품 메모 (선택)</label><input id="vehMemo" type="text" placeholder="예: 오일필터 교체" /></div>
+              </div>
+              <div class="memo-vehicle-tip">마지막 교환일을 넣으면 다음 교환 예정일을 6개월 뒤로 미리 채워요. 다음 교환일 30·15·7일 전과 당일·지난 뒤에 알려 줘요.</div>
+            </div>
+            <label for="memoPhotoInput" class="memo-photo-btn" id="memoPhotoBtn">📷 사진·PDF 붙이기 (서류 1장)</label>
             <div id="memoPhotoState" class="memo-photo-state">
               <span id="memoPhotoStateText">📷 사진 1장이 함께 저장됩니다</span>
               <button type="button" onclick="removeMemoPhoto()">사진 빼기</button>
@@ -819,15 +901,18 @@
       <div class="camera-hint">문서를 네모 안에 맞춰 주세요</div>
       <div id="cameraFallbackBox" class="camera-fallback-box">
         <div style="font-size:17px;font-weight:800;">카메라 촬영 / 갤러리 선택</div>
-        <div style="font-size:13px;color:#cbd5e1;line-height:1.5;">이 화면에서 실시간 카메라가 바로 안 열리면<br>아래에서 카메라로 찍거나 갤러리 사진을 골라 주세요.</div>
+        <div style="font-size:13px;color:#cbd5e1;line-height:1.5;">이 화면에서 실시간 카메라가 바로 안 열리면<br>아래에서 카메라로 찍거나 갤러리에서 사진·PDF를 골라 주세요.</div>
         <label for="fallbackFileInput" class="camera-fallback-btn" onclick="prepareFallbackInput()">📸 카메라로 촬영</label>
-        <label for="galleryFileInput" class="camera-fallback-btn camera-fallback-btn-gallery" onclick="prepareGalleryInput()">🖼️ 갤러리 사진 선택</label>
+        <label for="galleryFileInput" class="camera-fallback-btn camera-fallback-btn-gallery" onclick="prepareGalleryInput()">🖼️ 갤러리에서 가져오기 (사진·PDF)</label>
       </div>
     </div>
     <div class="camera-controls">
-      <label for="galleryFileInput" class="cam-alt-btn" onclick="prepareGalleryInput()">🖼️ 사진 선택</label>
-      <button type="button" class="shutter-btn" aria-label="스캔" onclick="captureFrame()">스캔</button>
-      <button type="button" class="cam-alt-btn" onclick="closeCamera()">취소</button>
+      <div class="camera-controls-main">
+        <span class="cam-alt-spacer" aria-hidden="true"></span>
+        <button type="button" class="shutter-btn" aria-label="스캔" onclick="captureFrame()">스캔</button>
+        <button type="button" class="cam-alt-btn" onclick="closeCamera()">취소</button>
+      </div>
+      <label for="galleryFileInput" class="camera-gallery-btn" onclick="prepareGalleryInput()">🖼️ 갤러리에서 가져오기 <span class="camera-gallery-sub">사진·PDF</span></label>
     </div>
   </div>
 
@@ -917,6 +1002,7 @@
     var cameraStream = null;
     var activeKind = '';
     var pendingImageData = '';
+    var pendingFileMeta = null;   /* v44: PDF일 때 { name, mime } — 사진 대신 파일명 카드로 보여 준다 */
     var rawCanvasData = null;
 
     /* ---------- v21: 갤러리에서 여러 장 골랐을 때 한 장씩 차례로 등록 ---------- */
@@ -981,7 +1067,66 @@
       reader.readAsDataURL(file);
     }
 
+    /* v44: 카톡·문자로 받은 PDF는 사진처럼 파일명 카드로 미리보기하고 그대로 드라이브에 올린다 */
+    function isPdfFile(file) {
+      return !!file && ((file.type && file.type.indexOf('pdf') !== -1) || /\.pdf$/i.test(file.name || ''));
+    }
+    function readFileDataUrl(file, cb) {
+      var r = new FileReader();
+      r.onload = function (e) { cb(e.target && e.target.result ? String(e.target.result) : ''); };
+      r.onerror = function () { cb(''); };
+      r.readAsDataURL(file);
+    }
+    function showComposerFileCard(name) {
+      var card = document.getElementById('composerFileCard');
+      var nm = document.getElementById('composerFileName');
+      if (nm) nm.textContent = name || '문서.pdf';
+      if (card) card.classList.add('show');
+      var wrap = document.getElementById('composerPreviewWrap');
+      if (wrap) wrap.classList.add('show');
+    }
+    function hideComposerFileCard() {
+      var card = document.getElementById('composerFileCard');
+      if (card) card.classList.remove('show');
+    }
+    function hideComposerPreviewImage() {
+      var prev = document.getElementById('composerPreview');
+      if (prev) { prev.removeAttribute('src'); prev.classList.remove('show'); }
+    }
+    function openPdfInComposer(file, kind) {
+      activeKind = kind || activeKind || 'work_sheet';
+      closeCamera();
+      readFileDataUrl(file, function (data) {
+        if (!data) {
+          setDriveStatus('fail', '⚠️ PDF 파일을 열지 못했어요. 다시 골라 주세요.');
+          return;
+        }
+        clearMultiQueue();
+        pendingImageData = data;
+        pendingFileMeta = { name: file.name || '문서.pdf', mime: 'application/pdf' };
+        hideComposerPreviewImage();
+        showComposerFileCard(pendingFileMeta.name);
+        document.getElementById('scanModes').classList.remove('show');
+        document.getElementById('scanTools').classList.remove('show');
+        var flatNote = document.getElementById('scanFlatNote');
+        if (flatNote) flatNote.classList.remove('show');
+        document.getElementById('memoTypeRow').classList.remove('show');
+        document.getElementById('composerTitle').textContent = activeKind === 'work_sheet' ? '📋 작업확인서 스캔 등록' : (activeKind === 'receipt' ? '🧾 영수증 스캔 등록' : '📝 메모 작성');
+        document.getElementById('entryTitle').value = '';
+        document.getElementById('entryTitle').placeholder = activeKind === 'work_sheet' ? '현장명 또는 거래처 (예: 오학동 서한디앤씨)' : (activeKind === 'receipt' ? '사용처 및 금액 (예: 주유비 50,000원)' : '제목 (선택)');
+        document.getElementById('entryNote').value = '';
+        document.getElementById('entryNote').placeholder = '상세 내용을 입력하세요 (선택)';
+        document.getElementById('composerCard').classList.add('open');
+        autoResizeNote();
+        updateFieldClearButtons();
+        updateMultiBadge();
+        document.getElementById('composerCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (window.GaeopBack) GaeopBack.sync();
+      });
+    }
+
     function openFileInComposer(file, kind) {
+      if (isPdfFile(file)) { openPdfInComposer(file, kind); return; }
       fileToCanvas(file, function (c) {
         if (!c) {
           setDriveStatus('fail', '⚠️ 사진을 열지 못했어요. 갤러리에서 다시 골라 주세요.');
@@ -1352,6 +1497,8 @@
 
     function openScanPreviewFromCanvas(sourceCanvas, kind) {
       activeKind = kind || activeKind || 'work_sheet';
+      pendingFileMeta = null;
+      hideComposerFileCard();
       /* 사진을 받자마자 문서 네 모서리를 찾아 쫙 펴 둔다 (못 찾으면 원본 그대로) */
       startScanFromCanvas(sourceCanvas);
       scanMode = 'scan_color';
@@ -2001,6 +2148,10 @@
       var catEl = document.getElementById('memoCategory');
       if (!tools || !catEl) return;
       tools.classList.toggle('show', catEl.value === '기타');
+      if (catEl.value === '기타') {
+        renderMemoSubtypes();
+        applyMemoSubtypeToForm();
+      }
     }
 
     function onMemoCategoryChange() {
@@ -2009,7 +2160,8 @@
       if (!titleEl) return;
       var cat = document.getElementById('memoCategory').value;
       if (cat === '기타') {
-        titleEl.placeholder = '제목 (예: 사업자등록증 / 김차현)';
+        applyMemoSubtypeToForm();
+        if (!memoSubtype) titleEl.placeholder = '제목 (예: 사업자등록증 / 김차현)';
       } else if (cat === '예약') {
         titleEl.placeholder = '제목 (예: 15일 07:00 신아 파이프)';
       } else if (cat === '매출') {
@@ -2031,6 +2183,23 @@
       var state = document.getElementById('memoPhotoState');
       if (state) state.classList.remove('show');
       document.querySelectorAll('.memo-chip.active').forEach(function (el) { el.classList.remove('active'); });
+      /* v44: 지원서류 세부 항목·차량 점검 기록·PDF 상태도 처음으로 */
+      memoSubtype = ''; memoTitleAuto = false; pendingFileMeta = null;
+      hideComposerFileCard();
+      var addRow = document.getElementById('memoSubtypeAddRow');
+      if (addRow) addRow.classList.remove('show');
+      var veh = document.getElementById('memoVehicleFields');
+      if (veh) veh.classList.remove('show');
+      ['vehName', 'vehOil', 'vehLast', 'vehNext', 'vehOdo', 'vehNextOdo', 'vehMemo'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
+      document.querySelectorAll('.memo-vehicle-quick button.active').forEach(function (el) { el.classList.remove('active'); });
+      var supRow = document.getElementById('memoSupplierRow');
+      if (supRow) supRow.style.display = 'none';
+      var docSel = document.getElementById('memoDocSelected');
+      if (docSel) { docSel.textContent = ''; docSel.classList.remove('show'); }
+      var subRow = document.getElementById('memoSubtypeRow');
+      if (subRow) subRow.innerHTML = '';
+      var pbtn = document.getElementById('memoPhotoBtn');
+      if (pbtn) pbtn.textContent = '📷 사진·PDF 붙이기 (서류 1장)';
     }
 
     /* 🏢 사업자등록증 칩: 제목을 바로 채운다 */
@@ -2060,13 +2229,257 @@
       autoResizeNote();
       noteEl.scrollTop = noteEl.scrollHeight;
       document.querySelectorAll('.memo-supplier').forEach(function (el) { el.classList.toggle('active', el === btn); });
+      /* v44: '공급자 사업자등록증'을 골라 둔 상태면 제목도 '김차현 사업자등록증'처럼 채워 준다 */
+      if (activeKind === 'memo' && memoSubtype === '공급자 사업자등록증') {
+        var tEl = document.getElementById('entryTitle');
+        if (tEl && (!tEl.value.trim() || memoTitleAuto)) {
+          tEl.value = name + ' 사업자등록증';
+          memoTitleAuto = true;
+        }
+      }
       updateFieldClearButtons();
+    }
+
+    /* ---------- v44: 메모 '기타' 지원서류 세부 항목 + 차량 점검·엔진오일 기록 ---------- */
+    var MEMO_SUBTYPE_KEY = 'gaeop_support_subtypes_v1';
+    var MEMO_SUBTYPE_DEFAULT = [
+      { name: '공급자 사업자등록증' },
+      { name: '거래회사 사업자등록증' },
+      { name: '차량등록증' },
+      { name: '임대사업 계약서' },
+      { name: '각종 서류들', hint: '보험·검사증·자격증 등' },
+      { name: '기타 지원서류' }
+    ];
+    var memoSubtype = '';        /* 지금 고른 세부 항목 이름 (빈 값이면 아직 안 고름) */
+    var memoTitleAuto = false;   /* 제목을 세부 항목 이름으로 자동으로 채웠는지 */
+    var memoCustomSubtypes = [];
+
+    function loadMemoCustomSubtypes() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(MEMO_SUBTYPE_KEY) || '[]');
+        if (Object.prototype.toString.call(arr) === '[object Array]') {
+          memoCustomSubtypes = arr.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 30);
+        } else { memoCustomSubtypes = []; }
+      } catch (e) { memoCustomSubtypes = []; }
+    }
+    function saveMemoCustomSubtypes() {
+      try { localStorage.setItem(MEMO_SUBTYPE_KEY, JSON.stringify(memoCustomSubtypes)); } catch (e) {}
+    }
+    function allMemoSubtypes() {
+      var names = MEMO_SUBTYPE_DEFAULT.map(function (x) { return x.name; });
+      memoCustomSubtypes.forEach(function (n) { if (names.indexOf(n) === -1) names.push(n); });
+      return names;
+    }
+    function memoSubtypeHint(name) {
+      for (var i = 0; i < MEMO_SUBTYPE_DEFAULT.length; i++) {
+        if (MEMO_SUBTYPE_DEFAULT[i].name === name) return MEMO_SUBTYPE_DEFAULT[i].hint || '';
+      }
+      return '';
+    }
+    function isCustomSubtype(name) { return memoCustomSubtypes.indexOf(name) !== -1; }
+    function memoSubtypeDefaultTitle(name) {
+      if (name === '공급자 사업자등록증' || name === '거래회사 사업자등록증') return '사업자등록증';
+      if (name === '각종 서류들') return '각종 서류';
+      if (name === '기타 지원서류') return '지원서류';
+      return name || '';
+    }
+    function memoSupportFolderLabel(name) {
+      if (name === '공급자 사업자등록증') return '공급자사업자등록증';
+      if (name === '거래회사 사업자등록증') return '거래처사업자등록증';
+      return name;
+    }
+
+    function renderMemoSubtypes() {
+      var row = document.getElementById('memoSubtypeRow');
+      if (!row) return;
+      loadMemoCustomSubtypes();
+      var html = '';
+      allMemoSubtypes().forEach(function (name) {
+        var esc = escapeHtml(name);
+        var hint = memoSubtypeHint(name);
+        var on = (name === memoSubtype) ? ' active' : '';
+        var main = '<button type="button" class="memo-subtype-main" data-subtype="' + esc + '" onclick="selectMemoSubtype(this.getAttribute(\'data-subtype\'))">' +
+          '<span>' + esc + '</span>' + (hint ? '<span class="memo-subtype-hint">' + escapeHtml(hint) + '</span>' : '') + '</button>';
+        if (isCustomSubtype(name)) {
+          html += '<span class="memo-subtype-chip' + on + '" data-chip="' + esc + '">' + main +
+            '<button type="button" class="memo-subtype-del" aria-label="' + esc + ' 항목 삭제" data-subtype="' + esc + '" onclick="removeMemoSubtype(this.getAttribute(\'data-subtype\'))">×</button></span>';
+        } else {
+          html += '<span class="memo-subtype-chip' + on + '" data-chip="' + esc + '">' + main + '</span>';
+        }
+      });
+      html += '<button type="button" class="memo-subtype-add" id="memoSubtypeAddBtn" onclick="openAddMemoSubtype()">＋ 항목 추가</button>';
+      row.innerHTML = html;
+      updateMemoDocSelected();
+    }
+
+    function updateMemoDocSelected() {
+      var sel = document.getElementById('memoDocSelected');
+      if (!sel) return;
+      var catEl = document.getElementById('memoCategory');
+      if (catEl && catEl.value === '기타' && memoSubtype) {
+        sel.textContent = '📁 지원서류 › ' + memoSupportFolderLabel(memoSubtype) + ' 폴더에 저장돼요';
+        sel.classList.add('show');
+      } else {
+        sel.textContent = '';
+        sel.classList.remove('show');
+      }
+    }
+
+    function selectMemoSubtype(name) {
+      if (!name) return;
+      var prev = memoSubtype;
+      memoSubtype = name;
+      var titleEl = document.getElementById('entryTitle');
+      if (titleEl) {
+        var cur = titleEl.value.trim();
+        if (!cur || memoTitleAuto || cur === memoSubtypeDefaultTitle(prev)) {
+          titleEl.value = memoSubtypeDefaultTitle(name);
+          memoTitleAuto = true;
+        }
+      }
+      var addRow = document.getElementById('memoSubtypeAddRow');
+      if (addRow) addRow.classList.remove('show');
+      renderMemoSubtypes();
+      applyMemoSubtypeToForm();
+      updateFieldClearButtons();
+    }
+
+    function applyMemoSubtypeToForm() {
+      var hasSub = !!memoSubtype;
+      var catEl = document.getElementById('memoCategory');
+      var isEtc = catEl && catEl.value === '기타';
+      var veh = document.getElementById('memoVehicleFields');
+      if (veh) veh.classList.toggle('show', isEtc && memoSubtype === '차량등록증');
+      var supRow = document.getElementById('memoSupplierRow');
+      if (supRow) supRow.style.display = (isEtc && memoSubtype === '공급자 사업자등록증') ? 'flex' : 'none';
+      var photoBtn = document.getElementById('memoPhotoBtn');
+      if (photoBtn) photoBtn.textContent = (isEtc && hasSub) ? ('📎 ' + memoSubtype + ' 사진·PDF 붙이기') : '📷 사진·PDF 붙이기 (서류 1장)';
+      var titleEl = document.getElementById('entryTitle');
+      if (titleEl && isEtc) {
+        if (hasSub) {
+          if (memoSubtype === '거래회사 사업자등록증') titleEl.placeholder = '거래회사 이름 (예: 대광건영 사업자등록증)';
+          else if (memoSubtype === '공급자 사업자등록증') titleEl.placeholder = '공급자 이름 (예: 김차현 사업자등록증)';
+          else if (memoSubtype === '차량등록증') titleEl.placeholder = '제목 (예: 8019 차량등록증)';
+          else titleEl.placeholder = '제목 (예: ' + memoSubtype + ')';
+        } else {
+          titleEl.placeholder = '제목 (예: 사업자등록증 / 김차현)';
+        }
+      }
+      updateMemoDocSelected();
+    }
+
+    function openAddMemoSubtype() {
+      var row = document.getElementById('memoSubtypeAddRow');
+      var input = document.getElementById('memoSubtypeInput');
+      if (!row) return;
+      row.classList.add('show');
+      if (input) { input.value = ''; input.placeholder = '새 서류 항목 이름 (예: 보험증)'; try { input.focus(); } catch (e) {} }
+    }
+    function cancelAddMemoSubtype() {
+      var row = document.getElementById('memoSubtypeAddRow');
+      if (row) row.classList.remove('show');
+      var input = document.getElementById('memoSubtypeInput');
+      if (input) input.value = '';
+    }
+    function addMemoSubtype() {
+      var input = document.getElementById('memoSubtypeInput');
+      if (!input) return;
+      var name = String(input.value || '').replace(/[\[\]|:/\\<>#]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!name) { alert('추가할 서류 항목 이름을 적어 주세요. (예: 보험증)'); return; }
+      if (name.length > 24) name = name.slice(0, 24).trim();
+      if (allMemoSubtypes().indexOf(name) === -1) {
+        loadMemoCustomSubtypes();
+        if (memoCustomSubtypes.indexOf(name) === -1) memoCustomSubtypes.push(name);
+        saveMemoCustomSubtypes();
+      }
+      input.value = '';
+      cancelAddMemoSubtype();
+      selectMemoSubtype(name);
+    }
+    function removeMemoSubtype(name) {
+      if (!isCustomSubtype(name)) return;
+      if (!confirm('"' + name + '" 항목을 목록에서 지울까요?\n(이미 올린 서류는 드라이브 폴더에 그대로 있어요)')) return;
+      loadMemoCustomSubtypes();
+      memoCustomSubtypes = memoCustomSubtypes.filter(function (n) { return n !== name; });
+      saveMemoCustomSubtypes();
+      if (memoSubtype === name) {
+        memoSubtype = '';
+        var titleEl = document.getElementById('entryTitle');
+        if (titleEl && memoTitleAuto) { titleEl.value = ''; memoTitleAuto = false; }
+      }
+      renderMemoSubtypes();
+      applyMemoSubtypeToForm();
+    }
+
+    /* 차량번호 빠른 선택 (8019·7115·6386·5910) */
+    function setVehicleQuick(num, btn) {
+      var el = document.getElementById('vehName');
+      if (el) el.value = num;
+      document.querySelectorAll('.memo-vehicle-quick button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      updateFieldClearButtons();
+    }
+    function vehVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+    /* 마지막 교환일을 넣으면 다음 교환 예정일을 6개월 뒤로 미리 채운다(사용자가 고칠 수 있다) */
+    function suggestNextOilDate() {
+      var last = vehVal('vehLast');
+      var nextEl = document.getElementById('vehNext');
+      if (!last || !nextEl || nextEl.value) return;
+      var p = last.split('-');
+      if (p.length !== 3) return;
+      var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+      m += 6;
+      if (m > 11) { y += 1; m -= 12; }
+      var lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      if (d > lastDay) d = lastDay;
+      nextEl.value = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+    /* [차량점검: 차량=… | 오일종류=… | 최근교환=… | 다음예정=… | 가동=… | 다음가동=… | 메모=…] */
+    function buildVehicleTag() {
+      if (memoSubtype !== '차량등록증') return '';
+      var v = { car: vehVal('vehName'), oil: vehVal('vehOil'), last: vehVal('vehLast'), next: vehVal('vehNext'), odo: vehVal('vehOdo'), nextOdo: vehVal('vehNextOdo'), memo: vehVal('vehMemo') };
+      if (!v.car && !v.oil && !v.last && !v.next && !v.odo && !v.nextOdo && !v.memo) return '';
+      function d(x) { return (x || '-').replace(/[|\]]/g, ' '); }
+      return '[차량점검: 차량=' + d(v.car) + ' | 오일종류=' + d(v.oil) + ' | 최근교환=' + d(v.last) + ' | 다음예정=' + d(v.next) + ' | 가동=' + d(v.odo) + ' | 다음가동=' + d(v.nextOdo) + ' | 메모=' + d(v.memo) + ']';
+    }
+    function buildVehicleSummaryLine() {
+      if (memoSubtype !== '차량등록증') return '';
+      var car = vehVal('vehName'), oil = vehVal('vehOil'), last = vehVal('vehLast'), next = vehVal('vehNext'), odo = vehVal('vehOdo'), nextOdo = vehVal('vehNextOdo'), memo = vehVal('vehMemo');
+      if (!car && !oil && !last && !next && !odo && !nextOdo && !memo) return '';
+      var parts = [];
+      if (car) parts.push('차량 ' + car);
+      if (oil) parts.push('엔진오일 ' + oil);
+      if (last) parts.push('최근교환 ' + last);
+      if (next) parts.push('다음예정 ' + next);
+      if (odo) parts.push('가동 ' + odo);
+      if (nextOdo) parts.push('다음 가동 ' + nextOdo);
+      if (memo) parts.push('메모 ' + memo);
+      return '🚜 차량점검 · ' + parts.join(' · ');
     }
 
     /* 📷 사진 붙이기: 메모 작성 중에도 사업자등록증 사진 1장을 미리보기에 올리고 함께 보낸다 */
     function handleMemoPhoto(input) {
       if (!input || !input.files || !input.files[0]) return;
       var file = input.files[0];
+      /* v44: 카톡·문자로 받은 PDF도 그대로 고를 수 있다 — 파일명 카드로 보여 주고 그대로 올린다 */
+      if (isPdfFile(file)) {
+        readFileDataUrl(file, function (data) {
+          input.value = '';
+          if (!data) {
+            setDriveStatus('fail', '⚠️ PDF 파일을 열지 못했어요. 다시 골라 주세요.');
+            return;
+          }
+          pendingImageData = data;
+          pendingFileMeta = { name: file.name || '문서.pdf', mime: 'application/pdf' };
+          hideComposerPreviewImage();
+          showComposerFileCard(pendingFileMeta.name);
+          var state = document.getElementById('memoPhotoState');
+          var text = document.getElementById('memoPhotoStateText');
+          if (text) text.textContent = '📄 PDF 1개가 함께 저장됩니다';
+          if (state) state.classList.add('show');
+          setDriveStatus('ok', '📄 PDF를 붙였어요. 저장하면 그대로 드라이브에 올라가요.');
+        });
+        return;
+      }
       fileToCanvas(file, function (c) {
         input.value = '';
         if (!c) {
@@ -2077,6 +2490,8 @@
         try { data = makeFlatScanData(c); } catch (e) { data = ''; }
         if (!data) data = c.toDataURL('image/jpeg', 0.76);
         pendingImageData = data;
+        pendingFileMeta = null;
+        hideComposerFileCard();
         var prev = document.getElementById('composerPreview');
         if (prev) { prev.src = data; prev.classList.add('show'); }
         var prevWrap = document.getElementById('composerPreviewWrap');
@@ -2091,6 +2506,8 @@
 
     function removeMemoPhoto() {
       pendingImageData = '';
+      pendingFileMeta = null;
+      hideComposerFileCard();
       var prev = document.getElementById('composerPreview');
       if (prev) { prev.src = ''; prev.classList.remove('show'); }
       var prevWrap = document.getElementById('composerPreviewWrap');
@@ -2474,6 +2891,8 @@
       if (saveAllEl) saveAllEl.disabled = false;
       var prevEl = document.getElementById('composerPreview');
       if (prevEl) { prevEl.removeAttribute('src'); prevEl.classList.remove('show'); }
+      hideComposerFileCard();
+      pendingFileMeta = null;
       var prevWrapEl = document.getElementById('composerPreviewWrap');
       if (prevWrapEl) prevWrapEl.classList.remove('show');
       hideSavedToast();
@@ -2501,17 +2920,32 @@
     }
 
     /* 등록 내역 한 건을 만든다 */
-    function makeEntry(kind, image, title, note, category) {
+    function makeEntry(kind, image, title, note, category, extra) {
       var now = new Date();
       var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       entryIdSeq += 1;
-      return { id: Date.now() * 100 + (entryIdSeq % 100), kind: kind, category: category || '', title: title, note: note, image: image, created_at: ts, staff: currentStaffName || '' };
+      var e = { id: Date.now() * 100 + (entryIdSeq % 100), kind: kind, category: category || '', title: title, note: note, image: image, created_at: ts, staff: currentStaffName || '' };
+      /* v44: 지원서류 세부 항목(docType) · PDF 파일 정보 */
+      if (extra) {
+        if (extra.docType) e.docType = extra.docType;
+        if (extra.mimeType) e.mimeType = extra.mimeType;
+        if (extra.fileName) e.fileName = extra.fileName;
+      }
+      return e;
     }
 
     /* 이 기기에 저장한다(공간이 부족하면 8건까지만 남기고 다시 시도) */
     function storeEntry(entry) {
       var items = getEntries();
-      items.unshift(entry);
+      /* v44: PDF 원본(base64)은 기기 저장 칸을 크게 차지하므로 드라이브로만 보내고 이 기기 목록에는 파일명만 남긴다 */
+      var toStore = entry;
+      if (entry && entry.mimeType === 'application/pdf' && entry.image && entry.image.length > 40000) {
+        toStore = {};
+        for (var k in entry) { if (Object.prototype.hasOwnProperty.call(entry, k)) toStore[k] = entry[k]; }
+        toStore.image = '';
+        toStore.hasPdf = true;
+      }
+      items.unshift(toStore);
       var trimmed = items.slice(0, 40);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
@@ -2532,17 +2966,32 @@
       var kind = activeKind;
       var labels = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
       var category = kind === 'memo' ? document.getElementById('memoCategory').value : '';
+      /* v44: '기타'에서 지원서류 세부 항목을 골랐으면 파일명·메모 머리말에 [지원서류: 항목] 을 자동으로 붙인다 */
+      var subtype = (kind === 'memo' && category === '기타' && memoSubtype) ? memoSubtype : '';
       /* v40: 빈 제목이면 고른 구분 이름으로 ('매출 메모'·'예약 메모' 포함) */
       var defaultTitle = category ? category + ' 메모' : labels[kind];
-      var title = document.getElementById('entryTitle').value.trim() || defaultTitle;
+      var title = document.getElementById('entryTitle').value.trim() || (subtype ? '지원서류' : defaultTitle);
+      if (subtype && title === defaultTitle) title = '지원서류';
       var note = document.getElementById('entryNote').value.trim();
+      var docExtra = {};
+      if (subtype) {
+        var vTag = buildVehicleTag();
+        var vLine = buildVehicleSummaryLine();
+        title = '[지원서류: ' + subtype + '] ' + title;
+        note = '[지원서류: ' + subtype + ']' + (vTag ? ' ' + vTag : '') + (note ? '\n' + note : '') + (vLine ? '\n' + vLine : '');
+        docExtra.docType = subtype;
+      }
+      if (pendingFileMeta) {
+        docExtra.mimeType = pendingFileMeta.mime || 'application/pdf';
+        docExtra.fileName = pendingFileMeta.name || '';
+      }
       /* v50 (2026-12-29): 현금은 개인 수입이라 3인 공동 '수입(수금)'으로 저장 원천 차단 */
       if (kind === 'memo' && category === '수입' && /현금/.test(title + ' ' + note)) {
         alert('현금은 개인 수입이라 "수입(수금)"으로 저장할 수 없습니다.\n구분을 "매출"로 바꿔서 저장해 주세요!');
         return;
       }
       /* v38: 편집자·직원 구분 없이 그대로 보낸다 — 사월이가 5분 안에 자동으로 반영한다 */
-      var entry = makeEntry(kind, pendingImageData, title, note, category);
+      var entry = makeEntry(kind, pendingImageData, title, note, category, docExtra);
       var saved = storeEntry(entry);
       /* 다음 사진이 남아 있으면 풍선이 사라진 뒤 그 사진의 미리보기를 이어서 연다 */
       var next = (kind !== 'memo' && multiFileQueue.length) ? multiFileQueue.shift() : null;
@@ -2577,7 +3026,8 @@
       /* 지금 보고 있는 사진은 제목·내용 칸에 적은 대로, 비였으면 순서 번호를 붙여 먼저 저장 */
       var title0 = document.getElementById('entryTitle').value.trim() || (baseTitle + ' ' + firstNo);
       var note0 = document.getElementById('entryNote').value.trim();
-      var entry0 = makeEntry(kind, pendingImageData, title0, note0, '');
+      var extra0 = pendingFileMeta ? { mimeType: pendingFileMeta.mime || 'application/pdf', fileName: pendingFileMeta.name || '' } : null;
+      var entry0 = makeEntry(kind, pendingImageData, title0, note0, '', extra0);
       var saved0 = storeEntry(entry0);
       if (saved0) savedCount += 1; else storeFail = true;
       renderEntries();
@@ -2612,12 +3062,11 @@
           return;
         }
         var f = files[done];
-        fileToCanvas(f, function (c) {
+        var finishOne = function (data, extra) {
           done += 1;
-          if (c) {
-            var data = makeFlatScanData(c);
+          if (data) {
             var num = firstNo + done;
-            var e2 = makeEntry(kind, data, baseTitle + ' ' + num, '', '');
+            var e2 = makeEntry(kind, data, baseTitle + ' ' + num, '', '', extra);
             if (storeEntry(e2)) savedCount += 1; else storeFail = true;
             renderEntries();
             sendEntryToDrive(e2);
@@ -2626,7 +3075,17 @@
             storeFail = true;
           }
           setTimeout(step, 300);
-        });
+        };
+        /* v44: 대기열에 섞인 PDF는 사진 보정 없이 그대로 올린다 */
+        if (isPdfFile(f)) {
+          readFileDataUrl(f, function (data) {
+            finishOne(data, data ? { mimeType: 'application/pdf', fileName: f.name || '문서.pdf' } : null);
+          });
+        } else {
+          fileToCanvas(f, function (c) {
+            finishOne(c ? makeFlatScanData(c) : '', null);
+          });
+        }
       }
       step();
     }
@@ -2726,7 +3185,11 @@
         note: noteForDrive,
         image: entry.image || '',
         created_at: entry.created_at,
-        staff: staffName
+        staff: staffName,
+        /* v44: 지원서류 세부 항목(docType)과 PDF 정보 — 앱스 스크립트 v8 이 지원서류 폴더로 바로 정리한다 */
+        docType: entry.docType || '',
+        mimeType: entry.mimeType || 'image/jpeg',
+        fileName: entry.fileName || ''
       };
       try {
         fetch(DRIVE_WEBHOOK_URL, {
@@ -2754,7 +3217,7 @@
       var kindMap = { work_sheet: { label: '작업확인서', cls: '' }, receipt: { label: '영수증', cls: 'receipt' }, memo: { label: '메모', cls: 'memo' } };
       list.innerHTML = items.map(function (item) {
         var meta = kindMap[item.kind] || { label: item.kind, cls: '' };
-        var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : '';
+        var imgHtml = item.image ? '<img class="entry-thumb" src="' + item.image + '" alt="첨부" onclick="openImgModal(this.src)" />' : (item.mimeType === 'application/pdf' ? '<div class="entry-filethumb">📄<span>' + escapeHtml(item.fileName || 'PDF') + '</span></div>' : '');
         /* v38: 이미지 카드의 ⬇️ 저장(거래처 분실 때 폰 갤러리에 내려받아 다시 보내는 용도)은 그대로 두고,
            삭제는 편집자(8019)에게만 보여 준다. 반영 단추는 없앴다. */
         var btnParts = [];
@@ -2770,7 +3233,10 @@
         /* v42: 올린 사람 이름 배지 — 예전 기기에 저장된 항목(staff 없음)은 표시하지 않는다 */
         var staffBadge = item.staff
           ? '<span class="entry-badge staff">👤 ' + escapeHtml(item.staff) + '</span>' : '';
-        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + staffBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
+        /* v44: 지원서류 세부 항목 배지 */
+        var docBadge = item.docType
+          ? '<span class="entry-badge doc">📁 ' + escapeHtml(item.docType) + '</span>' : '';
+        return '<div class="entry-item">' + imgHtml + '<div class="entry-info"><div class="entry-top"><span class="entry-badge ' + meta.cls + '">' + meta.label + '</span>' + catBadge + docBadge + staffBadge + '<span class="entry-time">' + escapeHtml(item.created_at) + '</span></div><div class="entry-title">' + escapeHtml(item.title) + '</div>' + (item.note ? '<div class="entry-note">' + escapeHtml(item.note) + '</div>' : '') + actionBtns + '</div>' + '</div>';
       }).join('');
     }
 

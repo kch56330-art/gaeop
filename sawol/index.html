@@ -891,7 +891,54 @@
     .ds-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   /* ── 📺 미디어 전광판 (관리부, 2026-12-29 · 고정 펼침 + 시원한 블루 강조 배색) ── */
-  #media-board-btn { grid-column: 1 / -1; appearance: none; border: 0; cursor: pointer; }
+  /* ── 🚜 지게차 임대사업부 (관리부 8019 전용 · 2026-12-30) ── */
+  #rental-biz-btn { grid-column: 1 / -1; appearance: none; border: 0; cursor: pointer; }
+  #rental-biz-card {
+    background: linear-gradient(180deg, #FFF8EC 0%, #FFE8C2 100%);
+    border: 1.5px solid #E8A33D;
+    border-radius: 16px;
+    padding: 14px 14px 16px;
+    color: #4A2A05;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-margin-top: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    #rental-biz-card { background: linear-gradient(180deg, rgba(120,72,10,0.46) 0%, rgba(80,48,8,0.30) 100%); border-color: rgba(232,163,61,0.62); color: #FFE7BD; }
+  }
+  @keyframes rbflash {
+    0% { box-shadow: 0 0 0 0 rgb(232 163 61 / 0); }
+    25% { box-shadow: 0 0 0 5px rgb(232 163 61 / .55); }
+    100% { box-shadow: 0 0 0 0 rgb(232 163 61 / 0); }
+  }
+  #rental-biz-card.flash { animation: rbflash 1.1s ease-out; }
+  .rb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rb-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .rb-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.7; white-space: nowrap; background: rgb(255 255 255 / .70); color: #8A4B00; box-shadow: inset 0 0 0 1px rgb(232 163 61 / .70); }
+  @media (prefers-color-scheme: dark) { .rb-badge { background: rgb(0 0 0 / .30); color: #FFD58A; } }
+  .rb-sub { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.45; opacity: .82; }
+  .rb-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  @media (min-width: 560px) { .rb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rb-area { background: rgb(255 255 255 / .66); border-radius: var(--r-in); padding: 12px 13px; display: flex; flex-direction: column; gap: 9px; min-width: 0; box-shadow: inset 0 0 0 1px rgb(232 163 61 / .35); }
+  @media (prefers-color-scheme: dark) { .rb-area { background: rgb(0 0 0 / .26); box-shadow: inset 0 0 0 1px rgb(232 163 61 / .30); } }
+  .rb-area-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rb-area-n { font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+  .rb-area-tag { font-size: 11.5px; font-weight: 700; opacity: .80; }
+  .rb-rows { display: flex; flex-direction: column; gap: 8px; }
+  .rb-area .srow { gap: 10px; }
+  .rb-area .sk { font-size: 12.5px; color: inherit; opacity: .74; }
+  .rb-area .sv { font-size: 13.5px; }
+  .rb-total { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: var(--r-in); background: rgb(232 163 61 / .18); box-shadow: inset 0 0 0 1px rgb(232 163 61 / .45); }
+  @media (prefers-color-scheme: dark) { .rb-total { background: rgb(232 163 61 / .16); } }
+  .rb-total-k { font-size: 12px; font-weight: 700; opacity: .78; }
+  .rb-total-v { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .rb-total-s { flex: 1 0 100%; font-size: 11.5px; font-weight: 600; opacity: .74; line-height: 1.4; }
+  .rb-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 1.35; }
+  .rb-tbl th, .rb-tbl td { padding: 7px 4px; text-align: center; border-top: 1px solid rgb(232 163 61 / .30); }
+  .rb-tbl thead th { border-top: 0; padding-top: 2px; padding-bottom: 6px; font-size: 11.5px; font-weight: 700; opacity: .72; }
+  .rb-tbl tbody td { font-weight: 600; }
+  .rb-tbl tfoot th, .rb-tbl tfoot td { border-top: 1.5px solid rgb(232 163 61 / .60); font-weight: 800; font-size: 12.5px; }
   .mb-card {
     background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
     border: 1.5px solid #60a5fa;
@@ -1307,9 +1354,75 @@
         </div>
 
         <div class="links" id="admin-actions">
-          <button class="lbtn primary" type="button" id="media-board-btn">📺 미디어 전광판</button>
+          <button class="lbtn primary" type="button" id="rental-biz-btn">🚜 임대사업</button>
           <a class="lbtn primary" href="https://drive.google.com/drive/folders/1qtCSFbmyhXOOcR8_nn_HhuyI48NSt0d5" target="_blank" rel="noopener noreferrer">📁 지원서류<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn primary" href="../picks/sourcing.html" target="_blank" rel="noopener noreferrer">📥 소싱후보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+        </div>
+
+        <!-- 🚜 지게차 임대사업부 (관리부 8019 전용 · 바깥 화면 비노출 · 2026-12-30) -->
+        <div id="rental-biz-card" role="group" aria-label="지게차 임대사업부">
+          <div class="rb-head">
+            <span class="rb-title">🚜 지게차 임대사업부</span>
+            <span class="rb-badge">단독 사업 · 3인 분배 제외</span>
+          </div>
+          <p class="rb-sub">차현님 단독 운영(관리부 8019 전용 · 바깥 화면 비노출)</p>
+          <div class="rb-total" id="rental-total">
+            <span class="rb-total-k">현재 집계 · 임대 장비</span>
+            <b class="rb-total-v" id="rental-total-v">총 6대 · 월 4,800,000원</b>
+            <small class="rb-total-s" id="rental-total-s">여주사업 4대 · 월 3,100,000원  /  대전사업 2대 · 월 1,700,000원</small>
+          </div>
+          <div class="rb-grid">
+            <section class="rb-area" aria-label="여주사업">
+              <div class="rb-area-h">
+                <span class="rb-area-n">여주사업</span>
+                <span class="rb-area-tag">단독 운영 · 4대 · 월 3,100,000원</span>
+              </div>
+              <table class="rb-tbl" aria-label="여주사업 임대 장비 내역">
+                <colgroup><col style="width:38%"><col style="width:22%"><col style="width:40%"></colgroup>
+                <thead>
+                  <tr><th>장비</th><th>대수</th><th>월 임대료</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>3톤 클램프</td><td>1대</td><td>1,000,000원</td></tr>
+                  <tr><td>1.6톤</td><td>1대</td><td>700,000원</td></tr>
+                  <tr><td>2톤</td><td>1대</td><td>700,000원</td></tr>
+                  <tr><td>2.5톤</td><td>1대</td><td>700,000원</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th>여주사업 소계</th><td>4대</td><td>월 3,100,000원</td></tr>
+                </tfoot>
+              </table>
+              <div class="rb-rows">
+                <div class="srow"><span class="sk">정산 구분</span><span class="sv">단독 운영 (3인 분배 제외)</span></div>
+                <div class="srow"><span class="sk">매출·계약</span><span class="sv">장부·계약서 연결 준비 중</span></div>
+                <div class="srow"><span class="sk">보관 서류</span><span class="sv">드라이브 「지원서류」 폴더 참고</span></div>
+              </div>
+            </section>
+            <section class="rb-area" aria-label="대전사업">
+              <div class="rb-area-h">
+                <span class="rb-area-n">대전사업</span>
+                <span class="rb-area-tag">단독 운영 · 2대 · 월 1,700,000원</span>
+              </div>
+              <table class="rb-tbl" aria-label="대전사업 임대 장비 내역">
+                <colgroup><col style="width:38%"><col style="width:22%"><col style="width:40%"></colgroup>
+                <thead>
+                  <tr><th>장비</th><th>대수</th><th>월 임대료</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>3톤 클램프</td><td>1대</td><td>1,000,000원</td></tr>
+                  <tr><td>1.6톤</td><td>1대</td><td>700,000원</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th>대전사업 소계</th><td>2대</td><td>월 1,700,000원</td></tr>
+                </tfoot>
+              </table>
+              <div class="rb-rows">
+                <div class="srow"><span class="sk">정산 구분</span><span class="sv">단독 운영 (3인 분배 제외)</span></div>
+                <div class="srow"><span class="sk">매출·계약</span><span class="sv">장부·계약서 연결 준비 중</span></div>
+                <div class="srow"><span class="sk">보관 서류</span><span class="sv">드라이브 「지원서류」 폴더 참고</span></div>
+              </div>
+            </section>
+          </div>
         </div>
 
       </div>
@@ -1816,12 +1929,14 @@
     });
   });
 
-  /* 📺 미디어 전광판 버튼: 카드를 펼치고 그 위치로 내려간다 */
-  var mbBtn = document.getElementById('media-board-btn');
-  if (mbBtn) mbBtn.addEventListener('click', function () {
-    var card = document.getElementById('media-board-card');
+  /* 🚜 임대사업 버튼: 관리부 안 임대사업부 카드로 내려가 강조한다 */
+  var rentalBtn = document.getElementById('rental-biz-btn');
+  if (rentalBtn) rentalBtn.addEventListener('click', function () {
+    var card = document.getElementById('rental-biz-card');
     if (!card) return;
-    card.open = true;
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
     var top = card.getBoundingClientRect().top + window.pageYOffset - 10;
     try { window.scrollTo({ top: top, behavior: 'smooth' }); }
     catch (e) { window.scrollTo(0, top); }

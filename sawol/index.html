@@ -1204,12 +1204,12 @@
       <div class="t-body">
         <div class="links">
           <a class="lbtn primary" href="../?staff=1">🚜 직원화면 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-          <a class="lbtn" href="../dispatch/">📋 12월 배차일보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+          <a class="lbtn" href="../dispatch/">📋 12월 작업일보<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
           <a class="lbtn" href="../records/">작업확인서 정리<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
         </div>
         <div class="flow">
           <div class="frow"><span class="fk">입력</span><span class="fv">기사님 작업확인서 · 영수증 · 메모 스캔 업로드</span></div>
-          <div class="frow"><span class="fk">자동 처리</span><span class="fv">5~15분 간격 — 배차일보 · 수금표 · 비용표 · 월 PDF 3종 동기화</span></div>
+          <div class="frow"><span class="fk">자동 처리</span><span class="fv">5~15분 간격 — 작업일보 · 수금표 · 비용표 · 월 PDF 3종 동기화</span></div>
           <div class="frow"><span class="fk">정기 마감</span><span class="fv">18일 두드림원 세금계산서 · 오엔건설 1차분 / 말일 16:00 오엔건설 2차분 · 다온산업 작업확인서</span></div>
           <div class="frow"><span class="fk">최근 반영</span><span class="fv" id="t1-recent">—</span></div>
         </div>
@@ -1941,7 +1941,7 @@
 
     /* 1부 · 가업지게차 */
     set('t1-fig', fig(num(d.amount), '원'));
-    set('t1-cap', (d.month ? d.month + '월 ' : '') + '배차일보 매출 · ' + num(d.count) + '건 · ' + hrs(d.hours));
+    set('t1-cap', (d.month ? d.month + '월 ' : '') + '작업일보 매출 · ' + num(d.count) + '건 · ' + hrs(d.hours));
     set('t1-cash', num(d.cash_count) + '건 · ' + num(d.cash_amount) + '원');
     set('t1-oen2', num(d.oen_2nd && d.oen_2nd.count) + '건 · ' + hrs(d.oen_2nd && d.oen_2nd.hours) + ' · ' + num(d.oen_2nd && d.oen_2nd.with_vat) + '원<small>부가세 포함 · 공급가 ' + num(d.oen_2nd && d.oen_2nd.amount) + '원</small>');
     set('t1-jio', num(d.jio && d.jio.count) + '건 · ' + hrs(d.jio && d.jio.hours) + ' · ' + num(d.jio && d.jio.with_vat) + '원<small>부가세 포함 · 공급가 ' + num(d.jio && d.jio.amount) + '원</small>');
@@ -2014,7 +2014,7 @@
 
     var snap = document.getElementById('snap-line');
     if (snap) {
-      snap.textContent = '기준 · 배차일보 ' + (d.last_date ? md(d.last_date) : '—') + ' · 유튜브 ' + (y.synced || '—') + ' · 쿠팡 윙 ' + (w.checked_at || '—');
+      snap.textContent = '기준 · 작업일보 ' + (d.last_date ? md(d.last_date) : '—') + ' · 유튜브 ' + (y.synced || '—') + ' · 쿠팡 윙 ' + (w.checked_at || '—');
     }
   }
 

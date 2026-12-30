@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="gaeop-version" content="v39">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<title>12월 배차일보</title>
+<title>12월 작업일보</title>
 <link rel="icon" href="../logo.png">
 <link rel="apple-touch-icon" href="../logo.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -521,16 +521,16 @@
 <div class="wrap">
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
-    <a class="back-home" href="../records/?v=68">📂 작업확인서 정리</a>
-    <a class="back-home" href="../records/receipt.html?v=43">🧾 영수증 정리</a>
+    <a class="back-home" href="../records/?v=69">📂 작업확인서 정리</a>
+    <a class="back-home" href="../records/receipt.html?v=44">🧾 영수증 정리</a>
   </div>
   <div class="header">
     <div class="header-top">
-      <h1 id="headerTitle">📋 12월 배차일보</h1>
+      <h1 id="headerTitle">📋 12월 작업일보</h1>
       <span class="badge-date">2026.12 · 가업지게차</span>
     </div>
     <div class="view-tabs" id="viewTabs">
-      <button class="view-btn active" type="button" data-view="dispatch">📋 배차일보</button>
+      <button class="view-btn active" type="button" data-view="dispatch">📋 작업일보</button>
       <button class="view-btn" type="button" data-view="suegeum">💰 수금내역</button>
       <button class="view-btn" type="button" data-view="cost">🧾 비용내역</button>
       <button class="view-btn" type="button" data-view="library">📂 자료실</button>
@@ -833,7 +833,7 @@
 </div>
 
 <div class="sync-bar">
-  <div class="sync-info" id="syncInfo">드라이브 배차일보.xlsx 기준 (12/17)</div>
+  <div class="sync-info" id="syncInfo">작업일보 기준 (12/17)</div>
   <div class="sync-hint" id="syncHint">추가하면 사월이가 5분 안에 자동으로 반영해요</div>
 </div>
 
@@ -1246,7 +1246,7 @@ function renderCost() {
 
 /* ── 선택 단추(배차일보 · 수금내역 · 비용내역) ───────────────── */
 const VIEW_TITLE = {
-  dispatch: '📋 12월 배차일보',
+  dispatch: '📋 12월 작업일보',
   suegeum: '💰 12월 수금내역',
   cost: '🧾 12월 비용내역',
   library: '📂 12월 자료실'
@@ -1339,8 +1339,8 @@ function updateSyncBar() {
       : (addedCount > 0
         ? `직접 추가한 ${addedCount}건 · 사월이가 5분 안에 반영해요`
         : (syncedOut > 0
-          ? `드라이브 배차일보.xlsx 기준 (12/17) · 추가분 ${syncedOut}건 반영됨`
-          : '드라이브 배차일보.xlsx 기준 (12/17)'));
+          ? `작업일보 기준 (12/17) · 추가분 ${syncedOut}건 반영됨`
+          : '작업일보 기준 (12/17)'));
     if (hint) hint.textContent = unsent > 0
       ? '안 되면 사월이에게 알려 주세요'
       : (addedCount > 0

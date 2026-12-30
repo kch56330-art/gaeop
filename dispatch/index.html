@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v51">
+<meta name="gaeop-version" content="v52">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 작업일보</title>
 <link rel="icon" href="../logo.png">
@@ -541,7 +541,7 @@
   .iedit-title { font-size: 14px; font-weight: 800; color: #1d4ed8; }
   .iedit-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; min-width: 0; }
   .iedit-row label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
-  .iedit-row input {
+  .iedit-row input, .iedit-row select {
     width: 100%; min-height: 42px; box-sizing: border-box; padding: 8px 10px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-family: inherit;
   }
@@ -577,7 +577,7 @@
     <div class="view-tabs" id="viewTabs">
       <button class="view-btn active" type="button" data-view="dispatch">📋 작업일보</button>
       <button class="view-btn" type="button" data-view="suegeum">💰 수금내역</button>
-      <button class="view-btn" type="button" data-view="cost">🧾 비용내역</button>
+      <button class="view-btn" type="button" data-view="cost">🧾 지출내역</button>
       <button class="view-btn" type="button" data-view="library">📂 자료실</button>
     </div>
     <div class="stats" id="statsRow"></div>
@@ -1104,9 +1104,11 @@ function signed(v) { return v < 0 ? '-' + num(-v) : num(v); }
 
 /* 비용표의 지출합계·균등분할·정산금액 (나머지 1~2원은 김차현 → 권철오 순으로 붙여 합계가 0이 되게) */
 function costTotals() {
-  const total = COST_ROWS.reduce(function (s, r) { return s + (r.amt || 0); }, 0);
+  /* v52: ✏️ 수정값(optimistic)을 덮은 지출 행으로 바로 합계를 다시 센다 */
+  const rows = COST_ROWS.map(function (b) { return costWithEdit(b).row; });
+  const total = rows.reduce(function (s, r) { return s + (r.amt || 0); }, 0);
   const per = { '김차현': 0, '권철오': 0, '김영건': 0 };
-  COST_ROWS.forEach(function (r) {
+  rows.forEach(function (r) {
     per['김차현'] += r.a || 0; per['권철오'] += r.b || 0; per['김영건'] += r.c || 0;
   });
   const base = Math.floor(total / 3), rem = total - base * 3;
@@ -1115,16 +1117,18 @@ function costTotals() {
   const settle = {};
   PEOPLE.forEach(function (p) { settle[p] = per[p] - share[p]; });
   return { total: total, per: per, share: share, settle: settle,
-    count: COST_ROWS.filter(function (r) { return r.amt; }).length };
+    count: rows.filter(function (r) { return r.amt; }).length };
 }
 
 /* 수금표의 합계·수금미입금·비용 정산금액·정산 후 합계 */
 function suegeumTotals() {
   const cost = costTotals();
-  const total = SUEGEUM_ROWS.reduce(function (s, r) { return s + r.amt; }, 0);
+  /* v52: ✏️ 수정값(optimistic)을 덮은 수금 행으로 바로 합계를 다시 센다 */
+  const rows = SUEGEUM_ROWS.map(function (b) { return incomeWithEdit(b).row; });
+  const total = rows.reduce(function (s, r) { return s + r.amt; }, 0);
   const per = { '김차현': 0, '권철오': 0, '김영건': 0 };
   const unpaid = { '김차현': 0, '권철오': 0, '김영건': 0 };
-  SUEGEUM_ROWS.forEach(function (r) {
+  rows.forEach(function (r) {
     per['김차현'] += r.a; per['권철오'] += r.b; per['김영건'] += r.c;
     if (unpaid[r.by] !== undefined) unpaid[r.by] -= r.amt;
   });
@@ -1181,8 +1185,9 @@ function bindSettlePerson() {
 function renderSuegeum() {
   const t = suegeumTotals();
   const kim = t.after['김차현'];
+  const items = settleViewList('income');
   document.getElementById('statsRow').innerHTML =
-    statCard('수금 건수', SUEGEUM_ROWS.length + '건', '12월 수금일 기준')
+    statCard('수금 건수', items.length + '건', '12월 수금일 기준')
     + statCard('수금 합계', (t.total / 10000).toLocaleString('ko-KR') + '만원', num(t.total) + '원')
     + statCard('정산 후 김차현', (kim > 0 ? '+' : '') + signed(kim),
       '권철오 ' + signed(t.after['권철오']) + ' · 김영건 ' + signed(t.after['김영건']), 'sm');
@@ -1199,22 +1204,24 @@ function renderSuegeum() {
     + '</tbody></table>'
     + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요 (수금미입금 · 비용 정산 · 선정산 포함)</div></div>';
 
-  /* v47: 최근 날짜가 맨 위(날짜 내림차순, 같은 날이면 최근 등록순) */
-  const ordered = recentFirst(SUEGEUM_ROWS);
+  /* v47: 최근 날짜가 맨 위(날짜 내림차순, 같은 날이면 최근 등록순) — v52: ✏️ 수정값을 덮은 행으로 */
   /* 이름을 골랐으면 그 사람이 수금한 건만 */
   const shown = selectedSettlePerson
-    ? ordered.filter(function (r) { return r.by === selectedSettlePerson; })
-    : ordered;
-  const shownTotal = shown.reduce(function (s, r) { return s + r.amt; }, 0);
+    ? items.filter(function (o) { return o.row.by === selectedSettlePerson; })
+    : items;
+  const shownTotal = shown.reduce(function (s, o) { return s + o.row.amt; }, 0);
 
-  const cards = shown.map(function (r) {
-    return '<div class="card">'
+  const cards = shown.map(function (o) {
+    if (settleEditingK === o.key) return settleInlineForm('income', o);
+    const r = o.row;
+    return '<div class="card" data-settle-key="' + esc(o.key) + '">'
       + '<div class="card-top"><div class="client-name">' + esc(r.co) + '</div>'
       + '<span class="worker-pill">' + esc(r.by) + '</span></div>'
-      + '<div class="meta-row"><span>' + r.d + ' · ' + esc(r.mon) + '분'
+      + '<div class="meta-row"><span>' + esc(r.d) + ' · ' + esc(r.mon) + '분'
       + (r.note ? ' <span class="note-tag">' + esc(r.note) + '</span>' : '') + '</span>'
       + '<span class="amt">' + num(r.amt) + '원</span></div>'
       + '<div class="split-row">' + splitCell('김차현', r.a) + splitCell('권철오', r.b) + splitCell('김영건', r.c) + '</div>'
+      + settleActionsHtml(o)
       + '</div>';
   }).join('');
 
@@ -1222,7 +1229,7 @@ function renderSuegeum() {
     ? '<div class="list-head is-filter"><span>' + esc(selectedSettlePerson) + ' 수금 내역 '
       + shown.length + '건 · ' + num(shownTotal) + '원</span>'
       + '<button type="button" class="all-btn" data-person="전체">전체 보기</button></div>'
-    : '<div class="list-head"><span>수금 내역 ' + SUEGEUM_ROWS.length + '건</span>'
+    : '<div class="list-head"><span>수금 내역 ' + items.length + '건</span>'
       + '<span>' + num(t.total) + '원</span></div>';
 
   document.getElementById('contentArea').innerHTML = box + listHead
@@ -1230,12 +1237,14 @@ function renderSuegeum() {
       + (selectedSettlePerson ? esc(selectedSettlePerson) + '님이 수금한 내역이 없어요.' : '수금 내역이 없어요.')
       + '</div>') + '</div>';
   bindSettlePerson();
+  bindSettleEdits(document.getElementById('contentArea'));
 }
 
-/* ── 비용내역 보기 ───────────────────────────────────────────── */
+/* ── 지출내역 보기 ───────────────────────────────────────────── */
 function renderCost() {
   const c = costTotals();
   const kim = c.settle['김차현'];
+  const items = settleViewList('cost');
   document.getElementById('statsRow').innerHTML =
     statCard('지출 합계', num(c.total) + '원', '12월 지출 내역', 'sm')
     + statCard('1인 균등', num(c.share['김차현']) + '원', '3인 균등분할', 'sm')
@@ -1252,28 +1261,30 @@ function renderCost() {
     + '</tbody></table>'
     + '<div class="settle-foot"><b class="minus">-</b> 금액은 낼 금액이에요</div></div>';
 
-  /* v47: 최근 날짜가 맨 위(날짜 내림차순, 같은 날이면 최근 등록순) */
-  const ordered = recentFirst(COST_ROWS);
+  /* v47: 최근 날짜가 맨 위(날짜 내림차순, 같은 날이면 최근 등록순) — v52: ✏️ 수정값을 덮은 행으로 */
   /* 이름을 골랐으면 그 사람이 지출한 건(그 사람 금액이 0보다 큰 건)만 */
   const shown = selectedSettlePerson
-    ? ordered.filter(function (r) { return personAmt(r, selectedSettlePerson) > 0; })
-    : ordered;
+    ? items.filter(function (o) { return personAmt(o.row, selectedSettlePerson) > 0; })
+    : items;
   const shownTotal = selectedSettlePerson
-    ? shown.reduce(function (s, r) { return s + personAmt(r, selectedSettlePerson); }, 0)
+    ? shown.reduce(function (s, o) { return s + personAmt(o.row, selectedSettlePerson); }, 0)
     : c.total;
 
-  const cards = shown.map(function (r) {
+  const cards = shown.map(function (o) {
+    if (settleEditingK === o.key) return settleInlineForm('cost', o);
+    const r = o.row;
     const who = [['김차현', r.a], ['권철오', r.b], ['김영건', r.c]]
       .filter(function (x) { return x[1] > 0; }).map(function (x) { return x[0]; });
     const mine = selectedSettlePerson ? personAmt(r, selectedSettlePerson) : 0;
-    return '<div class="card">'
+    return '<div class="card" data-settle-key="' + esc(o.key) + '">'
       + '<div class="card-top"><div class="client-name">' + esc(r.desc) + '</div>'
       + (r.amt === null
         ? '<span class="amt none">금액 미기재</span>'
         : '<span class="amt">' + num(r.amt) + '원</span>') + '</div>'
-      + '<div class="card-bot"><span>' + r.d + (who.length ? ' · 지출 ' + who.join('·') : '') + '</span>'
+      + '<div class="card-bot"><span>' + esc(r.d) + (who.length ? ' · 지출 ' + who.join('·') : '') + '</span>'
       + '<span>' + (mine > 0 ? '<b class="mine">' + esc(selectedSettlePerson) + ' ' + num(mine) + '원</b>' + (r.note ? ' · ' : '') : '')
       + (r.note ? esc(r.note) : '') + '</span></div>'
+      + settleActionsHtml(o)
       + '</div>';
   }).join('');
 
@@ -1281,7 +1292,7 @@ function renderCost() {
     ? '<div class="list-head is-filter"><span>' + esc(selectedSettlePerson) + ' 지출 내역 '
       + shown.length + '건 · ' + num(shownTotal) + '원</span>'
       + '<button type="button" class="all-btn" data-person="전체">전체 보기</button></div>'
-    : '<div class="list-head"><span>지출 내역 ' + COST_ROWS.length + '건 (금액 ' + c.count + '건)</span>'
+    : '<div class="list-head"><span>지출 내역 ' + items.length + '건 (금액 ' + c.count + '건)</span>'
       + '<span>' + num(c.total) + '원</span></div>';
 
   document.getElementById('contentArea').innerHTML = box + listHead
@@ -1289,13 +1300,14 @@ function renderCost() {
       + (selectedSettlePerson ? esc(selectedSettlePerson) + '님이 지출한 내역이 없어요.' : '지출 내역이 없어요.')
       + '</div>') + '</div>';
   bindSettlePerson();
+  bindSettleEdits(document.getElementById('contentArea'));
 }
 
-/* ── 선택 단추(배차일보 · 수금내역 · 비용내역) ───────────────── */
+/* ── 선택 단추(작업일보 · 수금내역 · 지출내역) ───────────────── */
 const VIEW_TITLE = {
   dispatch: '📋 12월 작업일보',
   suegeum: '💰 12월 수금내역',
-  cost: '🧾 12월 비용내역',
+  cost: '🧾 12월 지출내역',
   library: '📂 12월 자료실'
 };
 let currentView = 'dispatch';
@@ -1401,8 +1413,11 @@ function updateSyncBar() {
     }
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
-    info.textContent = '12월 수금내역 기준 (12/30) · ' + SUEGEUM_ROWS.length + '건';
-    if (hint) hint.textContent = '드라이브 수금내역 표 그대로예요';
+    const pend = getPendingSettleEdits('income').length;
+    info.textContent = pend > 0
+      ? '✏️ 수정 ' + pend + '건 · 사월이가 자동으로 반영해요'
+      : '12월 수금내역 기준 (12/30) · ' + SUEGEUM_ROWS.length + '건';
+    if (hint) hint.textContent = pend > 0 ? '반영되면 ✓ 수정됨 으로 바뀌어요' : '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else if (currentView === 'library') {
     if (libPanelKind) {
@@ -1414,8 +1429,11 @@ function updateSyncBar() {
     }
     if (link) link.hidden = true;
   } else {
-    info.textContent = '12월 비용내역 기준 (12/29)';
-    if (hint) hint.textContent = '드라이브 비용내역 표 그대로예요';
+    const pend = getPendingSettleEdits('cost').length;
+    info.textContent = pend > 0
+      ? '✏️ 수정 ' + pend + '건 · 사월이가 자동으로 반영해요'
+      : '12월 지출내역 기준 (12/29)';
+    if (hint) hint.textContent = pend > 0 ? '반영되면 ✓ 수정됨 으로 바뀌어요' : '드라이브 지출내역 표 그대로예요';
     if (link) link.hidden = true;
   }
 }
@@ -1575,7 +1593,7 @@ function renderDispatch() {
     area.innerHTML = arr.map(g => {
       const open = expanded.has(g.name);
       const rows = g.rows.map(r => {
-        if (editingId === r.id) return `<div class="ex-row">${inlineEditForm(r, 'ex-edit')}</div>`;
+        /* v52: 거래처별·작업자별 펼침 행은 조회 전용 — ✏️ 수정 버튼·인라인 편집 폼은 날짜별 내역에만 둔다 */
         /* 거래처별에서는 작업자를, 작업자별에서는 거래처를 알약으로 보여 준다 */
         const pill = byClient ? (r.worker || '-') : (r.client || '거래처 미기재');
         const noAmt = r.amount === null || r.amount === undefined || isNaN(r.amount);
@@ -1590,7 +1608,6 @@ function renderDispatch() {
             <span class="worker-pill">${esc(pill)}</span>
             ${r.note ? `<span class="ex-note">${esc(r.note)}</span>` : ''}
             ${r.isAdded ? `<button type="button" class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
-            ${editControlHtml(r)}
           </div>
         </div>`;
       }).join('');
@@ -1624,7 +1641,6 @@ function renderDispatch() {
         if (caret) caret.textContent = nowOpen ? '▴ 접기' : '▾ 내역';
       };
     });
-    bindInlineEdits(area);
   }
 }
 
@@ -1863,6 +1879,7 @@ function sendEditRecord(rec) {
 
 function retryUnsentEdits() {
   getAllEditRecords().forEach(function (rec) { if (rec.s === 0) sendEditRecord(rec); });
+  getAllSettleEdits().forEach(function (rec) { if (rec.s === 0) sendSettleEdit(rec); });
 }
 
 function fetchDispatchEdits(force) {
@@ -1874,7 +1891,30 @@ function fetchDispatchEdits(force) {
     const remote = res.edits || {};
     for (const k in remote) {
       const e = remote[k];
-      if (!e || e.kind !== 'dispatch') continue;
+      if (!e) continue;
+      if (e.kind === 'cost' || e.kind === 'income') {
+        /* v52: 수금내역·지출내역 행 인라인 수정 기록 */
+        const curS = getSettleEdit(e.kind, e.k);
+        if (!curS) {
+          if (!settleKeyExists(e.kind, e.k)) continue;   /* 이미 장부(HTML)에 반영돼 지금 행과 짝이 없는 옛 기록 */
+          setSettleEdit(e.k, { kind: e.kind, k: e.k, fields: e.fields || {},
+            state: e.state === 'applied' ? 'applied' : 'pending', at: e.at || '', updated: e.updated || '', s: 1 });
+          changed = true;
+        } else if (curS.s === 1 && e.state === 'applied' && curS.state !== 'applied') {
+          curS.state = 'applied';
+          curS.updated = e.updated || curS.updated;
+          setSettleEdit(e.k, curS);
+          changed = true;
+        } else if (curS.s === 1 && e.updated && curS.updated && e.updated !== curS.updated) {
+          curS.fields = e.fields || curS.fields;
+          curS.state = e.state === 'applied' ? 'applied' : 'pending';
+          curS.updated = e.updated;
+          setSettleEdit(e.k, curS);
+          changed = true;
+        }
+        continue;
+      }
+      if (e.kind !== 'dispatch') continue;
       const id = String(e.k || '').replace(/^dispatch:r:/, '');
       if (!id) continue;
       const cur = getEditRecord(id);
@@ -1903,7 +1943,7 @@ function fetchDispatchEdits(force) {
 function scheduleEditPoll() {
   if (editPollTimer) clearTimeout(editPollTimer);
   editPollTimer = null;
-  if (getPendingEdits().length > 0) {
+  if (getPendingEdits().length > 0 || getPendingSettleEdits().length > 0) {
     editPollTimer = setTimeout(function () { fetchDispatchEdits(true); }, 15000);
   }
 }
@@ -1914,11 +1954,283 @@ window.GaeopDispatchEdit = {
   pending: getPendingEdits
 };
 
+/* ── v52 (2026-12-31): 💰 수금내역 · 🧾 지출내역 행 인라인 수정 ────────────────────
+   각 행 오른쪽 '✏️ 수정' → 그 자리에서 입력칸 + [취소] [저장]
+     수금내역: 수금일 · 거래처 · 해당월 · 금액 · 수금자 · 비고
+     지출내역: 날짜 · 내용 · 금액 · 지출자 · 비고
+   ① 저장 누르는 즉시 화면·합계(수금 합계·지출 합계·3인 정산) 즉시 재계산 + '저장되었습니다' 토스트 (optimistic)
+   ② Apps Script action=mark_edit → edit_marks.json (kind 'income' / 'cost')
+   ③ marks_sync.py 가 SUEGEUM_ROWS · COST_ROWS 와 수금·비용·개인별·거래처별 PDF 에 반영
+      → mark_edit_done → 배지 '✏️ 반영 대기' → '✓ 수정됨'
+   행 열쇠(k)는 그 행의 원래 값(HTML 원문)으로 만든다:
+     지출 'cost:t:<월일>|<내용>|<금액>' · 수금 'income:t:<수금일>|<거래처>|<해당월>|<금액>' */
+const SETTLE_EDIT_PREFIX = 'dispatch_202612_settle_';
+let settleEditingK = null;
+
+function costKey(r) {
+  return 'cost:t:' + r.d + '|' + r.desc + '|' + (r.amt === null || r.amt === undefined ? '' : r.amt);
+}
+function incomeKey(r) {
+  return 'income:t:' + r.d + '|' + r.co + '|' + r.mon + '|' + r.amt;
+}
+function settleKeyOf(kind, r) { return kind === 'cost' ? costKey(r) : incomeKey(r); }
+
+function getSettleEdit(kind, key) {
+  try {
+    const raw = localStorage.getItem(SETTLE_EDIT_PREFIX + key);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && o.kind === kind && o.fields && typeof o.fields === 'object') ? o : null;
+  } catch (e) { return null; }
+}
+function setSettleEdit(key, rec) { try { localStorage.setItem(SETTLE_EDIT_PREFIX + key, JSON.stringify(rec)); } catch (e) {} }
+function removeSettleEdit(key) { try { localStorage.removeItem(SETTLE_EDIT_PREFIX + key); } catch (e) {} }
+function getAllSettleEdits() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf(SETTLE_EDIT_PREFIX) === 0) {
+      try {
+        const o = JSON.parse(localStorage.getItem(k));
+        if (o && o.fields && (o.kind === 'cost' || o.kind === 'income')) out.push(o);
+      } catch (e) {}
+    }
+  }
+  return out;
+}
+function getPendingSettleEdits(kind) {
+  return getAllSettleEdits().filter(function (o) { return o.state !== 'applied' && (!kind || o.kind === kind); });
+}
+function settleKeyExists(kind, key) {
+  const src = kind === 'cost' ? COST_ROWS : SUEGEUM_ROWS;
+  return src.some(function (b) { return settleKeyOf(kind, b) === key; });
+}
+/* 장부(HTML)에 이미 반영돼 지금 행과 짝이 없는 옛 수정 기록은 정리한다 */
+function pruneSettleEdits() {
+  getAllSettleEdits().forEach(function (o) {
+    if (!settleKeyExists(o.kind, o.k)) removeSettleEdit(o.k);
+  });
+}
+
+/* 수정된 금액을 원래 a:b:c 비율 그대로 나눈다 — marks_sync.py::_split3 와 같은 식(비율이 0이면 균등) */
+function split3(newAmt, old) {
+  const vals = ['a', 'b', 'c'].map(function (k) { return Number(old[k]) || 0; });
+  let tot = vals[0] + vals[1] + vals[2];
+  if (tot <= 0) { vals[0] = vals[1] = vals[2] = 1; tot = 3; }
+  const raw = vals.map(function (v) { return newAmt * v / tot; });
+  const out = raw.map(function (x) { return Math.floor(x); });
+  const rem = newAmt - (out[0] + out[1] + out[2]);
+  const order = [0, 1, 2].sort(function (i, j) { return (raw[j] - out[j]) - (raw[i] - out[i]); });
+  for (let i = 0; i < Math.max(0, rem); i++) out[order[i]] += 1;
+  return out;
+}
+
+/* 저장한 수정값(반영 대기든 반영됨이든)을 COST_ROWS 행 위에 덮어 화면에 보여 준다 */
+function costWithEdit(base) {
+  const e = getSettleEdit('cost', costKey(base));
+  if (!e) return { row: base, rec: null };
+  const f = e.fields;
+  const out = Object.assign({}, base);
+  if (f.date) out.d = String(f.date).slice(5, 10);
+  if (f.desc !== undefined && f.desc !== null) out.desc = String(f.desc);
+  if (f.amount !== undefined) out.amt = (f.amount === null || f.amount === '') ? null : Number(f.amount);
+  if (f.note !== undefined && f.note !== null) out.note = String(f.note);
+  let who = f.person || '';
+  if (!who) who = base.a > 0 ? '김차현' : base.b > 0 ? '권철오' : base.c > 0 ? '김영건' : '';
+  out.a = out.b = out.c = 0;
+  if (who) {
+    const amt = out.amt === null ? 0 : Number(out.amt);
+    if (who === '김차현') out.a = amt; else if (who === '권철오') out.b = amt; else if (who === '김영건') out.c = amt;
+  }
+  return { row: out, rec: e };
+}
+
+/* 저장한 수정값을 SUEGEUM_ROWS 행 위에 덮어 화면에 보여 준다 (금액이 바뀌면 3인 배분 비율 그대로 재분배) */
+function incomeWithEdit(base) {
+  const e = getSettleEdit('income', incomeKey(base));
+  if (!e) return { row: base, rec: null };
+  const f = e.fields;
+  const out = Object.assign({}, base);
+  if (f.date) out.d = String(f.date).slice(5, 10);
+  if (f.co !== undefined && f.co !== null) out.co = String(f.co);
+  if (f.mon !== undefined && f.mon !== null) out.mon = String(f.mon);
+  if (f.by) out.by = String(f.by);
+  if (f.note !== undefined && f.note !== null) out.note = String(f.note);
+  if (f.amount !== undefined && f.amount !== null && f.amount !== '') {
+    const amt = Math.round(Number(f.amount));
+    if (amt !== Number(out.amt)) {
+      const s = split3(amt, base);
+      out.amt = amt; out.a = s[0]; out.b = s[1]; out.c = s[2];
+    }
+  }
+  return { row: out, rec: e };
+}
+
+/* 최근 날짜가 맨 위 (날짜 내림차순, 같은 날이면 나중에 등록된 행이 위) — 원문 행(base)과 열쇠를 같이 들고 온다 */
+function settleViewList(kind) {
+  const src = kind === 'cost' ? COST_ROWS : SUEGEUM_ROWS;
+  const items = src.map(function (b, i) {
+    const v = kind === 'cost' ? costWithEdit(b) : incomeWithEdit(b);
+    return { base: b, row: v.row, rec: v.rec, key: settleKeyOf(kind, b), i: i };
+  });
+  items.sort(function (x, y) {
+    if (x.row.d !== y.row.d) return x.row.d < y.row.d ? 1 : -1;
+    return y.i - x.i;
+  });
+  return items;
+}
+
+function settleActionsHtml(o) {
+  let badge = '';
+  if (o.rec) badge = o.rec.state === 'applied'
+    ? '<span class="iedit-badge done">✓ 수정됨</span>'
+    : '<span class="iedit-badge wait">✏️ 반영 대기</span>';
+  return '<div class="card-actions"><span class="iedit-ctl">' + badge
+    + '<button type="button" class="iedit-btn" data-settle-edit="' + esc(o.key) + '">✏️ 수정</button></span></div>';
+}
+
+function settleInlineForm(kind, o) {
+  const r = o.row;
+  const isCost = kind === 'cost';
+  const dval = '2026-' + (r.d || '');
+  let h = '<div class="card editing" data-settle-kind="' + kind + '" data-settle-key="' + esc(o.key) + '">'
+    + '<div class="iedit-head"><span class="iedit-title">' + (isCost ? '✏️ 지출내역 수정' : '✏️ 수금내역 수정') + '</span></div>';
+  if (isCost) {
+    const who = r.a > 0 ? '김차현' : r.b > 0 ? '권철오' : r.c > 0 ? '김영건' : '';
+    const av = (r.amt === null || r.amt === undefined) ? '' : r.amt;
+    h += '<div class="iedit-row"><label>날짜</label><input type="date" data-sf="date" value="' + esc(dval) + '"></div>'
+      + '<div class="iedit-row"><label>내용</label><input type="text" data-sf="desc" value="' + esc(r.desc || '') + '"></div>'
+      + '<div class="iedit-two">'
+      + '<div class="iedit-row"><label>금액 (원)</label><input type="number" data-sf="amount" step="1000" inputmode="numeric" value="' + esc(av) + '"></div>'
+      + '<div class="iedit-row"><label>지출자</label><select data-sf="person">'
+      + '<option value=""' + (who ? '' : ' selected') + '>선택</option>'
+      + PEOPLE.map(function (p) { return '<option value="' + p + '"' + (p === who ? ' selected' : '') + '>' + p + '</option>'; }).join('')
+      + '</select></div>'
+      + '</div>'
+      + '<div class="iedit-row"><label>비고</label><input type="text" data-sf="note" value="' + esc(r.note || '') + '"></div>';
+  } else {
+    const byOpts = PEOPLE.slice();
+    if (r.by && byOpts.indexOf(r.by) < 0) byOpts.push(r.by);
+    h += '<div class="iedit-row"><label>수금일</label><input type="date" data-sf="date" value="' + esc(dval) + '"></div>'
+      + '<div class="iedit-row"><label>거래처</label><input type="text" data-sf="co" value="' + esc(r.co || '') + '"></div>'
+      + '<div class="iedit-two">'
+      + '<div class="iedit-row"><label>해당월</label><input type="text" data-sf="mon" placeholder="12월" value="' + esc(r.mon || '') + '"></div>'
+      + '<div class="iedit-row"><label>금액 (원)</label><input type="number" data-sf="amount" step="1000" inputmode="numeric" value="' + esc(r.amt) + '"></div>'
+      + '</div>'
+      + '<div class="iedit-row"><label>수금자</label><select data-sf="by">'
+      + byOpts.map(function (p) { return '<option value="' + esc(p) + '"' + (p === r.by ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('')
+      + '</select></div>'
+      + '<div class="iedit-row"><label>비고</label><input type="text" data-sf="note" value="' + esc(r.note || '') + '"></div>';
+  }
+  h += '<div class="iedit-actions">'
+    + '<button type="button" class="iedit-cancel">취소</button>'
+    + '<button type="button" class="iedit-save">저장</button>'
+    + '</div></div>';
+  return h;
+}
+
+function bindSettleEdits(area) {
+  area.querySelectorAll('[data-settle-edit]').forEach(function (btn) {
+    btn.onclick = function () { settleEditingK = btn.getAttribute('data-settle-edit'); render(); };
+  });
+  area.querySelectorAll('.iedit-cancel').forEach(function (btn) {
+    btn.onclick = function () { settleEditingK = null; render(); };
+  });
+  area.querySelectorAll('.iedit-save').forEach(function (btn) {
+    btn.onclick = function () { saveSettleEdit(btn.closest('[data-settle-key]')); };
+  });
+}
+
+function saveSettleEdit(box) {
+  if (!box) return;
+  const kind = box.getAttribute('data-settle-kind');
+  const key = box.getAttribute('data-settle-key');
+  const src = kind === 'cost' ? COST_ROWS : SUEGEUM_ROWS;
+  const base = src.find(function (b) { return settleKeyOf(kind, b) === key; });
+  if (!base) { settleEditingK = null; render(); showToast('그 행을 찾지 못했어요'); return; }
+  const fields = {};
+  let bad = '';
+  box.querySelectorAll('[data-sf]').forEach(function (el) {
+    const k = el.getAttribute('data-sf');
+    const val = String(el.value == null ? '' : el.value).trim();
+    if (k === 'amount') {
+      if (val === '') { fields.amount = null; return; }
+      const n = Number(val.replace(/,/g, ''));
+      if (isNaN(n) || n < 0) { if (!bad) bad = '금액'; return; }
+      fields.amount = Math.round(n);
+    } else {
+      fields[k] = val;
+    }
+  });
+  if (bad) { showToast(bad + ' 값이 숫자가 아니에요'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date || '')) { showToast('날짜를 넣어 주세요'); return; }
+  if (kind === 'cost') {
+    if (!fields.desc) { showToast('내용을 넣어 주세요'); return; }
+    if (fields.amount !== null && !fields.person) { showToast('지출자를 골라 주세요'); return; }
+  } else {
+    if (!fields.co) { showToast('거래처를 넣어 주세요'); return; }
+    if (!fields.mon) { showToast('해당월을 넣어 주세요'); return; }
+    if (!fields.by) { showToast('수금자를 넣어 주세요'); return; }
+    if (fields.amount === null) { showToast('금액을 넣어 주세요'); return; }
+  }
+
+  let same;
+  if (kind === 'cost') {
+    const who0 = base.a > 0 ? '김차현' : base.b > 0 ? '권철오' : base.c > 0 ? '김영건' : '';
+    const amt0 = (base.amt === null || base.amt === undefined) ? null : Number(base.amt);
+    same = String(fields.date).slice(5, 10) === base.d && fields.desc === String(base.desc || '')
+      && fields.amount === amt0 && fields.person === who0 && fields.note === String(base.note || '');
+  } else {
+    same = String(fields.date).slice(5, 10) === base.d && fields.co === String(base.co || '')
+      && fields.mon === String(base.mon || '') && fields.amount === Number(base.amt)
+      && fields.by === String(base.by || '') && fields.note === String(base.note || '');
+  }
+  const cur = getSettleEdit(kind, key);
+  if (same && !cur) { settleEditingK = null; render(); showToast('변경된 내용이 없어요'); return; }
+
+  const now = driveNow();
+  const rec = { kind: kind, k: key, fields: fields, state: 'pending', at: now, updated: now, s: 0 };
+  setSettleEdit(key, rec);
+  settleEditingK = null;
+  render();                         /* ① 화면·합계 즉시 반영 */
+  showToast('저장되었습니다');
+  sendSettleEdit(rec);              /* ② Apps Script action=mark_edit (kind income/cost) */
+}
+
+function sendSettleEdit(rec) {
+  const q = '&action=mark_edit'
+    + '&k=' + encodeURIComponent(rec.k)
+    + '&kind=' + encodeURIComponent(rec.kind)
+    + '&at=' + encodeURIComponent(rec.at || '')
+    + '&up=' + encodeURIComponent(rec.at || '')
+    + '&staff='
+    + '&title=' + encodeURIComponent((rec.kind === 'cost' ? '지출내역 ' : '수금내역 ') + rec.k)
+    + '&fid='
+    + '&fields=' + encodeURIComponent(JSON.stringify(rec.fields || {}));
+  editJsonp(q, function (res) {
+    if (res && res.ok) {
+      const cur = getSettleEdit(rec.kind, rec.k);
+      if (cur && cur.updated === rec.updated) {
+        cur.s = 1;
+        cur.state = res.state || 'pending';
+        if (res.ed && res.ed.updated) cur.updated = res.ed.updated;
+        setSettleEdit(rec.k, cur);
+        scheduleEditPoll();
+        updateSyncBar();
+      }
+    } else {
+      updateSyncBar();
+    }
+  });
+}
+
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentTab = btn.dataset.tab;
+    editingId = null;             /* v52: 탭을 바꾸면 열어 두었던 인라인 편집은 닫는다 */
+    settleEditingK = null;
     render();
   };
 });
@@ -1932,6 +2244,8 @@ document.querySelectorAll('.view-btn').forEach(btn => {
       return;
     }
     currentView = btn.dataset.view;
+    editingId = null;             /* v52: 보기을 바꾸면 열어 두었던 인라인 편집은 닫는다 */
+    settleEditingK = null;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -2229,6 +2543,7 @@ function showToast(msg) {
 /* v39: 예전 화면이 남긴 검토 대기 건을 정식 추가 건으로 옮기고, 아직 드라이브로 못 보낸 건을 자동으로 다시 보낸다.
    반영요청 단추가 없어도 누락이 생기지 않게 화면을 열 때·돌아올 때·1분마다 스스로 확인한다. */
 migrateLegacyPending();
+pruneSettleEdits();          /* v52: 장부(HTML)에 이미 반영돼 지금 행과 짝이 없는 옛 수금·지출 수정 기록 정리 */
 render();
 resendUnsynced(true);
 setInterval(function () { resendUnsynced(false); }, 60000);

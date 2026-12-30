@@ -939,6 +939,33 @@
   .rb-tbl thead th { border-top: 0; padding-top: 2px; padding-bottom: 6px; font-size: 11.5px; font-weight: 700; opacity: .72; }
   .rb-tbl tbody td { font-weight: 600; }
   .rb-tbl tfoot th, .rb-tbl tfoot td { border-top: 1.5px solid rgb(232 163 61 / .60); font-weight: 800; font-size: 12.5px; }
+  /* ── 여주·대전 배색 구분 (2026-12-30): 여주=에메랄드 그린, 대전=블루 ── */
+  .rb-area.rb-yj { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); box-shadow: inset 0 0 0 1.5px #6ee7b7; color: #065f46; }
+  .rb-area.rb-yj .rb-area-n { color: #065f46; }
+  .rb-area.rb-yj .rb-area-tag { color: #047857; opacity: 1; }
+  .rb-area.rb-yj .sk { color: #047857; opacity: 1; }
+  .rb-area.rb-yj .rb-tbl th, .rb-area.rb-yj .rb-tbl td { border-top-color: rgba(16, 185, 129, 0.25); }
+  .rb-area.rb-yj .rb-tbl thead th { color: #047857; opacity: 1; }
+  .rb-area.rb-yj .rb-tbl tfoot th, .rb-area.rb-yj .rb-tbl tfoot td { border-top-color: rgba(16, 185, 129, 0.55); color: #065f46; }
+  .rb-area.rb-dj { background: linear-gradient(180deg, #f0f7ff 0%, #dbeafe 100%); box-shadow: inset 0 0 0 1.5px #93c5fd; color: #1e3a8a; }
+  .rb-area.rb-dj .rb-area-n { color: #1e40af; }
+  .rb-area.rb-dj .rb-area-tag { color: #1d4ed8; opacity: 1; }
+  .rb-area.rb-dj .sk { color: #1e40af; opacity: 1; }
+  .rb-area.rb-dj .rb-tbl th, .rb-area.rb-dj .rb-tbl td { border-top-color: rgba(59, 130, 246, 0.25); }
+  .rb-area.rb-dj .rb-tbl thead th { color: #1d4ed8; opacity: 1; }
+  .rb-area.rb-dj .rb-tbl tfoot th, .rb-area.rb-dj .rb-tbl tfoot td { border-top-color: rgba(59, 130, 246, 0.55); color: #1e40af; }
+  @media (prefers-color-scheme: dark) {
+    .rb-area.rb-yj { background: linear-gradient(180deg, #064e3b 0%, #065f46 100%); box-shadow: inset 0 0 0 1.5px rgba(110, 231, 183, 0.60); color: #d1fae5; }
+    .rb-area.rb-yj .rb-area-n { color: #a7f3d0; }
+    .rb-area.rb-yj .rb-area-tag, .rb-area.rb-yj .sk, .rb-area.rb-yj .rb-tbl thead th { color: #6ee7b7; opacity: 1; }
+    .rb-area.rb-yj .rb-tbl th, .rb-area.rb-yj .rb-tbl td { border-top-color: rgba(110, 231, 183, 0.25); }
+    .rb-area.rb-yj .rb-tbl tfoot th, .rb-area.rb-yj .rb-tbl tfoot td { border-top-color: rgba(110, 231, 183, 0.55); color: #a7f3d0; }
+    .rb-area.rb-dj { background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%); box-shadow: inset 0 0 0 1.5px rgba(147, 197, 253, 0.60); color: #dbeafe; }
+    .rb-area.rb-dj .rb-area-n { color: #bfdbfe; }
+    .rb-area.rb-dj .rb-area-tag, .rb-area.rb-dj .sk, .rb-area.rb-dj .rb-tbl thead th { color: #93c5fd; opacity: 1; }
+    .rb-area.rb-dj .rb-tbl th, .rb-area.rb-dj .rb-tbl td { border-top-color: rgba(147, 197, 253, 0.25); }
+    .rb-area.rb-dj .rb-tbl tfoot th, .rb-area.rb-dj .rb-tbl tfoot td { border-top-color: rgba(147, 197, 253, 0.55); color: #bfdbfe; }
+  }
   .mb-card {
     background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
     border: 1.5px solid #60a5fa;
@@ -1371,7 +1398,7 @@
             <small class="rb-total-s" id="rental-total-s">여주사업 4대 · 월 3,100,000원  /  대전사업 2대 · 월 1,700,000원</small>
           </div>
           <div class="rb-grid">
-            <section class="rb-area" aria-label="여주사업">
+            <section class="rb-area rb-yj" aria-label="여주사업">
               <div class="rb-area-h">
                 <span class="rb-area-n">여주사업</span>
                 <span class="rb-area-tag">4대 · 월 3,100,000원</span>
@@ -1396,7 +1423,7 @@
                 <div class="srow"><span class="sk">보관 서류</span><span class="sv">드라이브 「지원서류」 폴더 참고</span></div>
               </div>
             </section>
-            <section class="rb-area" aria-label="대전사업">
+            <section class="rb-area rb-dj" aria-label="대전사업">
               <div class="rb-area-h">
                 <span class="rb-area-n">대전사업</span>
                 <span class="rb-area-tag">2대 · 월 1,700,000원</span>

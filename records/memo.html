@@ -249,7 +249,7 @@
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
     <a class="back-home" href="./?v=67">📋 작업확인서</a>
-    <a class="back-home" href="./receipt.html?v=42">🧾 영수증</a>
+    <a class="back-home" href="./receipt.html?v=43">🧾 영수증</a>
     <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
   </div>
 
@@ -661,6 +661,424 @@
     toast: showToast
   };
 })();
+
+/* ===== v50 (2026-12-31): ✏️ 바로 수정 (작업확인서 · 영수증 · 메모) =====
+   항목 아래 '✏️ 수정' → 원본 썸네일 + 수정 폼 → '저장' 누르면
+   ① 이 폰 localStorage('gaeop_edits_v1')에 즉시 저장하고 화면을 새 값으로 바로 바꾼다(optimistic)
+   ② Apps Script action=mark_edit 로 edit_marks.json 에 저장 → 다음 marks_sync 회차가 장부·PDF에 기계적으로 반영
+   ③ 반영이 끝나면 marks_sync 가 mark_edit_done → 화면 배지가 '수정 반영 대기' → '수정됨' 으로 바뀐다.
+   마감된 건은 단추 자체가 '🔒 마감'(disabled) 로 잠긴다. */
+(function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var LS = 'gaeop_edits_v1';
+  var TITLE = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
+  var FIELD_DEFS = {
+    work_sheet: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'client', label: '거래처', type: 'text' },
+      { k: 'work', label: '작업내용', type: 'text' },
+      { k: 'equip', label: '장비/차종 (톤수)', type: 'text', ph: '예: 5톤 지게차' },
+      { k: 'hours', label: '시간/수량', type: 'number', step: '0.5' },
+      { k: 'amount', label: '금액 (원)', type: 'number' },
+      { k: 'worker', label: '작업자', type: 'select', options: ['김차현', '권철오', '김영건'] },
+      { k: 'note', label: '비고', type: 'text' }
+    ],
+    receipt: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'merchant', label: '가맹점/거래처', type: 'text' },
+      { k: 'detail', label: '내역', type: 'text' },
+      { k: 'amount', label: '금액 (원)', type: 'number' },
+      { k: 'person', label: '지출자', type: 'select', options: ['김차현', '권철오', '김영건'] },
+      { k: 'note', label: '비고', type: 'text' }
+    ],
+    memo: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'cat', label: '구분', type: 'select', options: ['수입', '지출', '매출', '예약', '기타'] },
+      { k: 'title', label: '제목', type: 'text' },
+      { k: 'amount', label: '금액 (원 · 비우면 원문에서 읽음)', type: 'number' },
+      { k: 'body', label: '내용 (원문 그대로)', type: 'textarea' }
+    ]
+  };
+  var E = { kind: '', opts: {}, edits: {}, tried: false, poll: null, toastTimer: null, lastFetch: 0 };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function fmtMin(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function nowKstMin() { return fmtMin(Date.now() + 9 * 3600 * 1000); }
+  function normTxt(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; });
+  }
+  function readLocal() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.edits && typeof o.edits === 'object') o = o.edits;
+    return o;
+  }
+  function writeLocal() { try { localStorage.setItem(LS, JSON.stringify(E.edits)); } catch (e) {} }
+
+  /* 이름표 — 삭제 도장(GaeopMarks)과 같은 규칙 */
+  function keyOf(kind, it) {
+    if (it.fid) return kind + ':f:' + it.fid;
+    if (kind === 'work_sheet' && it.f) return kind + ':n:' + it.f;
+    var t = it.up || it.at || '';
+    if (kind === 'memo') return kind + ':t:' + t + '|' + normTxt(it.cat || '') + '|' + normTxt(it.title || '');
+    return kind + ':t:' + t + '|' + normTxt(it.staff || '') + '|' + normTxt(it.title || '');
+  }
+
+  function findEdit(kind, it) {
+    if (!it) return null;
+    var edits = E.edits;
+    var k = keyOf(kind, it);
+    if (edits[k]) return edits[k];
+    if (it.fid && edits[kind + ':f:' + it.fid]) return edits[kind + ':f:' + it.fid];
+    var up = parseMin(it.up || it.at || '');
+    if (up == null) return null;
+    var best = null, bestGap = 3 * 60000 + 1;
+    for (var ek in edits) {
+      if (!Object.prototype.hasOwnProperty.call(edits, ek)) continue;
+      var e = edits[ek];
+      if (!e || e.kind !== kind) continue;
+      if (e.fid && it.fid && String(e.fid) !== String(it.fid)) continue;
+      var eu = parseMin(e.up || e.at || '');
+      if (eu == null) continue;
+      var gap = Math.abs(eu - up);
+      if (gap > 3 * 60000) continue;
+      if (kind === 'memo') {
+        if (normTxt(e.title) !== normTxt(it.title)) continue;
+      } else if (e.staff && it.staff && normTxt(e.staff) !== normTxt(it.staff)) {
+        continue;
+      }
+      if (gap < bestGap) { bestGap = gap; best = e; }
+    }
+    return best;
+  }
+
+  function showToast(text, color) {
+    var el = document.getElementById('editToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'editToast';
+      el.className = 'edit-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.style.background = color || '#1d4ed8';
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (E.toastTimer) clearTimeout(E.toastTimer);
+    E.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function injectCss() {
+    if (document.getElementById('editCss')) return;
+    var st = document.createElement('style');
+    st.id = 'editCss';
+    st.textContent = ''
+      + '.edit-btn{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;min-height:40px;box-sizing:border-box;'
+      + 'border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer;line-height:1.2;white-space:nowrap;}'
+      + '.edit-btn:active{opacity:.75;}'
+      + '.lock-btn{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;min-height:40px;box-sizing:border-box;'
+      + 'border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;line-height:1.2;white-space:nowrap;cursor:not-allowed;opacity:.8;}'
+      + '.edit-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;}'
+      + '.edit-badge.wait{background:#fef3c7;color:#b45309;border:1px solid #fcd34d;}'
+      + '.edit-badge.done{background:#dcfce7;color:#15803d;border:1px solid #86efac;}'
+      + '.edit-summary{display:block;width:100%;text-align:center;font-size:11.5px;font-weight:700;color:#1d4ed8;padding:2px 8px 4px;word-break:keep-all;}'
+      + '.edit-modal{position:fixed;inset:0;z-index:320;display:none;align-items:flex-start;justify-content:center;padding:14px;background:rgba(6,12,24,.6);overflow-y:auto;-webkit-overflow-scrolling:touch;}'
+      + '.edit-modal.on{display:flex;}'
+      + '.edit-modal-box{width:100%;max-width:430px;background:var(--surface);color:var(--ink);border-radius:18px;padding:16px 14px 14px;box-shadow:0 16px 40px rgba(0,0,0,.35);margin:auto 0;}'
+      + '.edit-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}'
+      + '.edit-modal-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;}'
+      + '.edit-x{border:0;background:var(--surface-2);color:var(--ink);width:40px;height:40px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;}'
+      + '.edit-modal-sub{font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 8px;line-height:1.45;word-break:keep-all;}'
+      + '.edit-thumb{display:block;width:100%;max-height:190px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#0b1120;margin-bottom:10px;cursor:zoom-in;}'
+      + '.edit-row{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}'
+      + '.edit-row label{font-size:11.5px;font-weight:800;color:var(--muted);}'
+      + '.edit-row input,.edit-row select,.edit-row textarea{width:100%;min-height:42px;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-family:inherit;}'
+      + '.edit-row textarea{min-height:76px;resize:vertical;line-height:1.45;}'
+      + '.edit-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}'
+      + '.edit-btns{display:flex;gap:8px;margin-top:12px;}'
+      + '.edit-btns button{flex:1;min-height:46px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid var(--line);}'
+      + '.edit-cancel{background:var(--surface-2);color:var(--ink);}'
+      + '.edit-save{background:#2563eb;border-color:#2563eb;color:#fff;}'
+      + '.edit-undo{background:#fff1f2;border-color:#fecaca;color:#dc2626;}'
+      + '.edit-btns button:active{opacity:.8;}'
+      + '.edit-toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:340;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;padding:10px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(37,99,235,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;}'
+      + '.edit-toast.show{opacity:1;transform:translate(-50%,0);}'
+      + '@media (prefers-color-scheme: dark){.edit-btn{background:#172554;border-color:#1e40af;color:#93c5fd;}.edit-badge.wait{background:#3b2f0b;color:#fcd34d;border-color:#92400e;}.edit-badge.done{background:#0f2e1a;color:#86efac;border-color:#166534;}.edit-summary{color:#93c5fd;}}';
+    document.head.appendChild(el_style(st));
+    function el_style(s) { return s; }
+  }
+
+  function jsonp(params, done) {
+    var cbName = 'gaeopEdit_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cbName + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function sendEdit(e, undo) {
+    var q = '&action=mark_edit'
+      + '&k=' + encodeURIComponent(e.k)
+      + '&kind=' + encodeURIComponent(e.kind)
+      + '&at=' + encodeURIComponent(e.at || '')
+      + '&up=' + encodeURIComponent(e.up || '')
+      + '&staff=' + encodeURIComponent(e.staff || '')
+      + '&title=' + encodeURIComponent(e.title || '')
+      + '&fid=' + encodeURIComponent(e.fid || '')
+      + '&fields=' + encodeURIComponent(JSON.stringify(e.fields || {}))
+      + (undo ? '&undo=1' : '');
+    jsonp(q, function (res) {
+      if (res && res.ok && !undo && E.edits[e.k] === e) { e.s = 1; if (res.state) e.state = res.state; writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+    });
+  }
+
+  function fetchEdits(force) {
+    if (E.tried && !force) return;
+    E.tried = true;
+    E.lastFetch = Date.now();
+    jsonp('&action=get_edits', function (res) {
+      if (!res || !res.ok || !res.edits) return;
+      var remote = res.edits, loc = E.edits, changed = false;
+      for (var k in loc) {
+        if (!Object.prototype.hasOwnProperty.call(loc, k)) continue;
+        if (loc[k] && loc[k].s === 1 && !remote[k]) { delete loc[k]; changed = true; }
+      }
+      for (var rk in remote) {
+        if (!Object.prototype.hasOwnProperty.call(remote, rk)) continue;
+        var rm = remote[rk], cur = loc[rk];
+        if (!cur || cur.s !== 0) {
+          if (rm) {
+            /* 화면에서 방금 저장한 값(local)이 아직 서버에 닿기 전이면 서버 응답이 옛것 — s=0 이면 덮지 않는다 */
+            rm.s = 1; loc[rk] = rm; changed = true;
+          }
+        } else if (cur && cur.s === 0 && rm.state === 'applied') {
+          cur.state = 'applied'; changed = true;
+        }
+      }
+      if (changed) { writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+      schedulePoll();
+    });
+  }
+  function schedulePoll() {
+    if (E.poll) clearTimeout(E.poll);
+    E.poll = null;
+    var hasPending = false;
+    for (var k in E.edits) if (Object.prototype.hasOwnProperty.call(E.edits, k) && E.edits[k].state !== 'applied') { hasPending = true; break; }
+    if (hasPending) E.poll = setTimeout(function () { fetchEdits(true); }, 15000);
+  }
+
+  function summaryOf(e) {
+    if (!e || !e.fields) return '';
+    var f = e.fields, p = [];
+    if (e.kind === 'work_sheet') {
+      if (f.date) p.push(String(f.date).slice(5).replace('-', '/'));
+      if (f.client) p.push(f.client);
+      if (f.work) p.push(f.work);
+      if (f.equip) p.push(f.equip);
+      if (f.hours) p.push(f.hours + '시간');
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+      if (f.worker) p.push(f.worker);
+    } else if (e.kind === 'receipt') {
+      if (f.merchant) p.push(f.merchant);
+      if (f.detail) p.push(f.detail);
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+      if (f.person) p.push(f.person);
+    } else {
+      if (f.cat) p.push(f.cat);
+      if (f.title) p.push(f.title);
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+    }
+    return p.join(' · ');
+  }
+
+  function closeEditor() {
+    var ov = document.getElementById('editModal');
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    document.removeEventListener('keydown', onKeyEdit);
+    document.body.style.overflow = '';
+  }
+  function onKeyEdit(e) { if (e.key === 'Escape') closeEditor(); }
+
+  function openEditor(item) {
+    if (!item || item.locked) return;
+    injectCss();
+    closeEditor();
+    var kind = item.kind || E.kind;
+    var defs = FIELD_DEFS[kind] || [];
+    var cur = (findEdit(kind, item) || {}).fields || item.base || {};
+    var ov = document.createElement('div');
+    ov.id = 'editModal';
+    ov.className = 'edit-modal on';
+    var h = '<div class="edit-modal-box" role="dialog" aria-modal="true" aria-label="바로 수정">'
+      + '<div class="edit-modal-head"><h3>✏️ ' + esc(TITLE[kind] || '') + ' 바로 수정</h3>'
+      + '<button type="button" class="edit-x" aria-label="닫기">✕</button></div>'
+      + '<p class="edit-modal-sub">저장하면 이 화면에 바로 바뀌고, 장부(배차일보·비용표·수금표·매출표·PDF)에도 자동으로 기계 반영됩니다. 적은 그대로 들어갑니다.</p>';
+    if (item.image) {
+      h += '<img class="edit-thumb" id="editThumb" src="' + item.image + '" alt="원본 스캔">';
+    }
+    defs.forEach(function (d) {
+      var v = cur[d.k] == null ? '' : String(cur[d.k]);
+      h += '<div class="edit-row"><label for="edf_' + d.k + '">' + esc(d.label) + '</label>';
+      if (d.type === 'select') {
+        h += '<select id="edf_' + d.k + '" data-f="' + d.k + '">';
+        var opts = d.options.slice();
+        if (v && opts.indexOf(v) < 0) opts.unshift(v);
+        if (kind === 'work_sheet' && d.k === 'worker' || kind === 'receipt' && d.k === 'person') { /* keep */ }
+        opts.forEach(function (o) { h += '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; });
+        h += '</select>';
+      } else if (d.type === 'textarea') {
+        h += '<textarea id="edf_' + d.k + '" data-f="' + d.k + '">' + esc(v) + '</textarea>';
+      } else {
+        h += '<input id="edf_' + d.k + '" data-f="' + d.k + '" type="' + d.type + '"'
+          + (d.step ? ' step="' + d.step + '"' : '') + (d.type === 'number' ? ' inputmode="decimal"' : '')
+          + (d.ph ? ' placeholder="' + esc(d.ph) + '"' : '') + ' value="' + esc(v) + '">';
+      }
+      h += '</div>';
+    });
+    var hasEdit = !!findEdit(kind, item);
+    h += '<div class="edit-btns">'
+      + (hasEdit ? '<button type="button" class="edit-undo">↩ 수정 취소</button>' : '')
+      + '<button type="button" class="edit-cancel">취소</button>'
+      + '<button type="button" class="edit-save">💾 저장</button></div></div>';
+    ov.innerHTML = h;
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyEdit);
+
+    ov.addEventListener('click', function (ev) {
+      if (ev.target === ov || ev.target.closest('.edit-x') || ev.target.closest('.edit-cancel')) { closeEditor(); return; }
+      if (ev.target.closest('.edit-undo')) { window.GaeopEdits.remove(item); closeEditor(); return; }
+      if (ev.target.closest('.edit-save')) {
+        var fields = {};
+        var bad = '';
+        defs.forEach(function (d) {
+          var el = document.getElementById('edf_' + d.k);
+          if (!el) return;
+          var val = String(el.value == null ? '' : el.value);
+          if (d.type === 'textarea') val = val.replace(/\r\n/g, '\n').replace(/\s+$/, '');
+          else val = val.trim();
+          if (d.type === 'number') {
+            if (val === '') { fields[d.k] = null; return; }
+            var n = Number(String(val).replace(/,/g, ''));
+            if (isNaN(n)) { bad = d.label; return; }
+            fields[d.k] = n;
+          } else {
+            fields[d.k] = val;
+          }
+        });
+        if (bad) { showToast(bad + ' 값이 숫자가 아니에요', '#dc2626'); return; }
+        if (!fields.date) { showToast('날짜를 넣어 주세요', '#dc2626'); return; }
+        if (kind === 'work_sheet' && !fields.client) { showToast('거래처를 넣어 주세요', '#dc2626'); return; }
+        if (kind === 'receipt' && !fields.amount) { showToast('금액을 넣어 주세요', '#dc2626'); return; }
+        window.GaeopEdits.save(item, fields);
+        closeEditor();
+      }
+    });
+    var th = document.getElementById('editThumb');
+    if (th) th.addEventListener('click', function () { if (E.opts.onZoom) E.opts.onZoom(item.image, item.cap || ''); });
+  }
+
+  function saveEdit(item, fields) {
+    if (!item) return null;
+    var kind = item.kind || E.kind;
+    var k = keyOf(kind, item);
+    var now = nowKstMin();
+    var old = E.edits[k];
+    var e = {
+      k: k, kind: kind, at: now, up: item.up || item.at || '', staff: item.staff || '', title: item.title || '',
+      fid: item.fid || '', fields: fields, state: 'pending', s: 0
+    };
+    if (old && old.k !== k) { /* 다른 이름표의 옛 수정이 있으면 지운다 */ try { delete E.edits[old.k]; } catch (e0) {} }
+    E.edits[k] = e;
+    writeLocal();
+    if (E.opts.onChange) E.opts.onChange();       /* optimistic — 저장 누른 즉시 화면을 새 값으로 */
+    sendEdit(e, false);
+    showToast('수정 저장됨 · 바로 반영', '#1d4ed8');
+    schedulePoll();
+    return e;
+  }
+
+  function removeEdit(item) {
+    if (!item) return false;
+    var e = findEdit(item.kind || E.kind, item);
+    if (!e) return false;
+    delete E.edits[e.k];
+    writeLocal();
+    if (E.opts.onChange) E.opts.onChange();
+    sendEdit(e, true);
+    showToast('수정 취소됨', '#64748b');
+    return true;
+  }
+
+  window.GaeopEdits = {
+    init: function (kind, opts) {
+      E.kind = kind;
+      E.opts = opts || {};
+      E.edits = readLocal();
+      injectCss();
+      setTimeout(function () { fetchEdits(false); }, 60);
+      window.addEventListener('pageshow', function (ev) { if (ev.persisted) { fetchEdits(true); } });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - E.lastFetch > 4000) fetchEdits(true); });
+    },
+    check: function (item) { return findEdit((item && item.kind) || E.kind, item) || null; },
+    btnHtml: function (idx, item) {
+      if (!item) return '';
+      if (item.locked) return '<button class="lock-btn" type="button" disabled aria-disabled="true" title="' + esc(item.lockReason || '마감') + '">🔒 마감</button>';
+      return '<button class="edit-btn" type="button" data-editx="' + idx + '">✏️ 수정</button>';
+    },
+    badgeHtml: function (item) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e) return '';
+      return e.state === 'applied'
+        ? '<span class="edit-badge done">✓ 수정됨</span>'
+        : '<span class="edit-badge wait">✏️ 수정 반영 대기</span>';
+    },
+    summaryHtml: function (item) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e) return '';
+      var s = summaryOf(e);
+      return s ? '<span class="edit-summary">✏️ ' + esc(s) + '</span>' : '';
+    },
+    view: function (item, base) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e || !e.fields) return base;
+      var out = {};
+      for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+      for (var f in e.fields) if (Object.prototype.hasOwnProperty.call(e.fields, f) && e.fields[f] !== null && e.fields[f] !== '') out[f] = e.fields[f];
+      return out;
+    },
+    open: openEditor,
+    save: saveEdit,
+    remove: removeEdit,
+    refresh: function () { fetchEdits(true); },
+    toast: showToast
+  };
+})();
 </script>
 <script>
 const DATA = {"asOf":"2026-12-30 18:16","folders":{"수금메모":"1U0EYkkech1ZREOYsI8rAWPISpXIJje3r","지출메모":"1bloXeitZXUcP7iY0yU4IZvMi8HUNeurz","월별정리":"1zld4ESSdTeWGy9U7M_ojvuhIROuH0qsB"},"memos":[{"cat":"수입","title":"수입 000원","body":"동산\n이엔지\n80.000원\n[등록자: 권철오]","at":"2026-12-30 15:45","file":"2026-12-30_수입 000원.txt","fid":"1dyVX0_0yPtk6kMaZgbQszad9zK8l5jgP","folder":"수금메모"},{"cat":"수입","title":"주식회사 신아산업개발","body":"96만원\n[등록자: 김영건]","at":"2026-12-30 14:29","file":"2026-12-30_주식회사 신아산업개발.txt","fid":"1nZDf2-YEYxJzI6wubUqnWxvOT9fEMYqe","folder":"수금메모"},{"cat":"수입","title":"대윤기술","body":"40만원\n[등록자: 김영건]","at":"2026-12-30 14:00","file":"2026-12-30_대윤기술.txt","fid":"1i8uLtP-VVItb9Nv4bjKb_tRQ2Xc8rl8X","folder":"수금메모"},{"cat":"수입","title":"오엔건설","body":"856만원\n[등록자: 김영건]","at":"2026-12-30 13:17","file":"2026-12-30_오엔건설.txt","fid":"16VqJdMZa1ELA3UYyIFUxThABRBDxodOL","folder":"수금메모"},{"cat":"수입","title":"성실철거","body":"20만원\n[등록자: 김영건]","at":"2026-12-30 13:06","file":"2026-12-30_성실철거.txt","fid":"1Z2f9qOZv4P5uUacqcsieTy2nbrY5K340","folder":"수금메모"},{"cat":"예약","title":"12_30일09시.지오철근","body":"[등록자: 김차현]","at":"2026-12-29 17:08","file":"2026-12-29_12_30일09시.지오철근.txt","fid":"1_M4wwbTRqLDu6kEPtg7Nnk4L9G2pFyjM","folder":"월별정리"},{"cat":"예약","title":"12_30신아 지하.지상2대","body":"[등록자: 김차현]","at":"2026-12-29 17:05","file":"2026-12-29_12_30신아 지하.지상2대.txt","fid":"1pdVuAY16qhkGwZjkX7zpGqxvndTm9jQt","folder":"월별정리"},{"cat":"수입","title":"서한디앤씨 72만원","body":"[등록자: 김차현]","at":"2026-12-29 16:54","file":"2026-12-29_서한디앤씨 72만원.txt","fid":"1opO2nRJqvlksx6IB1xEqy3Tytq2aM4B1","folder":"수금메모"},{"cat":"수입","title":"대광건영25만원","body":"[등록자: 김차현]","at":"2026-12-29 16:53","file":"2026-12-29_대광건영25만원.txt","fid":"11DstqY6OQWSFYBiN0CAGYzGH-VZrzRFO","folder":"수금메모"},{"cat":"work_sheet","title":"현금","body":"쌍용건재뒤 주택(명가의아침)\n[등록자: 김영건]","at":"2026-12-29 10:05","file":"2026-12-29_현금_메모.txt","fid":"1wP2KsJ8bRk1O-X5m82vbxgZjUVwFNcSN","folder":"월별정리"},{"cat":"매출","title":"12_24대광건영 컨테이너이동1시간","body":"[등록자: 김차현]","at":"2026-12-28 09:19","file":"2026-12-28_12_24대광건영 컨테이너이동1시간.txt","fid":"1nUfNet9jJ0tPOOSBa9A6gTAHE97LfUR3","folder":"월별정리"},{"cat":"매출","title":"현금","body":"가업동마을 기름통상차, 지게차운반 8만원\n[등록자: 김영건]","at":"2026-12-25 12:21","file":"2026-12-25_현금.txt","fid":"19KyxKtEkLiaGIO2WS1iMZOQ_s89ywDrz","folder":"월별정리"},{"cat":"수입","title":"수입 000원","body":"12/25 삼보싸인3건\n240.000원지급\n[등록자: 권철오]","at":"2026-12-25 10:27","file":"2026-12-25_수입 000원.txt","fid":"10VrqtpEecrrQpmhO6ovGU0NpKeMmLgG6","folder":"수금메모"},{"cat":"매출","title":"현금","body":"신세계 아울렛 자재하차 10만원\n[등록자: 김영건]","at":"2026-12-24 18:20","file":"2026-12-24_현금.txt","fid":"1U1dkOv3gymYXtnZokjtxPSjuxLU-GxLu","folder":"월별정리"},{"cat":"수입","title":"12_24 금강호이스트 64만원","body":"[등록자: 김차현]","at":"2026-12-24 16:32","file":"2026-12-24_12_24 금강호이스트 64만원.txt","fid":"1clqqG5he__XmgY-dY2PT4ko9mwaomCf4","folder":"수금메모"},{"cat":"수입","title":"넥스로지텍","body":"12.23 44만원\n[등록자: 김영건]","at":"2026-12-23 17:58","file":"2026-12-23_넥스로지텍.txt","fid":"15Zfodtu4iA0YMne_NusRm-gNPnSicBxY","folder":"수금메모"},{"cat":"예약","title":"12_24일9시 서한디앤씨","body":"[등록자: 김차현]","at":"2026-12-23 16:42","file":"2026-12-23_12_24일9시 서한디앤씨.txt","fid":"13FCsI32-8Dz2NIee9d3Nbs54qJ4ZOKkH","folder":"월별정리"},{"cat":"수입","title":"수입 000원","body":"동양자원(오계리 콘테이너상차\n150.000원입금\n[등록자: 권철오]","at":"2026-12-23 15:51","file":"2026-12-23_수입 000원.txt","fid":"1wc56mACSUKDE5DCDeLniFeh4jVARAWSx","folder":"수금메모"},{"cat":"수입","title":"수입 000원","body":"채움카 폐차상차\n80.000원입금\n린도\n200.000원입금\n[등록자: 권철오]","at":"2026-12-23 15:47","file":"2026-12-23_수입 000원.txt","fid":"1uMW2v3Wc8i0MzxkGaocNtIO5xHFTKJF4","folder":"수금메모"},{"cat":"수입","title":"현금","body":"벽돌하차운반 10만원 연라3길11\n[등록자: 김영건]","at":"2026-12-23 13:22","file":"2026-12-23_현금.txt","fid":"146A8ZpOCh7SSceiE5ndOT9ygJrmH0Na7","folder":"수금메모"},{"cat":"기타","title":"현금","body":"여주초교 복합시설\n[등록자: 김영건]","at":"2026-12-23 10:30","file":"2026-12-23_현금_메모.txt","fid":"171n9S60lVJRRZccH3JVKitZ9_Z5Pe_SF","folder":"월별정리"},{"cat":"수입","title":"12/23 선정산","body":"김영건 지급\n김차현 500만원받음\n권철오 450만원받음\n[등록자: 김차현]","at":"2026-12-23 06:48","file":"2026-12-23_12_23 선정산.txt","fid":"1uwXoHZ1G1Ov55hwn22I7yn6qrX3dy9ba","folder":"수금메모"},{"cat":"예약","title":"23일 9시경 채움렌트카 차상차","body":"[등록자: 김차현]","at":"2026-12-22 21:03","file":"2026-12-22_23일 9시경 채움렌트카 차상차.txt","fid":"18A0ywBTd0O_9Uz1CU3tAHF8a_Bi5oyZ4","folder":"월별정리"},{"cat":"예약","title":"12_23일9시 여주초.엘베하차","body":"[등록자: 김차현]","at":"2026-12-22 17:08","file":"2026-12-22_12_23일9시 여주초.엘베하차.txt","fid":"1uJw7531i2o1Y3S0waVUfMHabkl4bjVBn","folder":"월별정리"},{"cat":"수입","title":"오엔건설","body":"22일 1400만원\n[등록자: 김영건]","at":"2026-12-22 15:42","file":"2026-12-22_오엔건설.txt","fid":"1GHbhJT84qf3_oCcR_odG7q4sRrHbxuJU","folder":"수금메모"},{"cat":"수입","title":"수금 삼보이엔씨 136만원","body":"[등록자: 김차현]","at":"2026-12-21 16:03","file":"2026-12-21_수금 삼보이엔씨 136만원.txt","fid":"1ACZSS0pjsShDbgQ-Fhny5JDx6MAN77hD","folder":"수금메모"},{"cat":"수입","title":"에이치케이안전","body":"21일 24만원\n[등록자: 김영건]","at":"2026-12-21 15:35","file":"2026-12-21_에이치케이안전.txt","fid":"1KYhRfFp-U6dx2ydUymb20hsdGldvHLSg","folder":"수금메모"},{"cat":"기타","title":"현금","body":"썬밸리호텔\n[등록자: 김영건]","at":"2026-12-21 11:13","file":"2026-12-21_현금_메모.txt","fid":"1KvbCeZkra7th7et8B0GWEWv_VBhNNgGZ","folder":"월별정리"},{"cat":"예약","title":"12_22일07시 여주초.대영석건","body":"[등록자: 김차현]","at":"2026-12-21 10:48","file":"2026-12-21_12_22일07시 여주초.대영석건.txt","fid":"15PDie4j15pmYbpO5_gogRdLERA6h4vll","folder":"월별정리"},{"cat":"수입","title":"더지음건축","body":"21일 32만원 이마트물류센터\n[등록자: 김영건]","at":"2026-12-21 10:29","file":"2026-12-21_더지음건축.txt","fid":"1KLc9zRwm_FLFQSLhZmPGQVfpUMBTClGI","folder":"수금메모"},{"cat":"지출","title":"지급 오학지게차.넥스로지텍 36만원","body":"[등록자: 김차현]","at":"2026-12-19 19:58","file":"2026-12-19_지급 오학지게차.넥스로지텍 36만원.txt","fid":"1z5G38PQsPjFuL9BybFosH9CdwPPR2u2B","folder":"지출메모"},{"cat":"수입","title":"현금","body":"쌍용건재 벽돌레미탈 여주cc 8만원\n[등록자: 김영건]","at":"2026-12-19 11:01","file":"2026-12-19_현금.txt","fid":"14s3XpgxkKI--nswe0tvfrQXuL_bZLoxO","folder":"수금메모"},{"cat":"예약","title":"여주cc 08시","body":"[등록자: 김차현]","at":"2026-12-18 17:36","file":"2026-12-18_여주cc 08시.txt","fid":"1ktdF0x9piQfn8BRv47526pG0F5uR9spU","folder":"월별정리"},{"cat":"지출","title":"배출기.스카이15만원","body":"[등록자: 김차현]","at":"2026-12-18 17:34","file":"2026-12-18_배출기.스카이15만원.txt","fid":"1Csq117WptzTIv5a5Ke5XyuTrcTIA_wBj","folder":"지출메모"},{"cat":"수입","title":"성실철거","body":"17일 신세계아울렛 10만원","at":"2026-12-18 12:10","file":"2026-12-18_성실철거.txt","fid":"1hWwPgu335tLu3NZVCxD4heaqRVVE47hH","folder":"수금메모"},{"cat":"수입","title":"현금","body":"17일 월드스틸 (여주cc) 8만원","at":"2026-12-18 12:09","file":"2026-12-18_현금.txt","fid":"18fd1gCW1R8WZ1eEnkmpt5zdQdMyx0fyc","folder":"수금메모"},{"cat":"지출","title":"오학지게차 넥스로지텍 24만원김차헌","body":"","at":"2026-12-17 15:50","file":"2026-12-17_오학지게차 넥스로지텍 24만원김차헌.txt","fid":"1hHvyahwE4VF8zu5rNgx8oipV13hfOYVC","folder":"지출메모"},{"cat":"지출","title":"오학지게차.서한디앤씨16만원김차현","body":"","at":"2026-12-17 12:16","file":"2026-12-17_오학지게차.서한디앤씨16만원김차현.txt","fid":"1sBnC-qDptImQtCJWnkaNOlw_bNF7eCus","folder":"지출메모"},{"cat":"예약","title":"17일08시여주cc","body":"","at":"2026-12-16 16:58","file":"2026-12-16_17일08시여주cc.txt","fid":"1YiVEaBir6Cjo78qud5A63FrFl8VD5xG_","folder":"월별정리"},{"cat":"예약","title":"17일07시30서한디앤씨","body":"","at":"2026-12-16 16:57","file":"2026-12-16_17일07시30서한디앤씨.txt","fid":"1CODAIJplgOEPHJEr0_cwv3bTcGRnx71m","folder":"월별정리"},{"cat":"예약","title":"17일07시 아울렛 성실철거건자재하차","body":"10만원","at":"2026-12-16 11:17","file":"2026-12-16_17일07시 아울렛 성실철거건자재하차.txt","fid":"1gqOnacs39mPLDLIbPZHbwiXIqe9KTWF7","folder":"월별정리"},{"cat":"지출","title":"지급 오학 지게차 대영유리 김차현","body":"","at":"2026-12-16 09:50","file":"2026-12-16_지급 오학 지게차 대영유리 김차현.txt","fid":"1QCWlaDlFmHBx4p2iSFJ-SxntkGwKyT8b","folder":"지출메모"},{"cat":"예약","title":"16일 신의실업 7시 예약 .","body":"","at":"2026-12-15 12:58","file":"2026-12-15_16일 신의실업 7시 예약 ..txt","fid":"1uC3dyCiu6wZUs0wS6pEh_pxiu4HHwvTJ","folder":"월별정리"},{"cat":"지출","title":"지급 오학지게차 가온이엔씨 8만원 김차현","body":"","at":"2026-12-15 11:08","file":"2026-12-15_지급 오학지게차 가온이엔씨 8만원 김차현.txt","fid":"1LOzfQN8i8xxWACcTHHRxLucbvagQAUBx","folder":"지출메모"},{"cat":"기타","title":"천남리199-9(에셈컴퍼니)","body":"상호명:동양비엔에프\n배터리 설치작업","at":"2026-12-15 11:06","file":"2026-12-15_천남리199-9(에셈컴퍼니)_메모.txt","fid":"1zKG9BudzJ5ArxcJNWQyoKToV6PCfVuqc","folder":"월별정리"},{"cat":"예약","title":"15일 07시 신승에프앤티","body":"","at":"2026-12-14 16:36","file":"2026-12-14_15일 07시 신승에프앤티.txt","fid":"1FQlwUoynqWoj76cNao1fkXSpbhOtAba9","folder":"월별정리"},{"cat":"예약","title":"08시 가온 빔하차.더원현장","body":"","at":"2026-12-14 16:35","file":"2026-12-14_08시 가온 빔하차.더원현장.txt","fid":"1lkMp8Qd8oZKdhtvH3cV7dw6_0CdBMq7l","folder":"월별정리"},{"cat":"수입","title":"12/12. 지오철근2시간","body":"12/12. 지오철근2시간\n오학지게차","at":"2026-12-14 16:05","file":"2026-12-14_수입 메모.txt","fid":"1oGu4Jq7vdrn_aFKmE4Ch76ZoJjdCains","folder":"수금메모"},{"cat":"수입","title":"신아07_00","body":"","at":"2026-12-14 16:04","file":"2026-12-14_신아07_00.txt","fid":"1Goh88ZNftVlbJSv0Fowzu1cUjA91AsOf","folder":"수금메모"},{"cat":"수입","title":"15일 07_00신아 파이프","body":"","at":"2026-12-14 13:58","file":"2026-12-14_15일 07_00신아 파이프.txt","fid":"1BWMLxuyA0ZePSKzJyYtOpCiXufSnQZ7n","folder":"수금메모"},{"cat":"기타","title":"연라동300","body":"13시 태양광자재하차","at":"2026-12-14 13:20","file":"2026-12-14_연라동300_메모.txt","fid":"1pT_sJSIlALSYA-SlxDXKgqMYC74dCPxX","folder":"월별정리"},{"cat":"수입","title":"선광이엔지 8만원 김차현 카드입금","body":"선광이엔지 8만원 김차현 카드입금","at":"2026-12-13 21:30","file":"2026-12-13_수금.txt","fid":"1GpoLJw9-GyHEAKedm8SHKLuXLyq2Y9i5","folder":"수금메모"},{"cat":"지출","title":"오학지게차-지오건설-김차현","body":"오학지게차-지오건설-김차현","at":"2026-12-12 19:18","file":"2026-12-12_지급.txt","fid":"16FgGrLXl_F_JoLeZpQfssIxEG6DdzMgU","folder":"지출메모"},{"cat":"수입","title":"더원종합건설 16만원","body":"12/11\n더원종합건설 16만원\n김차현","at":"2026-12-12 14:21","file":"2026-12-12_수금.txt","fid":"1EtMVCH969t3OUUS16yeO527PJzhm8jtj","folder":"수금메모"},{"cat":"수입","title":"더원종합건설 24만원","body":"12/11\n더원종합건설 24만원\n김차현","at":"2026-12-12 14:20","file":"2026-12-12_수금.txt","fid":"1YkbJ1jggcPDNzBMMfVG5s82g0RP-VJUs","folder":"수금메모"},{"cat":"수입","title":"수금","body":"[Web발신]\n2026/12/11 15:51\n입금 264,000원\n잔액 1,349,102원\n(주)더원종합건설\n077***80904015\n기업","at":"2026-12-12 14:18","file":"2026-12-12_수금.txt","fid":"1iZ8MSK3tBIswoN7qtMaPtS-LrTvmsuFt","folder":"수금메모"},{"cat":"수입","title":"12.11 수금 영이엔씨 8만원","body":"","at":"2026-12-11 20:03","file":"2026-12-11_12.11 수금 영이엔씨 8만원.txt","fid":"1h0svE7ZgzpAkwSHz1DuS7X1TmCMRCG7S","folder":"수금메모"},{"cat":"수입","title":"12월 10일 지티일레콘 8만원 김차현","body":"12월 10일 지티일레콘 8만원 김차현","at":"2026-12-11 06:08","file":"2026-12-11_수금.txt","fid":"18KzhSXgFbO24d2YQfKN5_X6Jz_hKfO6j","folder":"수금메모"},{"cat":"수입","title":"12월 10일 신승에프앤티 24만원김차현","body":"12월 10일 신승에프앤티 24만원김차현","at":"2026-12-11 05:38","file":"2026-12-11_수금.txt","fid":"1hEqSAU-Z5lY5dKPrmzGG-aG9_p4Hl79D","folder":"수금메모"},{"cat":"수입","title":"12.9 영이엔씨 8만원","body":"12.9 영이엔씨 8만원","at":"2026-12-09 13:09","file":"12.9 영이엔씨 8만원.txt","fid":"1poU6ZFqKdy7ET6hoSLfTAHIvDNaecRK4","folder":"수금메모"},{"cat":"지출","title":"비용 12/4일","body":"비용\n12/4일 오학지게차-금강 24만원 김차현","at":"2026-12-04 13:26","file":"비용 12/4일.txt","fid":"1D9bfkJUoVZ6Nc09XHhBtVaHMyn_XzcWM","folder":"지출메모"},{"cat":"지출","title":"비용 12월2일","body":"비용\n12월2일 오학지게차-서한디앤씨,천년건설 16만원 김차현","at":"2026-12-02 13:25","file":"비용 12월2일.txt","fid":"1v-Baq99-dy3NnWvw6D-vW9-7UhPzAmsb","folder":"지출메모"},{"cat":"지출","title":"지출 12/1","body":"지출\n12/1 삼보3시간싸인분\n240,000\n삼보 축의금\n200,000\n권철오","at":"2026-12-01 21:00","file":"지출 12/1.txt","fid":"1m01_uVoexU0dEpi195nvWLRR19L8Zxr0","folder":"지출메모"},{"cat":"수입","title":"12/1 탑이엔씨","body":"12/1 탑이엔씨 560,000권철오\n\n넥스로지텍\n500,000 김영건","at":"2026-12-01 20:57","file":"12/1 탑이엔씨.txt","fid":"1s8rCZBmHVvTPB7eIKM4TVvXn8WQ9rUvi","folder":"수금메모"},{"cat":"수입","title":"12월 1일 유광토건","body":"12월 1일 유광토건 160,000 김차현 \n12월 3일 신의실업 960,000 김차현","at":"2026-12-01 11:32","file":"12월 1일 유광토건.txt","fid":"1uZvV7LS8-PW-YB6_A_tLXVgGPOxAwkHt","folder":"수금메모"},{"cat":"수입","title":"수금 12/1동화케이팅","body":"수금\n12/1동화케이팅 16만원 김영건\n\n12/2 와이에스테크\n32만원 권철오","at":"2026-12-01 01:27","file":"수금 12/1동화케이팅.txt","fid":"1odzggDszzg4tUiVzY2wX4DuzuogiZ5tR","folder":"수금메모"}]};
@@ -693,6 +1111,18 @@ const hm = d => String(d).slice(11, 16);
 const wdOf = d => WD[new Date(String(d).slice(0, 10) + 'T00:00:00').getDay()];
 const catOf = c => CAT[c] || CAT['기타'];
 
+/* 메모 원문에서 금액을 대충 읽어 수정폼 '금액' 칸에 미리 넣는다(없으면 비움) */
+function guessAmt(text) {
+  const s = String(text || '').replace(/(\d{1,3})\.(\d{3})/g, '$1$2').replace(/,/g, '');
+  const m = /(\d+(?:\.\d+)?)\s*(만\s*원|만|천\s*원|원)/.exec(s);
+  if (!m) return '';
+  const n = parseFloat(m[1]);
+  const u = m[2].replace(/\s/g, '');
+  if (u.indexOf('만') === 0) return Math.round(n * 10000);
+  if (u === '천원') return Math.round(n * 1000);
+  return Math.round(n);
+}
+
 function paint() {
   /* v48: 방금 올림 · 반영 대기 — 이 폰(localStorage)·다른 폰(Apps Script)에서 방금 저장한 메모를 맨 위에 */
   curItems = [];
@@ -703,7 +1133,19 @@ function paint() {
     file: it.from === 'remote' ? (it.file || '') : '이 폰에서 방금 올림',
     fid: it.fid || '', staff: it.staff || '', pending: true
   }));
-  const rows = pendAll.concat(DATA.memos || []);
+  /* v50: ✏️ 수정 — 저장하는 즉시 이 화면에 새 값(날짜·구분·제목·내용)으로 바뀐다(optimistic) */
+  const rows = pendAll.concat(DATA.memos || []).map(r => {
+    if (!window.GaeopEdits) return r;
+    const it = { kind: 'memo', fid: r.fid || '', up: r.at || '', at: r.at || '', staff: r.staff || '', title: r.title || '', cat: (CAT[r.cat] ? r.cat : '기타') };
+    const e = GaeopEdits.check(it);
+    if (!e || !e.fields) return r;
+    const f = e.fields, nr = Object.assign({}, r, { _edit: e });
+    if (f.date) nr.at = f.date + ' ' + (String(r.at).slice(11, 16) || '00:00');
+    if (f.cat) nr.cat = f.cat;
+    if (f.title != null) nr.title = f.title;
+    if (f.body != null) nr.body = f.body;
+    return nr;
+  });
   $('folderLink').href = FD['수금메모'] ? FOLDER_URL(FD['수금메모']) : '#';
 
   const counts = { '전체': rows.length, '수입': 0, '지출': 0, '매출': 0, '예약': 0, '기타': 0 };
@@ -732,22 +1174,28 @@ function paint() {
     return;
   }
 
+  /* v50 (2026-12-31 차현님 "최신순상단"): 날짜·구분으로 다시 묶지 않고 등록 시각 내림차순 — 방금 올린 것·방금 수정한 것이 맨 위 */
+  filtered.sort((a, b) => String(b.at).localeCompare(String(a.at)) || String(b.fid || '').localeCompare(String(a.fid || '')));
   const byDate = {};
   filtered.forEach(r => { const d = String(r.at).slice(0, 10); (byDate[d] = byDate[d] || []).push(r); });
   const dkeys = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
 
-  const CAT_ORDER = ['예약', '지출', '수입', '매출', '기타'];
   const renderCard = r => {
     const c = catOf(r.cat);
     const body = (r.body || '').trim();
     const showBody = body && body.replace(/\s+/g, ' ').trim() !== (r.title || '').replace(/\s+/g, ' ').trim();
-    const idx = curItems.push({ kind: 'memo', fid: r.fid || '', up: r.at || '', at: r.at || '', staff: r.staff || '',
-      title: r.title || '', cat: (CAT[r.cat] ? r.cat : '기타') }) - 1;
-    const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
+    const d0 = String(r.at).slice(0, 10);
+    const locked = !r.pending && d0 < '2026-12-01';
+    const item = { kind: 'memo', fid: r.fid || '', up: r.at || '', at: r.at || '', staff: r.staff || '',
+      title: r.title || '', cat: (CAT[r.cat] ? r.cat : '기타'), locked: locked, lockReason: '전월 마감',
+      base: { date: d0, cat: (CAT[r.cat] ? r.cat : '기타'), title: r.title || '', body: r.body || '', amount: guessAmt((r.title || '') + ' ' + (r.body || '')) } };
+    const idx = curItems.push(item) - 1;
+    const mk = (window.GaeopMarks ? GaeopMarks.check(item) : null);
     return '<article class="card ' + c.cls + (r.pending ? ' pending-card' : '') + (mk ? ' is-deleted' : '') + '">'
       + '<div class="card-body">'
       + '<div class="card-top"><span><span class="entry-badge ' + c.cls + '">' + c.label + '</span>'
-      + (r.pending ? '<span class="pending-pill">방금 올림 · 반영 대기</span>' : '') + '</span>'
+      + (r.pending ? '<span class="pending-pill">방금 올림 · 반영 대기</span>' : '')
+      + (window.GaeopEdits ? ' ' + GaeopEdits.badgeHtml(item) : '') + '</span>'
       + (mk ? '<span class="del-stamp" aria-label="삭제">삭제</span>' : '')
       + '<span class="memo-time">' + hm(r.at) + '</span></div>'
       + '<div class="memo-title">' + esc(r.title || '메모') + '</div>'
@@ -755,25 +1203,17 @@ function paint() {
       + '<div class="card-bot"><span class="src">' + (r.pending && r.staff ? '👤 ' + esc(r.staff) + ' · ' : '')
       + esc(r.folder || '') + (r.folder && r.file ? ' · ' : '') + esc(r.file || '') + '</span>'
       + '<span class="bot-right">' + (r.fid ? '<a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' : '')
-      + delBtnHtml(idx, mk) + '</span>'
+      + delBtnHtml(idx, mk) + ' ' + (window.GaeopEdits ? GaeopEdits.btnHtml(idx, item) : '') + '</span>'
       + '</div></div></article>';
   };
 
   let html = '';
   dkeys.forEach(d => {
-    const list = byDate[d].slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
-    const byCat = {};
-    list.forEach(r => { const k = CAT_ORDER.includes(r.cat) ? r.cat : '기타'; (byCat[k] = byCat[k] || []).push(r); });
-    const cats = CAT_ORDER.filter(k => byCat[k] && byCat[k].length);
+    const list = byDate[d];   /* 이미 at 내림차순(최신이 위) */
+    const cats = ['예약', '지출', '수입', '매출', '기타'].filter(k => list.some(r => (r.cat || '기타') === k));
     html += '<div class="day-group"><div class="day-head"><span>' + md(d) + ' (' + wdOf(d) + ') · ' + list.length + '건</span>'
-      + '<span class="dh-sub">' + cats.map(k => k + ' ' + byCat[k].length).join(' · ') + '</span></div>';
-    cats.forEach(k => {
-      if (selCat === '전체') {
-        const c = catOf(k);
-        html += '<div class="cat-subhead"><span class="entry-badge ' + c.cls + '">' + c.label + '</span><span>' + byCat[k].length + '건</span></div>';
-      }
-      byCat[k].forEach(r => { html += renderCard(r); });
-    });
+      + '<span class="dh-sub">' + cats.map(k => k + ' ' + list.filter(r => (r.cat || '기타') === k).length).join(' · ') + '</span></div>';
+    list.forEach(r => { html += renderCard(r); });
     html += '</div>';
   });
   area.innerHTML = html;
@@ -786,6 +1226,8 @@ function stat(label, val, sub) {
 document.addEventListener('click', e => {
   const delb = e.target.closest('[data-delx]');
   if (delb) { handleDel(delb); return; }
+  const edb = e.target.closest('[data-editx]');
+  if (edb) { if (window.GaeopEdits) GaeopEdits.open(curItems[parseInt(edb.dataset.editx, 10)]); return; }
   const chip = e.target.closest('.chip');
   if (chip && chip.dataset.cat) { selCat = chip.dataset.cat; paint(); }
 });
@@ -799,6 +1241,9 @@ if (window.GaeopPending) {
 }
 if (window.GaeopMarks) {
   GaeopMarks.init('memo', { onChange: paint });
+}
+if (window.GaeopEdits) {
+  GaeopEdits.init('memo', { onChange: paint });
 }
 paint();
 

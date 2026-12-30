@@ -254,7 +254,7 @@
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
     <a class="back-home" href="../index.html?staff=1">📷 스캔으로</a>
     <a class="back-home" href="./?v=67">📋 작업확인서</a>
-    <a class="back-home" href="./memo.html?v=46">📝 메모</a>
+    <a class="back-home" href="./memo.html?v=47">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=39">📑 배차일보</a>
   </div>
 
@@ -678,9 +678,427 @@
     toast: showToast
   };
 })();
+
+/* ===== v50 (2026-12-31): ✏️ 바로 수정 (작업확인서 · 영수증 · 메모) =====
+   항목 아래 '✏️ 수정' → 원본 썸네일 + 수정 폼 → '저장' 누르면
+   ① 이 폰 localStorage('gaeop_edits_v1')에 즉시 저장하고 화면을 새 값으로 바로 바꾼다(optimistic)
+   ② Apps Script action=mark_edit 로 edit_marks.json 에 저장 → 다음 marks_sync 회차가 장부·PDF에 기계적으로 반영
+   ③ 반영이 끝나면 marks_sync 가 mark_edit_done → 화면 배지가 '수정 반영 대기' → '수정됨' 으로 바뀐다.
+   마감된 건은 단추 자체가 '🔒 마감'(disabled) 로 잠긴다. */
+(function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var LS = 'gaeop_edits_v1';
+  var TITLE = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모' };
+  var FIELD_DEFS = {
+    work_sheet: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'client', label: '거래처', type: 'text' },
+      { k: 'work', label: '작업내용', type: 'text' },
+      { k: 'equip', label: '장비/차종 (톤수)', type: 'text', ph: '예: 5톤 지게차' },
+      { k: 'hours', label: '시간/수량', type: 'number', step: '0.5' },
+      { k: 'amount', label: '금액 (원)', type: 'number' },
+      { k: 'worker', label: '작업자', type: 'select', options: ['김차현', '권철오', '김영건'] },
+      { k: 'note', label: '비고', type: 'text' }
+    ],
+    receipt: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'merchant', label: '가맹점/거래처', type: 'text' },
+      { k: 'detail', label: '내역', type: 'text' },
+      { k: 'amount', label: '금액 (원)', type: 'number' },
+      { k: 'person', label: '지출자', type: 'select', options: ['김차현', '권철오', '김영건'] },
+      { k: 'note', label: '비고', type: 'text' }
+    ],
+    memo: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'cat', label: '구분', type: 'select', options: ['수입', '지출', '매출', '예약', '기타'] },
+      { k: 'title', label: '제목', type: 'text' },
+      { k: 'amount', label: '금액 (원 · 비우면 원문에서 읽음)', type: 'number' },
+      { k: 'body', label: '내용 (원문 그대로)', type: 'textarea' }
+    ]
+  };
+  var E = { kind: '', opts: {}, edits: {}, tried: false, poll: null, toastTimer: null, lastFetch: 0 };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function fmtMin(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function nowKstMin() { return fmtMin(Date.now() + 9 * 3600 * 1000); }
+  function normTxt(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; });
+  }
+  function readLocal() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.edits && typeof o.edits === 'object') o = o.edits;
+    return o;
+  }
+  function writeLocal() { try { localStorage.setItem(LS, JSON.stringify(E.edits)); } catch (e) {} }
+
+  /* 이름표 — 삭제 도장(GaeopMarks)과 같은 규칙 */
+  function keyOf(kind, it) {
+    if (it.fid) return kind + ':f:' + it.fid;
+    if (kind === 'work_sheet' && it.f) return kind + ':n:' + it.f;
+    var t = it.up || it.at || '';
+    if (kind === 'memo') return kind + ':t:' + t + '|' + normTxt(it.cat || '') + '|' + normTxt(it.title || '');
+    return kind + ':t:' + t + '|' + normTxt(it.staff || '') + '|' + normTxt(it.title || '');
+  }
+
+  function findEdit(kind, it) {
+    if (!it) return null;
+    var edits = E.edits;
+    var k = keyOf(kind, it);
+    if (edits[k]) return edits[k];
+    if (it.fid && edits[kind + ':f:' + it.fid]) return edits[kind + ':f:' + it.fid];
+    var up = parseMin(it.up || it.at || '');
+    if (up == null) return null;
+    var best = null, bestGap = 3 * 60000 + 1;
+    for (var ek in edits) {
+      if (!Object.prototype.hasOwnProperty.call(edits, ek)) continue;
+      var e = edits[ek];
+      if (!e || e.kind !== kind) continue;
+      if (e.fid && it.fid && String(e.fid) !== String(it.fid)) continue;
+      var eu = parseMin(e.up || e.at || '');
+      if (eu == null) continue;
+      var gap = Math.abs(eu - up);
+      if (gap > 3 * 60000) continue;
+      if (kind === 'memo') {
+        if (normTxt(e.title) !== normTxt(it.title)) continue;
+      } else if (e.staff && it.staff && normTxt(e.staff) !== normTxt(it.staff)) {
+        continue;
+      }
+      if (gap < bestGap) { bestGap = gap; best = e; }
+    }
+    return best;
+  }
+
+  function showToast(text, color) {
+    var el = document.getElementById('editToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'editToast';
+      el.className = 'edit-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.style.background = color || '#1d4ed8';
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (E.toastTimer) clearTimeout(E.toastTimer);
+    E.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function injectCss() {
+    if (document.getElementById('editCss')) return;
+    var st = document.createElement('style');
+    st.id = 'editCss';
+    st.textContent = ''
+      + '.edit-btn{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;min-height:40px;box-sizing:border-box;'
+      + 'border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer;line-height:1.2;white-space:nowrap;}'
+      + '.edit-btn:active{opacity:.75;}'
+      + '.lock-btn{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;min-height:40px;box-sizing:border-box;'
+      + 'border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;line-height:1.2;white-space:nowrap;cursor:not-allowed;opacity:.8;}'
+      + '.edit-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;}'
+      + '.edit-badge.wait{background:#fef3c7;color:#b45309;border:1px solid #fcd34d;}'
+      + '.edit-badge.done{background:#dcfce7;color:#15803d;border:1px solid #86efac;}'
+      + '.edit-summary{display:block;width:100%;text-align:center;font-size:11.5px;font-weight:700;color:#1d4ed8;padding:2px 8px 4px;word-break:keep-all;}'
+      + '.edit-modal{position:fixed;inset:0;z-index:320;display:none;align-items:flex-start;justify-content:center;padding:14px;background:rgba(6,12,24,.6);overflow-y:auto;-webkit-overflow-scrolling:touch;}'
+      + '.edit-modal.on{display:flex;}'
+      + '.edit-modal-box{width:100%;max-width:430px;background:var(--surface);color:var(--ink);border-radius:18px;padding:16px 14px 14px;box-shadow:0 16px 40px rgba(0,0,0,.35);margin:auto 0;}'
+      + '.edit-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}'
+      + '.edit-modal-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;}'
+      + '.edit-x{border:0;background:var(--surface-2);color:var(--ink);width:40px;height:40px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;}'
+      + '.edit-modal-sub{font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 8px;line-height:1.45;word-break:keep-all;}'
+      + '.edit-thumb{display:block;width:100%;max-height:190px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#0b1120;margin-bottom:10px;cursor:zoom-in;}'
+      + '.edit-row{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}'
+      + '.edit-row label{font-size:11.5px;font-weight:800;color:var(--muted);}'
+      + '.edit-row input,.edit-row select,.edit-row textarea{width:100%;min-height:42px;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-family:inherit;}'
+      + '.edit-row textarea{min-height:76px;resize:vertical;line-height:1.45;}'
+      + '.edit-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}'
+      + '.edit-btns{display:flex;gap:8px;margin-top:12px;}'
+      + '.edit-btns button{flex:1;min-height:46px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid var(--line);}'
+      + '.edit-cancel{background:var(--surface-2);color:var(--ink);}'
+      + '.edit-save{background:#2563eb;border-color:#2563eb;color:#fff;}'
+      + '.edit-undo{background:#fff1f2;border-color:#fecaca;color:#dc2626;}'
+      + '.edit-btns button:active{opacity:.8;}'
+      + '.edit-toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:340;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;padding:10px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(37,99,235,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;}'
+      + '.edit-toast.show{opacity:1;transform:translate(-50%,0);}'
+      + '@media (prefers-color-scheme: dark){.edit-btn{background:#172554;border-color:#1e40af;color:#93c5fd;}.edit-badge.wait{background:#3b2f0b;color:#fcd34d;border-color:#92400e;}.edit-badge.done{background:#0f2e1a;color:#86efac;border-color:#166534;}.edit-summary{color:#93c5fd;}}';
+    document.head.appendChild(el_style(st));
+    function el_style(s) { return s; }
+  }
+
+  function jsonp(params, done) {
+    var cbName = 'gaeopEdit_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cbName + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function sendEdit(e, undo) {
+    var q = '&action=mark_edit'
+      + '&k=' + encodeURIComponent(e.k)
+      + '&kind=' + encodeURIComponent(e.kind)
+      + '&at=' + encodeURIComponent(e.at || '')
+      + '&up=' + encodeURIComponent(e.up || '')
+      + '&staff=' + encodeURIComponent(e.staff || '')
+      + '&title=' + encodeURIComponent(e.title || '')
+      + '&fid=' + encodeURIComponent(e.fid || '')
+      + '&fields=' + encodeURIComponent(JSON.stringify(e.fields || {}))
+      + (undo ? '&undo=1' : '');
+    jsonp(q, function (res) {
+      if (res && res.ok && !undo && E.edits[e.k] === e) { e.s = 1; if (res.state) e.state = res.state; writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+    });
+  }
+
+  function fetchEdits(force) {
+    if (E.tried && !force) return;
+    E.tried = true;
+    E.lastFetch = Date.now();
+    jsonp('&action=get_edits', function (res) {
+      if (!res || !res.ok || !res.edits) return;
+      var remote = res.edits, loc = E.edits, changed = false;
+      for (var k in loc) {
+        if (!Object.prototype.hasOwnProperty.call(loc, k)) continue;
+        if (loc[k] && loc[k].s === 1 && !remote[k]) { delete loc[k]; changed = true; }
+      }
+      for (var rk in remote) {
+        if (!Object.prototype.hasOwnProperty.call(remote, rk)) continue;
+        var rm = remote[rk], cur = loc[rk];
+        if (!cur || cur.s !== 0) {
+          if (rm) {
+            /* 화면에서 방금 저장한 값(local)이 아직 서버에 닿기 전이면 서버 응답이 옛것 — s=0 이면 덮지 않는다 */
+            rm.s = 1; loc[rk] = rm; changed = true;
+          }
+        } else if (cur && cur.s === 0 && rm.state === 'applied') {
+          cur.state = 'applied'; changed = true;
+        }
+      }
+      if (changed) { writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+      schedulePoll();
+    });
+  }
+  function schedulePoll() {
+    if (E.poll) clearTimeout(E.poll);
+    E.poll = null;
+    var hasPending = false;
+    for (var k in E.edits) if (Object.prototype.hasOwnProperty.call(E.edits, k) && E.edits[k].state !== 'applied') { hasPending = true; break; }
+    if (hasPending) E.poll = setTimeout(function () { fetchEdits(true); }, 15000);
+  }
+
+  function summaryOf(e) {
+    if (!e || !e.fields) return '';
+    var f = e.fields, p = [];
+    if (e.kind === 'work_sheet') {
+      if (f.date) p.push(String(f.date).slice(5).replace('-', '/'));
+      if (f.client) p.push(f.client);
+      if (f.work) p.push(f.work);
+      if (f.equip) p.push(f.equip);
+      if (f.hours) p.push(f.hours + '시간');
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+      if (f.worker) p.push(f.worker);
+    } else if (e.kind === 'receipt') {
+      if (f.merchant) p.push(f.merchant);
+      if (f.detail) p.push(f.detail);
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+      if (f.person) p.push(f.person);
+    } else {
+      if (f.cat) p.push(f.cat);
+      if (f.title) p.push(f.title);
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+    }
+    return p.join(' · ');
+  }
+
+  function closeEditor() {
+    var ov = document.getElementById('editModal');
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    document.removeEventListener('keydown', onKeyEdit);
+    document.body.style.overflow = '';
+  }
+  function onKeyEdit(e) { if (e.key === 'Escape') closeEditor(); }
+
+  function openEditor(item) {
+    if (!item || item.locked) return;
+    injectCss();
+    closeEditor();
+    var kind = item.kind || E.kind;
+    var defs = FIELD_DEFS[kind] || [];
+    var cur = (findEdit(kind, item) || {}).fields || item.base || {};
+    var ov = document.createElement('div');
+    ov.id = 'editModal';
+    ov.className = 'edit-modal on';
+    var h = '<div class="edit-modal-box" role="dialog" aria-modal="true" aria-label="바로 수정">'
+      + '<div class="edit-modal-head"><h3>✏️ ' + esc(TITLE[kind] || '') + ' 바로 수정</h3>'
+      + '<button type="button" class="edit-x" aria-label="닫기">✕</button></div>'
+      + '<p class="edit-modal-sub">저장하면 이 화면에 바로 바뀌고, 장부(배차일보·비용표·수금표·매출표·PDF)에도 자동으로 기계 반영됩니다. 적은 그대로 들어갑니다.</p>';
+    if (item.image) {
+      h += '<img class="edit-thumb" id="editThumb" src="' + item.image + '" alt="원본 스캔">';
+    }
+    defs.forEach(function (d) {
+      var v = cur[d.k] == null ? '' : String(cur[d.k]);
+      h += '<div class="edit-row"><label for="edf_' + d.k + '">' + esc(d.label) + '</label>';
+      if (d.type === 'select') {
+        h += '<select id="edf_' + d.k + '" data-f="' + d.k + '">';
+        var opts = d.options.slice();
+        if (v && opts.indexOf(v) < 0) opts.unshift(v);
+        if (kind === 'work_sheet' && d.k === 'worker' || kind === 'receipt' && d.k === 'person') { /* keep */ }
+        opts.forEach(function (o) { h += '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; });
+        h += '</select>';
+      } else if (d.type === 'textarea') {
+        h += '<textarea id="edf_' + d.k + '" data-f="' + d.k + '">' + esc(v) + '</textarea>';
+      } else {
+        h += '<input id="edf_' + d.k + '" data-f="' + d.k + '" type="' + d.type + '"'
+          + (d.step ? ' step="' + d.step + '"' : '') + (d.type === 'number' ? ' inputmode="decimal"' : '')
+          + (d.ph ? ' placeholder="' + esc(d.ph) + '"' : '') + ' value="' + esc(v) + '">';
+      }
+      h += '</div>';
+    });
+    var hasEdit = !!findEdit(kind, item);
+    h += '<div class="edit-btns">'
+      + (hasEdit ? '<button type="button" class="edit-undo">↩ 수정 취소</button>' : '')
+      + '<button type="button" class="edit-cancel">취소</button>'
+      + '<button type="button" class="edit-save">💾 저장</button></div></div>';
+    ov.innerHTML = h;
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyEdit);
+
+    ov.addEventListener('click', function (ev) {
+      if (ev.target === ov || ev.target.closest('.edit-x') || ev.target.closest('.edit-cancel')) { closeEditor(); return; }
+      if (ev.target.closest('.edit-undo')) { window.GaeopEdits.remove(item); closeEditor(); return; }
+      if (ev.target.closest('.edit-save')) {
+        var fields = {};
+        var bad = '';
+        defs.forEach(function (d) {
+          var el = document.getElementById('edf_' + d.k);
+          if (!el) return;
+          var val = String(el.value == null ? '' : el.value);
+          if (d.type === 'textarea') val = val.replace(/\r\n/g, '\n').replace(/\s+$/, '');
+          else val = val.trim();
+          if (d.type === 'number') {
+            if (val === '') { fields[d.k] = null; return; }
+            var n = Number(String(val).replace(/,/g, ''));
+            if (isNaN(n)) { bad = d.label; return; }
+            fields[d.k] = n;
+          } else {
+            fields[d.k] = val;
+          }
+        });
+        if (bad) { showToast(bad + ' 값이 숫자가 아니에요', '#dc2626'); return; }
+        if (!fields.date) { showToast('날짜를 넣어 주세요', '#dc2626'); return; }
+        if (kind === 'work_sheet' && !fields.client) { showToast('거래처를 넣어 주세요', '#dc2626'); return; }
+        if (kind === 'receipt' && !fields.amount) { showToast('금액을 넣어 주세요', '#dc2626'); return; }
+        window.GaeopEdits.save(item, fields);
+        closeEditor();
+      }
+    });
+    var th = document.getElementById('editThumb');
+    if (th) th.addEventListener('click', function () { if (E.opts.onZoom) E.opts.onZoom(item.image, item.cap || ''); });
+  }
+
+  function saveEdit(item, fields) {
+    if (!item) return null;
+    var kind = item.kind || E.kind;
+    var k = keyOf(kind, item);
+    var now = nowKstMin();
+    var old = E.edits[k];
+    var e = {
+      k: k, kind: kind, at: now, up: item.up || item.at || '', staff: item.staff || '', title: item.title || '',
+      fid: item.fid || '', fields: fields, state: 'pending', s: 0
+    };
+    if (old && old.k !== k) { /* 다른 이름표의 옛 수정이 있으면 지운다 */ try { delete E.edits[old.k]; } catch (e0) {} }
+    E.edits[k] = e;
+    writeLocal();
+    if (E.opts.onChange) E.opts.onChange();       /* optimistic — 저장 누른 즉시 화면을 새 값으로 */
+    sendEdit(e, false);
+    showToast('수정 저장됨 · 바로 반영', '#1d4ed8');
+    schedulePoll();
+    return e;
+  }
+
+  function removeEdit(item) {
+    if (!item) return false;
+    var e = findEdit(item.kind || E.kind, item);
+    if (!e) return false;
+    delete E.edits[e.k];
+    writeLocal();
+    if (E.opts.onChange) E.opts.onChange();
+    sendEdit(e, true);
+    showToast('수정 취소됨', '#64748b');
+    return true;
+  }
+
+  window.GaeopEdits = {
+    init: function (kind, opts) {
+      E.kind = kind;
+      E.opts = opts || {};
+      E.edits = readLocal();
+      injectCss();
+      setTimeout(function () { fetchEdits(false); }, 60);
+      window.addEventListener('pageshow', function (ev) { if (ev.persisted) { fetchEdits(true); } });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - E.lastFetch > 4000) fetchEdits(true); });
+    },
+    check: function (item) { return findEdit((item && item.kind) || E.kind, item) || null; },
+    btnHtml: function (idx, item) {
+      if (!item) return '';
+      if (item.locked) return '<button class="lock-btn" type="button" disabled aria-disabled="true" title="' + esc(item.lockReason || '마감') + '">🔒 마감</button>';
+      return '<button class="edit-btn" type="button" data-editx="' + idx + '">✏️ 수정</button>';
+    },
+    badgeHtml: function (item) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e) return '';
+      return e.state === 'applied'
+        ? '<span class="edit-badge done">✓ 수정됨</span>'
+        : '<span class="edit-badge wait">✏️ 수정 반영 대기</span>';
+    },
+    summaryHtml: function (item) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e) return '';
+      var s = summaryOf(e);
+      return s ? '<span class="edit-summary">✏️ ' + esc(s) + '</span>' : '';
+    },
+    view: function (item, base) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e || !e.fields) return base;
+      var out = {};
+      for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+      for (var f in e.fields) if (Object.prototype.hasOwnProperty.call(e.fields, f) && e.fields[f] !== null && e.fields[f] !== '') out[f] = e.fields[f];
+      return out;
+    },
+    open: openEditor,
+    save: saveEdit,
+    remove: removeEdit,
+    refresh: function () { fetchEdits(true); },
+    toast: showToast
+  };
+})();
 </script>
 <script>
-const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-30 18:17"};
+const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-31 01:01"};
 const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 
@@ -731,7 +1149,21 @@ function stepShot(d) {
 }
 
 function paint() {
-  const rows = DATA.rows;
+  /* v50: ✏️ 수정 — 저장하는 즉시 이 화면에 새 값(가맹점·내역·금액·지출자·날짜)으로 바뀐다(optimistic) */
+  const rows = DATA.rows.map(r => {
+    if (!window.GaeopEdits) return r;
+    const it = { kind: 'receipt', fid: r.fid || '', up: r.up || '', staff: r.p || '', title: r.m || '' };
+    const e = GaeopEdits.check(it);
+    if (!e || !e.fields) return r;
+    const f = e.fields, nr = Object.assign({}, r, { _edit: e });
+    if (f.date) nr.d = f.date;
+    if (f.merchant != null) nr.m = f.merchant;
+    if (f.detail != null) nr.x = f.detail;
+    if (f.amount != null) nr.a = f.amount;
+    if (f.person) nr.p = f.person;
+    if (f.note != null) nr.n = f.note;
+    return nr;
+  });
   curItems = [];
   $('folderLink').href = FOLDER;
 
@@ -791,7 +1223,7 @@ function paint() {
     PEND.forEach(it => {
       const cap = '방금 올림 · ' + upLabel(it.at) + (it.staff ? ' · ' + it.staff : '') + (it.title ? ' · ' + it.title : '');
       shots.push({src: it.image, cap});
-      const idx = curItems.push({ kind: 'receipt', fid: it.fid || '', up: it.at || '', at: it.at || '', staff: it.staff || '', title: it.title || '' }) - 1;
+      const idx = curItems.push({ kind: 'receipt', fid: it.fid || '', up: it.at || '', at: it.at || '', staff: it.staff || '', title: it.title || '', locked: false, lockReason: '', base: {}, image: it.image, cap }) - 1;
       const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
       html += '<article class="card pending-card' + (mk ? ' is-deleted' : '') + '">'
         + '<button class="shot" type="button" data-src="' + it.image + '" data-cap="' + esc(cap) + '">'
@@ -801,13 +1233,14 @@ function paint() {
         + '<div class="card-body"><div class="card-top"><div class="client-name">' + esc(it.title || '영수증') + '</div>'
         + (it.staff ? '<span class="worker-pill">' + esc(it.staff) + '</span>' : '') + '</div>'
         + (it.note ? '<div class="work-desc">' + esc(it.note) + '</div>' : '')
-        + '<div class="card-bot"><span>' + upLabel(it.at) + ' 올림</span><span class="bot-right"><span class="pending-pill">방금 올림 · 반영 대기</span>' + delBtnHtml(idx, mk) + '</span></div>'
+        + '<div class="card-bot"><span>' + upLabel(it.at) + ' 올림</span><span class="bot-right"><span class="pending-pill">방금 올림 · 반영 대기</span>' + delBtnHtml(idx, mk) + ' ' + (window.GaeopEdits ? GaeopEdits.btnHtml(idx, curItems[idx]) + ' ' + GaeopEdits.badgeHtml(curItems[idx]) : '') + '</span></div>'
+        + (window.GaeopEdits ? GaeopEdits.summaryHtml(curItems[idx]) : '')
         + '</div></article>';
     });
     html += '</div>';
   }
   dkeys.forEach(d => {
-    const list = byDate[d];
+    const list = byDate[d].slice().sort((a, b) => String(b.t || '').localeCompare(String(a.t || '')) || String(b.img || '').localeCompare(String(a.img || '')));   /* v50: 같은 날 안에서도 결제 시각 늦은 것이 위(최신순) */
     const amt = list.reduce((s, r) => s + (Number(r.a) || 0), 0);
     html += '<div class="day-group"><div class="day-head"><span>' + dateLabel(d) + ' · ' + list.length + '장</span>'
       + '<span class="dh-sub">' + num(amt) + '원</span></div>';
@@ -815,8 +1248,11 @@ function paint() {
       const src = 'imgs/' + r.img;
       const cap = dateLabel(r.d) + ' ' + r.m + ' / ' + r.p + ' / ' + num(r.a) + '원';
       shots.push({src, cap});
-      const idx = curItems.push({ kind: 'receipt', fid: r.fid || '', up: r.up || '', at: '', staff: r.p || '', title: r.m || '' }) - 1;
-      const mk = (window.GaeopMarks ? GaeopMarks.check(curItems[idx]) : null);
+      const locked = String(r.d) < '2026-12-01';
+      const item = { kind: 'receipt', fid: r.fid || '', up: r.up || '', at: '', staff: r.p || '', title: r.m || '', locked: locked, lockReason: '전월 마감', image: src, cap,
+        base: { date: r.d, merchant: r.m || '', detail: r.x || '', amount: r.a || null, person: r.p || '', note: r.n || '' } };
+      const idx = curItems.push(item) - 1;
+      const mk = (window.GaeopMarks ? GaeopMarks.check(item) : null);
       html += '<article class="card' + (mk ? ' is-deleted' : '') + '">'
         + '<button class="shot" type="button" data-src="' + src + '" data-cap="' + esc(cap) + '">'
         + '<img src="' + src + '" alt="' + esc(r.m) + ' 영수증" loading="lazy">'
@@ -826,7 +1262,8 @@ function paint() {
         + '<span class="worker-pill">' + esc(r.p) + '</span></div>'
         + '<div class="work-desc">' + esc(r.x) + (r.n ? ' · ' + esc(r.n) : '') + '</div>'
         + '<div class="card-bot"><span>' + (r.t ? esc(r.t) + ' 결제 · ' : '') + '<span class="amt">' + num(r.a) + '원</span></span>'
-        + '<span class="bot-right"><a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' + delBtnHtml(idx, mk) + '</span></div>'
+        + '<span class="bot-right"><a class="doc-btn" href="' + FILE_URL(r.fid) + '" target="_blank" rel="noopener">원본</a>' + delBtnHtml(idx, mk) + ' ' + (window.GaeopEdits ? GaeopEdits.btnHtml(idx, item) + ' ' + GaeopEdits.badgeHtml(item) : '') + '</span></div>'
+        + (window.GaeopEdits ? GaeopEdits.summaryHtml(item) : '')
         + '</div></article>';
     });
     html += '</div>';
@@ -848,6 +1285,8 @@ document.addEventListener('click', e => {
   }
   const delb = e.target.closest('[data-delx]');
   if (delb) { handleDel(delb); return; }
+  const edb = e.target.closest('[data-editx]');
+  if (edb) { if (window.GaeopEdits) GaeopEdits.open(curItems[parseInt(edb.dataset.editx, 10)]); return; }
   const shot = e.target.closest('[data-src]');
   if (shot) { openShot(shot.dataset.src, shot.dataset.cap); return; }
 });
@@ -873,6 +1312,9 @@ if (window.GaeopPending) {
 }
 if (window.GaeopMarks) {
   GaeopMarks.init('receipt', { onChange: paint });
+}
+if (window.GaeopEdits) {
+  GaeopEdits.init('receipt', { onChange: paint, onZoom: function (src, cap) { openShot(src, cap); } });
 }
 paint();
 

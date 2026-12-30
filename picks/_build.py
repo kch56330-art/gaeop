@@ -13,6 +13,8 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    ("camera-detector-door-alarm", "불법촬영카메라 탐지기+경보기 (호텔·숙소 숨은 카메라 탐지 · 문고리 경보기 · 빨간 뷰파인더 · 스트랩 포함)", "디지털·가전", None, 30000, None, None, "무료배송",
+     "https://link.coupang.com/a/jTwoGRRO32", "work/shorts-camera-alarm-20261230/img/cd_clean.png"),
     ("gmktec-nucbox-k12-r7h255-16-512gb", "GMKtec NucBox K12 미니PC AMD 라이젠 7 H 255 (16GB · 512GB · 윈도우 11 프로 · 라데온 780M)", "디지털·가전", 23, 999000, 1299000, None, "로켓배송",
      "https://link.coupang.com/a/jS2caSlPwG", "work/shorts-gmktec-k12-20261230/img/gm_1.495_1.jpg"),
     ("aurzen-zip-tri-fold-projector", "AURZEN ZIP 3단 접이식 미니 빔프로젝터 (그레이 · 280g · 720p DLP · 100 ANSI 루멘 · 내장배터리)", "디지털·가전", None, 656200, None, None, "무료배송",

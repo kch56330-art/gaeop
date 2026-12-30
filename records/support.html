@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📁 지원서류 정리 · 가업지게차</title>
+<style>
+  :root {
+    --navy: #0f2942; --ink: #0f172a; --muted: #64748b; --line: #dbe3ee;
+    --surface: #ffffff; --surface-2: #f1f5f9; --bg: #f4f7fb; --orange: #f97316; --blue: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 14px; line-height: 1.45; }
+  a { color: var(--blue); }
+  .topnav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+  .topnav a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #1e3a5f; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .topnav a.on { background: #fff1ed; border-color: var(--orange); color: #c2410c; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 14px 12px 40px; }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  h1 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.02em; color: var(--navy); }
+  .sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .head-btns { display: flex; align-items: center; gap: 6px; }
+  .ver { font-size: 10.5px; font-weight: 800; color: #64748b; background: var(--surface-2); border-radius: 999px; padding: 4px 8px; }
+  .refresh { border: 1.5px solid #bfdbfe; background: #eff6ff; color: var(--blue); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 8px; margin: 0 -2px; scrollbar-width: thin; }
+  .chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .chip .cnt { font-size: 11px; font-weight: 800; color: #64748b; background: #f1f5f9; border-radius: 999px; padding: 1px 6px; }
+  .chip.on { border-color: var(--orange); background: #fff1ed; color: #c2410c; }
+  .chip.on .cnt { background: #ffedd5; color: #9a3412; }
+  .meta-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+  .meta-line b { color: var(--ink); }
+  .tbl-wrap { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+  table.support-tbl { border-collapse: collapse; width: 100%; min-width: 980px; }
+  table.support-tbl th, table.support-tbl td { padding: 9px 10px; border-bottom: 1px solid #e8eef5; text-align: left; vertical-align: top; font-size: 12.5px; }
+  table.support-tbl th { position: sticky; top: 0; background: #f8fafc; color: #334155; font-size: 11.5px; font-weight: 800; white-space: nowrap; border-bottom: 1.5px solid #cbd5e1; z-index: 1; }
+  table.support-tbl tr:last-child td { border-bottom: 0; }
+  table.support-tbl tbody tr:nth-child(even) td { background: #fbfdff; }
+  td.c-sub { min-width: 118px; }
+  .sub-badge { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #eef2ff; color: #1d4ed8; white-space: nowrap; }
+  .sub-badge.veh { background: #fff7ed; color: #c2410c; }
+  .sub-badge.biz { background: #ecfdf5; color: #047857; }
+  .sub-badge.etc { background: #f1f5f9; color: #475569; }
+  .sub-line { display: block; margin-top: 3px; font-size: 11px; color: #64748b; }
+  td.c-name { min-width: 128px; font-weight: 800; color: #0f172a; word-break: keep-all; }
+  td.c-key { min-width: 128px; font-variant-numeric: tabular-nums; }
+  td.c-date { min-width: 92px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.c-contact { min-width: 150px; word-break: break-all; }
+  td.c-file { min-width: 140px; }
+  .file-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; text-decoration: none; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; color: #1e3a5f; }
+  .file-link:active { background: #e2e8f0; }
+  .none { color: #94a3b8; }
+  td.c-edit { min-width: 132px; white-space: nowrap; }
+  .edit-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .edit-cell .edit-summary { text-align: left; padding: 0; }
+  .dd { display: inline-block; margin-left: 5px; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #fef3c7; color: #b45309; }
+  .dd.soon { background: #fee2e2; color: #b91c1c; }
+  .dd.over { background: #dc2626; color: #fff; }
+  .state { padding: 26px 14px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .loading-bar { font-size: 12px; color: #64748b; padding: 4px 2px 8px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 19px; }
+    .wrap { padding: 12px 10px 34px; }
+    table.support-tbl { min-width: 940px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --surface: #0f172a; --surface-2: #1e293b; --bg: #0b1120; --navy: #e2e8f0; }
+    .topnav { background: #0f172a; }
+    .topnav a { color: #cbd5e1; }
+    .chip { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+    .chip .cnt { background: #1e293b; color: #94a3b8; }
+    .chip.on { background: #3b1d0b; border-color: #fb923c; color: #fdba74; }
+    .tbl-wrap { background: #0f172a; }
+    table.support-tbl th { background: #111c32; color: #cbd5e1; border-color: #334155; }
+    table.support-tbl td { border-color: #1e293b; }
+    table.support-tbl tbody tr:nth-child(even) td { background: #0e1930; }
+    .sub-badge { background: #1e3a8a; color: #bfdbfe; }
+    .sub-badge.veh { background: #431407; color: #fdba74; }
+    .sub-badge.biz { background: #064e3b; color: #6ee7b7; }
+    .sub-badge.etc { background: #1e293b; color: #cbd5e1; }
+    td.c-name { color: #f1f5f9; }
+    .file-link { background: #1e293b; color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+  <div class="topnav">
+    <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
+    <a class="back-home" href="./?v=69">📋 작업확인서</a>
+    <a class="back-home" href="./receipt.html?v=44">🧾 영수증</a>
+    <a class="back-home" href="./memo.html?v=48">📝 메모</a>
+    <a class="back-home" href="../dispatch/?v=51">📑 작업일보</a>
+    <a class="back-home on" href="./support.html?v=1">📁 지원서류 정리</a>
+  </div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>📁 지원서류 정리</h1>
+        <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>표</b>로 한눈에 봅니다. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다.</p>
+      </div>
+      <div class="head-btns">
+        <span class="ver">v1</span>
+        <button type="button" class="refresh" id="refreshBtn">🔄 새로고침</button>
+      </div>
+    </div>
+
+    <div class="chips" id="chips" aria-label="문서종류 필터"></div>
+
+    <div class="meta-line">
+      <span id="countLine">불러오는 중…</span>
+      <span>← 표를 옆으로 밀면 모든 칸이 보여요</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="support-tbl" aria-label="지원서류 정리 표">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>대상<br>(상호 / 차량 / 이름)</th>
+            <th>핵심번호<br>(사업자 / 면허·이수증 / 오일)</th>
+            <th>발급일</th>
+            <th>만료 · 교환예정일</th>
+            <th>이메일 · 연락처</th>
+            <th>PDF 열기</th>
+            <th>✏️ 수정</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="8" class="state">불러오는 중…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+/* v48 (2026-12-29): '방금 올림 · 반영 대기'
+   직원화면에서 저장(✅ 저장됨)한 작업확인서·영수증·메모를 15분 자동 정리(build2.py)를 기다리지 않고
+   각 정리 화면 맨 위에 바로 보이게 한다.
+  ① 이 폰에서 방금 올린 것 — 직원화면이 localStorage('gaeop_staff_entries_v1')에 남긴 사진·글
+  ② 다른 폰에서 방금 올린 것 — Apps Script 웹앱 doGet(action=recent)을 JSONP로 불러 받은 목록
+   둘을 합쳐 정적 목록(DATA)에 아직 없는 것만 보여 준다. 15분 뒤 빌드가 DATA에 넣으면 같은 시각(±1분)으로
+   알아보고 대기 목록에서 저절로 빠지므로 목록에 두 번 보이지 않는다.
+  ※ 이 파일은 work/records/build2.py · build_memo.py 가 템플릿의 PENDING_JS 표시 자리에 통째로 넣는다. */
+(function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var LS_KEY = 'gaeop_staff_entries_v1';
+  var MAX_AGE_MS = 24 * 60 * 60 * 1000;      /* 하루 넘은 대기 건은 보여 주지 않는다 */
+  var CAT_KEYS = ['수입', '지출', '매출', '예약', '기타'];
+
+  var S = { kind: '', opts: {}, remote: null, tried: false, lastFetch: 0 };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 'YYYY-MM-DD HH:MM' (한국시간) → UTC 기준 분(ms). 비교·뺄셈용 */
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function fmtMin(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function nowKstMin() { return fmtMin(Date.now() + 9 * 3600 * 1000); }
+  function shiftMin(s, delta) {
+    var ms = parseMin(s);
+    return ms == null ? '' : fmtMin(ms + delta * 60000);
+  }
+  function normCat(c) { return CAT_KEYS.indexOf(c) >= 0 ? c : '기타'; }
+
+  function localEntries() {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { arr = null; }
+    return Object.prototype.toString.call(arr) === '[object Array]' ? arr : [];
+  }
+
+  function normItem(e, from) {
+    if (S.kind === 'memo') {
+      return {
+        kind: 'memo', at: String(e.created_at || e.at || '').slice(0, 16), cat: e.category || e.cat || '기타',
+        title: e.title || '', body: (e.note != null ? e.note : (e.body || '')),
+        staff: e.staff || '', fid: e.fid || '', folder: e.folder || '', file: e.file || '',
+        image: '', from: from, id: e.id || e.fid || ''
+      };
+    }
+    return {
+      kind: S.kind, at: String(e.created_at || e.at || '').slice(0, 16), title: e.title || '', note: e.note || '',
+      staff: e.staff || '', fid: e.fid || '', image: e.image || '', from: from, id: e.id || e.fid || ''
+    };
+  }
+
+  /* 정적 목록(DATA)에 아직 없는 '방금 올린 것'만 골라 최신순으로 돌려준다 */
+  function compute() {
+    if (!S.kind) return [];
+    var now = parseMin(nowKstMin());
+    var locals = [];
+    localEntries().forEach(function (e) {
+      if (!e || e.kind !== S.kind) return;
+      var it = normItem(e, 'local');
+      var t = parseMin(it.at);
+      if (t == null || now - t > MAX_AGE_MS || t - now > 10 * 60000) return;
+      if (S.kind !== 'memo' && !it.image) return;
+      locals.push(it);
+    });
+    var remotes = [];
+    if (S.remote && S.remote.items) {
+      S.remote.items.forEach(function (r) {
+        if (!r || r.kind !== S.kind) return;
+        var it = normItem(r, 'remote');
+        var t = parseMin(it.at);
+        if (t == null || now - t > MAX_AGE_MS) return;
+        if (S.kind !== 'memo' && !it.image) return;
+        /* 이 폰에서 올린 것이 이미 있으면(localStorage) 그쪽을 쓴다 — 같은 사람·같은 제목에 시각이 같거나 1분 경계를 넘은 경우)
+           (다른 사람이 다른 시각에 올린 건 절대 합치지 않는다: 앞뒤 1분이라도 staff·title 이 다르면 다른 건) */
+        for (var i = 0; i < locals.length; i++) {
+          var lt = parseMin(locals[i].at);
+          if (lt != null && Math.abs(lt - t) <= 60000
+              && String(locals[i].staff || '') === String(it.staff || '')
+              && String(locals[i].title || '') === String(it.title || '')) return;
+        }
+        remotes.push(it);
+      });
+    }
+    var all = locals.concat(remotes);
+    all.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+
+    var kept = [];
+    if (S.kind === 'memo') {
+      var sc = {};
+      (S.opts.staticMemos ? S.opts.staticMemos() : []).forEach(function (m) {
+        var k = String(m.at || '').slice(0, 16) + '|' + normCat(m.cat);
+        sc[k] = (sc[k] || 0) + 1;
+      });
+      all.forEach(function (it) {
+        var k = String(it.at || '').slice(0, 16) + '|' + normCat(it.cat);
+        if (sc[k] > 0) { sc[k] -= 1; return; }
+        kept.push(it);
+      });
+    } else {
+      var su = (S.opts.staticUps ? S.opts.staticUps() : []).map(parseMin)
+        .filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
+      var sf = S.opts.staticFids ? S.opts.staticFids() : {};
+      var used = [];
+      var rest = [];
+      /* 1차: 같은 드라이브 파일(fid)이거나 같은 분에 올라간 건은 이미 반영됨 */
+      all.forEach(function (it) {
+        if (it.fid && sf[it.fid]) return;
+        var pm = parseMin(it.at);
+        if (pm != null) {
+          for (var i = 0; i < su.length; i++) {
+            if (!used[i] && su[i] === pm) { used[i] = true; return; }
+          }
+        }
+        rest.push(it);
+      });
+      /* 2차: 저장 누른 분과 드라이브 생성 분이 1분 경계를 넘은 건만 |1분| 이내로 짝짓는다 */
+      rest.forEach(function (it) {
+        var pm = parseMin(it.at);
+        if (pm != null) {
+          for (var i = 0; i < su.length; i++) {
+            if (!used[i] && Math.abs(su[i] - pm) <= 60000) { used[i] = true; return; }
+          }
+        }
+        kept.push(it);
+      });
+    }
+    kept.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    return kept;
+  }
+
+  function fetchRemote() {
+    if (S.tried) return;
+    S.tried = true;
+    S.lastFetch = Date.now();
+    var base = S.opts.builtAt ? S.opts.builtAt() : '';
+    if (!base) return;
+    var since = shiftMin(base, -5) || base;
+    var cbName = 'gaeopRecent_' + Math.floor(Math.random() * 1e9);
+    var done = false;
+    var script = document.createElement('script');
+    var timer = setTimeout(function () { finish(null); }, 25000);
+    function finish(res) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script && script.parentNode) script.parentNode.removeChild(script);
+      if (res && res.ok && res.items) {
+        S.remote = res;
+        if (S.opts.onChange) S.opts.onChange();
+      }
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN)
+      + '&action=recent&kinds=' + encodeURIComponent(S.kind)
+      + '&since=' + encodeURIComponent(since)
+      + '&cb=' + cbName + '&t=' + Date.now();
+    document.head.appendChild(script);
+  }
+
+  window.GaeopPending = {
+    init: function (kind, opts) {
+      S.kind = kind;
+      S.opts = opts || {};
+      setTimeout(fetchRemote, 30);
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted && S.opts.onChange) S.opts.onChange();
+      });
+    },
+    items: compute
+  };
+
+  /* ===== v49 (2026-12-29): 빨간 '삭제' 도장(원본 보존) =====
+     정리 목록에서 '삭제'를 두 번 누르면(1차: '한 번 더 누르면 삭제' 3초 대기 → 2차: '삭제됨' 말풍선)
+     항목·드라이브 파일은 지우지 않고 카드/사진 위에 빨간 '삭제' 도장만 찍는다. '삭제 취소'로 도장을 지운다.
+     - 이 폰 localStorage('gaeop_deleted_marks_v1')에 즉시 저장 → 0초 지연 표시
+     - Apps Script doGet(action=get_marks / mark_delete) JSONP 로 다른 폰과도 공유
+     - 드라이브 저장 파일: 월별 정리 폴더(memo_general) 안 deleted_marks.json */
+  var MARK_LS = 'gaeop_deleted_marks_v1';
+  var M = { kind: '', opts: {}, marks: {}, tried: false, toastTimer: null };
+
+  function readLocalMarks() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(MARK_LS) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.marks && typeof o.marks === 'object') o = o.marks;   /* {marks:{...}} 모양도 받아 준다 */
+    return o;
+  }
+  function writeLocalMarks() {
+    try { localStorage.setItem(MARK_LS, JSON.stringify(M.marks)); } catch (e) {}
+  }
+  function normTxt(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  /* 한 항목의 이름표 — 드라이브 파일ID(fid)가 있으면 그것, 작업확인서 정적 사진은 파일 이름,
+     그것도 없으면 올린 시각(+메모 구분·제목 / 등록자·제목)으로 만든다. */
+  function markKey(kind, it) {
+    if (it.fid) return kind + ':f:' + it.fid;
+    if (kind === 'work_sheet' && it.f) return kind + ':n:' + it.f;
+    var t = it.up || it.at || '';
+    if (kind === 'memo') return kind + ':t:' + t + '|' + normTxt(it.cat || it.category || '') + '|' + normTxt(it.title || '');
+    return kind + ':t:' + t + '|' + normTxt(it.staff || '') + '|' + normTxt(it.title || '');
+  }
+
+  /* 도장이 찍힌 항목인지 — 이름표가 바로 맞으면 그 도장, 아니면(방금 올림 → 15분 뒤 정적 목록으로 옮겨간 건)
+     같은 종류·올린 시각 ±2분 안에서 같은 사람(메모는 같은 제목)인 도장을 찾는다. */
+  function findMark(kind, it) {
+    if (!it) return null;
+    var marks = M.marks;
+    var k = markKey(kind, it);
+    if (marks[k]) return marks[k];
+    if (it.fid && marks[kind + ':f:' + it.fid]) return marks[kind + ':f:' + it.fid];
+    var up = parseMin(it.up || it.at || '');
+    if (up == null) return null;
+    var best = null, bestGap = 2 * 60000 + 1;
+    for (var mk in marks) {
+      if (!Object.prototype.hasOwnProperty.call(marks, mk)) continue;
+      var m = marks[mk];
+      if (!m || m.kind !== kind) continue;
+      if (m.fid && it.fid && String(m.fid) !== String(it.fid)) continue;
+      var mu = parseMin(m.up || m.at || '');
+      if (mu == null) continue;
+      var gap = Math.abs(mu - up);
+      if (gap > 2 * 60000) continue;
+      if (kind === 'memo') {
+        if (normTxt(m.title) !== normTxt(it.title)) continue;
+      } else if (m.staff && it.staff && normTxt(m.staff) !== normTxt(it.staff)) {
+        continue;
+      }
+      if (gap < bestGap) { bestGap = gap; best = m; }
+    }
+    return best;
+  }
+
+  function jsonpMark(params, done) {
+    var cbName = 'gaeopMark_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cbName + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function sendMark(m, undo) {
+    var q = '&action=mark_delete'
+      + '&k=' + encodeURIComponent(m.k)
+      + '&kind=' + encodeURIComponent(m.kind)
+      + '&at=' + encodeURIComponent(m.at || '')
+      + '&up=' + encodeURIComponent(m.up || '')
+      + '&staff=' + encodeURIComponent(m.staff || '')
+      + '&title=' + encodeURIComponent(m.title || '')
+      + '&fid=' + encodeURIComponent(m.fid || '')
+      + (undo ? '&undo=1' : '');
+    jsonpMark(q, function (res) {
+      if (res && res.ok && !undo && M.marks[m.k] === m) { m.s = 1; writeLocalMarks(); }
+    });
+  }
+
+  function fetchMarks() {
+    if (M.tried) return;
+    M.tried = true;
+    jsonpMark('&action=get_marks', function (res) {
+      if (!res || !res.ok || !res.marks) return;
+      var remote = res.marks, loc = M.marks, changed = false;
+      /* 서버에 없는 '이미 올라간(s=1)' 표시는 다른 폰에서 취소한 것 → 지운다 */
+      for (var k in loc) {
+        if (!Object.prototype.hasOwnProperty.call(loc, k)) continue;
+        if (loc[k] && loc[k].s === 1 && !remote[k]) { delete loc[k]; changed = true; }
+      }
+      for (var rk in remote) {
+        if (!Object.prototype.hasOwnProperty.call(remote, rk)) continue;
+        var cur = loc[rk];
+        if (!cur || cur.s !== 0) {
+          var rm = remote[rk];
+          if (rm) { rm.s = 1; loc[rk] = rm; changed = true; }
+        }
+      }
+      if (changed) { writeLocalMarks(); if (M.opts.onChange) M.opts.onChange(); }
+    });
+  }
+
+  function showToast(text) {
+    var el = document.getElementById('delToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'delToast';
+      el.className = 'del-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (M.toastTimer) clearTimeout(M.toastTimer);
+    M.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* v49: '삭제' 단추 → '삭제하시겠습니까?' 확인 모달 → 확인하면 '삭제됨' 말풍선 + 빨간 도장.
+     되돌리기 쉬운 일이지만 손이 미끄러지지 않게 취소가 왼쪽·큰 회색, 삭제는 오른쪽·빨강으로 둔다. */
+  function confirmAndMark(it) {
+    var old = document.getElementById('delModal');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var ov = document.createElement('div');
+    ov.id = 'delModal';
+    ov.className = 'del-modal on';
+    ov.innerHTML = '<div class="del-modal-box" role="dialog" aria-modal="true" aria-label="삭제 확인">'
+      + '<div class="del-modal-msg">삭제하시겠습니까?</div>'
+      + '<div class="del-modal-sub">원본 사진과 드라이브 파일은 그대로 두고, 목록 위에 빨간 \'삭제\' 도장만 찍습니다.</div>'
+      + '<div class="del-modal-btns"><button type="button" class="del-modal-cancel">취소</button>'
+      + '<button type="button" class="del-modal-ok">🗑 삭제</button></div></div>';
+    document.body.appendChild(ov);
+    function close() {
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.closest('.del-modal-cancel')) { close(); return; }
+      if (e.target.closest('.del-modal-ok')) { close(); window.GaeopMarks.mark(it); }
+    });
+    document.addEventListener('keydown', onKey);
+  }
+
+  window.GaeopMarks = {
+    init: function (kind, opts) {
+      M.kind = kind;
+      M.opts = opts || {};
+      M.marks = readLocalMarks();
+      setTimeout(fetchMarks, 30);
+    },
+    check: function (it) { return findMark(M.kind, it) || null; },
+    confirmAndMark: confirmAndMark,
+    keyOf: function (it) { return markKey(M.kind, it); },
+    /* 빨간 도장 찍기 — 즉시 localStorage 저장 → 0초 지연 표시 → 서버로 보내 다른 폰과 공유 */
+    mark: function (it) {
+      if (!M.kind || !it) return null;
+      var k = markKey(M.kind, it);
+      var m = {
+        k: k, kind: M.kind, at: nowKstMin(), up: it.up || it.at || '',
+        staff: it.staff || '', title: it.title || '', fid: it.fid || '', s: 0
+      };
+      M.marks[k] = m;
+      writeLocalMarks();
+      if (M.opts.onChange) M.opts.onChange();
+      sendMark(m, false);
+      showToast('삭제됨');
+      return m;
+    },
+    /* 도장 지우기(삭제 취소) — 원본은 언제나 그대로 있다 */
+    unmark: function (it) {
+      if (!M.kind || !it) return false;
+      var m = findMark(M.kind, it);
+      if (!m) return false;
+      delete M.marks[m.k];
+      writeLocalMarks();
+      if (M.opts.onChange) M.opts.onChange();
+      sendMark(m, true);
+      showToast('삭제 취소됨');
+      return true;
+    },
+    toast: showToast
+  };
+})();
+
+/* ===== v50 (2026-12-31): ✏️ 바로 수정 (작업확인서 · 영수증 · 메모) =====
+   항목 아래 '✏️ 수정' → 원본 썸네일 + 수정 폼 → '저장' 누르면
+   ① 이 폰 localStorage('gaeop_edits_v1')에 즉시 저장하고 화면을 새 값으로 바로 바꾼다(optimistic)
+   ② Apps Script action=mark_edit 로 edit_marks.json 에 저장 → 다음 marks_sync 회차가 장부·PDF에 기계적으로 반영
+   ③ 반영이 끝나면 marks_sync 가 mark_edit_done → 화면 배지가 '수정 반영 대기' → '수정됨' 으로 바뀐다.
+   마감된 건은 단추 자체가 '🔒 마감'(disabled) 로 잠긴다. */
+(function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var LS = 'gaeop_edits_v1';
+  var TITLE = { work_sheet: '작업확인서', receipt: '영수증', memo: '메모', support_doc: '지원서류' };
+  var FIELD_DEFS = {
+    work_sheet: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'client', label: '거래처', type: 'text' },
+      { k: 'work', label: '작업내용', type: 'text' },
+      { k: 'equip', label: '장비/차종 (톤수)', type: 'text', ph: '예: 5톤 지게차' },
+      { k: 'hours', label: '시간/수량', type: 'number', step: '0.5' },
+      { k: 'amount', label: '금액 (원)', type: 'number' },
+      { k: 'worker', label: '작업자', type: 'select', options: ['김차현', '권철오', '김영건'] },
+      { k: 'note', label: '비고', type: 'text' }
+    ],
+    receipt: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'merchant', label: '가맹점/거래처', type: 'text' },
+      { k: 'detail', label: '내역', type: 'text' },
+      { k: 'amount', label: '금액 (원)', type: 'number' },
+      { k: 'person', label: '지출자', type: 'select', options: ['김차현', '권철오', '김영건'] },
+      { k: 'note', label: '비고', type: 'text' }
+    ],
+    memo: [
+      { k: 'date', label: '날짜', type: 'date' },
+      { k: 'cat', label: '구분', type: 'select', options: ['수입', '지출', '매출', '예약', '기타'] },
+      { k: 'title', label: '제목', type: 'text' },
+      { k: 'amount', label: '금액 (원 · 비우면 원문에서 읽음)', type: 'number' },
+      { k: 'body', label: '내용 (원문 그대로)', type: 'textarea' }
+    ],
+    /* v51 (2026-12-31): 지원서류 정리 표 ✏️ 수정 — 문서종류·사업자/면허 정보·차량 오일·예정일 */
+    support_doc: [
+      { k: 'subtype', label: '문서종류', type: 'select', options: ['공급자 사업자등록증', '거래회사 사업자등록증', '세금계산서', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증', '기타 지원서류'] },
+      { k: 'bizName', label: '대상 (상호 / 차량 / 이름)', type: 'text', ph: '예: 대광건영 · 8019 · 권철오' },
+      { k: 'bizNo', label: '사업자등록번호', type: 'text', ph: '예: 123-45-67890' },
+      { k: 'licenseNo', label: '면허 · 이수증 번호', type: 'text', ph: '예: 22-123456-78' },
+      { k: 'ceo', label: '대표자', type: 'text' },
+      { k: 'addr', label: '주소', type: 'text' },
+      { k: 'bizType', label: '업태', type: 'text' },
+      { k: 'item', label: '종목', type: 'text' },
+      { k: 'issue', label: '발급일', type: 'date' },
+      { k: 'expiry', label: '만료일 / 교환예정일', type: 'date' },
+      { k: 'oil', label: '엔진오일 종류 (차량등록증)', type: 'text', ph: '예: 10W-30' },
+      { k: 'email', label: '이메일', type: 'text', ph: '예: name@company.com' },
+      { k: 'tel', label: '연락처', type: 'text', ph: '예: 010-0000-0000' },
+      { k: 'note', label: '메모 (비고)', type: 'textarea' }
+    ]
+  };
+  var E = { kind: '', opts: {}, edits: {}, tried: false, poll: null, toastTimer: null, lastFetch: 0 };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function fmtMin(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function nowKstMin() { return fmtMin(Date.now() + 9 * 3600 * 1000); }
+  function normTxt(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; });
+  }
+  function readLocal() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.edits && typeof o.edits === 'object') o = o.edits;
+    return o;
+  }
+  function writeLocal() { try { localStorage.setItem(LS, JSON.stringify(E.edits)); } catch (e) {} }
+
+  /* 이름표 — 삭제 도장(GaeopMarks)과 같은 규칙 */
+  function keyOf(kind, it) {
+    if (it.fid) return kind + ':f:' + it.fid;
+    if (kind === 'work_sheet' && it.f) return kind + ':n:' + it.f;
+    var t = it.up || it.at || '';
+    if (kind === 'memo') return kind + ':t:' + t + '|' + normTxt(it.cat || '') + '|' + normTxt(it.title || '');
+    return kind + ':t:' + t + '|' + normTxt(it.staff || '') + '|' + normTxt(it.title || '');
+  }
+
+  function findEdit(kind, it) {
+    if (!it) return null;
+    var edits = E.edits;
+    var k = keyOf(kind, it);
+    if (edits[k]) return edits[k];
+    if (it.fid && edits[kind + ':f:' + it.fid]) return edits[kind + ':f:' + it.fid];
+    var up = parseMin(it.up || it.at || '');
+    if (up == null) return null;
+    var best = null, bestGap = 3 * 60000 + 1;
+    for (var ek in edits) {
+      if (!Object.prototype.hasOwnProperty.call(edits, ek)) continue;
+      var e = edits[ek];
+      if (!e || e.kind !== kind) continue;
+      if (e.fid && it.fid && String(e.fid) !== String(it.fid)) continue;
+      var eu = parseMin(e.up || e.at || '');
+      if (eu == null) continue;
+      var gap = Math.abs(eu - up);
+      if (gap > 3 * 60000) continue;
+      if (kind === 'memo') {
+        if (normTxt(e.title) !== normTxt(it.title)) continue;
+      } else if (e.staff && it.staff && normTxt(e.staff) !== normTxt(it.staff)) {
+        continue;
+      }
+      if (gap < bestGap) { bestGap = gap; best = e; }
+    }
+    return best;
+  }
+
+  function showToast(text, color) {
+    var el = document.getElementById('editToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'editToast';
+      el.className = 'edit-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.style.background = color || '#1d4ed8';
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (E.toastTimer) clearTimeout(E.toastTimer);
+    E.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function injectCss() {
+    if (document.getElementById('editCss')) return;
+    var st = document.createElement('style');
+    st.id = 'editCss';
+    st.textContent = ''
+      + '.edit-btn{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;min-height:40px;box-sizing:border-box;'
+      + 'border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer;line-height:1.2;white-space:nowrap;}'
+      + '.edit-btn:active{opacity:.75;}'
+      + '.lock-btn{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;min-height:40px;box-sizing:border-box;'
+      + 'border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;line-height:1.2;white-space:nowrap;cursor:not-allowed;opacity:.8;}'
+      + '.edit-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;}'
+      + '.edit-badge.wait{background:#fef3c7;color:#b45309;border:1px solid #fcd34d;}'
+      + '.edit-badge.done{background:#dcfce7;color:#15803d;border:1px solid #86efac;}'
+      + '.edit-summary{display:block;width:100%;text-align:center;font-size:11.5px;font-weight:700;color:#1d4ed8;padding:2px 8px 4px;word-break:keep-all;}'
+      + '.edit-modal{position:fixed;inset:0;z-index:320;display:none;align-items:flex-start;justify-content:center;padding:14px;background:rgba(6,12,24,.6);overflow-y:auto;-webkit-overflow-scrolling:touch;}'
+      + '.edit-modal.on{display:flex;}'
+      + '.edit-modal-box{width:100%;max-width:430px;background:var(--surface);color:var(--ink);border-radius:18px;padding:16px 14px 14px;box-shadow:0 16px 40px rgba(0,0,0,.35);margin:auto 0;}'
+      + '.edit-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}'
+      + '.edit-modal-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;}'
+      + '.edit-x{border:0;background:var(--surface-2);color:var(--ink);width:40px;height:40px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;}'
+      + '.edit-modal-sub{font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 8px;line-height:1.45;word-break:keep-all;}'
+      + '.edit-thumb{display:block;width:100%;max-height:190px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#0b1120;margin-bottom:10px;cursor:zoom-in;}'
+      + '.edit-row{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}'
+      + '.edit-row label{font-size:11.5px;font-weight:800;color:var(--muted);}'
+      + '.edit-row input,.edit-row select,.edit-row textarea{width:100%;min-height:42px;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-family:inherit;}'
+      + '.edit-row textarea{min-height:76px;resize:vertical;line-height:1.45;}'
+      + '.edit-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}'
+      + '.edit-btns{display:flex;gap:8px;margin-top:12px;}'
+      + '.edit-btns button{flex:1;min-height:46px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid var(--line);}'
+      + '.edit-cancel{background:var(--surface-2);color:var(--ink);}'
+      + '.edit-save{background:#2563eb;border-color:#2563eb;color:#fff;}'
+      + '.edit-undo{background:#fff1f2;border-color:#fecaca;color:#dc2626;}'
+      + '.edit-btns button:active{opacity:.8;}'
+      + '.edit-toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:340;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;padding:10px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(37,99,235,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;}'
+      + '.edit-toast.show{opacity:1;transform:translate(-50%,0);}'
+      + '@media (prefers-color-scheme: dark){.edit-btn{background:#172554;border-color:#1e40af;color:#93c5fd;}.edit-badge.wait{background:#3b2f0b;color:#fcd34d;border-color:#92400e;}.edit-badge.done{background:#0f2e1a;color:#86efac;border-color:#166534;}.edit-summary{color:#93c5fd;}}';
+    document.head.appendChild(el_style(st));
+    function el_style(s) { return s; }
+  }
+
+  function jsonp(params, done) {
+    var cbName = 'gaeopEdit_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cbName] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cbName + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function sendEdit(e, undo) {
+    var q = '&action=mark_edit'
+      + '&k=' + encodeURIComponent(e.k)
+      + '&kind=' + encodeURIComponent(e.kind)
+      + '&at=' + encodeURIComponent(e.at || '')
+      + '&up=' + encodeURIComponent(e.up || '')
+      + '&staff=' + encodeURIComponent(e.staff || '')
+      + '&title=' + encodeURIComponent(e.title || '')
+      + '&fid=' + encodeURIComponent(e.fid || '')
+      + '&fields=' + encodeURIComponent(JSON.stringify(e.fields || {}))
+      + (undo ? '&undo=1' : '');
+    jsonp(q, function (res) {
+      if (res && res.ok && !undo && E.edits[e.k] === e) { e.s = 1; if (res.state) e.state = res.state; writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+    });
+  }
+
+  function fetchEdits(force) {
+    if (E.tried && !force) return;
+    E.tried = true;
+    E.lastFetch = Date.now();
+    jsonp('&action=get_edits', function (res) {
+      if (!res || !res.ok || !res.edits) return;
+      var remote = res.edits, loc = E.edits, changed = false;
+      for (var k in loc) {
+        if (!Object.prototype.hasOwnProperty.call(loc, k)) continue;
+        if (loc[k] && loc[k].s === 1 && !remote[k]) { delete loc[k]; changed = true; }
+      }
+      for (var rk in remote) {
+        if (!Object.prototype.hasOwnProperty.call(remote, rk)) continue;
+        var rm = remote[rk], cur = loc[rk];
+        if (!cur || cur.s !== 0) {
+          if (rm) {
+            /* 화면에서 방금 저장한 값(local)이 아직 서버에 닿기 전이면 서버 응답이 옛것 — s=0 이면 덮지 않는다 */
+            rm.s = 1; loc[rk] = rm; changed = true;
+          }
+        } else if (cur && cur.s === 0 && rm.state === 'applied') {
+          cur.state = 'applied'; changed = true;
+        }
+      }
+      if (changed) { writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+      schedulePoll();
+    });
+  }
+  function schedulePoll() {
+    if (E.poll) clearTimeout(E.poll);
+    E.poll = null;
+    var hasPending = false;
+    for (var k in E.edits) if (Object.prototype.hasOwnProperty.call(E.edits, k) && E.edits[k].state !== 'applied') { hasPending = true; break; }
+    if (hasPending) E.poll = setTimeout(function () { fetchEdits(true); }, 15000);
+  }
+
+  function summaryOf(e) {
+    if (!e || !e.fields) return '';
+    var f = e.fields, p = [];
+    if (e.kind === 'work_sheet') {
+      if (f.date) p.push(String(f.date).slice(5).replace('-', '/'));
+      if (f.client) p.push(f.client);
+      if (f.work) p.push(f.work);
+      if (f.equip) p.push(f.equip);
+      if (f.hours) p.push(f.hours + '시간');
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+      if (f.worker) p.push(f.worker);
+    } else if (e.kind === 'receipt') {
+      if (f.merchant) p.push(f.merchant);
+      if (f.detail) p.push(f.detail);
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+      if (f.person) p.push(f.person);
+    } else if (e.kind === 'support_doc') {
+      if (f.subtype) p.push(f.subtype);
+      if (f.bizName) p.push(f.bizName);
+      if (f.bizNo) p.push(f.bizNo);
+      if (f.licenseNo) p.push(f.licenseNo);
+      if (f.oil) p.push(f.oil);
+      if (f.expiry) p.push('예정 ' + f.expiry);
+    } else {
+      if (f.cat) p.push(f.cat);
+      if (f.title) p.push(f.title);
+      if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
+    }
+    return p.join(' · ');
+  }
+
+  function closeEditor() {
+    var ov = document.getElementById('editModal');
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    document.removeEventListener('keydown', onKeyEdit);
+    document.body.style.overflow = '';
+  }
+  function onKeyEdit(e) { if (e.key === 'Escape') closeEditor(); }
+
+  function openEditor(item) {
+    if (!item || item.locked) return;
+    injectCss();
+    closeEditor();
+    var kind = item.kind || E.kind;
+    var defs = FIELD_DEFS[kind] || [];
+    var cur = (findEdit(kind, item) || {}).fields || item.base || {};
+    var ov = document.createElement('div');
+    ov.id = 'editModal';
+    ov.className = 'edit-modal on';
+    var h = '<div class="edit-modal-box" role="dialog" aria-modal="true" aria-label="바로 수정">'
+      + '<div class="edit-modal-head"><h3>✏️ ' + esc(TITLE[kind] || '') + ' 바로 수정</h3>'
+      + '<button type="button" class="edit-x" aria-label="닫기">✕</button></div>'
+      + '<p class="edit-modal-sub">' + (kind === 'support_doc' ? '저장하면 이 표에 바로 바뀌고, 사월이가 거래회사_정보·전자세금계산서를 정리할 때 이 수정값을 먼저 씁니다.' : '저장하면 이 화면에 바로 바뀌고, 장부(작업일보·비용표·수금표·매출표·PDF)에도 자동으로 기계 반영됩니다. 적은 그대로 들어갑니다.') + '</p>';
+    if (item.image) {
+      h += '<img class="edit-thumb" id="editThumb" src="' + item.image + '" alt="원본 스캔">';
+    }
+    defs.forEach(function (d) {
+      var v = cur[d.k] == null ? '' : String(cur[d.k]);
+      h += '<div class="edit-row"><label for="edf_' + d.k + '">' + esc(d.label) + '</label>';
+      if (d.type === 'select') {
+        h += '<select id="edf_' + d.k + '" data-f="' + d.k + '">';
+        var opts = d.options.slice();
+        if (v && opts.indexOf(v) < 0) opts.unshift(v);
+        if (kind === 'work_sheet' && d.k === 'worker' || kind === 'receipt' && d.k === 'person') { /* keep */ }
+        opts.forEach(function (o) { h += '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; });
+        h += '</select>';
+      } else if (d.type === 'textarea') {
+        h += '<textarea id="edf_' + d.k + '" data-f="' + d.k + '">' + esc(v) + '</textarea>';
+      } else {
+        h += '<input id="edf_' + d.k + '" data-f="' + d.k + '" type="' + d.type + '"'
+          + (d.step ? ' step="' + d.step + '"' : '') + (d.type === 'number' ? ' inputmode="decimal"' : '')
+          + (d.ph ? ' placeholder="' + esc(d.ph) + '"' : '') + ' value="' + esc(v) + '">';
+      }
+      h += '</div>';
+    });
+    var hasEdit = !!findEdit(kind, item);
+    h += '<div class="edit-btns">'
+      + (hasEdit ? '<button type="button" class="edit-undo">↩ 수정 취소</button>' : '')
+      + '<button type="button" class="edit-cancel">취소</button>'
+      + '<button type="button" class="edit-save">💾 저장</button></div></div>';
+    ov.innerHTML = h;
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyEdit);
+
+    ov.addEventListener('click', function (ev) {
+      if (ev.target === ov || ev.target.closest('.edit-x') || ev.target.closest('.edit-cancel')) { closeEditor(); return; }
+      if (ev.target.closest('.edit-undo')) { window.GaeopEdits.remove(item); closeEditor(); return; }
+      if (ev.target.closest('.edit-save')) {
+        var fields = {};
+        var bad = '';
+        defs.forEach(function (d) {
+          var el = document.getElementById('edf_' + d.k);
+          if (!el) return;
+          var val = String(el.value == null ? '' : el.value);
+          if (d.type === 'textarea') val = val.replace(/\r\n/g, '\n').replace(/\s+$/, '');
+          else val = val.trim();
+          if (d.type === 'number') {
+            if (val === '') { fields[d.k] = null; return; }
+            var n = Number(String(val).replace(/,/g, ''));
+            if (isNaN(n)) { bad = d.label; return; }
+            fields[d.k] = n;
+          } else {
+            fields[d.k] = val;
+          }
+        });
+        if (bad) { showToast(bad + ' 값이 숫자가 아니에요', '#dc2626'); return; }
+        if (kind !== 'support_doc' && !fields.date) { showToast('날짜를 넣어 주세요', '#dc2626'); return; }
+        if (kind === 'work_sheet' && !fields.client) { showToast('거래처를 넣어 주세요', '#dc2626'); return; }
+        if (kind === 'receipt' && !fields.amount) { showToast('금액을 넣어 주세요', '#dc2626'); return; }
+        window.GaeopEdits.save(item, fields);
+        closeEditor();
+      }
+    });
+    var th = document.getElementById('editThumb');
+    if (th) th.addEventListener('click', function () { if (E.opts.onZoom) E.opts.onZoom(item.image, item.cap || ''); });
+  }
+
+  function saveEdit(item, fields) {
+    if (!item) return null;
+    var kind = item.kind || E.kind;
+    var k = keyOf(kind, item);
+    var now = nowKstMin();
+    var old = E.edits[k];
+    var e = {
+      k: k, kind: kind, at: now, up: item.up || item.at || '', staff: item.staff || '', title: item.title || '',
+      fid: item.fid || '', fields: fields, state: 'pending', s: 0
+    };
+    if (old && old.k !== k) { /* 다른 이름표의 옛 수정이 있으면 지운다 */ try { delete E.edits[old.k]; } catch (e0) {} }
+    E.edits[k] = e;
+    writeLocal();
+    if (E.opts.onChange) E.opts.onChange();       /* optimistic — 저장 누른 즉시 화면을 새 값으로 */
+    sendEdit(e, false);
+    showToast(kind === 'support_doc' ? '저장되었습니다 · 사월이 정리에 반영돼요' : '수정 저장됨 · 바로 반영', '#1d4ed8');
+    schedulePoll();
+    return e;
+  }
+
+  function removeEdit(item) {
+    if (!item) return false;
+    var e = findEdit(item.kind || E.kind, item);
+    if (!e) return false;
+    delete E.edits[e.k];
+    writeLocal();
+    if (E.opts.onChange) E.opts.onChange();
+    sendEdit(e, true);
+    showToast('수정 취소됨', '#64748b');
+    return true;
+  }
+
+  window.GaeopEdits = {
+    init: function (kind, opts) {
+      E.kind = kind;
+      E.opts = opts || {};
+      E.edits = readLocal();
+      injectCss();
+      setTimeout(function () { fetchEdits(false); }, 60);
+      window.addEventListener('pageshow', function (ev) { if (ev.persisted) { fetchEdits(true); } });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - E.lastFetch > 4000) fetchEdits(true); });
+    },
+    check: function (item) { return findEdit((item && item.kind) || E.kind, item) || null; },
+    btnHtml: function (idx, item) {
+      if (!item) return '';
+      if (item.locked) return '<button class="lock-btn" type="button" disabled aria-disabled="true" title="' + esc(item.lockReason || '마감') + '">🔒 마감</button>';
+      return '<button class="edit-btn" type="button" data-editx="' + idx + '">✏️ 수정</button>';
+    },
+    badgeHtml: function (item) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e) return '';
+      return e.state === 'applied'
+        ? '<span class="edit-badge done">✓ 수정됨</span>'
+        : '<span class="edit-badge wait">✏️ 수정 반영 대기</span>';
+    },
+    summaryHtml: function (item) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e) return '';
+      var s = summaryOf(e);
+      return s ? '<span class="edit-summary">✏️ ' + esc(s) + '</span>' : '';
+    },
+    view: function (item, base) {
+      var e = findEdit((item && item.kind) || E.kind, item);
+      if (!e || !e.fields) return base;
+      var out = {};
+      for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+      for (var f in e.fields) if (Object.prototype.hasOwnProperty.call(e.fields, f) && e.fields[f] !== null && e.fields[f] !== '') out[f] = e.fields[f];
+      return out;
+    },
+    open: openEditor,
+    save: saveEdit,
+    remove: removeEdit,
+    refresh: function () { fetchEdits(true); },
+    toast: showToast
+  };
+})();
+
+</script>
+<script>
+(function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var BUILT_AT = '2026-12-31 06:23';
+  var FIXED = ['공급자 사업자등록증', '거래회사 사업자등록증', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증'];
+  var ST = { items: [], filter: '전체', loaded: false, error: '' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+  function $(id) { return document.getElementById(id); }
+
+  function loadCustomSubtypes() {
+    try {
+      var arr = JSON.parse(localStorage.getItem('gaeop_support_subtypes_v1') || '[]');
+      return (Object.prototype.toString.call(arr) === '[object Array]') ? arr.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+    } catch (e) { return []; }
+  }
+
+  /* 항목 → 수정 폼 초기값 (수정값이 있으면 GaeopEdits.view 가 위에 덮어 준다) */
+  function baseOf(it) {
+    var info = it.info || {}, veh = it.veh || {};
+    return {
+      subtype: it.subtype || '',
+      bizName: info.bizName || '',
+      bizNo: info.bizNo || '',
+      ceo: info.ceo || '',
+      addr: info.addr || '',
+      bizType: info.bizType || '',
+      item: info.item || '',
+      licenseNo: info.licenseNo || '',
+      issue: info.issue || '',
+      expiry: info.expiry || veh['다음예정'] || '',
+      oil: veh['오일종류'] || info.oil || '',
+      email: info.email || '',
+      tel: info.tel || '',
+      note: it.note || ''
+    };
+  }
+
+  function viewOf(it) {
+    var base = baseOf(it);
+    if (window.GaeopEdits) { try { return GaeopEdits.view(it, base); } catch (e) {} }
+    return base;
+  }
+
+  function subBadgeClass(sub) {
+    if (sub === '차량등록증') return 'veh';
+    if (sub.indexOf('사업자등록증') >= 0) return 'biz';
+    return 'etc';
+  }
+  function dateBadge(exp) {
+    if (!exp) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(exp);
+    if (!m) return '';
+    var tz = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var now = new Date();
+    var kstNow = new Date(now.getTime() + 9 * 3600 * 1000);
+    var today = Date.UTC(kstNow.getUTCFullYear(), kstNow.getUTCMonth(), kstNow.getUTCDate());
+    var days = Math.round((tz.getTime() - today) / 86400000);
+    if (isNaN(days)) return '';
+    if (days < 0) return '<span class="dd over">' + (-days) + '일 지남</span>';
+    if (days === 0) return '<span class="dd soon">오늘</span>';
+    if (days <= 30) return '<span class="dd soon">D-' + days + '</span>';
+    if (days <= 60) return '<span class="dd">D-' + days + '</span>';
+    return '';
+  }
+
+  function allSubtypes() {
+    var names = FIXED.slice();
+    loadCustomSubtypes().forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
+    ST.items.forEach(function (it) {
+      var v = viewOf(it);
+      var s = v.subtype || it.subtype || '';
+      if (s && names.indexOf(s) < 0) names.push(s);
+    });
+    return names;
+  }
+
+  function paintChips() {
+    var counts = { '전체': ST.items.length };
+    ST.items.forEach(function (it) {
+      var v = viewOf(it);
+      var s = v.subtype || it.subtype || '기타';
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    var names = ['전체'].concat(allSubtypes());
+    if (names.indexOf(ST.filter) < 0) ST.filter = '전체';
+    $('chips').innerHTML = names.map(function (n) {
+      return '<button type="button" class="chip' + (n === ST.filter ? ' on' : '') + '" data-f="' + esc(n) + '">' + esc(n) + '<span class="cnt">' + (counts[n] || 0) + '</span></button>';
+    }).join('');
+  }
+
+  function paintRows() {
+    var tb = $('tbody');
+    if (!ST.loaded) { tb.innerHTML = '<tr><td colspan="8" class="state">불러오는 중…</td></tr>'; return; }
+    if (ST.error) { tb.innerHTML = '<tr><td colspan="8" class="state">목록을 불러오지 못했어요 — ' + esc(ST.error) + '</td></tr>'; return; }
+    var list = ST.items.filter(function (it) {
+      if (ST.filter === '전체') return true;
+      var v = viewOf(it);
+      return (v.subtype || it.subtype || '') === ST.filter;
+    });
+    $('countLine').innerHTML = '<b>' + ST.items.length + '건</b> 중 <b>' + list.length + '건</b> 표시 · 드라이브 원본 그대로 · 최신 등록순';
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="state">' + (ST.items.length ? '이 구분의 지원서류가 없어요.' : '지원서류가 아직 없어요. 직원앱 메모 → 기타에서 올리면 여기에 표로 정리돼요.') + '</td></tr>';
+      return;
+    }
+    var html = list.map(function (it) {
+      var idx = ST.items.indexOf(it);
+      var v = viewOf(it);
+      var sub = v.subtype || it.subtype || '기타';
+      var keyHtml = [];
+      if (v.bizNo) keyHtml.push(esc(v.bizNo));
+      if (v.licenseNo) keyHtml.push(esc(v.licenseNo));
+      if (v.oil) keyHtml.push('오일 ' + esc(v.oil));
+      var keyStr = keyHtml.length ? keyHtml.join('<br>') : '<span class="none">—</span>';
+      var contact = [];
+      if (v.email) contact.push(esc(v.email));
+      if (v.tel) contact.push(esc(v.tel));
+      var contactStr = contact.length ? contact.join('<br>') : '<span class="none">—</span>';
+      var nameHtml = esc(v.bizName || '') || '<span class="none">—</span>';
+      if (v.ceo) nameHtml += '<span class="sub-line">대표 ' + esc(v.ceo) + '</span>';
+      if (v.addr) nameHtml += '<span class="sub-line">' + esc(String(v.addr).slice(0, 24)) + (String(v.addr).length > 24 ? '…' : '') + '</span>';
+      var expHtml = v.expiry ? esc(v.expiry) + dateBadge(v.expiry) : '<span class="none">—</span>';
+      var isPdf = String(it.mime || '').toLowerCase().indexOf('pdf') >= 0;
+      var isImg = String(it.mime || '').toLowerCase().indexOf('image') >= 0;
+      var fileLabel = isPdf ? '📄 PDF 열기' : (isImg ? '🖼️ 사진 열기' : '📝 메모 열기');
+      var fileHtml = it.url ? '<a class="file-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + fileLabel + '</a><span class="sub-line">' + esc(String(it.file || '').slice(0, 28)) + (String(it.file || '').length > 28 ? '…' : '') + '</span>' : '<span class="none">—</span>';
+      var editHtml = window.GaeopEdits
+        ? '<div class="edit-cell">' + GaeopEdits.btnHtml(idx, it) + GaeopEdits.badgeHtml(it) + GaeopEdits.summaryHtml(it) + '</div>'
+        : '';
+      return '<tr data-idx="' + idx + '">'
+        + '<td class="c-sub"><span class="sub-badge ' + subBadgeClass(sub) + '">' + esc(sub) + '</span>' + (it.at ? '<span class="sub-line">' + esc(String(it.at).slice(0, 16)) + (it.staff ? ' · ' + esc(it.staff) : '') + '</span>' : '') + '</td>'
+        + '<td class="c-name">' + nameHtml + '</td>'
+        + '<td class="c-key">' + keyStr + '</td>'
+        + '<td class="c-date">' + (v.issue ? esc(v.issue) : '<span class="none">—</span>') + '</td>'
+        + '<td class="c-date">' + expHtml + '</td>'
+        + '<td class="c-contact">' + contactStr + '</td>'
+        + '<td class="c-file">' + fileHtml + '</td>'
+        + '<td class="c-edit">' + editHtml + '</td>'
+        + '</tr>';
+    }).join('');
+    tb.innerHTML = html;
+  }
+
+  function paint() { paintChips(); paintRows(); }
+
+  function jsonp(params, done) {
+    var cb = 'gaeopSupport_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 25000);
+    function finish(res) {
+      if (finished) return; finished = true; clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cb] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cb + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+
+  function fetchSupport() {
+    ST.error = '';
+    if (!ST.items.length) paintRows();
+    jsonp('&action=recent_support&max=200', function (res) {
+      if (!res || !res.ok) {
+        ST.loaded = true; ST.error = (res && res.error) ? res.error : '응답 없음'; paint(); return;
+      }
+      ST.items = res.items || [];
+      ST.loaded = true;
+      paint();
+    });
+  }
+
+  $('chips').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.chip');
+    if (!b) return;
+    ST.filter = b.getAttribute('data-f') || '전체';
+    paint();
+  });
+
+  $('tbody').addEventListener('click', function (ev) {
+    var eb = ev.target.closest('[data-editx]');
+    if (eb && window.GaeopEdits) {
+      var it = ST.items[parseInt(eb.getAttribute('data-editx'), 10)];
+      if (it) GaeopEdits.open(it);
+    }
+  });
+
+  $('refreshBtn').addEventListener('click', function () {
+    if (window.GaeopEdits && GaeopEdits.refresh) GaeopEdits.refresh();
+    fetchSupport();
+  });
+
+  if (window.GaeopEdits) GaeopEdits.init('support_doc', { onChange: paint });
+  paint();
+  fetchSupport();
+})();
+</script>
+</body>
+</html>

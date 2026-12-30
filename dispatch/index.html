@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v39">
+<meta name="gaeop-version" content="v51">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 작업일보</title>
 <link rel="icon" href="../logo.png">
@@ -515,6 +515,51 @@
     color: var(--ink); margin-top: 1px; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis;
   }
+
+  /* v51 (2026-12-31): ✏️ 작업일보 행 인라인 수정 — 잠금 아닌 행 오른쪽 '✏️ 수정' → 그 자리에서 입력칸(날짜·거래처·작업내용·시간·금액·작업자·비고) + 취소/저장 */
+  .card-actions { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 7px; }
+  .iedit-ctl { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .iedit-btn {
+    display: inline-flex; align-items: center; gap: 3px; min-height: 40px; box-sizing: border-box;
+    border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-family: inherit;
+    font-size: 12.5px; font-weight: 800; padding: 6px 11px; border-radius: 10px;
+    cursor: pointer; line-height: 1.2; white-space: nowrap;
+  }
+  .iedit-btn:active { opacity: .75; }
+  .ilock-btn {
+    display: inline-flex; align-items: center; gap: 3px; min-height: 40px; box-sizing: border-box;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-family: inherit;
+    font-size: 12.5px; font-weight: 800; padding: 6px 11px; border-radius: 10px;
+    line-height: 1.2; white-space: nowrap; cursor: not-allowed; opacity: .8;
+  }
+  .iedit-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .iedit-badge.wait { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .iedit-badge.done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .card.editing, .ex-edit.editing { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, .15), var(--shadow); }
+  .ex-edit.editing { border: 1px solid #2563eb; border-radius: 12px; padding: 10px 11px; background: var(--surface); }
+  .iedit-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .iedit-title { font-size: 14px; font-weight: 800; color: #1d4ed8; }
+  .iedit-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; min-width: 0; }
+  .iedit-row label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .iedit-row input {
+    width: 100%; min-height: 42px; box-sizing: border-box; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-family: inherit;
+  }
+  .iedit-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .iedit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .iedit-actions button {
+    min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 800;
+    cursor: pointer; border: 1px solid var(--line);
+  }
+  .iedit-cancel { background: var(--surface-2); color: var(--ink); }
+  .iedit-save { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .iedit-actions button:active { opacity: .8; }
+  @media (prefers-color-scheme: dark) {
+    .iedit-btn { background: #172554; border-color: #1e40af; color: #93c5fd; }
+    .iedit-badge.wait { background: #3b2f0b; color: #fcd34d; border-color: #92400e; }
+    .iedit-badge.done { background: #0f2e1a; color: #86efac; border-color: #166534; }
+    .iedit-title { color: #93c5fd; }
+  }
 </style>
 </head>
 <body>
@@ -946,7 +991,9 @@ function syncedOutCount() {
 
 function getAllRows() {
   const added = notInSheetRows().map(x => Object.assign({}, x, { isAdded: true }));
-  return BASE_ROWS.concat(added).sort((a, b) => {
+  /* v51: ✏️ 인라인 수정값을 BASE_ROWS 행 위에 덮어 화면·합계에 즉시 반영한다 */
+  const base = BASE_ROWS.map(applyEditToRow);
+  return base.concat(added).sort((a, b) => {
     if (a.date !== b.date) return b.date.localeCompare(a.date);
     return String(b.id).localeCompare(String(a.id));
   });
@@ -1334,18 +1381,24 @@ function updateSyncBar() {
     const addedCount = getAllRows().filter(function (x) { return x.isAdded; }).length;
     const syncedOut = syncedOutCount();
     const unsent = getAddedRows().filter(needsDriveSend).length;
-    info.textContent = unsent > 0
-      ? `아직 드라이브로 못 보낸 ${unsent}건 · 다시 보내는 중`
-      : (addedCount > 0
-        ? `직접 추가한 ${addedCount}건 · 사월이가 5분 안에 반영해요`
-        : (syncedOut > 0
-          ? `작업일보 기준 (12/17) · 추가분 ${syncedOut}건 반영됨`
-          : '작업일보 기준 (12/17)'));
-    if (hint) hint.textContent = unsent > 0
-      ? '안 되면 사월이에게 알려 주세요'
-      : (addedCount > 0
-        ? '반영되면 자동으로 정리돼요'
-        : '추가하면 사월이가 5분 안에 자동으로 반영해요');
+    const pendingEdits = getPendingEdits().length;
+    if (pendingEdits > 0) {
+      info.textContent = `✏️ 수정 ${pendingEdits}건 · 사월이가 자동으로 반영해요`;
+      if (hint) hint.textContent = '반영되면 ✓ 수정됨 으로 바뀌어요';
+    } else {
+      info.textContent = unsent > 0
+        ? `아직 드라이브로 못 보낸 ${unsent}건 · 다시 보내는 중`
+        : (addedCount > 0
+          ? `직접 추가한 ${addedCount}건 · 사월이가 5분 안에 반영해요`
+          : (syncedOut > 0
+            ? `작업일보 기준 (12/17) · 추가분 ${syncedOut}건 반영됨`
+            : '작업일보 기준 (12/17)'));
+      if (hint) hint.textContent = unsent > 0
+        ? '안 되면 사월이에게 알려 주세요'
+        : (addedCount > 0
+          ? '반영되면 자동으로 정리돼요'
+          : '추가하면 사월이가 5분 안에 자동으로 반영해요');
+    }
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
     info.textContent = '12월 수금내역 기준 (12/30) · ' + SUEGEUM_ROWS.length + '건';
@@ -1473,8 +1526,10 @@ function renderDispatch() {
       const list = byDate[d];
       const dHours = list.reduce((s, r) => s + (Number(r.hours) || 0), 0);
       const dAmt = list.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const cards = list.map(r => `
-        <div class="card ${r.isAdded ? 'user-added' : ''}">
+      const cards = list.map(r => {
+        if (editingId === r.id) return inlineEditForm(r, 'card');
+        return `
+        <div class="card ${r.isAdded ? 'user-added' : ''}" data-row-id="${esc(r.id)}">
           <div class="card-top">
             <div class="client-name">${esc(r.client || '거래처 미기재')}</div>
             <span class="worker-pill">${esc(r.worker || '-')}</span>
@@ -1487,8 +1542,10 @@ function renderDispatch() {
               ${r.isAdded ? `<button type="button" class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
             </span>
           </div>
+          <div class="card-actions">${editControlHtml(r)}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
       return `
         <div class="day-group">
           <div class="day-head">
@@ -1499,6 +1556,7 @@ function renderDispatch() {
         </div>
       `;
     }).join('');
+    bindInlineEdits(area);
   } else if (currentTab === 'client' || currentTab === 'worker') {
     /* v30: 합계 카드를 누르면 그 거래처(작업자)의 작업 내역이 카드 아래로 펼쳐진다 */
     const byClient = currentTab === 'client';
@@ -1517,11 +1575,12 @@ function renderDispatch() {
     area.innerHTML = arr.map(g => {
       const open = expanded.has(g.name);
       const rows = g.rows.map(r => {
+        if (editingId === r.id) return `<div class="ex-row">${inlineEditForm(r, 'ex-edit')}</div>`;
         /* 거래처별에서는 작업자를, 작업자별에서는 거래처를 알약으로 보여 준다 */
         const pill = byClient ? (r.worker || '-') : (r.client || '거래처 미기재');
         const noAmt = r.amount === null || r.amount === undefined || isNaN(r.amount);
         return `
-        <div class="ex-row">
+        <div class="ex-row" data-row-id="${esc(r.id)}">
           <div class="ex-top">
             <span class="ex-date">${esc(hoursLabel(r))}</span>
             <span class="ex-amt${noAmt ? ' none' : ''}">${esc(fmtMoney(r.amount))}</span>
@@ -1531,6 +1590,7 @@ function renderDispatch() {
             <span class="worker-pill">${esc(pill)}</span>
             ${r.note ? `<span class="ex-note">${esc(r.note)}</span>` : ''}
             ${r.isAdded ? `<button type="button" class="del-btn" onclick="delAdded('${r.id}')">삭제</button>` : ''}
+            ${editControlHtml(r)}
           </div>
         </div>`;
       }).join('');
@@ -1564,6 +1624,7 @@ function renderDispatch() {
         if (caret) caret.textContent = nowOpen ? '▴ 접기' : '▾ 내역';
       };
     });
+    bindInlineEdits(area);
   }
 }
 
@@ -1574,6 +1635,283 @@ function esc(s) {
 window.delAdded = function(id) {
   localStorage.removeItem(ADDED_PREFIX + id);
   render();
+};
+
+/* ── v51 (2026-12-31): ✏️ 작업일보 행 인라인 수정 ─────────────────────────
+   잠금 아닌 행의 '✏️ 수정' → 그 자리에서 날짜·거래처·작업내용·시간·금액·작업자·비고를 고치고 [저장]
+   ① 화면(합계 건수·시간·매출 포함)에 즉시 반영 + '저장되었습니다' 토스트 (optimistic)
+   ② Apps Script action=mark_edit → edit_marks.json (kind 'dispatch', k 'dispatch:r:<행 id>')
+   ③ marks_sync.py 가 BASE_ROWS · 배차일보.xlsx · 개인별·거래처별매출 PDF 에 원문 그대로 기계 반영
+      → mark_edit_done → 화면 배지가 '✏️ 반영 대기' → '✓ 수정됨'
+   마감 잠금은 work/marks_sync/marks_sync.py::_lock_work_row 와 같은 규칙
+   (전월 · 오엔건설 1차분 12/1~18 · 대광건영 12/25까지 · 포스코이앤씨 12/25까지). */
+const EDIT_PREFIX = 'dispatch_202612_edit_';
+const EDIT_FIELDS = ['date', 'client', 'work', 'hours', 'amount', 'worker', 'note'];
+let editingId = null;
+let editPollTimer = null;
+let editLastFetch = 0;
+
+function lockDispatchRow(r) {
+  const d = String((r && r.date) || '');
+  const c = String((r && r.client) || '');
+  if (d && d < '2026-12-01') return '전월 마감';
+  if (c === '오엔건설' && d <= '2026-12-18') return '오엔건설 1차분 마감(12/1~12/18)';
+  if (c === '대광건영' && d <= '2026-12-25') return '대광건영 12월 마감(발송 완료)';
+  if (c === '포스코이앤씨' && d <= '2026-12-25') return '포스코이앤씨 12월 마감(25일 마감)';
+  return '';
+}
+
+function getEditRecord(id) {
+  try {
+    const raw = localStorage.getItem(EDIT_PREFIX + id);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && o.fields && typeof o.fields === 'object') ? o : null;
+  } catch (e) { return null; }
+}
+function setEditRecord(id, rec) {
+  try { localStorage.setItem(EDIT_PREFIX + id, JSON.stringify(rec)); } catch (e) {}
+}
+function removeEditRecord(id) {
+  try { localStorage.removeItem(EDIT_PREFIX + id); } catch (e) {}
+}
+function getAllEditRecords() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(EDIT_PREFIX)) {
+      try { const o = JSON.parse(localStorage.getItem(k)); if (o && o.fields) out.push(o); } catch (e) {}
+    }
+  }
+  return out;
+}
+function getPendingEdits() { return getAllEditRecords().filter(o => o.state !== 'applied'); }
+
+/* 저장한 수정값(반영 대기든 반영됨이든)을 BASE_ROWS 행 위에 덮어 화면에 보여 준다 */
+function applyEditToRow(r) {
+  const e = getEditRecord(r.id);
+  if (!e) return r;
+  const out = Object.assign({}, r);
+  EDIT_FIELDS.forEach(function (k) { if (e.fields[k] !== undefined) out[k] = e.fields[k]; });
+  out.edited = true;
+  return out;
+}
+
+function workerNames() {
+  const set = ['김차현', '권철오', '김영건', '오학지게차'];
+  BASE_ROWS.forEach(function (r) { if (r.worker && set.indexOf(r.worker) < 0) set.push(r.worker); });
+  return set;
+}
+
+function inlineEditForm(r, wrapClass) {
+  const opts = workerNames().map(function (w) { return '<option value="' + esc(w) + '"></option>'; }).join('');
+  const hv = (r.hours === null || r.hours === undefined) ? '' : r.hours;
+  const av = (r.amount === null || r.amount === undefined) ? '' : r.amount;
+  return '<div class="' + wrapClass + ' editing" data-row-id="' + esc(r.id) + '">'
+    + '<div class="iedit-head"><span class="iedit-title">✏️ 작업일보 수정</span></div>'
+    + '<div class="iedit-row"><label>날짜</label><input type="date" data-ef="date" value="' + esc(r.date || '') + '"></div>'
+    + '<div class="iedit-row"><label>거래처</label><input type="text" data-ef="client" value="' + esc(r.client || '') + '"></div>'
+    + '<div class="iedit-row"><label>작업내용</label><input type="text" data-ef="work" value="' + esc(r.work || '') + '"></div>'
+    + '<div class="iedit-two">'
+    + '<div class="iedit-row"><label>시간</label><input type="number" data-ef="hours" step="0.5" inputmode="decimal" value="' + esc(hv) + '"></div>'
+    + '<div class="iedit-row"><label>금액 (원)</label><input type="number" data-ef="amount" step="10000" inputmode="numeric" value="' + esc(av) + '"></div>'
+    + '</div>'
+    + '<div class="iedit-row"><label>작업자</label><input type="text" data-ef="worker" list="workerNameList" value="' + esc(r.worker || '') + '">'
+    + '<datalist id="workerNameList">' + opts + '</datalist></div>'
+    + '<div class="iedit-row"><label>비고</label><input type="text" data-ef="note" value="' + esc(r.note || '') + '"></div>'
+    + '<div class="iedit-actions">'
+    + '<button type="button" class="iedit-cancel">취소</button>'
+    + '<button type="button" class="iedit-save">저장</button>'
+    + '</div></div>';
+}
+
+function editControlHtml(r) {
+  if (r.isAdded) {
+    return '<span class="iedit-ctl"><button type="button" class="iedit-btn" data-edit-id="' + esc(r.id) + '">✏️ 수정</button></span>';
+  }
+  const lk = lockDispatchRow(r);
+  if (lk) {
+    return '<span class="iedit-ctl"><button type="button" class="ilock-btn" disabled aria-disabled="true" title="' + esc(lk) + '">🔒 마감</button></span>';
+  }
+  const e = getEditRecord(r.id);
+  let badge = '';
+  if (e) badge = e.state === 'applied'
+    ? '<span class="iedit-badge done">✓ 수정됨</span>'
+    : '<span class="iedit-badge wait">✏️ 반영 대기</span>';
+  return '<span class="iedit-ctl">' + badge + '<button type="button" class="iedit-btn" data-edit-id="' + esc(r.id) + '">✏️ 수정</button></span>';
+}
+
+function bindInlineEdits(area) {
+  area.querySelectorAll('[data-edit-id]').forEach(function (btn) {
+    btn.onclick = function () { editingId = btn.getAttribute('data-edit-id'); render(); };
+  });
+  area.querySelectorAll('.iedit-cancel').forEach(function (btn) {
+    btn.onclick = function () { editingId = null; render(); };
+  });
+  area.querySelectorAll('.iedit-save').forEach(function (btn) {
+    btn.onclick = function () { saveInlineEdit(btn.closest('[data-row-id]')); };
+  });
+}
+
+function saveInlineEdit(box) {
+  if (!box) return;
+  const id = box.getAttribute('data-row-id');
+  const row = getAllRows().find(function (r) { return r.id === id; });
+  if (!row) return;
+  const fields = {};
+  let bad = '';
+  box.querySelectorAll('[data-ef]').forEach(function (el) {
+    const key = el.getAttribute('data-ef');
+    const val = String(el.value == null ? '' : el.value).trim();
+    if (key === 'hours' || key === 'amount') {
+      if (val === '') { fields[key] = null; return; }
+      const n = Number(val.replace(/,/g, ''));
+      if (isNaN(n) || n < 0) { if (!bad) bad = key === 'hours' ? '시간' : '금액'; return; }
+      fields[key] = key === 'amount' ? Math.round(n) : n;
+    } else {
+      fields[key] = val;
+    }
+  });
+  if (bad) { showToast(bad + ' 값이 숫자가 아니에요'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date || '')) { showToast('날짜를 넣어 주세요'); return; }
+  if (!fields.client) { showToast('거래처를 넣어 주세요'); return; }
+  if (!fields.worker) { showToast('작업자를 넣어 주세요'); return; }
+
+  /* + 추가한 기기 저장 행은 이 기기 기록만 고친다 */
+  if (row.isAdded) {
+    try {
+      const raw = localStorage.getItem(ADDED_PREFIX + id);
+      if (raw) {
+        const item = JSON.parse(raw);
+        EDIT_FIELDS.forEach(function (k) { if (fields[k] !== undefined) item[k] = fields[k]; });
+        localStorage.setItem(ADDED_PREFIX + id, JSON.stringify(item));
+      }
+    } catch (e) {}
+    editingId = null;
+    render();
+    showToast('저장되었습니다');
+    return;
+  }
+
+  const base = BASE_ROWS.find(function (b) { return b.id === id; });
+  const lkOld = lockDispatchRow(base || row);
+  if (lkOld) { editingId = null; render(); showToast('🔒 마감된 건은 수정할 수 없어요 · ' + lkOld); return; }
+  const lkNew = lockDispatchRow({ date: fields.date, client: fields.client });
+  if (lkNew) { showToast('🔒 마감된 구간으로는 옮길 수 없어요 · ' + lkNew); return; }
+
+  const same = base && EDIT_FIELDS.every(function (k) {
+    return String(base[k] == null ? '' : base[k]) === String(fields[k] == null ? '' : fields[k]);
+  });
+  if (same && !getEditRecord(id)) { editingId = null; render(); showToast('변경된 내용이 없어요'); return; }
+
+  const now = driveNow();
+  const rec = { id: id, kind: 'dispatch', k: 'dispatch:r:' + id, fields: fields, state: 'pending', at: now, updated: now, s: 0 };
+  setEditRecord(id, rec);
+  editingId = null;
+  render();                         /* ① 화면·합계 즉시 반영 */
+  showToast('저장되었습니다');
+  sendEditRecord(rec);              /* ② Apps Script action=mark_edit */
+}
+
+function editJsonp(params, done) {
+  const cbName = 'gaeopDispatchEdit_' + Math.floor(Math.random() * 1e9);
+  const script = document.createElement('script');
+  let finished = false;
+  const timer = setTimeout(function () { finish(null); }, 20000);
+  function finish(res) {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+    if (script.parentNode) script.parentNode.removeChild(script);
+    if (done) done(res);
+  }
+  window[cbName] = function (res) { finish(res); };
+  script.onerror = function () { finish(null); };
+  script.async = true;
+  script.src = DRIVE_WEBHOOK_URL + '?token=' + encodeURIComponent(DRIVE_TOKEN)
+    + '&cb=' + cbName + '&t=' + Date.now() + params;
+  document.head.appendChild(script);
+}
+
+function sendEditRecord(rec) {
+  const q = '&action=mark_edit'
+    + '&k=' + encodeURIComponent(rec.k)
+    + '&kind=dispatch'
+    + '&at=' + encodeURIComponent(rec.at || '')
+    + '&up=' + encodeURIComponent(rec.at || '')
+    + '&staff='
+    + '&title=' + encodeURIComponent('작업일보 ' + rec.id)
+    + '&fid='
+    + '&fields=' + encodeURIComponent(JSON.stringify(rec.fields || {}));
+  editJsonp(q, function (res) {
+    if (res && res.ok) {
+      const cur = getEditRecord(rec.id);
+      if (cur && cur.updated === rec.updated) {
+        cur.s = 1;
+        cur.state = res.state || 'pending';
+        if (res.ed && res.ed.updated) cur.updated = res.ed.updated;
+        setEditRecord(rec.id, cur);
+        scheduleEditPoll();
+        updateSyncBar();
+      }
+    } else {
+      updateSyncBar();
+    }
+  });
+}
+
+function retryUnsentEdits() {
+  getAllEditRecords().forEach(function (rec) { if (rec.s === 0) sendEditRecord(rec); });
+}
+
+function fetchDispatchEdits(force) {
+  if (!force && Date.now() - editLastFetch < 4000) return;
+  editLastFetch = Date.now();
+  editJsonp('&action=get_edits', function (res) {
+    if (!res || !res.ok || !res.edits) return;
+    let changed = false;
+    const remote = res.edits || {};
+    for (const k in remote) {
+      const e = remote[k];
+      if (!e || e.kind !== 'dispatch') continue;
+      const id = String(e.k || '').replace(/^dispatch:r:/, '');
+      if (!id) continue;
+      const cur = getEditRecord(id);
+      if (!cur) {
+        setEditRecord(id, { id: id, kind: 'dispatch', k: e.k, fields: e.fields || {},
+          state: e.state === 'applied' ? 'applied' : 'pending', at: e.at || '', updated: e.updated || '', s: 1 });
+        changed = true;
+      } else if (cur.s === 1 && e.state === 'applied' && cur.state !== 'applied') {
+        cur.state = 'applied';
+        cur.updated = e.updated || cur.updated;
+        setEditRecord(id, cur);
+        changed = true;
+      } else if (cur.s === 1 && e.updated && cur.updated && e.updated !== cur.updated) {
+        cur.fields = e.fields || cur.fields;
+        cur.state = e.state === 'applied' ? 'applied' : 'pending';
+        cur.updated = e.updated;
+        setEditRecord(id, cur);
+        changed = true;
+      }
+    }
+    if (changed) { render(); updateSyncBar(); }
+    scheduleEditPoll();
+  });
+}
+
+function scheduleEditPoll() {
+  if (editPollTimer) clearTimeout(editPollTimer);
+  editPollTimer = null;
+  if (getPendingEdits().length > 0) {
+    editPollTimer = setTimeout(function () { fetchDispatchEdits(true); }, 15000);
+  }
+}
+
+window.GaeopDispatchEdit = {
+  lockOf: lockDispatchRow,
+  refresh: function () { fetchDispatchEdits(true); },
+  pending: getPendingEdits
 };
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1894,9 +2232,12 @@ migrateLegacyPending();
 render();
 resendUnsynced(true);
 setInterval(function () { resendUnsynced(false); }, 60000);
+/* v51: ✏️ 수정 기록 — 열 때 서버(edit_marks.json)와 맞추고, 못 보낸 수정은 다시 보낸다 */
+setTimeout(function () { fetchDispatchEdits(true); retryUnsentEdits(); }, 80);
 document.addEventListener('visibilitychange', function () {
-  if (!document.hidden) resendUnsynced(true);
+  if (!document.hidden) { resendUnsynced(true); fetchDispatchEdits(true); }
 });
+window.addEventListener('pageshow', function (ev) { if (ev.persisted) fetchDispatchEdits(true); });
 
 /* v35: 폰의 되돌리기를 한 번 누르면 바탕화면으로 나가지 않고 직원 메뉴로 돌아간다.
    + 추가 창이 열려 있으면 그 창만 닫고 배차일보에 머문다.

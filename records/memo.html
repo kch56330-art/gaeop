@@ -251,7 +251,7 @@
     <a class="back-home" href="./?v=67">📋 작업확인서</a>
     <a class="back-home" href="./receipt.html?v=44">🧾 영수증</a>
     <a class="back-home" href="../dispatch/?v=51">📑 작업일보</a>
-    <a class="back-home" href="./support.html?v=1">📁 지원서류</a>
+    <a class="back-home" href="./support.html?v=2">📁 지원서류</a>
   </div>
 
   <div class="header">
@@ -700,22 +700,25 @@
       { k: 'amount', label: '금액 (원 · 비우면 원문에서 읽음)', type: 'number' },
       { k: 'body', label: '내용 (원문 그대로)', type: 'textarea' }
     ],
-    /* v51 (2026-12-31): 지원서류 정리 표 ✏️ 수정 — 문서종류·사업자/면허 정보·차량 오일·예정일 */
+    /* v51 (2026-12-31): 지원서류 정리 표 ✏️ 수정 — 문서종류·구분·사업자 정보(11열 표 순서) · 차량 오일·예정일
+       v52 (2026-12-31): 구분(공급자/공급받는자) · 담당자전번 · 사무실전번 칸 추가 */
     support_doc: [
       { k: 'subtype', label: '문서종류', type: 'select', options: ['공급자 사업자등록증', '거래회사 사업자등록증', '세금계산서', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증', '기타 지원서류'] },
-      { k: 'bizName', label: '대상 (상호 / 차량 / 이름)', type: 'text', ph: '예: 대광건영 · 8019 · 권철오' },
-      { k: 'bizNo', label: '사업자등록번호', type: 'text', ph: '예: 123-45-67890' },
-      { k: 'licenseNo', label: '면허 · 이수증 번호', type: 'text', ph: '예: 22-123456-78' },
+      { k: 'gubun', label: '구분 (공급자 / 공급받는자)', type: 'select', options: ['공급자', '공급받는자'], blank: '구분 선택' },
+      { k: 'bizName', label: '회사명 (상호 / 차량 / 이름)', type: 'text', ph: '예: ○○건설' },
+      { k: 'bizNo', label: '사업자등록번호', type: 'text', ph: '예: 000-00-00000' },
       { k: 'ceo', label: '대표자', type: 'text' },
       { k: 'addr', label: '주소', type: 'text' },
       { k: 'bizType', label: '업태', type: 'text' },
       { k: 'item', label: '종목', type: 'text' },
+      { k: 'email', label: '이메일', type: 'text', ph: '예: name@company.com' },
+      { k: 'contactTel', label: '담당자전번', type: 'text', ph: '예: 010-0000-0000' },
+      { k: 'officeTel', label: '사무실전번', type: 'text', ph: '예: 02-000-0000' },
+      { k: 'note', label: '비고', type: 'textarea' },
+      { k: 'licenseNo', label: '면허 · 이수증 번호', type: 'text', ph: '예: 22-123456-78' },
       { k: 'issue', label: '발급일', type: 'date' },
       { k: 'expiry', label: '만료일 / 교환예정일', type: 'date' },
-      { k: 'oil', label: '엔진오일 종류 (차량등록증)', type: 'text', ph: '예: 10W-30' },
-      { k: 'email', label: '이메일', type: 'text', ph: '예: name@company.com' },
-      { k: 'tel', label: '연락처', type: 'text', ph: '예: 010-0000-0000' },
-      { k: 'note', label: '메모 (비고)', type: 'textarea' }
+      { k: 'oil', label: '엔진오일 종류 (차량등록증)', type: 'text', ph: '예: 10W-30' }
     ]
   };
   var E = { kind: '', opts: {}, edits: {}, tried: false, poll: null, toastTimer: null, lastFetch: 0 };
@@ -927,9 +930,13 @@
       if (f.amount) p.push(Number(f.amount).toLocaleString('ko-KR') + '원');
       if (f.person) p.push(f.person);
     } else if (e.kind === 'support_doc') {
+      if (f.gubun) p.push(f.gubun);
       if (f.subtype) p.push(f.subtype);
       if (f.bizName) p.push(f.bizName);
       if (f.bizNo) p.push(f.bizNo);
+      if (f.ceo) p.push(f.ceo);
+      if (f.contactTel) p.push(f.contactTel);
+      if (f.officeTel) p.push(f.officeTel);
       if (f.licenseNo) p.push(f.licenseNo);
       if (f.oil) p.push(f.oil);
       if (f.expiry) p.push('예정 ' + f.expiry);
@@ -973,6 +980,7 @@
         h += '<select id="edf_' + d.k + '" data-f="' + d.k + '">';
         var opts = d.options.slice();
         if (v && opts.indexOf(v) < 0) opts.unshift(v);
+        if (d.blank != null) { if (v && opts.indexOf('') >= 0) opts.splice(opts.indexOf(''), 1); h += '<option value=""' + (!v ? ' selected' : '') + '>' + esc(d.blank) + '</option>'; }
         if (kind === 'work_sheet' && d.k === 'worker' || kind === 'receipt' && d.k === 'person') { /* keep */ }
         opts.forEach(function (o) { h += '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; });
         h += '</select>';

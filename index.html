@@ -745,7 +745,7 @@
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
         <span id="staffNameBadge" class="staff-name-badge" aria-label="지금 로그인한 직원"></span>
-        <span class="staff-ver" aria-label="화면 버전 45">v45</span>
+        <span class="staff-ver" aria-label="화면 버전 46">v46</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
@@ -771,7 +771,7 @@
           <span class="staff-action-label">작업일보</span>
           <span class="staff-action-sub">12월 내역</span>
         </a>
-        <a class="staff-action-btn" href="./records/support.html?v=1">
+        <a class="staff-action-btn" href="./records/support.html?v=2">
           <span class="staff-action-icon">📁</span>
           <span class="staff-action-label">지원서류 정리</span>
           <span class="staff-action-sub">표 · ✏️ 수정</span>
@@ -862,7 +862,7 @@
               <span id="memoPhotoStateText">📷 사진 1장이 함께 저장됩니다</span>
               <button type="button" onclick="removeMemoPhoto()">사진 빼기</button>
             </div>
-            <a class="memo-support-link" href="./records/support.html?v=1">📁 지원서류 정리 표 · ✏️ 수정하러 가기</a>
+            <a class="memo-support-link" href="./records/support.html?v=2">📁 지원서류 정리 표 · ✏️ 수정하러 가기</a>
           </div>
           <div id="smsPasteHint" class="sms-paste-hint"></div>
           <div id="smsPasteBox" class="sms-paste-box">
@@ -899,7 +899,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=69">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=70">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -1380,7 +1380,7 @@
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=69' : './records/receipt.html?v=44';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=70' : './records/receipt.html?v=44';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');

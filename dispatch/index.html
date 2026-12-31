@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v52">
+<meta name="gaeop-version" content="v53">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 작업일보</title>
 <link rel="icon" href="../logo.png">
@@ -560,6 +560,157 @@
     .iedit-badge.done { background: #0f2e1a; color: #86efac; border-color: #166534; }
     .iedit-title { color: #93c5fd; }
   }
+
+  /* ── v53 (2026-12-31): ⚡ 앱 즉시 반영됨 배지(초록) · 📄 즉시 거래명세서 모달 ─────────── */
+  .iedit-badge.now { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .iedit-badge.done { background: #bbf7d0; color: #166534; border: 1px solid #4ade80; }
+  @media (prefers-color-scheme: dark) {
+    .iedit-badge.now { background: #0f2e1a; color: #86efac; border-color: #166534; }
+    .iedit-badge.done { background: #14532d; color: #bbf7d0; border-color: #22c55e; }
+  }
+  /* v53: 거래처별 카드 안 '📄 즉시 명세서 PDF' — 누르면 방금 수정값까지 반영된 A4 거래명세서를 바로 띄운다 */
+  .summary-foot { padding: 0 12px 10px; }
+  .summary-card.open .summary-foot { background: var(--surface-2); }
+  .stmt-open-btn {
+    width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid #bfdbfe;
+    background: #eff6ff; color: #1d4ed8; font-family: inherit; font-size: 13px; font-weight: 800;
+    border-radius: 10px; cursor: pointer; padding: 8px 10px; letter-spacing: -0.01em;
+  }
+  .stmt-open-btn:active { opacity: .75; }
+  @media (prefers-color-scheme: dark) {
+    .stmt-open-btn { background: #172554; border-color: #1e40af; color: #93c5fd; }
+  }
+  body.stmt-open { overflow: hidden; }
+
+  /* v53: 📄 즉시 거래명세서 — 앱이 바로 그리는 정식 A4 거래명세서 (화면은 폰 폭에 맞춰 읽기 좋게, 인쇄는 A4) */
+  #stmtBg {
+    position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column;
+    background: #cfd8e6; color: #0f2544;
+  }
+  #stmtBg[hidden] { display: none !important; }
+  .stmt-bar {
+    flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+    background: #0f2544; color: #fff; padding: 8px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+  }
+  .stmt-bar-btn {
+    flex-shrink: 0; min-height: 44px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .12);
+    color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .stmt-bar-btn:active { opacity: .75; }
+  .stmt-bar-btn.print { background: #16a34a; border-color: #16a34a; }
+  .stmt-bar-title { flex: 1; min-width: 0; text-align: center; font-size: 13px; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stmt-bar-title small { display: block; font-size: 10.5px; font-weight: 700; color: #fed7aa; }
+  .stmt-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 8px 30px; }
+  .stmt-sheet {
+    max-width: 820px; margin: 0 auto; background: #fff; color: #17263b;
+    border-radius: 8px; box-shadow: 0 4px 16px rgba(15, 37, 68, .18);
+    padding: 14px 12px 18px; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.35;
+  }
+  .st-band { height: 6px; background: #13304d; border-radius: 6px 6px 0 0; margin: -14px -12px 12px; }
+  .st-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .st-title { font-size: 25px; font-weight: 900; letter-spacing: .14em; color: #13304d; line-height: 1.1; }
+  .st-month { font-size: 12.5px; font-weight: 800; color: #13304d; white-space: nowrap; }
+  .st-row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 10px; }
+  .st-client { font-size: 16px; font-weight: 800; color: #13304d; overflow-wrap: anywhere; }
+  .st-period { font-size: 10px; font-weight: 700; color: #455973; text-align: right; white-space: nowrap; }
+  .st-supplier { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px solid #e2e8f0; font-size: 10.5px; color: #17263b; }
+  .st-sup-main { min-width: 0; }
+  .st-sup-name { font-weight: 800; font-size: 13px; color: #13304d; margin-bottom: 2px; }
+  .st-sup-reg { font-weight: 800; font-size: 10px; color: #13304d; white-space: nowrap; flex-shrink: 0; }
+  .st-total-line { margin-top: 9px; padding: 7px 10px; border-radius: 4px; background: #eef2f8; font-size: 13px; font-weight: 800; color: #13304d; }
+  .st-sub { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; font-size: 13px; font-weight: 800; color: #17263b; }
+  .st-sub small { font-size: 10px; font-weight: 700; color: #455973; }
+  table.st { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 5px; font-size: 10px; }
+  table.st th { background: #13304d; color: #fff; font-weight: 800; padding: 6px 1px; border: 1px solid #13304d; text-align: center; font-size: 9.5px; white-space: nowrap; letter-spacing: -0.03em; }
+  table.st td { border: 1px solid #c3cedd; padding: 4px 2px; text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: anywhere; }
+  table.st td.st-work { text-align: left; padding-left: 3px; padding-right: 3px; }
+  table.st td:nth-child(n+3):nth-child(-n+7) { white-space: nowrap; }
+  table.st tbody tr:nth-child(even) td { background: #f2f6fb; }
+  table.st th:nth-child(1), table.st td:nth-child(1) { width: 11%; }
+  table.st th:nth-child(2), table.st td:nth-child(2) { width: 36%; }
+  table.st th:nth-child(3), table.st td:nth-child(3) { width: 6%; }
+  table.st th:nth-child(4), table.st td:nth-child(4) { width: 10%; }
+  table.st th:nth-child(5), table.st td:nth-child(5) { width: 12%; }
+  table.st th:nth-child(6), table.st td:nth-child(6) { width: 10%; }
+  table.st th:nth-child(7), table.st td:nth-child(7) { width: 10%; }
+  table.st th:nth-child(8), table.st td:nth-child(8) { width: 5%; }
+  .st-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 9px; }
+  .st-hours { font-size: 12px; font-weight: 800; color: #17263b; padding-top: 4px; white-space: nowrap; }
+  .st-tots { width: 58%; max-width: 300px; font-size: 11px; }
+  .st-tot-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 6px; }
+  .st-tot-line b { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st-tot-line.grand { background: #13304d; color: #fff; border-radius: 3px; padding: 6px; }
+  .st-notes { margin-top: 8px; font-size: 10px; font-weight: 700; color: #455973; line-height: 1.45; }
+  .st-sign { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 10px; font-weight: 700; color: #455973; }
+  @media (max-width: 619px) {
+    .stmt-sheet { padding: 12px 8px 16px; }
+    .st-band { margin: -12px -8px 10px; }
+    .st-title { font-size: 22px; }
+    .st-client { font-size: 14.5px; }
+    .st-supplier { font-size: 9.5px; }
+    .st-sup-name { font-size: 12px; }
+    .st-sup-reg { font-size: 8.5px; }
+    table.st { font-size: 9px; }
+    table.st th { font-size: 8.5px; padding: 5px 0; }
+    table.st td { padding: 3.5px 1px; }
+    table.st td.st-work { padding-left: 2px; padding-right: 2px; }
+    table.st th:nth-child(8), table.st td:nth-child(8) { display: none; }
+    table.st th:nth-child(1), table.st td:nth-child(1) { width: 11%; }
+    table.st th:nth-child(2), table.st td:nth-child(2) { width: 40%; }
+    table.st th:nth-child(3), table.st td:nth-child(3) { width: 6%; }
+    table.st th:nth-child(4), table.st td:nth-child(4) { width: 10%; }
+    table.st th:nth-child(5), table.st td:nth-child(5) { width: 12%; }
+    table.st th:nth-child(6), table.st td:nth-child(6) { width: 10%; }
+    table.st th:nth-child(7), table.st td:nth-child(7) { width: 11%; }
+  }
+  @media print {
+    @page { size: A4; margin: 11mm 11mm 9mm; }
+    html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
+    body > .wrap, body > .sync-bar, body > .toast, body > #modalBg { display: none !important; }
+    #stmtBg { display: block !important; position: static !important; inset: auto !important; background: #fff !important; z-index: auto !important; height: auto !important; }
+    #stmtBg[hidden] { display: none !important; }
+    .stmt-bar { display: none !important; }
+    .stmt-scroll { display: block !important; overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; }
+    .stmt-sheet { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; color: #17263b !important; font-size: 9pt !important; line-height: 1.3 !important; }
+    .st-band { height: 7pt !important; margin: 0 0 10pt !important; border-radius: 0 !important; background: #13304d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .st-head { display: flex !important; }
+    .st-title { font-size: 24pt !important; }
+    .st-month { font-size: 12pt !important; }
+    .st-row1 { display: flex !important; margin-top: 9pt !important; }
+    .st-client { font-size: 15pt !important; }
+    .st-period { font-size: 8pt !important; }
+    .st-supplier { font-size: 8.5pt !important; margin-top: 10pt !important; padding-top: 8pt !important; border-top: .75pt solid #e2e8f0 !important; }
+    .st-sup-name { font-size: 11pt !important; }
+    .st-sup-reg { font-size: 8pt !important; }
+    .st-total-line { font-size: 11pt !important; margin-top: 10pt !important; padding: 6pt 9pt !important; background: #eef2f8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .st-sub { font-size: 10.5pt !important; margin-top: 11pt !important; }
+    .st-sub small { font-size: 8pt !important; }
+    table.st { font-size: 8.5pt !important; margin-top: 4pt !important; }
+    table.st thead { display: table-header-group; }
+    table.st tr { break-inside: avoid; page-break-inside: avoid; }
+    table.st th { font-size: 8.5pt !important; padding: 4pt 2pt !important; background: #13304d !important; color: #fff !important; border: .75pt solid #13304d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.st td { padding: 2pt 2.5pt !important; border: .6pt solid #c3cedd !important; font-size: 8.5pt !important; }
+    table.st tbody tr:nth-child(even) td { background: #f2f6fb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.st th:nth-child(8), table.st td:nth-child(8) { display: table-cell !important; }
+    table.st th:nth-child(1), table.st td:nth-child(1) { width: 19mm !important; }
+    table.st th:nth-child(2), table.st td:nth-child(2) { width: auto !important; }
+    table.st th:nth-child(3), table.st td:nth-child(3) { width: 10.5mm !important; }
+    table.st th:nth-child(4), table.st td:nth-child(4) { width: 14.5mm !important; }
+    table.st th:nth-child(5), table.st td:nth-child(5) { width: 18.5mm !important; }
+    table.st th:nth-child(6), table.st td:nth-child(6) { width: 14.5mm !important; }
+    table.st th:nth-child(7), table.st td:nth-child(7) { width: 16mm !important; }
+    table.st th:nth-child(8), table.st td:nth-child(8) { width: 13mm !important; }
+    .st-foot { display: flex !important; margin-top: 7pt !important; break-inside: avoid; page-break-inside: avoid; }
+    .st-hours { font-size: 10pt !important; }
+    .st-tots { font-size: 9pt !important; width: 55% !important; max-width: none !important; }
+    .st-tot-line.grand { background: #13304d !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .st-sign { font-size: 8pt !important; margin-top: 8pt !important; padding-top: 4pt !important; }
+    .st-notes { font-size: 7.5pt !important; margin-top: 6pt !important; }
+  }
 </style>
 </head>
 <body>
@@ -883,6 +1034,17 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- v53 (2026-12-31): 📄 즉시 거래명세서 — 앱이 바로 그리는 정식 A4 거래명세서. 거래처별 카드의 '📄 즉시 명세서 PDF' 로 연다 -->
+<div id="stmtBg" hidden role="dialog" aria-modal="true" aria-label="즉시 거래명세서">
+  <div class="stmt-bar">
+    <button type="button" class="stmt-bar-btn" id="stmtCloseBtn">← 닫기</button>
+    <div class="stmt-bar-title" id="stmtBarTitle">거래명세서</div>
+    <button type="button" class="stmt-bar-btn print" id="stmtPrintBtn">🖨 인쇄·PDF 저장</button>
+  </div>
+  <div class="stmt-scroll" id="stmtScroll"><div class="stmt-sheet" id="stmtSheet"></div></div>
+</div>
 
 <div class="modal-bg" id="modalBg">
   <div class="modal">
@@ -1395,8 +1557,9 @@ function updateSyncBar() {
     const unsent = getAddedRows().filter(needsDriveSend).length;
     const pendingEdits = getPendingEdits().length;
     if (pendingEdits > 0) {
-      info.textContent = `✏️ 수정 ${pendingEdits}건 · 사월이가 자동으로 반영해요`;
-      if (hint) hint.textContent = '반영되면 ✓ 수정됨 으로 바뀌어요';
+      /* v53: 앱 안(화면·합계·거래명세서)에는 이미 0.1초 반영 — 드라이브 동기화만 뒤따라간다 */
+      info.textContent = `⚡ 수정 ${pendingEdits}건 앱에 즉시 반영됨`;
+      if (hint) hint.textContent = '드라이브 동기화 대기 · 잠시 뒤 자동 저장';
     } else {
       info.textContent = unsent > 0
         ? `아직 드라이브로 못 보낸 ${unsent}건 · 다시 보내는 중`
@@ -1415,9 +1578,9 @@ function updateSyncBar() {
   } else if (currentView === 'suegeum') {
     const pend = getPendingSettleEdits('income').length;
     info.textContent = pend > 0
-      ? '✏️ 수정 ' + pend + '건 · 사월이가 자동으로 반영해요'
+      ? '⚡ 수정 ' + pend + '건 앱에 즉시 반영됨'
       : '12월 수금내역 기준 (12/30) · ' + SUEGEUM_ROWS.length + '건';
-    if (hint) hint.textContent = pend > 0 ? '반영되면 ✓ 수정됨 으로 바뀌어요' : '드라이브 수금내역 표 그대로예요';
+    if (hint) hint.textContent = pend > 0 ? '드라이브 동기화 대기 · 잠시 뒤 자동 저장' : '드라이브 수금내역 표 그대로예요';
     if (link) link.hidden = true;
   } else if (currentView === 'library') {
     if (libPanelKind) {
@@ -1431,9 +1594,9 @@ function updateSyncBar() {
   } else {
     const pend = getPendingSettleEdits('cost').length;
     info.textContent = pend > 0
-      ? '✏️ 수정 ' + pend + '건 · 사월이가 자동으로 반영해요'
+      ? '⚡ 수정 ' + pend + '건 앱에 즉시 반영됨'
       : '12월 지출내역 기준 (12/29)';
-    if (hint) hint.textContent = pend > 0 ? '반영되면 ✓ 수정됨 으로 바뀌어요' : '드라이브 지출내역 표 그대로예요';
+    if (hint) hint.textContent = pend > 0 ? '드라이브 동기화 대기 · 잠시 뒤 자동 저장' : '드라이브 지출내역 표 그대로예요';
     if (link) link.hidden = true;
   }
 }
@@ -1442,6 +1605,8 @@ function render() {
   document.querySelectorAll('.view-btn').forEach(function (b) {
     b.classList.toggle('active', b.dataset.view === currentView);
   });
+  /* v53: 즉시 거래명세서를 띄워 둔 채 수정·원격 동기화(edit_marks.json)가 들어오면 그 자리에서 최신값으로 다시 그린다 */
+  if (stmtOpenKey) renderStatement();
   if (currentView !== 'library') libPanelKind = null;   /* v44: 자료실을 떠나면 월별 PDF 패널은 닫힌다 */
   document.getElementById('headerTitle').textContent = VIEW_TITLE[currentView];
   document.getElementById('toolbar').hidden = currentView !== 'dispatch';
@@ -1577,10 +1742,11 @@ function renderDispatch() {
     bindInlineEdits(area);
   } else if (currentTab === 'client' || currentTab === 'worker') {
     /* v30: 합계 카드를 누르면 그 거래처(작업자)의 작업 내역이 카드 아래로 펼쳐진다 */
+    /* v53: 거래처별은 오엔건설 1차분(12/1~18 · 마감 잠금)과 2차분(12/19~말일 · 실시간)을 나눠 보여 준다 */
     const byClient = currentTab === 'client';
     const map = {};
     filtered.forEach(r => {
-      const k = (byClient ? r.client : r.worker) || '미기재';
+      const k = byClient ? clientGroupKey(r) : (r.worker || '미기재');
       if (!map[k]) map[k] = { name: k, count: 0, hours: 0, amount: 0, rows: [] };
       map[k].count++;
       map[k].hours += Number(r.hours) || 0;
@@ -1611,22 +1777,31 @@ function renderDispatch() {
           </div>
         </div>`;
       }).join('');
+      /* v53: 거래처별 카드 안에 '📄 즉시 명세서 PDF' — 방금 수정된 최신 행까지 반영된 정식 A4 거래명세서를 연다 (현금은 명세서 없음) */
+      const subNote = byClient ? clientGroupNote(g.name) : '';
+      const stmtBtn = (byClient && canStatement(g.name))
+        ? `<div class="summary-foot"><button type="button" class="stmt-open-btn" data-stmt-key="${esc(g.name)}">📄 즉시 명세서 PDF</button></div>`
+        : '';
       return `
       <div class="summary-card${open ? ' open' : ''}" data-key="${esc(g.name)}">
         <button type="button" class="summary-head" aria-expanded="${open ? 'true' : 'false'}">
           <div class="summary-left">
             <div class="summary-title">${esc(g.name)}</div>
-            <div class="summary-sub">${g.count}건 · ${g.hours}시간</div>
+            <div class="summary-sub">${subNote ? subNote + ' · ' : ''}${g.count}건 · ${g.hours}시간</div>
           </div>
           <div class="summary-right">
             <div class="amt">${g.amount > 0 ? g.amount.toLocaleString('ko-KR') + '원' : '금액 미기재'}</div>
             <div class="summary-caret">${open ? '▴ 접기' : '▾ 내역'}</div>
           </div>
         </button>
+        ${stmtBtn}
         <div class="summary-body">${rows}</div>
       </div>
     `;
     }).join('');
+    area.querySelectorAll('.stmt-open-btn').forEach(btn => {
+      btn.onclick = () => openStatement(btn.getAttribute('data-stmt-key'));
+    });
 
     area.querySelectorAll('.summary-card').forEach(card => {
       const head = card.querySelector('.summary-head');
@@ -1643,6 +1818,217 @@ function renderDispatch() {
     });
   }
 }
+
+
+/* ── v53 (2026-12-31): 📄 즉시 거래명세서 — 사월이 없이도 ✏️ 수정 저장 0.1초 뒤 거래명세서까지 앱이 바로 바뀐다 ──
+   · 합치는 곳은 getAllRows() 하나: BASE_ROWS + Apps Script edit_marks.json(get_edits → localStorage) + 이 기기 수정값
+   · 거래처별 카드는 오엔건설 1차분(12/1~18 · 마감 잠금)과 2차분(12/19~말일 · 실시간)을 나눠 보여 준다
+   · 서식은 정식 거래명세서 PDF와 같다 — 월일·작업내용·시간·단가·공급가액·세액·작업자(+빈 비고칸) A4,
+     공급자·사업자등록번호·입금계좌는 2026-12 거래명세서 PDF 38종 그대로
+   · 인쇄는 @media print A4 (document.title = "{거래처명}_2026-12_거래명세서") */
+const OEN1_KEY = '오엔건설 1차분';
+const OEN2_KEY = '오엔건설 2차분';
+const SUPPLIERS = {
+  '여주가업지게차': { name: '여주가업지게차', rep: '김차현', biz: '건설업 · 건설기계대여 및 도급',
+    addr: '경기도 여주시 웅골로321, 2층(가업동, 가업리마을회관)', tel: '031-882-2300 / 010-3328-4001',
+    email: 'kch56330@gmail.com', acct: '기업은행 010-3328-4001 김차현', reg: '124-52-98089' },
+  '선진중기': { name: '선진중기', rep: '김영건', biz: '건설업 · 건설기계대여',
+    addr: '경기도 여주시 웅골로321,2층(가업동,가업리마을회관)', tel: '031-882-2300 / 010-3328-4001',
+    email: 'youngeons@naver.com', acct: '우리은행 1005-604-522712 김영건', reg: '302-24-12261' },
+  '여주지게차': { name: '여주지게차', rep: '권철오', biz: '건설업 · 건설기계임대및대여',
+    addr: '경기도 여주시 웅골로321,2층(가업동,가업리마을회관)', tel: '031-882-2300 / 010-3328-4001',
+    email: 'kco5843@naver.com', acct: '신협 132-148-408978 권철오', reg: '318-58-00412' }
+};
+const CLIENT_SUPPLIER = {
+  'SB공영': '여주지게차', '가온이엔씨': '', '금강호이스트': '여주가업지게차', '넥스로지텍': '선진중기',
+  '다온산업': '여주가업지게차', '대광건영': '여주가업지게차', '대영석건': '선진중기', '대영유리': '여주가업지게차',
+  '대윤기술공영': '선진중기', '더원종합건설(15번지)': '여주가업지게차', '더지음건축': '여주가업지게차',
+  '덕산피씨': '여주가업지게차', '디에스씨대성': '여주가업지게차', '명인건업': '여주가업지게차',
+  '삼보이엔씨': '여주가업지게차', '서한디앤씨': '여주가업지게차', '서한산업': '선진중기',
+  '선광이엔지': '여주가업지게차', '성실철거': '선진중기', '스마일테크': '여주지게차',
+  '신승에프앤티': '여주가업지게차', '신아산업개발': '선진중기', '신의실업': '여주가업지게차',
+  '아주스틸': '여주가업지게차', '에이치케이': '선진중기', '영이엔씨': '선진중기', '오엔건설': '선진중기',
+  '와이에스테크': '여주지게차', '유광토건': '여주가업지게차', '임정산업': '여주지게차', '지오건설': '선진중기',
+  '지티일렉콘': '여주가업지게차', '천년건설': '선진중기', '천일디자인': '선진중기', '청우개발': '여주가업지게차',
+  '포스코이앤씨': '여주가업지게차', '한국지엔피': '여주지게차'
+};
+/* 25일 마감(전월 26일~당월 25일) 거래처 — 26일 이후 행은 1월 거래명세서로 이월한다 */
+const STATEMENT_CUTOFF = {
+  '포스코이앤씨': { cut: '2026-12-25', period: '11.26 ~ 12.25' },
+  '대광건영': { cut: '2026-12-25', period: '11.26 ~ 12.25' }
+};
+const STATEMENT_EXTRA_NOTE = {
+  '포스코이앤씨': '※ 11월 이월 1건(50,000원)은 12월 작업일보에 없어 미리보기에서 빠짐 (공식 12월 명세서 공급가 400,000원)'
+};
+let stmtOpenKey = null;
+let stmtTitleBefore = '';
+
+function clientGroupKey(r) {
+  if (r.client === '오엔건설') return String(r.date) <= '2026-12-18' ? OEN1_KEY : OEN2_KEY;
+  return r.client || '미기재';
+}
+function clientGroupNote(name) {
+  if (name === OEN1_KEY) return '12/1~18 · 마감 잠금';
+  if (name === OEN2_KEY) return '12/19~말일 · 실시간';
+  return '';
+}
+function canStatement(name) { return !!name && name !== '현금' && name !== '미기재'; }
+
+/* 그 거래처의 거래명세서 행 — 화면과 같은 합친 데이터(getAllRows)에서 그때그때 다시 뽑는다 */
+function statementOf(key) {
+  let rows = [], client = key, part = '', period = '12.01 ~ 12.31', locked = false, carry = [], extraNote = '';
+  if (key === OEN1_KEY) {
+    /* 1차분은 마감 잠금 — 수정값을 얹지 않은 BASE_ROWS 원본 그대로 */
+    client = '오엔건설'; part = '1차분'; period = '12.01 ~ 12.18'; locked = true;
+    rows = BASE_ROWS.filter(function (r) { return r.client === '오엔건설' && String(r.date) <= '2026-12-18'; })
+      .map(function (r) { return Object.assign({}, r); });
+  } else if (key === OEN2_KEY) {
+    client = '오엔건설'; part = '2차분'; period = '12.19 ~ 12.31';
+    rows = getAllRows().filter(function (r) { return r.client === '오엔건설' && String(r.date) >= '2026-12-19'; });
+  } else {
+    const all = getAllRows().filter(function (r) { return r.client === key; });
+    const cf = STATEMENT_CUTOFF[key];
+    if (cf) {
+      rows = all.filter(function (r) { return String(r.date) <= cf.cut; });
+      carry = all.filter(function (r) { return String(r.date) > cf.cut; });
+      period = cf.period;
+    } else {
+      rows = all;
+    }
+    extraNote = STATEMENT_EXTRA_NOTE[key] || '';
+  }
+  rows.sort(function (a, b) {
+    if (a.date !== b.date) return String(a.date).localeCompare(String(b.date));
+    return String(a.id).localeCompare(String(b.id));
+  });
+  return { key: key, client: client, part: part, period: period, locked: locked, rows: rows, carry: carry, extraNote: extraNote };
+}
+
+function stmtDateLabel(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+  if (!m) return String(dateStr || '');
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return m[2] + '-' + m[3] + ' (' + ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + ')';
+}
+function stmtHours(h) {
+  return Number.isInteger(h) ? String(h) : String(Math.round(h * 100) / 100);
+}
+
+function renderStatement() {
+  const key = stmtOpenKey;
+  if (!key) return;
+  const st = statementOf(key);
+  const supName = CLIENT_SUPPLIER[st.client];
+  const sup = (supName && SUPPLIERS[supName]) ? SUPPLIERS[supName] : null;
+  let supply = 0, hours = 0;
+  st.rows.forEach(function (r) { supply += Number(r.amount) || 0; hours += Number(r.hours) || 0; });
+  const vat = Math.floor(supply / 10);
+  const total = supply + vat;
+
+  const bodyRows = st.rows.map(function (r) {
+    const amt = (r.amount === null || r.amount === undefined || r.amount === '') ? null : Number(r.amount);
+    const h = (r.hours === null || r.hours === undefined || r.hours === '') ? null : Number(r.hours);
+    let unit = '';
+    if (amt !== null) unit = (h && h > 0) ? Math.round(amt / h) : amt;
+    return '<tr>'
+      + '<td>' + esc(stmtDateLabel(r.date)) + '</td>'
+      + '<td class="st-work">' + esc(r.work || '') + '</td>'
+      + '<td>' + (h === null ? '' : esc(stmtHours(h))) + '</td>'
+      + '<td>' + (unit === '' ? '' : esc(num(unit))) + '</td>'
+      + '<td>' + (amt === null ? '' : esc(num(amt))) + '</td>'
+      + '<td>' + (amt === null ? '' : esc(num(Math.floor(amt / 10)))) + '</td>'
+      + '<td>' + esc(r.worker || '') + '</td>'
+      + '<td></td>'
+      + '</tr>';
+  }).join('');
+
+  const supHtml = sup
+    ? '<div class="st-supplier">'
+      + '<div class="st-sup-main">'
+      + '<div class="st-sup-name">공급자  ' + esc(sup.name) + '</div>'
+      + '<div>대표 ' + esc(sup.rep) + ' | ' + esc(sup.biz) + '</div>'
+      + '<div>' + esc(sup.addr) + '</div>'
+      + '<div>' + esc(sup.tel) + '  |  ' + esc(sup.email) + '</div>'
+      + '<div>입금계좌  ' + esc(sup.acct) + '</div>'
+      + '</div>'
+      + '<div class="st-sup-reg">사업자등록번호  ' + esc(sup.reg) + '</div>'
+      + '</div>'
+    : '<div class="st-supplier"><div class="st-sup-main">'
+      + '<div class="st-sup-name">공급자 확인 필요</div>'
+      + '<div>공급자 정보가 확인되기 전까지 검토용입니다.</div>'
+      + '</div></div>';
+
+  const notes = [];
+  if (st.carry.length) {
+    let ch = 0;
+    st.carry.forEach(function (r) { ch += Number(r.amount) || 0; });
+    notes.push('※ 12/25 마감 뒤인 ' + st.carry.length + '건(' + num(ch) + '원)은 1월 거래명세서로 이월돼요 — 이 12월 명세서에는 빠져 있어요');
+  }
+  if (st.extraNote) notes.push(st.extraNote);
+  if (!sup) notes.push('※ 거래처 사업자등록번호 미확인');
+
+  const sheet = ''
+    + '<div class="st-band"></div>'
+    + '<div class="st-head">'
+    +   '<div class="st-title">거래명세서</div>'
+    +   '<div class="st-month">2026년 12월' + (st.part ? ' ' + esc(st.part) : '') + '</div>'
+    + '</div>'
+    + '<div class="st-row1">'
+    +   '<div class="st-client">' + esc(st.client) + ' 귀중</div>'
+    +   '<div class="st-period">배차일보 반영 기간  ' + esc(st.period) + '</div>'
+    + '</div>'
+    + supHtml
+    + '<div class="st-total-line">합계금액(VAT 포함)  <b>' + num(total) + ' 원</b></div>'
+    + '<div class="st-sub"><span>작업 내역 ' + st.rows.length + '건</span><small>단위 시간 / 원</small></div>'
+    + '<table class="st"><thead><tr>'
+    +   '<th>월일</th><th>작업내용</th><th>시간</th><th>단가</th><th>공급가액</th><th>세액</th><th>작업자</th><th>비고</th>'
+    + '</tr></thead><tbody>'
+    + (bodyRows || '<tr><td colspan="8">작업 내역이 없어요</td></tr>')
+    + '</tbody></table>'
+    + '<div class="st-foot">'
+    +   '<div class="st-hours">총 작업시간 ' + esc(stmtHours(hours)) + '시간</div>'
+    +   '<div class="st-tots">'
+    +     '<div class="st-tot-line"><span>공급가액</span><b>' + num(supply) + '원</b></div>'
+    +     '<div class="st-tot-line"><span>부가세</span><b>' + num(vat) + '원</b></div>'
+    +     '<div class="st-tot-line grand"><span>합계 (부가세 포함)</span><b>' + num(total) + '원</b></div>'
+    +   '</div>'
+    + '</div>'
+    + (notes.length ? '<div class="st-notes">' + notes.map(esc).join('<br>') + '</div>' : '')
+    + '<div class="st-sign"><span>' + (sup ? esc(sup.name) : '') + '</span><span>'
+    +   (st.locked ? '🔒 12/1~18 마감 잠금' : '⚡ 실시간 · 12월 작업일보 기준') + '</span></div>';
+
+  document.getElementById('stmtSheet').innerHTML = sheet;
+  document.getElementById('stmtBarTitle').innerHTML = esc(key) + '<small>'
+    + (st.locked ? '🔒 12/1~18 마감 잠금 · 고정' : '⚡ 실시간 · ✏️ 수정 즉시 반영') + '</small>';
+}
+
+function openStatement(key) {
+  if (!canStatement(key)) return;
+  stmtOpenKey = key;
+  stmtTitleBefore = document.title;
+  document.title = key + '_2026-12_거래명세서';
+  renderStatement();
+  document.getElementById('stmtBg').hidden = false;
+  document.body.classList.add('stmt-open');
+  const sc = document.getElementById('stmtScroll');
+  if (sc) sc.scrollTop = 0;
+}
+function closeStatement() {
+  if (!stmtOpenKey) return;
+  stmtOpenKey = null;
+  document.getElementById('stmtBg').hidden = true;
+  document.body.classList.remove('stmt-open');
+  document.title = stmtTitleBefore || '12월 작업일보';
+}
+document.getElementById('stmtCloseBtn').onclick = closeStatement;
+document.getElementById('stmtPrintBtn').onclick = function () {
+  if (stmtOpenKey) document.title = stmtOpenKey + '_2026-12_거래명세서';
+  window.print();
+};
+document.getElementById('stmtBg').onclick = function (e) { if (e.target === this) closeStatement(); };
+window.GaeopDispatchStatement = {
+  open: openStatement, close: closeStatement, of: statementOf, title: function () { return document.title; }
+};
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1751,9 +2137,10 @@ function editControlHtml(r) {
   }
   const e = getEditRecord(r.id);
   let badge = '';
+  /* v53: 저장 즉시 앱 안(화면·합계·거래명세서)에 반영된 것이 먼저 보이게 초록 '⚡ 앱 즉시 반영됨' — 드라이브 동기화 대기는 마우스오버·안내에만 둔다 */
   if (e) badge = e.state === 'applied'
     ? '<span class="iedit-badge done">✓ 수정됨</span>'
-    : '<span class="iedit-badge wait">✏️ 반영 대기</span>';
+    : '<span class="iedit-badge now" title="드라이브 동기화 대기" aria-label="앱 즉시 반영됨 · 드라이브 동기화 대기">⚡ 앱 즉시 반영됨</span>';
   return '<span class="iedit-ctl">' + badge + '<button type="button" class="iedit-btn" data-edit-id="' + esc(r.id) + '">✏️ 수정</button></span>';
 }
 
@@ -2084,7 +2471,7 @@ function settleActionsHtml(o) {
   let badge = '';
   if (o.rec) badge = o.rec.state === 'applied'
     ? '<span class="iedit-badge done">✓ 수정됨</span>'
-    : '<span class="iedit-badge wait">✏️ 반영 대기</span>';
+    : '<span class="iedit-badge now" title="드라이브 동기화 대기" aria-label="앱 즉시 반영됨 · 드라이브 동기화 대기">⚡ 앱 즉시 반영됨</span>';
   return '<div class="card-actions"><span class="iedit-ctl">' + badge
     + '<button type="button" class="iedit-btn" data-settle-edit="' + esc(o.key) + '">✏️ 수정</button></span></div>';
 }
@@ -2571,6 +2958,11 @@ window.addEventListener('pageshow', function (ev) { if (ev.persisted) fetchDispa
     var mb = document.getElementById('modalBg');
     if (mb && mb.classList.contains('open')) {       /* + 추가 창만 닫고 이 화면에 머문다 */
       mb.classList.remove('open');
+      arm();
+      return;
+    }
+    if (stmtOpenKey) {                               /* v53: 즉시 거래명세서 창만 닫고 이 화면에 머문다 */
+      closeStatement();
       arm();
       return;
     }

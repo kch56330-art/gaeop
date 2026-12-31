@@ -30,51 +30,53 @@
   .chip.on .cnt { background: #ffedd5; color: #9a3412; }
   .meta-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
   .meta-line b { color: var(--ink); }
-  .tbl-wrap { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
-  table.support-tbl { border-collapse: collapse; width: 100%; min-width: 1640px; }
-  table.support-tbl th, table.support-tbl td { padding: 9px 10px; border-bottom: 1px solid #e8eef5; text-align: left; vertical-align: top; font-size: 12.5px; }
-  table.support-tbl th { position: sticky; top: 0; background: #f8fafc; color: #334155; font-size: 11.5px; font-weight: 800; white-space: nowrap; border-bottom: 1.5px solid #cbd5e1; z-index: 1; }
-  table.support-tbl tr:last-child td { border-bottom: 0; }
-  table.support-tbl tbody tr:nth-child(even) td { background: #fbfdff; }
-  td.c-sub { min-width: 118px; }
+  .tbl-wrap { background: #fff; border: 1.5px solid #94a3b8; border-radius: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+  /* v6 (2026-12-31): 표 격자선(가로·세로 1px) + 큰 글씨 */
+  table.support-tbl { border-collapse: collapse; width: 100%; min-width: 1900px; }
+  table.support-tbl th, table.support-tbl td { padding: 11px 12px; border: 1px solid #cbd5e1; text-align: left; vertical-align: top; font-size: 14px; line-height: 1.5; }
+  table.support-tbl th { position: sticky; top: 0; background: #e2e8f0; color: #0f172a; font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; border: 1px solid #94a3b8; border-bottom: 2px solid #64748b; box-shadow: inset 0 -2px 0 #64748b; z-index: 1; }
+  table.support-tbl tbody tr:nth-child(even) td { background: #f8fafc; }
+  td.c-sub { min-width: 124px; }
   /* v52 (2026-12-31): 세부내용 11열 정리표 — 구분(공급자·공급받는자)·회사명·사업자번호·대표자·주소·업태·종목·이메일·담당자전번·사무실전번·비고 */
-  td.c-gubun { min-width: 96px; white-space: nowrap; }
-  .gubun-badge { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  td.c-gubun { min-width: 104px; white-space: nowrap; }
+  .gubun-badge { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
   .gubun-badge.sup { background: #ecfdf5; color: #047857; }
   .gubun-badge.cli { background: #fff7ed; color: #c2410c; }
-  td.c-name { min-width: 150px; font-weight: 800; color: #0f172a; word-break: keep-all; }
-  td.c-name .biz-name { display: block; margin-top: 3px; font-size: 13.5px; }
-  td.c-no { min-width: 124px; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
-  td.c-ceo { min-width: 86px; white-space: nowrap; }
-  td.c-addr { min-width: 190px; max-width: 250px; white-space: normal; word-break: keep-all; }
-  td.c-type { min-width: 96px; white-space: normal; }
-  td.c-item { min-width: 110px; white-space: normal; }
-  td.c-email { min-width: 170px; word-break: break-all; }
-  td.c-tel { min-width: 118px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  td.c-note { min-width: 170px; max-width: 260px; white-space: normal; word-break: break-word; }
+  td.c-name { min-width: 160px; font-weight: 800; color: #0f172a; word-break: keep-all; }
+  td.c-name .biz-name { display: block; margin-top: 4px; font-size: 15px; }
+  td.c-no { min-width: 136px; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+  td.c-ceo { min-width: 92px; white-space: nowrap; }
+  td.c-addr { min-width: 210px; max-width: 290px; white-space: normal; word-break: keep-all; }
+  td.c-type { min-width: 108px; white-space: normal; }
+  td.c-item { min-width: 122px; white-space: normal; }
+  td.c-email { min-width: 190px; word-break: break-all; }
+  td.c-tel { min-width: 130px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.c-note { min-width: 190px; max-width: 300px; white-space: normal; word-break: break-word; }
   td.cp-cell { cursor: copy; }
   td.cp-cell:hover { background: #f1f5ff; }
   td.cp-cell:active { background: #e0e7ff; }
   td.cp-cell.copied { background: #dcfce7; }
-  .copy-hint { font-size: 11.5px; font-weight: 800; color: #1d4ed8; }
+  .copy-hint { font-size: 12.5px; font-weight: 800; color: #1d4ed8; }
   .gubun-badge.etc { background: #f1f5f9; color: #475569; }
-  .sub-badge { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #eef2ff; color: #1d4ed8; white-space: nowrap; }
+  .sub-badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: #1d4ed8; white-space: nowrap; }
   .sub-badge.veh { background: #fff7ed; color: #c2410c; }
   .sub-badge.biz { background: #ecfdf5; color: #047857; }
   .sub-badge.etc { background: #f1f5f9; color: #475569; }
-  .sub-line { display: block; margin-top: 3px; font-size: 11px; color: #64748b; }
-  td.c-name { min-width: 128px; font-weight: 800; color: #0f172a; word-break: keep-all; }
-  td.c-key { min-width: 128px; font-variant-numeric: tabular-nums; }
-  td.c-date { min-width: 92px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  td.c-contact { min-width: 150px; word-break: break-all; }
-  td.c-file { min-width: 140px; }
-  .file-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; text-decoration: none; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; color: #1e3a5f; }
+  .sub-line { display: block; margin-top: 3px; font-size: 12px; color: #64748b; }
+  td.c-name { min-width: 160px; font-weight: 800; color: #0f172a; word-break: keep-all; }
+  td.c-key { min-width: 136px; font-variant-numeric: tabular-nums; }
+  td.c-date { min-width: 104px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.c-contact { min-width: 164px; word-break: break-all; }
+  td.c-file { min-width: 150px; }
+  .file-link { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; text-decoration: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; color: #1e3a5f; }
   .file-link:active { background: #e2e8f0; }
   .none { color: #94a3b8; }
-  td.c-edit { min-width: 132px; white-space: nowrap; }
-  .edit-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-  .edit-cell .edit-summary { text-align: left; padding: 0; }
-  .dd { display: inline-block; margin-left: 5px; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #fef3c7; color: #b45309; }
+  td.c-edit { min-width: 150px; white-space: nowrap; }
+  .edit-cell { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+  .edit-cell .edit-summary { text-align: left; padding: 0; font-size: 12.5px; }
+  table.support-tbl .edit-cell .edit-btn { font-size: 13.5px; padding: 9px 14px; }
+  table.support-tbl .edit-cell .edit-badge { font-size: 12px; padding: 3px 9px; }
+  .dd { display: inline-block; margin-left: 5px; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #fef3c7; color: #b45309; }
   .dd.soon { background: #fee2e2; color: #b91c1c; }
   .dd.over { background: #dc2626; color: #fff; }
   .state { padding: 26px 14px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; }
@@ -82,7 +84,8 @@
   @media (max-width: 640px) {
     h1 { font-size: 19px; }
     .wrap { padding: 12px 10px 34px; }
-    table.support-tbl { min-width: 1480px; }
+    table.support-tbl { min-width: 1760px; }
+    table.veh-tbl { min-width: 780px; }
     td.cp-cell:hover { background: transparent; }
   }
   @media (prefers-color-scheme: dark) {
@@ -93,8 +96,8 @@
     .chip .cnt { background: #1e293b; color: #94a3b8; }
     .chip.on { background: #3b1d0b; border-color: #fb923c; color: #fdba74; }
     .tbl-wrap { background: #0f172a; }
-    table.support-tbl th { background: #111c32; color: #cbd5e1; border-color: #334155; }
-    table.support-tbl td { border-color: #1e293b; }
+    table.support-tbl th { background: #172554; color: #e2e8f0; border-color: #475569; border-bottom: 2px solid #94a3b8; box-shadow: inset 0 -2px 0 #94a3b8; }
+    table.support-tbl td { border-color: #334155; }
     table.support-tbl tbody tr:nth-child(even) td { background: #0e1930; }
     .sub-badge { background: #1e3a8a; color: #bfdbfe; }
     .sub-badge.veh { background: #431407; color: #fdba74; }
@@ -109,8 +112,8 @@
     .copy-hint { color: #93c5fd; }
     td.c-name { color: #f1f5f9; }
     .file-link { background: #1e293b; color: #cbd5e1; }
-    table.veh-tbl th { background: #111c32; color: #cbd5e1; border-color: #334155; }
-    table.veh-tbl td { border-color: #1e293b; }
+    table.veh-tbl th { background: #172554; color: #e2e8f0; border-color: #475569; border-bottom: 2px solid #94a3b8; box-shadow: inset 0 -2px 0 #94a3b8; }
+    table.veh-tbl td { border-color: #334155; }
     table.veh-tbl tbody tr:nth-child(even) td { background: #0e1930; }
     .veh-head h2 { color: #e2e8f0; }
     .veh-plate { color: #f1f5f9; }
@@ -122,23 +125,23 @@
   .veh-sec { margin-top: 18px; }
   .veh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
   .veh-head h2 { margin: 0; font-size: 17px; font-weight: 900; color: var(--navy); letter-spacing: -0.01em; }
-  .veh-sub { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
-  .veh-cnt { font-size: 11.5px; font-weight: 800; color: #475569; background: var(--surface-2); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
-  table.veh-tbl { border-collapse: collapse; width: 100%; table-layout: fixed; }
-  table.veh-tbl th, table.veh-tbl td { padding: 7px 4px; border-bottom: 1px solid #e8eef5; text-align: left; font-size: 11px; vertical-align: middle; overflow-wrap: anywhere; }
-  table.veh-tbl th { background: #f8fafc; color: #334155; font-size: 10.5px; font-weight: 800; white-space: nowrap; border-bottom: 1.5px solid #cbd5e1; padding: 7px 4px; }
+  .veh-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .veh-cnt { font-size: 12.5px; font-weight: 800; color: #475569; background: var(--surface-2); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  /* v6 (2026-12-31): 격자선 + 큰 글씨 */
+  table.veh-tbl { border-collapse: collapse; width: 100%; table-layout: fixed; min-width: 780px; }
+  table.veh-tbl th, table.veh-tbl td { padding: 10px 10px; border: 1px solid #cbd5e1; text-align: left; font-size: 14px; line-height: 1.5; vertical-align: middle; overflow-wrap: anywhere; }
+  table.veh-tbl th { background: #e2e8f0; color: #0f172a; font-size: 13.5px; font-weight: 900; white-space: nowrap; border: 1px solid #94a3b8; border-bottom: 2px solid #64748b; }
   table.veh-tbl th:nth-child(1), table.veh-tbl td:nth-child(1) { width: 21%; }
-  table.veh-tbl th:nth-child(2), table.veh-tbl td:nth-child(2) { width: 9%; }
-  table.veh-tbl th:nth-child(3), table.veh-tbl td:nth-child(3) { width: 12%; }
+  table.veh-tbl th:nth-child(2), table.veh-tbl td:nth-child(2) { width: 8%; }
+  table.veh-tbl th:nth-child(3), table.veh-tbl td:nth-child(3) { width: 13%; }
   table.veh-tbl th:nth-child(4), table.veh-tbl td:nth-child(4) { width: 21%; }
   table.veh-tbl th:nth-child(5), table.veh-tbl td:nth-child(5) { width: 21%; }
   table.veh-tbl th:nth-child(6), table.veh-tbl td:nth-child(6) { width: 16%; }
-  table.veh-tbl tr:last-child td { border-bottom: 0; }
-  table.veh-tbl tbody tr:nth-child(even) td { background: #fbfdff; }
-  .veh-plate { display: block; font-weight: 900; color: var(--navy); font-size: 11px; font-variant-numeric: tabular-nums; }
-  .veh-subline { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 1px; }
-  .veh-date { display: block; font-weight: 800; font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .veh-badge { display: inline-block; font-size: 10px; font-weight: 900; border-radius: 999px; padding: 1px 6px; margin-top: 2px; white-space: nowrap; }
+  table.veh-tbl tbody tr:nth-child(even) td { background: #f8fafc; }
+  .veh-plate { display: block; font-weight: 900; color: var(--navy); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .veh-subline { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .veh-date { display: block; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .veh-badge { display: inline-block; font-size: 12px; font-weight: 900; border-radius: 999px; padding: 2px 8px; margin-top: 3px; white-space: nowrap; }
   .veh-badge.soon { background: #fee2e2; color: #b91c1c; }
   .veh-badge.due { background: #dc2626; color: #fff; }
   .veh-badge.over { background: #7f1d1d; color: #fff; }
@@ -156,7 +159,7 @@
     <a class="back-home" href="../sales/?v=2">🧾 매출</a>
     <a class="back-home" href="../collection/?v=2&tab=income">💰 수입</a>
     <a class="back-home" href="../expense/?v=1">💸 지출</a>
-    <a class="back-home on" href="./support.html?v=5">📁 지원서류</a>
+    <a class="back-home on" href="./support.html?v=6">📁 지원서류</a>
   </div>
   <div class="wrap">
     <div class="head">
@@ -165,7 +168,7 @@
         <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다. 공급자 사업자등록증 3건(김차현·권철오·김영건)은 <b>이 사이트 안 PDF</b>로 바로 열고, 나머지는 원본 그대로 드라이브에서 엽니다. 위 <b>📷 스캔 · ＋ 추가</b>로 등록증·보험증·사업자등록증을 올리고, 아래 <b>🚜 보유차량 정리표</b>에서 차량별 검사일·보험일을 확인하세요.</p>
       </div>
       <div class="head-btns">
-        <span class="ver">v5</span>
+        <span class="ver">v6</span>
         <a class="refresh scan" id="scanSupportBtn" href="../?staff=1&quick=doc" title="등록증·보험증·사업자등록증 등을 스캔해 올리기">📷 스캔</a>
         <a class="refresh add" id="addSupportBtn" href="../?staff=1&quick=doc" title="지원서류 추가 (사진·PDF 업로드)">＋ 추가</a>
         <a class="refresh" href="./docs/support/supplier-all-20261231.pdf?v=202612311305" target="_blank" rel="noopener">📄 공급자 사업자등록증 모음 PDF</a>
@@ -1098,7 +1101,7 @@
     '1tgazL2XJSkg7MX1_5stAW0Sh6R81MUsq': './docs/support/supplier-gwoncheolo.pdf',
     '1bVREquLhj7R7ZO-bT295CT6lTqwcIV_B': './docs/support/supplier-all-20261231.pdf'
   };
-  var BUILT_AT = '2026-12-31 17:57';
+  var BUILT_AT = '2026-12-31 18:07';
   var FIXED = ['공급자 사업자등록증', '거래회사 사업자등록증', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증'];
   var ST = { items: [], filter: '전체', loaded: false, error: '' };
   var VEHICLES = [{"plate": "경기04보5910", "model": "", "ton": "7톤", "owner": "김차현", "inspect": "2027-09-08", "insurance": "2027-09-12", "note": ""}, {"plate": "경기04보6386", "model": "", "ton": "7톤", "owner": "권철오", "inspect": "2028-07-04", "insurance": "2027-07-05", "note": ""}, {"plate": "004나7115", "model": "", "ton": "5톤", "owner": "김영건", "inspect": "2027-06-14", "insurance": "2027-06-13", "note": ""}, {"plate": "004마9349", "model": "", "ton": "3톤", "owner": "김영건", "inspect": "2027-04-06", "insurance": "2027-10-19", "note": ""}, {"plate": "경기04모8163", "model": "", "ton": "7톤", "owner": "유호섭", "inspect": "2027-01-13", "insurance": "2027-05-15", "note": ""}];

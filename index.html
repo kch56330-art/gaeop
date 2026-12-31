@@ -3424,11 +3424,12 @@
       if (!st || !st.stats) return;
       var s = st.stats;
       var liveW = s.liveWork ? (' · ⚡+' + s.liveWork) : '';
-      var liveS = (s.liveSuegeum || s.liveCost) ? (' · ⚡+' + ((s.liveSuegeum || 0) + (s.liveCost || 0))) : '';
+      var liveS = s.liveSuegeum ? (' · ⚡+' + s.liveSuegeum) : '';
+      var liveC = s.liveCost ? (' · ⚡+' + s.liveCost) : '';
       put('work', '⚡ ' + s.workCount + '건 · ' + fmt(s.workAmount) + '원' + liveW);
       put('sales', '⚡ ' + s.workCount + '건 · ' + fmt(s.workAmount) + '원' + liveW);
       put('collection', '수금 ' + fmt(s.suegeumTotal) + '원 · 미수 ' + fmt(s.receivableTotal) + '원' + liveS);
-      put('expense', '지출 ' + fmt(s.costTotal) + '원 · ' + (s.costPaid || 0) + '건' + liveS);
+      put('expense', '지출 ' + fmt(s.costTotal) + '원 · ' + (s.costPaid || 0) + '건' + liveC);
     }
     if (window.LiveSync) {
       LiveSync.onChange(paint);

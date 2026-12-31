@@ -1,0 +1,110 @@
+
+/* =====================================================================
+   v12/v13 (2026-12-31): 실시간 즉시 반영 피드 — gaeop-repo/assets/live-sync.js 가 부른다
+   - doGet?token=...&action=live&mins=2880&cb=<JSONP>
+   - 한 번에·빠르게 내려준다(사진 base64 없음):
+     ① ocr_results.json — 스캔 자동 판독 결과(작업확인서·영수증·수금·지원서류)
+     ② live_memos.json — 최근 메모 색인(수금메모·지출메모·월별정리) ← doPost 가 메모를 저장할 때마다 한 줄씩 남긴다(폴더 전체를 훑지 않아 빠름)
+     ③ edit_marks.json — ✏️ 수정 기록
+   - 정본 BASE_ROWS·PDF·드라이브 원본은 건드리지 않는다(읽기 전용).
+   ===================================================================== */
+var LIVE_MEMO_FILE = 'live_memos.json';
+var LIVE_MEMO_KEEP = 200;
+
+function _liveMemoRead_() {
+  try {
+    var it = _marksFolder().getFilesByName(LIVE_MEMO_FILE);
+    if (!it.hasNext()) return [];
+    var raw = it.next().getBlob().getDataAsString();
+    var o = JSON.parse(raw || '{}');
+    var list = (o && o.memos && Object.prototype.toString.call(o.memos) === '[object Array]') ? o.memos : [];
+    return list;
+  } catch (e) { return []; }
+}
+function _liveMemoWrite_(list) {
+  var folder = _marksFolder();
+  var body = JSON.stringify({ updated: _kstStr(new Date()), memos: list });
+  var it = folder.getFilesByName(LIVE_MEMO_FILE);
+  if (it.hasNext()) it.next().setContent(body);
+  else folder.createFile(LIVE_MEMO_FILE, body, MimeType.PLAIN_TEXT);
+}
+function _appendLiveMemo_(rec) {
+  if (!rec || !rec.fid) return false;
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(15000); } catch (e0) {}
+  try {
+    var list = _liveMemoRead_();
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].fid === rec.fid) { list[i] = rec; _liveMemoWrite_(list.slice(-LIVE_MEMO_KEEP)); return true; }
+    list.push({ fid: rec.fid, folder: rec.folder || '', at: rec.at || _kstStr(new Date()), cat: rec.cat || '', title: rec.title || '', body: rec.body || '', staff: rec.staff || '' });
+    if (list.length > LIVE_MEMO_KEEP) list = list.slice(-LIVE_MEMO_KEEP);
+    _liveMemoWrite_(list);
+    try { CacheService.getScriptCache().remove('gaeop_live_v1'); } catch (eC) {}
+    return true;
+  } catch (e) { return false; } finally { try { lock.releaseLock(); } catch (e1) {} }
+}
+/* 한 번만 손으로 실행(편집기 ▸ 선택한 기능 실행): 최근 48시간 메모를 live_memos.json 색인에 채워 넣는다(되풀이 실행 안전) */
+function seedLiveMemos_() {
+  var since = new Date(new Date().getTime() - 48 * 3600 * 1000);
+  var out = [];
+  try { _recentMemoItems(since, out); } catch (e) {}
+  var list = [];
+  var seen = {};
+  for (var i = 0; i < out.length; i++) {
+    var m = out[i];
+    if (!m || !m.fid || seen[m.fid]) continue;
+    seen[m.fid] = 1;
+    list.push({ fid: m.fid, folder: m.folder || '', at: m.at || '', cat: m.cat || '', title: m.title || '', body: m.body || '', staff: m.staff || '' });
+  }
+  var cur = _liveMemoRead_();
+  for (var j = 0; j < cur.length; j++) { if (cur[j] && cur[j].fid && !seen[cur[j].fid]) { list.push(cur[j]); seen[cur[j].fid] = 1; } }
+  list.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+  if (list.length > LIVE_MEMO_KEEP) list = list.slice(-LIVE_MEMO_KEEP);
+  _liveMemoWrite_(list);
+  try { CacheService.getScriptCache().remove('gaeop_live_v1'); } catch (eC) {}
+  Logger.log('LIVE_MEMOS seeded: ' + list.length);
+  return list.length;
+}
+
+function liveFeed_(p) {
+  var cacheKey = 'gaeop_live_v1_' + String(p.mins || '2880');
+  try {
+    var hit = CacheService.getScriptCache().get(cacheKey);
+    if (hit) return JSON.parse(hit);
+  } catch (e0) {}
+  var mins = parseInt(p.mins || '2880', 10);
+  if (!(mins > 0)) mins = 2880;
+  if (mins > 20160) mins = 20160;
+  var sinceMs = new Date().getTime() - mins * 60 * 1000;
+  var memos = [];
+  try {
+    var all = _liveMemoRead_();
+    for (var i = 0; i < all.length; i++) {
+      var m = all[i] || {};
+      var mm = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(m.at || ''));
+      if (mm) {
+        var t = Date.UTC(+mm[1], +mm[2] - 1, +mm[3], +mm[4] - 9, +mm[5]);
+        if (t < sinceMs) continue;
+      }
+      memos.push(m);
+    }
+  } catch (e1) {}
+  var ocr = [];
+  try {
+    var om = _readOcrResults_();
+    for (var k in om) {
+      if (!Object.prototype.hasOwnProperty.call(om, k)) continue;
+      var rec = om[k] || {};
+      if (!rec.ocr) continue;
+      ocr.push({ fid: rec.fid || k, at: rec.at || '', category: rec.category || '', ocr: rec.ocr, ms: rec.ms || 0, source: rec.source || '' });
+    }
+    ocr.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+  } catch (e2) {}
+  var edits = {};
+  try { edits = _readEdits(); } catch (e3) {}
+  var out = { ok: true, now: _kstStr(new Date()), mins: mins, ocr: ocr, memos: memos, edits: edits };
+  try {
+    var js = JSON.stringify(out);
+    if (js.length < 95000) CacheService.getScriptCache().put(cacheKey, js, 12);
+  } catch (e4) {}
+  return out;
+}

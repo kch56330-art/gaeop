@@ -119,16 +119,17 @@
     <a class="back-home" href="./receipt.html?v=45">🧾 영수증</a>
     <a class="back-home" href="./memo.html?v=49">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=55">📑 작업일보</a>
-    <a class="back-home on" href="./support.html?v=2">📁 지원서류 정리</a>
+    <a class="back-home on" href="./support.html?v=3">📁 지원서류 정리</a>
   </div>
   <div class="wrap">
     <div class="head">
       <div>
         <h1>📁 지원서류 정리</h1>
-        <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다.</p>
+        <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다. 공급자 사업자등록증 3건(김차현·권철오·김영건)은 <b>이 사이트 안 PDF</b>로 바로 열고, 나머지는 원본 그대로 드라이브에서 엽니다.</p>
       </div>
       <div class="head-btns">
-        <span class="ver">v2</span>
+        <span class="ver">v3</span>
+        <a class="refresh" href="./docs/support/supplier-all-20261231.pdf?v=202612311305" target="_blank" rel="noopener">📄 공급자 사업자등록증 모음 PDF</a>
         <button type="button" class="refresh" id="refreshBtn">🔄 새로고침</button>
       </div>
     </div>
@@ -1012,6 +1013,15 @@
 (function () {
   var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
   var TOKEN = 'gaeop-1258-8003';
+  /* v3 (2026-12-31): 공개해도 안전한 공급자 사업자등록증 3건(김차현·권철오·김영건)은
+     구글 드라이브 대신 이 사이트 안 PDF(records/docs/support/)로 연다.
+     거래처 사업자등록증·면허증·교육이수증·보험증·통장사본·계약서는 개인정보(생년월일·휴대전화·계좌번호·면허번호)가
+     있어 공개하지 않는다 — 드라이브 원본 링크(it.url) 그대로. */
+  var SELF_PDF = {
+    '1P9Zi78L97gCqrqq0rrYIdR2CAkvbw6_n': './docs/support/supplier-kimchahyeon.pdf',
+    '1joIMbPNuL59E6IK35jhrQvahW4vfpGOR': './docs/support/supplier-kimyeonggeon.pdf',
+    '1tgazL2XJSkg7MX1_5stAW0Sh6R81MUsq': './docs/support/supplier-gwoncheolo.pdf'
+  };
   var BUILT_AT = '2026-12-31 08:47';
   var FIXED = ['공급자 사업자등록증', '거래회사 사업자등록증', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증'];
   var ST = { items: [], filter: '전체', loaded: false, error: '' };
@@ -1158,7 +1168,7 @@
       var v = viewOf(it);
       return (v.subtype || it.subtype || '') === ST.filter;
     });
-    $('countLine').innerHTML = '<b>' + ST.items.length + '건</b> 중 <b>' + list.length + '건</b> 표시 · 드라이브 원본 그대로 · 최신 등록순';
+    $('countLine').innerHTML = '<b>' + ST.items.length + '건</b> 중 <b>' + list.length + '건</b> 표시 · 원본 그대로 · 최신 등록순';
     if (!list.length) {
       tb.innerHTML = '<tr><td colspan="12" class="state">' + (ST.items.length ? '이 구분의 지원서류가 없어요.' : '지원서류가 아직 없어요. 직원앱 메모 → 기타에서 올리면 여기에 표로 정리돼요.') + '</td></tr>';
       return;
@@ -1202,8 +1212,10 @@
       /* 12. PDF 열기 · ✏️ 수정 */
       var isPdf = String(it.mime || '').toLowerCase().indexOf('pdf') >= 0;
       var isImg = String(it.mime || '').toLowerCase().indexOf('image') >= 0;
-      var fileLabel = isPdf ? '📄 PDF 열기' : (isImg ? '🖼️ 사진 열기' : '📝 메모 열기');
-      var fileHtml = it.url ? '<a class="file-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + fileLabel + '</a>' : '<span class="none">—</span>';
+      var selfUrl = SELF_PDF[it.fid] || '';
+      var fileUrl = selfUrl || it.url;
+      var fileLabel = selfUrl ? '📄 PDF 열기 (자체)' : (isPdf ? '📄 PDF 열기' : (isImg ? '🖼️ 사진 열기' : '📝 메모 열기'));
+      var fileHtml = fileUrl ? '<a class="file-link" href="' + esc(fileUrl) + '" target="_blank" rel="noopener">' + fileLabel + '</a>' : '<span class="none">—</span>';
       var editHtml = window.GaeopEdits ? GaeopEdits.btnHtml(idx, it) + GaeopEdits.badgeHtml(it) + GaeopEdits.summaryHtml(it) : '';
 
       return '<tr data-idx="' + idx + '">'

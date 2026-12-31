@@ -101,7 +101,7 @@
   if (q) { q.addEventListener('input', apply); apply(); }
 
   var bg = document.getElementById('vbg'), sc = document.getElementById('vScroll'), msg = document.getElementById('vMsg');
-  var tt = document.getElementById('vTitle'), pdf = document.getElementById('vPdf'), SLUG = '', TOKEN = 0, TITLE = '';
+  var tt = document.getElementById('vTitle'), pdf = document.getElementById('vPdf'), SLUG = '', TOKEN = 0, TITLE = '', IMG_MAN = null;
   function closeView() {
     if (bg.hidden) return;
     bg.hidden = true;
@@ -109,8 +109,15 @@
     document.body.style.overflow = '';
     try { if (history.state && history.state.gaeopStmtImg) history.back(); } catch (e) {}
   }
-  function loadPage(i, token) {
-    if (token !== TOKEN || i >= 8) return;
+  function pagesOf(slug, cb) {
+    if (IMG_MAN) { cb((IMG_MAN[slug] || {}).pages || 0); return; }
+    fetch('img/manifest.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && typeof j === 'object') IMG_MAN = j; cb(j && j[slug] && j[slug].pages ? j[slug].pages : 0); })
+      .catch(function () { cb(0); });
+  }
+  function loadPage(i, token, total) {
+    var max = total || 8;
+    if (token !== TOKEN || i >= max) return;
     var im = new Image();
     im.onload = function () {
       if (token !== TOKEN) return;
@@ -119,7 +126,7 @@
       im.alt = TITLE + ' ' + (i + 1) + '쪽';
       im.onclick = function () { im.classList.toggle('zoom'); };
       sc.appendChild(im);
-      loadPage(i + 1, token);
+      loadPage(i + 1, token, total);
     };
     im.onerror = function () {
       if (token !== TOKEN) return;
@@ -143,7 +150,8 @@
     document.body.style.overflow = 'hidden';
     sc.scrollTop = 0;
     try { if (window.history && history.pushState) history.pushState({ gaeopStmtImg: slug }, ''); } catch (e) {}
-    loadPage(0, TOKEN);
+    var tk = TOKEN;
+    pagesOf(slug, function (pages) { if (tk === TOKEN) loadPage(0, tk, pages); });
   }
   document.querySelectorAll('.c').forEach(function (a) {
     a.addEventListener('click', function (ev) {

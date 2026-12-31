@@ -2427,8 +2427,18 @@ document.getElementById('stmtShareBtn').onclick = function () {
     document.body.classList.remove('stmt-img-open');
     [].slice.call(sc.querySelectorAll('img')).forEach(function (im) { im.remove(); });
   }
-  function imgLoadPage(i, token, url0) {
-    if (token !== imgToken || i >= 8) return;
+  var imgMan = {};   /* 'YYYY-MM' → {슬러그: {pages: 쪽수}} — img/manifest.json (없으면 8장까지 찔러 본다) */
+  function imgPages(month, slug, baseUrl, cb) {
+    if (imgMan[month]) { cb((imgMan[month][slug] || {}).pages || 0); return; }
+    var manUrl = baseUrl.replace(/\/[^\/]+$/, '/manifest.json');
+    fetch(manUrl, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && typeof j === 'object') imgMan[month] = j;
+      cb(j && j[slug] && j[slug].pages ? j[slug].pages : 0);
+    }).catch(function () { cb(0); });
+  }
+  function imgLoadPage(i, token, url0, total) {
+    var max = total || 8;
+    if (token !== imgToken || i >= max) return;
     var im = new Image();
     im.onload = function () {
       if (token !== imgToken) return;
@@ -2437,7 +2447,7 @@ document.getElementById('stmtShareBtn').onclick = function () {
       im.alt = imgName + ' 거래명세서 ' + (i + 1) + '쪽';
       im.onclick = function () { im.classList.toggle('zoom'); };
       sc.appendChild(im);
-      imgLoadPage(i + 1, token, url0);
+      imgLoadPage(i + 1, token, url0, total);
     };
     im.onerror = function () {
       if (token !== imgToken) return;
@@ -2466,7 +2476,8 @@ document.getElementById('stmtShareBtn').onclick = function () {
     bg.hidden = false; document.body.classList.add('stmt-img-open');
     sc.scrollTop = 0;
     var baseUrl = String(href).split('?')[0].replace(/\/[^\/]+\.pdf$/, '/img/' + m[2]);
-    imgLoadPage(0, imgToken, baseUrl);
+    var tk = imgToken;
+    imgPages(imgMonth, m[2], baseUrl, function (pages) { if (tk === imgToken) imgLoadPage(0, tk, baseUrl, pages); });
     return true;
   }
   document.addEventListener('click', function (ev) {

@@ -3406,6 +3406,8 @@ function showToast(msg) {
    반영요청 단추가 없어도 누락이 생기지 않게 화면을 열 때·돌아올 때·1분마다 스스로 확인한다. */
 migrateLegacyPending();
 pruneSettleEdits();          /* v52: 장부(HTML)에 이미 반영돼 지금 행과 짝이 없는 옛 수금·지출 수정 기록 정리 */
+/* v57 (2026-12-31): 직원 홈 📂 자료실 타일(./dispatch/#lib)로 들어오면 자료실 화면을 바로 연다 */
+if (location.hash === '#lib' || location.hash === '#library') currentView = 'library';
 render();
 resendUnsynced(true);
 setInterval(function () { resendUnsynced(false); }, 60000);

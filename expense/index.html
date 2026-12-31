@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2942">
+<title>💸 지출 · 가업지게차</title>
+<style>
+  :root {
+    --navy: #0f2942; --ink: #0f172a; --muted: #64748b; --line: #dbe3ee;
+    --surface: #ffffff; --surface-2: #f1f5f9; --bg: #f4f7fb; --orange: #f97316; --blue: #1d4ed8;
+    --green: #047857; --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 14px; line-height: 1.45; }
+  a { color: var(--blue); }
+  button { font: inherit; }
+
+  .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: var(--navy); color: #fff; }
+  .tb-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 17px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+  .tb-ver { flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+  .tb-back { flex-shrink: 0; text-decoration: none; color: #fff; background: rgba(255, 255, 255, .16); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+  .topnav a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #1e3a5f; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .topnav a.on { background: #fff1ed; border-color: var(--orange); color: #c2410c; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 10px 10px 48px; }
+  .testbar { margin: 0 0 8px; font-size: 12px; font-weight: 800; color: #92400e; background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 8px 10px; }
+
+  .actbar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .actbar button, .actbar a { display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 11px; padding: 11px 4px; font-size: 12.5px; font-weight: 900; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .actbar .ab-scan { background: var(--navy); color: #fff; border: 0; }
+  .actbar .ab-add { background: var(--orange); color: #fff; border: 0; box-shadow: 0 2px 6px rgba(249, 115, 22, .3); }
+  .actbar .ab-edit { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, .04); margin-bottom: 10px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: var(--navy); display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .card h2 small { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sub { margin: 0 0 9px; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .scan-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-scan { display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--navy); color: #fff; border: 0; border-radius: 11px; padding: 13px 6px; font-size: 13px; font-weight: 900; cursor: pointer; text-align: center; }
+  .btn-scan.alt { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .scan-status { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 800; border-radius: 9px; padding: 8px 10px; line-height: 1.45; word-break: keep-all; }
+  .scan-status.show { display: block; }
+  .scan-status.sending { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .scan-status.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .scan-status.fail { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 2px 6px; font-size: 13.5px; font-weight: 900; color: var(--navy); }
+  .sec-head span:last-child { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .scan-list { display: flex; flex-direction: column; gap: 8px; }
+  .scan-item { display: flex; gap: 9px; background: #fff; border: 1.5px solid var(--line); border-radius: 13px; padding: 9px; }
+  .scan-thumb { width: 58px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #f8fafc; flex-shrink: 0; }
+  .scan-thumb.pdf { display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .scan-body { flex: 1 1 auto; min-width: 0; }
+  .scan-badge { display: inline-block; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 3px 8px; margin-bottom: 3px; }
+  .scan-badge.ocr { background: #dcfce7; color: #14532d; }
+  .scan-badge.wait { background: #fef3c7; color: #92400e; }
+  .scan-line { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+  .scan-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .scan-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .mini-btn { border: 1.5px solid #cbd5e1; background: #fff; color: var(--navy); border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 900; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .mini-btn.edit { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+  .empty { text-align: center; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 16px 10px; background: #fff; border: 1.5px dashed var(--line); border-radius: 13px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip { font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 5px 9px; background: var(--surface-2); color: #334155; border: 1px solid var(--line); }
+  .chip b { font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .chip.var { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+  .chip.fix { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+
+  .cost-list { display: flex; flex-direction: column; gap: 6px; }
+  .cost-row { background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 8px 10px; }
+  .cost-row.fix { border-color: #fdba74; background: #fffbf5; }
+  .cr-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cr-date { font-size: 11.5px; font-weight: 900; color: #475569; font-variant-numeric: tabular-nums; }
+  .cr-badge { font-size: 10px; font-weight: 900; border-radius: 999px; padding: 2px 7px; }
+  .cr-badge.var { background: #eff6ff; color: #1d4ed8; }
+  .cr-badge.fix { background: #ffedd5; color: #9a3412; }
+  .cr-amt { margin-left: auto; font-size: 13.5px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cr-amt.zero { color: #94a3b8; }
+  .cr-desc { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 2px; word-break: keep-all; }
+  .cr-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 1px; word-break: keep-all; }
+  .pend-box { margin: 0 0 8px; background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 12px; padding: 9px 11px; }
+  .pend-head { font-size: 12.5px; font-weight: 900; color: #9a3412; }
+  .pend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; font-weight: 800; color: #7c2d12; }
+  .pend-item button { flex-shrink: 0; border: 0; background: #ffedd5; color: #9a3412; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; cursor: pointer; }
+
+  .big-link { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #0f2942, #1d4e7a); color: #fff; text-decoration: none; border-radius: 15px; padding: 13px 12px; box-shadow: 0 6px 18px rgba(15, 41, 66, .22); margin-bottom: 10px; }
+  .bl-ico { font-size: 24px; flex-shrink: 0; }
+  .big-link b { display: block; font-size: 14.5px; font-weight: 900; }
+  .big-link small { display: block; font-size: 11px; color: #c7dcf3; font-weight: 700; line-height: 1.45; margin-top: 2px; word-break: keep-all; }
+  .bl-arrow { margin-left: auto; font-size: 20px; color: #c7dcf3; flex-shrink: 0; }
+
+  .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .quick-links a { display: flex; align-items: center; justify-content: center; gap: 5px; background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 11px 6px; font-size: 12.5px; font-weight: 800; color: var(--navy); text-decoration: none; }
+  .foot-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; word-break: keep-all; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(6, 20, 42, .62); z-index: 90; display: none; align-items: flex-end; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal { width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 18px 18px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(0, 0, 0, .25); }
+  .modal h3 { margin: 0 0 6px; font-size: 16px; font-weight: 900; color: var(--navy); }
+  .modal-sub { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .field { margin-bottom: 8px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 800; color: #475569; margin-bottom: 3px; }
+  .field input, .field select { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 9px 10px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--orange); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 10px; }
+  .btn-cancel { background: #f3f4f6; color: #374151; border: 0; border-radius: 10px; padding: 12px; font-weight: 800; cursor: pointer; }
+  .btn-save { background: var(--navy); color: #fff; border: 0; border-radius: 10px; padding: 12px; font-weight: 900; cursor: pointer; }
+
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(12px); background: rgba(15, 23, 42, .94); color: #fff; font-size: 12.5px; font-weight: 800; padding: 10px 14px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .18s; z-index: 200; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-l"><span class="tb-title">💸 지출</span><span class="tb-ver" aria-label="화면 버전 1">v1</span></div>
+  <a class="tb-back" href="../index.html?staff=1">← 직원홈</a>
+</div>
+<div class="topnav">
+  <a href="../index.html?staff=1">← 직원홈</a>
+  <a href="../dispatch/?v=56">📊 사업성과</a>
+  <a href="../sales/?v=1">🧾 매출</a>
+  <a href="../collection/?v=2&tab=income">💰 수입</a>
+  <a class="on" href="./?v=1">💸 지출</a>
+  <a href="../dispatch/?v=56#lib">📂 자료실</a>
+  <a href="../records/support.html?v=5">📁 지원서류</a>
+</div>
+
+<div class="wrap">
+  <div id="testBar" class="testbar" hidden>🧪 테스트 모드 — 실제 장부·드라이브에는 보내지 않고 이 기기에서만 확인합니다.</div>
+
+  <div class="actbar">
+    <button type="button" class="ab-scan" onclick="scrollToScan()">📷 영수증 스캔</button>
+    <button type="button" class="ab-add" id="openExpAddBtn" onclick="openExpenseAdd()">＋ 추가</button>
+    <a class="ab-edit" id="editLinkReceipt" href="../records/receipt.html?v=45">✏️ 수정</a>
+  </div>
+
+  <!-- 영수증 스캔 -->
+  <div class="card" id="scanCard">
+    <h2>📷 영수증 스캔 <small>1~2초 자동 판독</small></h2>
+    <p class="sub">영수증·지출 증빙을 찍거나 PDF를 고르면 1~2초 안에 자동 판독해 <b>날짜 · 가맹점 · 내역 · 금액 · 비고</b>로 풀어 줍니다. 틀린 칸은 <b>✏️ 수정</b>으로 고치세요.</p>
+    <div class="scan-btns">
+      <label class="btn-scan" for="camInput">📸 카메라로 촬영</label>
+      <label class="btn-scan alt" for="galInput">🖼️ 갤러리·PDF 선택</label>
+    </div>
+    <input type="file" id="camInput" accept="image/*,application/pdf" capture="environment" hidden>
+    <input type="file" id="galInput" accept="image/*,application/pdf" multiple hidden>
+    <div id="scanStatus" class="scan-status" role="status"></div>
+  </div>
+
+  <div class="sec-head"><span>🆕 최근 영수증 스캔 · 자동 판독</span><span id="recentCount"></span></div>
+  <div id="scanList" class="scan-list"></div>
+
+  <!-- 비용내역 요약 -->
+  <div class="sec-head" style="margin-top:16px"><span>🧾 비용내역 요약 (12월)</span><span id="costCount"></span></div>
+  <div id="pendBox" class="pend-box" hidden></div>
+  <div class="card" id="costCard">
+    <div class="chips" id="costChips"></div>
+    <div class="cost-list" id="costList"></div>
+    <div class="foot-note">변동지출과 월고정비·관리비(지입료 · 관리비 · 건강보험료 · 지입사기장료 · 종합소득세)를 배지로 나눠 보여 줍니다. ✏️ 수정은 <b>🧾 영수증 정리 화면</b>에서, 월고정비 포함 여부는 아래 <b>중간 정산 계산표</b>에서 토글로 고릅니다.</div>
+  </div>
+
+  <!-- 중간 정산 계산표 PDF -->
+  <a class="big-link" id="settleLink" href="../collection/?v=2&tab=settle">
+    <span class="bl-ico">📄</span>
+    <span><b>중간 정산 계산표 PDF</b><small>지급일까지 지출만 반영 · 말일±2일이면 월고정비·관리비 포함 토글 · 3인 정산 · A4 저장/인쇄</small></span>
+    <span class="bl-arrow">›</span>
+  </a>
+
+  <div class="quick-links">
+    <a href="../?staff=1&quick=memo">📝 빠른 메모</a>
+    <a href="../records/receipt.html?v=45">🧾 영수증 정리 화면</a>
+    <a href="../records/support.html?v=5">📁 지원서류 정리</a>
+    <a href="../dispatch/?v=56#lib">📂 자료실 PDF</a>
+  </div>
+</div>
+
+<!-- ＋ 추가 — 지출 수동 입력 -->
+<div class="modal-bg" id="addModal" onclick="if(event.target===this) closeExpenseAdd()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="지출 추가">
+    <h3>＋ 지출 추가</h3>
+    <p class="modal-sub">저장하면 사월이가 5분 안에 <b>12월 비용내역표</b>에 자동 반영해요. (지출메모로 저장됩니다)</p>
+    <div class="row2">
+      <div class="field"><label for="xDate">날짜</label><input type="date" id="xDate"></div>
+      <div class="field"><label for="xPerson">지출자</label><select id="xPerson"></select></div>
+    </div>
+    <div class="field"><label for="xDesc">내용</label><input type="text" id="xDesc" placeholder="예: 터미널주유소 경유 6386"></div>
+    <div class="field"><label for="xAmount">금액 (원)</label><input type="number" id="xAmount" step="100" inputmode="numeric" placeholder="예: 150000"></div>
+    <div class="field"><label for="xNote">비고</label><input type="text" id="xNote" placeholder="선택 입력"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeExpenseAdd()">취소</button>
+      <button type="button" class="btn-save" id="saveExpAddBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✏️ 수정 — OCR 판독 영수증 -->
+<div class="modal-bg" id="ocrModal" onclick="if(event.target===this) closeOcrModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="영수증 OCR 판독값 수정">
+    <h3>✏️ 영수증 OCR 판독값 수정</h3>
+    <p class="modal-sub">저장하면 이 화면과 영수증 정리 화면에 바로 바뀌고, 사월이가 비용내역표에도 반영해요.</p>
+    <div class="field"><label for="oDate">날짜</label><input type="date" id="oDate"></div>
+    <div class="field"><label for="oVendor">가맹점 · 거래처</label><input type="text" id="oVendor"></div>
+    <div class="field"><label for="oItem">내역</label><input type="text" id="oItem"></div>
+    <div class="row2">
+      <div class="field"><label for="oAmount">금액 (원)</label><input type="number" id="oAmount" step="100" inputmode="numeric"></div>
+      <div class="field"><label for="oPerson">지출자</label><select id="oPerson"></select></div>
+    </div>
+    <div class="field"><label for="oNote">비고</label><input type="text" id="oNote"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeOcrModal()">취소</button>
+      <button type="button" class="btn-save" id="saveOcrBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
+   Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
+var GAEOP_COMMON = (function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var ENTRIES_KEY = 'gaeop_staff_entries_v1';
+  var EDITS_KEY = 'gaeop_edits_v1';
+  var TEST_MODE = false;
+  try { TEST_MODE = new URLSearchParams(location.search).get('test') === '1'; } catch (e) {}
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 지금(한국시간) 기준 'YYYY-MM-DD HH:MM' — offsetMin 으로 몇 분 전/후 */
+  function kstNow(offsetMin) {
+    var d = new Date(Date.now() + 9 * 3600 * 1000 + (offsetMin || 0) * 60000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function todayKST() { return kstNow().slice(0, 10); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function currentStaff() {
+    try {
+      var nm = sessionStorage.getItem('gaeop_staff_name') || '';
+      if (nm) return nm;
+      var pin = localStorage.getItem('gaeop_staff_pin') || '';
+      var m = { '8019': '김차현', '7115': '김영건', '6386': '권철오' };
+      if (m[pin]) return m[pin];
+    } catch (e) {}
+    return '';
+  }
+
+  function jsonp(params, done) {
+    var cb = 'gaeopV48_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 25000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cb] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cb + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+  function fetchRecent(kind, sinceStr, done) {
+    jsonp('&action=recent&kinds=' + encodeURIComponent(kind) + '&since=' + encodeURIComponent(sinceStr), done);
+  }
+
+  /* 이 기기 최근 등록(24시간 안) 중 그 종류만 */
+  function readEntries(kind) {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(ENTRIES_KEY) || '[]'); } catch (e) { arr = null; }
+    if (Object.prototype.toString.call(arr) !== '[object Array]') arr = [];
+    var nowMs = Date.now();
+    return arr.filter(function (e) {
+      if (!e || e.kind !== kind) return false;
+      var t = Date.parse(String(e.created_at || '').replace(' ', 'T') + '+09:00');
+      if (!isNaN(t) && (nowMs - t > 24 * 3600 * 1000 || t - nowMs > 10 * 60000)) return false;
+      return true;
+    });
+  }
+  function saveEntry(entry) {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(ENTRIES_KEY) || '[]'); } catch (e) { arr = null; }
+    if (Object.prototype.toString.call(arr) !== '[object Array]') arr = [];
+    var toStore = entry;
+    if (entry.mimeType === 'application/pdf' && entry.image && entry.image.length > 40000) {
+      toStore = {};
+      for (var k in entry) if (Object.prototype.hasOwnProperty.call(entry, k)) toStore[k] = entry[k];
+      toStore.image = ''; toStore.hasPdf = true;
+    }
+    arr.unshift(toStore);
+    try { localStorage.setItem(ENTRIES_KEY, JSON.stringify(arr.slice(0, 40))); return true; }
+    catch (e) { try { localStorage.setItem(ENTRIES_KEY, JSON.stringify(arr.slice(0, 8))); return true; } catch (e2) { return false; } }
+  }
+
+  /* 정리 화면(records)의 ✏️ 수정 저장소(gaeop_edits_v1)와 같은 모양 — 같은 출처라 서로 그대로 보인다 */
+  function readEdits() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(EDITS_KEY) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.edits && typeof o.edits === 'object') o = o.edits;
+    return o;
+  }
+  function writeEdits(edits) { try { localStorage.setItem(EDITS_KEY, JSON.stringify(edits)); } catch (e) {} }
+  function saveOcrEdit(kind, key, item, fields, done) {
+    var edits = readEdits();
+    var now = kstNow();
+    var e = { k: key, kind: kind, at: now, up: item.at || item.up || '', staff: item.staff || '', title: item.title || '', fid: item.fid || '', fields: fields, state: 'pending', s: 0 };
+    edits[key] = e;
+    writeEdits(edits);
+    if (TEST_MODE) { if (done) done({ ok: true, test: true }); return e; }
+    jsonp('&action=mark_edit&k=' + encodeURIComponent(key) + '&kind=' + encodeURIComponent(kind)
+      + '&at=' + encodeURIComponent(e.at) + '&up=' + encodeURIComponent(e.up) + '&staff=' + encodeURIComponent(e.staff)
+      + '&title=' + encodeURIComponent(e.title) + '&fid=' + encodeURIComponent(e.fid)
+      + '&fields=' + encodeURIComponent(JSON.stringify(fields)), function (res) {
+        if (res && res.ok) {
+          var cur = readEdits();
+          if (cur[key]) { cur[key].s = 1; if (res.state) cur[key].state = res.state; writeEdits(cur); }
+        }
+        if (done) done(res);
+      });
+    return e;
+  }
+
+  /* 사진 → 최대 긴 변 1600px JPEG(품질 0.82)로 줄여 업로드·OCR 에 맞춘다. PDF 는 그대로 data URL */
+  function fileToDataUrl(file, cb) {
+    var isPdf = /pdf/i.test(file.type || '') || /\.pdf$/i.test(file.name || '');
+    var fr = new FileReader();
+    fr.onload = function () {
+      if (isPdf) { cb({ dataUrl: fr.result, mime: 'application/pdf', name: file.name || '문서.pdf' }); return; }
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var max = 1600;
+          var sc = Math.min(1, max / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cw, ch); cx.drawImage(img, 0, 0, cw, ch);
+          cb({ dataUrl: c.toDataURL('image/jpeg', 0.82), mime: 'image/jpeg', name: (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg' });
+        } catch (e) { cb({ dataUrl: fr.result, mime: file.type || 'image/jpeg', name: file.name || 'photo.jpg' }); }
+      };
+      img.onerror = function () { cb({ dataUrl: fr.result, mime: file.type || 'image/jpeg', name: file.name || 'photo.jpg' }); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { cb(null); };
+    fr.readAsDataURL(file);
+  }
+
+  /* 직원앱(index.html)의 sendEntryToDrive 와 같은 payload — doPost 업로드 직후 OCR 결과를 ocr_results.json 에 남긴다 */
+  function uploadScan(kind, title, fileData, cb) {
+    var staff = currentStaff();
+    var at = kstNow();
+    var noteForDrive = staff ? '[등록자: ' + staff + ']' : '';
+    var entry = { id: Date.now(), kind: kind, category: '', title: title, note: '', image: fileData.dataUrl, created_at: at, staff: staff, mimeType: fileData.mime, fileName: fileData.name };
+    saveEntry(entry);
+    if (TEST_MODE) { if (cb) cb({ ok: true, test: true, entry: entry }); return entry; }
+    var payload = { token: TOKEN, kind: kind, category: '', title: title, note: noteForDrive, image: fileData.dataUrl, created_at: at, staff: staff, docType: '', mimeType: fileData.mime, fileName: fileData.name };
+    try {
+      fetch(WEBAPP, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(function () { if (cb) cb({ ok: true, entry: entry }); })
+        .catch(function () { if (cb) cb({ ok: false, entry: entry }); });
+    } catch (e) { if (cb) cb({ ok: false, entry: entry }); }
+    return entry;
+  }
+
+  return {
+    WEBAPP: WEBAPP, TOKEN: TOKEN, TEST_MODE: TEST_MODE,
+    pad2: pad2, kstNow: kstNow, todayKST: todayKST, esc: esc, fmt: fmt, currentStaff: currentStaff,
+    jsonp: jsonp, fetchRecent: fetchRecent, readEntries: readEntries, saveEntry: saveEntry,
+    readEdits: readEdits, writeEdits: writeEdits, saveOcrEdit: saveOcrEdit,
+    fileToDataUrl: fileToDataUrl, uploadScan: uploadScan
+  };
+})();
+
+const COST_ROWS = [{"d": "12-01", "desc": "삼보 3시간 싸인분", "amt": 240000, "a": 0, "b": 240000, "c": 0, "note": ""}, {"d": "12-01", "desc": "삼보 축의금", "amt": 200000, "a": 0, "b": 200000, "c": 0, "note": ""}, {"d": "12-02", "desc": "오학지게차-서한디앤씨, 천년건설", "amt": 160000, "a": 160000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-03", "desc": "터미널주유소 경유", "amt": 170000, "a": 170000, "b": 0, "c": 0, "note": "영수증 1"}, {"d": "12-03", "desc": "터미널주유소 경유", "amt": 185739, "a": 185739, "b": 0, "c": 0, "note": "영수증 2"}, {"d": "12-04", "desc": "터미널주유소 경유", "amt": 149000, "a": 0, "b": 0, "c": 149000, "note": "영수증 3"}, {"d": "12-04", "desc": "오학지게차-금강", "amt": 240000, "a": 240000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-08", "desc": "터미널주유소 경유", "amt": 150000, "a": 150000, "b": 0, "c": 0, "note": "6386"}, {"d": "12-11", "desc": "HD현대오일뱅크 주유", "amt": 196791, "a": 196791, "b": 0, "c": 0, "note": "영수증 4"}, {"d": "12-12", "desc": "오학지게차-지오건설 지급", "amt": 160000, "a": 160000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-15", "desc": "오학지게차-가온이엔씨 지급", "amt": 80000, "a": 80000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-15", "desc": "터미널주유소 요소수 6386", "amt": 13000, "a": 13000, "b": 0, "c": 0, "note": "영수증 5"}, {"d": "12-15", "desc": "터미널주유소 경유 6386", "amt": 180000, "a": 180000, "b": 0, "c": 0, "note": "영수증 6"}, {"d": "12-15", "desc": "터미널주유소 경유 7115", "amt": 150000, "a": 0, "b": 0, "c": 150000, "note": "영수증 7"}, {"d": "12-16", "desc": "오학지게차-대영유리 지급", "amt": 160000, "a": 160000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-17", "desc": "오학지게차-서한디앤씨 지급", "amt": 160000, "a": 160000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-17", "desc": "HD현대오일뱅크 주유", "amt": 204433, "a": 204433, "b": 0, "c": 0, "note": "영수증 8"}, {"d": "12-17", "desc": "오학지게차-넥스로지텍 지급", "amt": 240000, "a": 240000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-18", "desc": "배출기·스카이", "amt": 150000, "a": 150000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-19", "desc": "터미널주유소 경유 6386", "amt": 176367, "a": 176367, "b": 0, "c": 0, "note": "영수증 10"}, {"d": "12-19", "desc": "터미널주유소 경유 7115", "amt": 141000, "a": 0, "b": 0, "c": 141000, "note": "영수증 9"}, {"d": "12-19", "desc": "오학지게차-넥스로지텍 지급", "amt": 360000, "a": 360000, "b": 0, "c": 0, "note": "지출메모"}, {"d": "12-23", "desc": "탑골주유소 경유 6386", "amt": 174000, "a": 174000, "b": 0, "c": 0, "note": "영수증 11"}, {"d": "12-25", "desc": "교리주유소 경유", "amt": 200000, "a": 200000, "b": 0, "c": 0, "note": "영수증 12"}, {"d": "12-25", "desc": "삼보싸인 3건 (11월싸인분지급)", "amt": 240000, "a": 0, "b": 240000, "c": 0, "note": ""}, {"d": "12-29", "desc": "터미널주유소 경유 6386", "amt": 170000, "a": 170000, "b": 0, "c": 0, "note": "영수증 13"}, {"d": "12-29", "desc": "터미널주유소 경유 7115", "amt": 131000, "a": 0, "b": 0, "c": 131000, "note": "영수증 14"}, {"d": "12-31", "desc": "로더 지입료 (11,12월분)", "amt": 80000, "a": 80000, "b": 0, "c": 0, "note": ""}, {"d": "12-31", "desc": "3톤 지입료 (11,12월분)", "amt": 80000, "a": 0, "b": 0, "c": 80000, "note": ""}, {"d": "12-31", "desc": "관리비", "amt": 600000, "a": 600000, "b": 0, "c": 0, "note": ""}, {"d": "12-31", "desc": "건강보험료", "amt": null, "a": 0, "b": 0, "c": 0, "note": ""}, {"d": "12-31", "desc": "지입사기장료", "amt": null, "a": 0, "b": 0, "c": 0, "note": ""}, {"d": "12-31", "desc": "종합소득세", "amt": null, "a": 0, "b": 0, "c": 0, "note": ""}];
+const META = {"built_at": "2026-12-31T15:07:57+09:00", "built_label": "2026-12-31 15:07", "month_label": "12월", "cost_rows": 33, "cost_total": 5541330};
+(function () {
+  var C = GAEOP_COMMON;
+  var esc = C.esc, fmt = C.fmt;
+  var PEOPLE = ['김차현', '권철오', '김영건'];
+  var FIXED_RE = /지입료|관리비|건강보험료|지입사기장료|종합소득세/;
+  var PEND_KEY = 'gaeop_expense_pending_v1';
+  var TEST_MODE = C.TEST_MODE;
+
+  function $(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function normDate(s) {
+    var m = /^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(String(s || '').trim());
+    if (!m) return '';
+    return m[1] + '-' + C.pad2(+m[2]) + '-' + C.pad2(+m[3]);
+  }
+
+  /* ══════════ 비용내역 요약 (COST_ROWS 33행) ══════════ */
+  function payerOf(r) {
+    if (Number(r.a) > 0) return '김차현';
+    if (Number(r.b) > 0) return '권철오';
+    if (Number(r.c) > 0) return '김영건';
+    return '—';
+  }
+  function renderCost() {
+    var total = 0, varTotal = 0, varCnt = 0, fixTotal = 0, fixCnt = 0;
+    COST_ROWS.forEach(function (r) {
+      var amt = Number(r.amt) || 0;
+      total += amt;
+      if (FIXED_RE.test(r.desc || '')) { fixCnt++; fixTotal += amt; } else { varCnt++; varTotal += amt; }
+    });
+    $('costCount').textContent = COST_ROWS.length + '행 · ' + fmt(total) + '원';
+    $('costChips').innerHTML = '<span class="chip">전체 <b>' + COST_ROWS.length + '행</b> · <b>' + fmt(total) + '원</b></span>'
+      + '<span class="chip var">변동지출 <b>' + varCnt + '행</b> · <b>' + fmt(varTotal) + '원</b></span>'
+      + '<span class="chip fix">월고정비·관리비 <b>' + fixCnt + '행</b> · <b>' + fmt(fixTotal) + '원</b></span>';
+    var items = COST_ROWS.map(function (r, i) { return { r: r, i: i }; });
+    items.sort(function (x, y) {
+      var d = String(y.r.d || '').localeCompare(String(x.r.d || ''));
+      return d !== 0 ? d : (y.i - x.i);
+    });
+    $('costList').innerHTML = items.map(function (o) {
+      var r = o.r, amt = Number(r.amt) || 0, isFix = FIXED_RE.test(r.desc || '');
+      var payer = payerOf(r);
+      var sub = [];
+      if (payer !== '—') sub.push(payer + ' 지출');
+      else if (!amt) sub.push('금액 미입력');
+      if (r.note) sub.push(r.note);
+      return '<div class="cost-row' + (isFix ? ' fix' : '') + '" data-fixed="' + (isFix ? '1' : '0') + '">'
+        + '<div class="cr-top"><span class="cr-date">' + esc(r.d || '') + '</span>'
+        + '<span class="cr-badge ' + (isFix ? 'fix">월고정비·관리비' : 'var">변동지출') + '</span>'
+        + '<span class="cr-amt' + (amt ? '' : ' zero') + '">' + (amt ? fmt(amt) + '원' : '미입력') + '</span></div>'
+        + '<div class="cr-desc">' + esc(r.desc || '') + '</div>'
+        + (sub.length ? '<div class="cr-sub">' + esc(sub.join(' · ')) + '</div>' : '')
+        + '</div>';
+    }).join('');
+  }
+
+  /* ══════════ 방금 추가한 지출(반영 대기) ══════════ */
+  function loadPending() {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(PEND_KEY) || '[]'); } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    var cut = String((META && META.built_at) || '').replace('T', ' ').slice(0, 16);
+    var keep = list.filter(function (p) { return p && p.savedAt && String(p.savedAt) > cut; });
+    if (keep.length !== list.length) { try { localStorage.setItem(PEND_KEY, JSON.stringify(keep)); } catch (e) {} }
+    return keep;
+  }
+  function renderPending() {
+    var list = loadPending();
+    var box = $('pendBox');
+    if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="pend-head">⏳ 방금 저장됨 · 반영 대기 <span style="font-weight:700;font-size:11px;color:#b45309">— 5분 안에 비용내역표에 자동 반영</span></div>'
+      + list.map(function (p, i) {
+          return '<div class="pend-item"><span>' + esc(p.date) + ' · ' + esc(p.desc) + ' · ' + fmt(p.amount) + '원 · ' + esc(p.person) + '</span><button type="button" data-pend="' + i + '" aria-label="대기 지우기">×</button></div>';
+        }).join('');
+  }
+
+  /* ══════════ 최근 영수증 스캔 + OCR ══════════ */
+  var SCANS = [];
+  var recentData = null;
+  var recentSince = C.kstNow(-24 * 60);
+  var pollTimer = null, pollCount = 0, pollMax = 0;
+  var ocrEditing = null;
+
+  function sameScan(a, b) {
+    if (a.fid && b.fid && a.fid === b.fid) return true;
+    if (String(a.staff || '') !== String(b.staff || '')) return false;
+    if (String(a.title || '') !== String(b.title || '')) return false;
+    var ta = parseMin(a.at), tb = parseMin(b.at);
+    return ta != null && tb != null && Math.abs(ta - tb) <= 60000;
+  }
+  function recomputeScans() {
+    var locals = C.readEntries('receipt').map(function (e) {
+      return { at: String(e.created_at || '').slice(0, 16), title: e.title || '', staff: e.staff || '', fid: e.fid || '', image: e.image || '', note: e.note || '', ocr: e.ocr || null, from: 'local' };
+    });
+    var remotes = [];
+    if (recentData && recentData.items) {
+      recentData.items.forEach(function (r) {
+        if (!r || r.kind !== 'receipt') return;
+        var it = { at: String(r.at || '').slice(0, 16), title: r.title || '', staff: r.staff || '', fid: r.fid || '', image: r.image || '', note: r.note || '', ocr: r.ocr || null, from: 'remote' };
+        for (var i = 0; i < locals.length; i++) {
+          if (sameScan(locals[i], it)) {
+            if (!locals[i].fid && it.fid) locals[i].fid = it.fid;
+            if (!locals[i].ocr && it.ocr) locals[i].ocr = it.ocr;
+            if (!locals[i].image && it.image) locals[i].image = it.image;
+            return;
+          }
+        }
+        remotes.push(it);
+      });
+    }
+    SCANS = locals.concat(remotes).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  }
+  function editKeyForScan(scan) {
+    if (scan.fid) return 'receipt:f:' + scan.fid;
+    return 'receipt:t:' + scan.at + '|' + (scan.staff || '') + '|' + (scan.title || '');
+  }
+  function ocrRowOf(scan) {
+    var o = scan.ocr || {};
+    var base = {
+      date: normDate(o.date) || String(scan.at || '').slice(0, 10),
+      merchant: o.vendor || '',
+      detail: o.item || '',
+      amount: (o.amount === null || o.amount === undefined) ? '' : o.amount,
+      person: '',
+      note: o.note || ''
+    };
+    var e = C.readEdits()[editKeyForScan(scan)];
+    var edited = false, state = '';
+    if (e && e.fields) {
+      ['date', 'merchant', 'detail', 'amount', 'person', 'note'].forEach(function (k) { if (e.fields[k] !== undefined) base[k] = e.fields[k]; });
+      edited = true; state = e.state || 'pending';
+    }
+    base.edited = edited; base.state = state;
+    return base;
+  }
+  function setScanStatus(cls, text) { var el = $('scanStatus'); el.className = 'scan-status show ' + cls; el.textContent = text; }
+  function fetchRecentNow(cb) {
+    C.fetchRecent('receipt', recentSince, function (res) {
+      if (res && res.ok) recentData = res;
+      recomputeScans(); renderScanList();
+      if (cb) cb();
+    });
+  }
+  function hasPendingOcr() {
+    var now = Date.now();
+    return SCANS.some(function (s) { if (s.ocr) return false; var t = parseMin(s.at); return t == null || (now - t) < 10 * 60000; });
+  }
+  function pollRecent(times, gap) {
+    clearTimeout(pollTimer); pollCount = 0; pollMax = times;
+    function step() {
+      pollCount += 1;
+      fetchRecentNow(function () { if (pollCount < pollMax && hasPendingOcr()) pollTimer = setTimeout(step, gap); });
+    }
+    pollTimer = setTimeout(step, gap);
+  }
+  function handleFiles(files) {
+    if (!files || !files.length) return;
+    var f = files[0];
+    setScanStatus('sending', '☁️ ' + (f.name || '사진') + ' 올리는 중…');
+    C.fileToDataUrl(f, function (fd) {
+      if (!fd) { setScanStatus('fail', '⚠️ 파일을 읽지 못했어요'); return; }
+      C.uploadScan('receipt', '영수증', fd, function (res) {
+        if (res && res.ok) {
+          setScanStatus('ok', TEST_MODE ? '🧪 테스트 모드 — 이 기기에만 저장했어요' : '✅ 올렸어요 · ⏳ OCR 자동 판독 중… (1~2초)');
+          recomputeScans(); renderScanList();
+          if (!TEST_MODE) pollRecent(12, 2000);
+        } else {
+          setScanStatus('fail', '⚠️ 전송 실패 · 이 기기에는 저장됨 · 잠시 뒤 다시 시도해 주세요');
+          recomputeScans(); renderScanList();
+        }
+      });
+    });
+  }
+  function renderScanList() {
+    var box = $('scanList');
+    $('recentCount').textContent = SCANS.length ? (SCANS.length + '건 · 최근 24시간') : '';
+    if (!SCANS.length) {
+      box.innerHTML = '<div class="empty">아직 스캔한 영수증이 없어요.<br>위 <b>📸 카메라로 촬영</b> 또는 <b>🖼️ 갤러리·PDF 선택</b>으로 올리면 1~2초 안에 풀어 보여 줍니다.</div>';
+      return;
+    }
+    box.innerHTML = SCANS.slice(0, 8).map(function (s, i) {
+      var r = s.ocr ? ocrRowOf(s) : null;
+      var badge = r ? '<span class="scan-badge ocr">⏳ OCR 판독됨 · 자동 반영</span>' : '<span class="scan-badge wait">⏳ 자동 판독 중…</span>';
+      var line = r
+        ? '<div class="scan-line">' + esc((r.date || '').slice(5).replace('-', '/')) + ' · ' + esc(r.merchant || '—') + ' · ' + esc(r.detail || '—') + (r.amount !== '' ? ' · ' + fmt(r.amount) + '원' : '') + (r.person ? ' · ' + esc(r.person) : '') + '</div>'
+        : '<div class="scan-line">' + esc((s.at || '').slice(5)) + ' 올림' + (s.staff ? ' · ' + esc(s.staff) : '') + ' · ' + esc(s.title || '영수증') + '<br>판독 결과를 기다리는 중이에요…</div>';
+      var meta = '<div class="scan-meta">' + esc((s.at || '').slice(5, 16)) + ' · ' + esc(s.staff || '') + (r && r.edited ? ' · ✏️ 수정 ' + (r.state === 'applied' ? '반영됨' : '반영 대기') : '') + '</div>';
+      var thumb = s.image ? '<img class="scan-thumb" src="' + esc(s.image) + '" alt="영수증 스캔">' : '<div class="scan-thumb pdf">📄</div>';
+      var tools = r
+        ? '<button type="button" class="mini-btn edit" data-ocr-idx="' + i + '">✏️ 수정</button><a class="mini-btn" href="../records/receipt.html?v=45">🧾 정리 화면</a>'
+        : '<a class="mini-btn edit" href="../records/receipt.html?v=45">✏️ 수정 (정리 화면)</a>';
+      return '<div class="scan-item">' + thumb + '<div class="scan-body">' + badge + line + meta + '<div class="scan-tools">' + tools + '</div></div></div>';
+    }).join('');
+  }
+
+  /* ══════════ ✏️ 수정 — OCR 영수증 ══════════ */
+  function fillPersonSelect(sel, withBlank) {
+    sel.innerHTML = (withBlank ? '<option value="">선택</option>' : '') + PEOPLE.map(function (w) { return '<option value="' + esc(w) + '">' + esc(w) + '</option>'; }).join('');
+  }
+  function openOcrModal(scan) {
+    if (!scan || !scan.ocr) return;
+    ocrEditing = scan;
+    var r = ocrRowOf(scan);
+    $('oDate').value = r.date || '';
+    $('oVendor').value = r.merchant || '';
+    $('oItem').value = r.detail || '';
+    $('oAmount').value = (r.amount === '' || r.amount == null) ? '' : r.amount;
+    fillPersonSelect($('oPerson'), true);
+    $('oPerson').value = r.person || C.currentStaff() || '';
+    $('oNote').value = r.note || '';
+    $('ocrModal').classList.add('open');
+  }
+  function closeOcrModal() { $('ocrModal').classList.remove('open'); ocrEditing = null; }
+  function saveOcrRow() {
+    if (!ocrEditing) return;
+    var scan = ocrEditing;
+    var av = $('oAmount').value.trim();
+    var fields = {
+      date: $('oDate').value, merchant: $('oVendor').value.trim(), detail: $('oItem').value.trim(),
+      amount: av === '' ? null : Math.round(Number(av.replace(/,/g, ''))),
+      person: $('oPerson').value, note: $('oNote').value.trim()
+    };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date || '')) { toast('날짜를 넣어 주세요'); return; }
+    if (fields.amount !== null && (isNaN(fields.amount) || fields.amount < 0)) { toast('금액 값이 숫자가 아니에요'); return; }
+    var key = editKeyForScan(scan);
+    closeOcrModal();
+    C.saveOcrEdit('receipt', key, scan, fields, function () { renderScanList(); });
+    renderScanList();
+    toast('수정 저장됨 · 바로 반영');
+  }
+
+  /* ══════════ ＋ 추가 — 지출 수동 입력(지출메모) ══════════ */
+  function scrollToScan() {
+    var el = $('scanCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function openExpenseAdd() {
+    fillPersonSelect($('xPerson'), false);
+    var st = C.currentStaff(); if (st) $('xPerson').value = st;
+    $('xDate').value = C.todayKST();
+    $('xDesc').value = ''; $('xAmount').value = ''; $('xNote').value = '';
+    $('addModal').classList.add('open');
+  }
+  function closeExpenseAdd() { $('addModal').classList.remove('open'); }
+  function saveExpenseAdd() {
+    var desc = $('xDesc').value.trim();
+    var av = $('xAmount').value.trim();
+    if (!desc) { toast('내용을 적어 주세요'); return; }
+    if (av === '' || isNaN(Number(av)) || Number(av) < 0) { toast('금액을 숫자로 적어 주세요'); return; }
+    var date = $('xDate').value || C.todayKST();
+    var person = $('xPerson').value || '김차현';
+    var note = $('xNote').value.trim();
+    var staff = C.currentStaff() || person;
+    var amount = Math.round(Number(av));
+    var now = C.kstNow();
+    var payloadNote = '날짜: ' + date + '\n내용: ' + desc + '\n금액: ' + amount + '원\n지출자: ' + person + '\n비고: ' + note + '\n[등록자: ' + staff + ']';
+    var createdAt = date + ' ' + now.slice(11);
+    if (!TEST_MODE) {
+      try {
+        fetch(C.WEBAPP, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ token: C.TOKEN, kind: 'memo', category: '지출', title: '지출추가 ' + desc, note: payloadNote, image: '', created_at: createdAt, staff: staff })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    var list = loadPending();
+    list.unshift({ date: date, desc: desc, amount: amount, person: person, note: note, savedAt: now, test: TEST_MODE });
+    try { localStorage.setItem(PEND_KEY, JSON.stringify(list.slice(0, 12))); } catch (e) {}
+    closeExpenseAdd();
+    renderPending();
+    toast(TEST_MODE ? '🧪 테스트 저장 — 이 기기에만 남겼어요' : '저장됨 · 사월이가 5분 안에 비용내역표에 반영해');
+  }
+
+  /* ══════════ 이벤트 ══════════ */
+  document.addEventListener('click', function (ev) {
+    var ob = ev.target.closest ? ev.target.closest('[data-ocr-idx]') : null;
+    if (ob) {
+      var idx = Number(ob.getAttribute('data-ocr-idx'));
+      var s = SCANS[idx];
+      if (s && s.ocr) openOcrModal(s); else if (s) location.href = '../records/receipt.html?v=45';
+      return;
+    }
+    var pb = ev.target.closest ? ev.target.closest('[data-pend]') : null;
+    if (pb) {
+      var list = loadPending(); list.splice(Number(pb.getAttribute('data-pend')), 1);
+      try { localStorage.setItem(PEND_KEY, JSON.stringify(list)); } catch (e) {}
+      renderPending();
+    }
+  });
+  $('camInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
+  $('galInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
+  $('saveExpAddBtn').onclick = saveExpenseAdd;
+  $('saveOcrBtn').onclick = saveOcrRow;
+
+  /* ══════════ 시작 ══════════ */
+  if (TEST_MODE) $('testBar').hidden = false;
+  renderCost();
+  renderPending();
+  recomputeScans();
+  renderScanList();
+  fetchRecentNow();
+  setInterval(function () { if (!document.hidden) fetchRecentNow(); }, 60000);
+
+  /* 인라인 onclick 에서 부를 수 있게 공개 */
+  window.scrollToScan = scrollToScan;
+  window.openExpenseAdd = openExpenseAdd;
+  window.closeExpenseAdd = closeExpenseAdd;
+  window.closeOcrModal = closeOcrModal;
+})();
+</script>
+</body>
+</html>

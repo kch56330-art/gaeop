@@ -109,7 +109,41 @@
     .copy-hint { color: #93c5fd; }
     td.c-name { color: #f1f5f9; }
     .file-link { background: #1e293b; color: #cbd5e1; }
+    table.veh-tbl th { background: #111c32; color: #cbd5e1; border-color: #334155; }
+    table.veh-tbl td { border-color: #1e293b; }
+    table.veh-tbl tbody tr:nth-child(even) td { background: #0e1930; }
+    .veh-head h2 { color: #e2e8f0; }
+    .veh-plate { color: #f1f5f9; }
   }
+  /* v5 (2026-12-31): 상단 📷 스캔 · ＋ 추가 + 🚜 보유차량 정리표 */
+  .head-btns a.refresh { text-decoration: none; display: inline-flex; align-items: center; }
+  .refresh.scan { border-color: #0f2942; background: #0f2942; color: #fff; }
+  .refresh.add { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+  .veh-sec { margin-top: 18px; }
+  .veh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .veh-head h2 { margin: 0; font-size: 17px; font-weight: 900; color: var(--navy); letter-spacing: -0.01em; }
+  .veh-sub { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .veh-cnt { font-size: 11.5px; font-weight: 800; color: #475569; background: var(--surface-2); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  table.veh-tbl { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  table.veh-tbl th, table.veh-tbl td { padding: 7px 4px; border-bottom: 1px solid #e8eef5; text-align: left; font-size: 11px; vertical-align: middle; overflow-wrap: anywhere; }
+  table.veh-tbl th { background: #f8fafc; color: #334155; font-size: 10.5px; font-weight: 800; white-space: nowrap; border-bottom: 1.5px solid #cbd5e1; padding: 7px 4px; }
+  table.veh-tbl th:nth-child(1), table.veh-tbl td:nth-child(1) { width: 21%; }
+  table.veh-tbl th:nth-child(2), table.veh-tbl td:nth-child(2) { width: 9%; }
+  table.veh-tbl th:nth-child(3), table.veh-tbl td:nth-child(3) { width: 12%; }
+  table.veh-tbl th:nth-child(4), table.veh-tbl td:nth-child(4) { width: 21%; }
+  table.veh-tbl th:nth-child(5), table.veh-tbl td:nth-child(5) { width: 21%; }
+  table.veh-tbl th:nth-child(6), table.veh-tbl td:nth-child(6) { width: 16%; }
+  table.veh-tbl tr:last-child td { border-bottom: 0; }
+  table.veh-tbl tbody tr:nth-child(even) td { background: #fbfdff; }
+  .veh-plate { display: block; font-weight: 900; color: var(--navy); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .veh-subline { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 1px; }
+  .veh-date { display: block; font-weight: 800; font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .veh-badge { display: inline-block; font-size: 10px; font-weight: 900; border-radius: 999px; padding: 1px 6px; margin-top: 2px; white-space: nowrap; }
+  .veh-badge.soon { background: #fee2e2; color: #b91c1c; }
+  .veh-badge.due { background: #dc2626; color: #fff; }
+  .veh-badge.over { background: #7f1d1d; color: #fff; }
+  .veh-badge.near { background: #fef3c7; color: #92400e; }
+  .veh-badge.ok { background: #dcfce7; color: #166534; }
 </style>
 </head>
 <body>
@@ -118,17 +152,22 @@
     <a class="back-home" href="./?v=72">📋 작업확인서</a>
     <a class="back-home" href="./receipt.html?v=45">🧾 영수증</a>
     <a class="back-home" href="./memo.html?v=49">📝 메모</a>
-    <a class="back-home" href="../dispatch/?v=55">📑 작업일보</a>
-    <a class="back-home on" href="./support.html?v=4">📁 지원서류 정리</a>
+    <a class="back-home" href="../dispatch/?v=56">📊 사업성과</a>
+    <a class="back-home" href="../sales/?v=1">🧾 매출</a>
+    <a class="back-home" href="../collection/?v=2&tab=income">💰 수입</a>
+    <a class="back-home" href="../expense/?v=1">💸 지출</a>
+    <a class="back-home on" href="./support.html?v=5">📁 지원서류</a>
   </div>
   <div class="wrap">
     <div class="head">
       <div>
         <h1>📁 지원서류 정리</h1>
-        <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다. 공급자 사업자등록증 3건(김차현·권철오·김영건)은 <b>이 사이트 안 PDF</b>로 바로 열고, 나머지는 원본 그대로 드라이브에서 엽니다.</p>
+        <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다. 공급자 사업자등록증 3건(김차현·권철오·김영건)은 <b>이 사이트 안 PDF</b>로 바로 열고, 나머지는 원본 그대로 드라이브에서 엽니다. 위 <b>📷 스캔 · ＋ 추가</b>로 등록증·보험증·사업자등록증을 올리고, 아래 <b>🚜 보유차량 정리표</b>에서 차량별 검사일·보험일을 확인하세요.</p>
       </div>
       <div class="head-btns">
-        <span class="ver">v4</span>
+        <span class="ver">v5</span>
+        <a class="refresh scan" id="scanSupportBtn" href="../?staff=1&quick=doc" title="등록증·보험증·사업자등록증 등을 스캔해 올리기">📷 스캔</a>
+        <a class="refresh add" id="addSupportBtn" href="../?staff=1&quick=doc" title="지원서류 추가 (사진·PDF 업로드)">＋ 추가</a>
         <a class="refresh" href="./docs/support/supplier-all-20261231.pdf?v=202612311305" target="_blank" rel="noopener">📄 공급자 사업자등록증 모음 PDF</a>
         <button type="button" class="refresh" id="refreshBtn">🔄 새로고침</button>
       </div>
@@ -163,6 +202,23 @@
           <tr><td colspan="12" class="state">불러오는 중…</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- v5 (2026-12-31): 🚜 보유차량 정리표 — 검사증·보험증 만료일(docs.json) · 모르는 칸은 — -->
+    <div class="veh-sec" id="vehSection">
+      <div class="veh-head">
+        <div>
+          <h2>🚜 보유차량 정리표</h2>
+          <p class="veh-sub">검사증·보험증 만료일(지게차서류 <b>docs.json</b>) 기준 — 만료 30일 안이면 <b>D-N</b>, 지났으면 <b>만료</b> 배지. 자료에 없는 칸은 지어내지 않고 <b>—</b> 로 둡니다.</p>
+        </div>
+        <span class="veh-cnt" id="vehCount"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="veh-tbl" aria-label="보유차량 정리표 차종 톤수 명의자 검사일 보험일 비고">
+          <thead><tr><th>차종</th><th>톤수</th><th>명의자</th><th>검사일</th><th>보험일</th><th>비고</th></tr></thead>
+          <tbody id="vehBody"><tr><td colspan="6" class="state">불러오는 중…</td></tr></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -1042,9 +1098,48 @@
     '1tgazL2XJSkg7MX1_5stAW0Sh6R81MUsq': './docs/support/supplier-gwoncheolo.pdf',
     '1bVREquLhj7R7ZO-bT295CT6lTqwcIV_B': './docs/support/supplier-all-20261231.pdf'
   };
-  var BUILT_AT = '2026-12-31 13:08';
+  var BUILT_AT = '2026-12-31 15:03';
   var FIXED = ['공급자 사업자등록증', '거래회사 사업자등록증', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증'];
   var ST = { items: [], filter: '전체', loaded: false, error: '' };
+  var VEHICLES = [{"plate": "경기04보5910", "model": "", "ton": "7톤", "owner": "김차현", "inspect": "2027-09-08", "insurance": "2027-09-12", "note": ""}, {"plate": "경기04보6386", "model": "", "ton": "7톤", "owner": "권철오", "inspect": "2028-07-04", "insurance": "2027-07-05", "note": ""}, {"plate": "004나7115", "model": "", "ton": "5톤", "owner": "김영건", "inspect": "2027-06-14", "insurance": "2027-06-13", "note": ""}, {"plate": "004마9349", "model": "", "ton": "3톤", "owner": "김영건", "inspect": "2027-04-06", "insurance": "2027-10-19", "note": ""}, {"plate": "경기04모8163", "model": "", "ton": "7톤", "owner": "유호섭", "inspect": "2027-01-13", "insurance": "2027-05-15", "note": ""}];
+  var VEH_LOGS = {};
+
+  function ddayOf(exp) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(exp || '').trim());
+    if (!m) return null;
+    var expMs = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var now = new Date(Date.now() + 9 * 3600 * 1000);
+    var todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    return Math.round((expMs - todayMs) / 86400000);
+  }
+  function vehDateCell(exp) {
+    if (!exp) return '<span class="none">—</span>';
+    var n = ddayOf(exp);
+    var b = '';
+    if (n === null) b = '';
+    else if (n < 0) b = '<span class="veh-badge over">만료</span>';
+    else if (n === 0) b = '<span class="veh-badge due">D-day</span>';
+    else if (n <= 30) b = '<span class="veh-badge soon">D-' + n + '</span>';
+    else if (n <= 90) b = '<span class="veh-badge near">D-' + n + '</span>';
+    else b = '<span class="veh-badge ok">D-' + n + '</span>';
+    return '<b class="veh-date">' + esc(exp) + '</b>' + b;
+  }
+  function renderVehicles() {
+    var tb = $('vehBody');
+    if (!tb) return;
+    if (!VEHICLES || !VEHICLES.length) { tb.innerHTML = '<tr><td colspan="6" class="state">보유차량 자료가 없어요.</td></tr>'; return; }
+    $('vehCount').textContent = VEHICLES.length + '대 · 검사증·보험증 만료일 기준';
+    tb.innerHTML = VEHICLES.map(function (v) {
+      var note = v.note ? esc(v.note) : '<span class="none">—</span>';
+      return '<tr data-plate="' + esc(v.plate) + '">'
+        + '<td><span class="veh-plate">' + esc(v.plate) + '</span><span class="veh-subline">차종 ' + (v.model ? esc(v.model) : '—') + '</span></td>'
+        + '<td>' + (v.ton ? esc(v.ton) : '<span class="none">—</span>') + '</td>'
+        + '<td>' + (v.owner ? esc(v.owner) : '<span class="none">—</span>') + '</td>'
+        + '<td>' + vehDateCell(v.inspect) + '</td>'
+        + '<td>' + vehDateCell(v.insurance) + '</td>'
+        + '<td>' + note + '</td></tr>';
+    }).join('');
+  }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function $(id) { return document.getElementById(id); }
@@ -1328,6 +1423,7 @@
   });
 
   if (window.GaeopEdits) GaeopEdits.init('support_doc', { onChange: paint });
+  renderVehicles();
   paint();
   fetchSupport();
 })();

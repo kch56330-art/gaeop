@@ -253,7 +253,15 @@
     .staff-body { max-width: 760px; width: 100%; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
     /* 단추 4개(v16 배차일보 추가): 휴대폰은 2×2 카드형으로 크게, 넓은 화면은 4열 한 줄 */
     .staff-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 560px) { .staff-actions { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 560px) { .staff-actions { grid-template-columns: repeat(3, 1fr); } }
+    /* v48: 6대 메뉴(2×3) 아래 빠른 보조 바 — 📝 빠른 메모 · 📷 빠른 스캔 */
+    .staff-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: -6px; }
+    .staff-quick-btn { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff7ed; border: 1.5px solid #fdba74; color: #9a3412; border-radius: 10px; padding: 10px 8px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .staff-quick-btn:active { background: #ffedd5; }
+    .quick-scan-menu { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: -4px; }
+    .quick-scan-menu.show { display: grid; }
+    .quick-scan-menu button { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 6px; font: inherit; font-size: 13px; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .quick-scan-menu button:active { border-color: var(--orange); }
     .staff-action-btn {
       background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 18px 8px;
       display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; font: inherit;
@@ -745,43 +753,53 @@
       <div class="staff-topbar-left">
         <div class="staff-topbar-title">🚜 가업지게차 · 직원 전용</div>
         <span id="staffNameBadge" class="staff-name-badge" aria-label="지금 로그인한 직원"></span>
-        <span class="staff-ver" aria-label="화면 버전 47">v47</span>
+        <span class="staff-ver" aria-label="화면 버전 48">v48</span>
       </div>
       <button type="button" class="btn-exit" onclick="closeStaffPortal()">나가기</button>
     </div>
     <div class="staff-body">
+      <!-- v48 (2026-12-31): 6대 메뉴 2×3 — 사업성과 / 매출 / 수입 / 지출 / 자료실 / 지원서류 -->
       <div class="staff-actions">
-        <button type="button" class="staff-action-btn" onclick="openCamera('work_sheet')">
-          <span class="staff-action-icon">📋</span>
-          <span class="staff-action-label">작업확인서</span>
-          <span class="staff-action-sub">카메라 스캔</span>
-        </button>
-        <button type="button" class="staff-action-btn" onclick="openCamera('receipt')">
+        <a class="staff-action-btn" href="./dispatch/?v=56">
+          <span class="staff-action-icon">📊</span>
+          <span class="staff-action-label">사업성과</span>
+          <span class="staff-action-sub">작업일보 · 성과</span>
+        </a>
+        <a class="staff-action-btn" href="./sales/?v=1">
           <span class="staff-action-icon">🧾</span>
-          <span class="staff-action-label">영수증</span>
-          <span class="staff-action-sub">카메라 스캔</span>
-        </button>
-        <button type="button" class="staff-action-btn" onclick="openMemoComposer()">
-          <span class="staff-action-icon">📝</span>
-          <span class="staff-action-label">메모</span>
-          <span class="staff-action-sub">내용 입력</span>
-        </button>
-        <a class="staff-action-btn" href="./dispatch/?v=55">
-          <span class="staff-action-icon">📑</span>
-          <span class="staff-action-label">작업일보</span>
-          <span class="staff-action-sub">12월 내역</span>
+          <span class="staff-action-label">매출</span>
+          <span class="staff-action-sub">확인서 스캔 · 정리표</span>
         </a>
-        <a class="staff-action-btn" href="./records/support.html?v=4">
-          <span class="staff-action-icon">📁</span>
-          <span class="staff-action-label">지원서류 정리</span>
-          <span class="staff-action-sub">표 · ✏️ 수정</span>
-        </a>
-        <!-- v47 (2026-12-31): 6번째 칸 — 수금내역(수입 · 정산표). 거래처별 미수 수금 입력 + 중간 정산(지급) 계산표 PDF -->
-        <a class="staff-action-btn" href="./collection/?v=1">
+        <a class="staff-action-btn" href="./collection/?v=2&tab=income">
           <span class="staff-action-icon">💰</span>
-          <span class="staff-action-label">수금내역</span>
-          <span class="staff-action-sub">수입 · 정산표</span>
+          <span class="staff-action-label">수입</span>
+          <span class="staff-action-sub">수금내역 · 미수</span>
         </a>
+        <a class="staff-action-btn" href="./expense/?v=1">
+          <span class="staff-action-icon">💸</span>
+          <span class="staff-action-label">지출</span>
+          <span class="staff-action-sub">영수증 스캔 · 정산표</span>
+        </a>
+        <a class="staff-action-btn" href="./dispatch/?v=56#lib">
+          <span class="staff-action-icon">📂</span>
+          <span class="staff-action-label">자료실</span>
+          <span class="staff-action-sub">명세서 · PDF 모음</span>
+        </a>
+        <a class="staff-action-btn" href="./records/support.html?v=5">
+          <span class="staff-action-icon">📁</span>
+          <span class="staff-action-label">지원서류</span>
+          <span class="staff-action-sub">등록증 · 차량 · 계약</span>
+        </a>
+      </div>
+
+      <!-- v48: 빠른 보조 바 — 기존 메모·스캔 동선을 1탭으로 유지 -->
+      <div class="staff-quick" role="group" aria-label="빠른 작업">
+        <button type="button" class="staff-quick-btn" id="quickMemoBtn" onclick="openMemoComposer()">📝 빠른 메모</button>
+        <button type="button" class="staff-quick-btn" id="quickScanBtn" onclick="toggleQuickScan()" aria-expanded="false">📷 빠른 스캔</button>
+      </div>
+      <div class="quick-scan-menu" id="quickScanMenu" role="group" aria-label="빠른 스캔 종류">
+        <button type="button" onclick="openQuickScan('work_sheet')">📋 작업확인서 스캔</button>
+        <button type="button" onclick="openQuickScan('receipt')">🧾 영수증 스캔</button>
       </div>
 
       <div id="composerCard" class="composer-card">
@@ -868,7 +886,7 @@
               <span id="memoPhotoStateText">📷 사진 1장이 함께 저장됩니다</span>
               <button type="button" onclick="removeMemoPhoto()">사진 빼기</button>
             </div>
-            <a class="memo-support-link" href="./records/support.html?v=4">📁 지원서류 정리 표 · ✏️ 수정하러 가기</a>
+            <a class="memo-support-link" href="./records/support.html?v=5">📁 지원서류 정리 표 · ✏️ 수정하러 가기</a>
           </div>
           <div id="smsPasteHint" class="sms-paste-hint"></div>
           <div id="smsPasteBox" class="sms-paste-box">
@@ -1219,6 +1237,40 @@
       closePinModal();
       openStaffPortal();
     }
+    /* v48: 하위 화면(지원서류 ＋ 추가 등)에서 ?staff=1&quick=memo|doc|scan&cat=… 로 들어오면 그 동작을 바로 연다 */
+    var PENDING_QUICK = null;
+    function runPendingQuick() {
+      if (!PENDING_QUICK) return;
+      var q = PENDING_QUICK; PENDING_QUICK = null;
+      setTimeout(function () {
+        try {
+          if (q.quick === 'doc' || q.quick === 'memo' || q.cat) {
+            openMemoComposer();
+            var sel = document.getElementById('memoCategory');
+            if (sel) {
+              sel.value = (q.quick === 'doc' ? '기타' : (q.cat || '수입'));
+              if (typeof onMemoCategoryChange === 'function') onMemoCategoryChange();
+            }
+          } else if (q.quick === 'scan') {
+            openCamera('work_sheet');
+          }
+        } catch (e) {}
+      }, 80);
+    }
+    function toggleQuickScan() {
+      var m = document.getElementById('quickScanMenu');
+      var b = document.getElementById('quickScanBtn');
+      if (!m) return;
+      var open = m.classList.toggle('show');
+      if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function openQuickScan(kind) {
+      var m = document.getElementById('quickScanMenu');
+      if (m) m.classList.remove('show');
+      var b = document.getElementById('quickScanBtn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      openCamera(kind);
+    }
     function openStaffPortal() {
       var titleEl = document.querySelector('.staff-topbar-title');
       var nameEl = document.getElementById('staffNameBadge');
@@ -1236,6 +1288,7 @@
       /* v35: 메뉴 화면에서 되돌리기를 한 번 누르면 나가지 않고 메뉴에 머문다 */
       if (window.GaeopBack) GaeopBack.sync();
       renderEntries();
+      runPendingQuick();
     }
     function closeStaffPortal() {
       /* v35: 메뉴를 먼저 내리고, 남은 보호용 히스토리 한 칸도 조용히 정리한다 */
@@ -1254,11 +1307,19 @@
     function enterStaffFromUrl() {
       try {
         var wantsStaff = false;
-        try { wantsStaff = new URLSearchParams(location.search).get('staff') === '1'; } catch (e) {}
+        var qs = null;
+        try { qs = new URLSearchParams(location.search); } catch (e2) {}
+        try { wantsStaff = qs ? qs.get('staff') === '1' : false; } catch (e3) {}
         if (!wantsStaff && location.hash === '#staff') wantsStaff = true;
         if (!wantsStaff) return false;
+        /* v48: ?quick=memo|doc|scan 으로 들어오면 직원 메뉴가 열린 뒤 그 동작을 바로 연다 */
+        try {
+          var qk = qs ? String(qs.get('quick') || '') : '';
+          var qc = qs ? String(qs.get('cat') || '') : '';
+          if (qk || qc) PENDING_QUICK = { quick: qk, cat: qc };
+        } catch (e4) {}
         /* 주소창의 ?staff=1 은 지운다: 새로고침·뒤로가기에서 직원 메뉴가 다시 튀어나오지 않게 */
-        try { history.replaceState(null, '', location.pathname + '?v=43'); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?v=48'); } catch (e) {}
         if (currentRole) {
           openStaffPortal();
         } else {

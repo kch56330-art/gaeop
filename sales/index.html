@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2942">
+<title>🧾 매출 · 가업지게차</title>
+<style>
+  :root {
+    --navy: #0f2942; --ink: #0f172a; --muted: #64748b; --line: #dbe3ee;
+    --surface: #ffffff; --surface-2: #f1f5f9; --bg: #f4f7fb; --orange: #f97316; --blue: #1d4ed8;
+    --green: #047857; --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 14px; line-height: 1.45; }
+  a { color: var(--blue); }
+  button { font: inherit; }
+
+  .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: var(--navy); color: #fff; }
+  .tb-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 17px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+  .tb-ver { flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 4px 7px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+  .tb-back { flex-shrink: 0; text-decoration: none; color: #fff; background: rgba(255, 255, 255, .16); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+  .topnav a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #1e3a5f; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .topnav a.on { background: #fff1ed; border-color: var(--orange); color: #c2410c; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 10px 6px 48px; }
+  .testbar { margin: 0 6px 8px; font-size: 12px; font-weight: 800; color: #92400e; background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 8px 10px; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #dfe7f1; padding: 4px; border-radius: 14px; margin: 0 6px 10px; }
+  .tab { border: 0; background: transparent; border-radius: 10px; padding: 11px 4px; font-size: 13px; font-weight: 900; color: #475569; cursor: pointer; white-space: nowrap; }
+  .tab.on { background: #fff; color: var(--navy); box-shadow: 0 1px 6px rgba(15, 23, 42, .12); }
+
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, .04); margin: 0 6px 10px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: var(--navy); }
+  .sub { margin: 0 0 9px; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .sub b { color: var(--navy); }
+  .scan-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-scan { display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--navy); color: #fff; border: 0; border-radius: 11px; padding: 13px 6px; font-size: 13px; font-weight: 900; cursor: pointer; text-align: center; }
+  .btn-scan.alt { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .btn-scan:active { transform: translateY(1px); }
+  .scan-status { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 800; border-radius: 9px; padding: 8px 10px; line-height: 1.45; word-break: keep-all; }
+  .scan-status.show { display: block; }
+  .scan-status.sending { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .scan-status.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .scan-status.fail { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn-add { border: 0; background: var(--orange); color: #fff; border-radius: 10px; padding: 10px 8px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 6px rgba(249, 115, 22, .3); }
+  .btn-add:active { transform: translateY(1px); }
+  .btn-ghost { display: flex; align-items: center; justify-content: center; text-decoration: none; background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; font-size: 12.5px; font-weight: 900; white-space: nowrap; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 8px 6px; font-size: 13.5px; font-weight: 900; color: var(--navy); }
+  .sec-head span:last-child { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .scan-list { display: flex; flex-direction: column; gap: 8px; margin: 0 6px; }
+  .scan-item { display: flex; gap: 9px; background: #fff; border: 1.5px solid var(--line); border-radius: 13px; padding: 9px; }
+  .scan-thumb { width: 58px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #f8fafc; flex-shrink: 0; }
+  .scan-thumb.pdf { display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .scan-body { flex: 1 1 auto; min-width: 0; }
+  .scan-badge { display: inline-block; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 3px 8px; margin-bottom: 3px; }
+  .scan-badge.ocr { background: #dcfce7; color: #14532d; }
+  .scan-badge.wait { background: #fef3c7; color: #92400e; }
+  .scan-badge.done { background: #e0e7ff; color: #3730a3; }
+  .scan-line { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+  .scan-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .scan-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .mini-btn { border: 1.5px solid #cbd5e1; background: #fff; color: var(--navy); border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 900; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .mini-btn.edit { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+  .empty { text-align: center; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 18px 10px; background: #fff; border: 1.5px dashed var(--line); border-radius: 13px; margin: 0 6px; }
+  .oneline-link { display: block; margin: 10px 8px 0; font-size: 12.5px; font-weight: 800; text-decoration: none; }
+
+  /* ── ② 작업내용정리표 ── */
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 0 8px 4px; }
+  .sheet-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--navy); letter-spacing: -0.01em; }
+  .sheet-sub { font-size: 11.5px; font-weight: 800; color: #475569; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .sheet-head .btn-add { flex-shrink: 0; padding: 9px 12px; }
+  .sheet-hint { margin: 0 8px 6px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .ocr-wrap { margin: 0 6px 8px; }
+  .ocr-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; background: #ecfdf5; border: 1.5px solid #86efac; border-radius: 11px 11px 0 0; padding: 7px 8px; font-size: 12px; font-weight: 900; color: #14532d; }
+  .ocr-head small { font-size: 10.5px; font-weight: 700; color: #166534; }
+  .tbl-box { margin: 0 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, .04); }
+  .ocr-wrap .tbl-box { border-radius: 0 0 12px 12px; border-top: 0; margin: 0; border-color: #86efac; }
+  table.t7 { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  table.t7 th, table.t7 td { padding: 3px 1.5px; border-bottom: 1px solid #e8eef5; vertical-align: middle; text-align: center; font-size: 9.5px; line-height: 1.25; overflow-wrap: anywhere; word-break: break-all; }
+  table.t7 thead th { background: var(--navy); color: #fff; font-size: 9px; font-weight: 900; padding: 5px 1px; border-bottom: 0; letter-spacing: -0.02em; white-space: nowrap; }
+  table.t7 td.c-client { font-weight: 900; color: var(--navy); }
+  table.t7 td.c-work { text-align: left; padding-left: 3px; }
+  table.t7 td.c-work .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  table.t7 td.c-note { text-align: left; color: #475569; }
+  table.t7 td.c-note .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  table.t7 td.c-amt { text-align: right; font-weight: 900; padding-right: 3px; white-space: nowrap; }
+  table.t7 td.c-h { white-space: nowrap; }
+  table.t7 td.c-date { white-space: nowrap; color: #334155; font-weight: 800; }
+  table.t7 td.c-worker { font-weight: 800; color: #334155; }
+  table.t7 td.c-act { padding: 2px 1px; }
+  .row-edit { border: 1px solid #fdba74; background: #fff7ed; color: #9a3412; border-radius: 6px; padding: 3px 2px; font-size: 8px; font-weight: 900; cursor: pointer; white-space: nowrap; line-height: 1.1; display: inline-block; width: 100%; }
+  .row-edit.lock { border-color: #e2e8f0; background: #f1f5f9; color: #64748b; cursor: default; }
+  .row-edit:active { background: #ffedd5; }
+  table.t7 tbody tr.edited { background: #fffbeb; }
+  table.t7 tbody tr.added { background: #f0fdf4; }
+  table.t7 tbody tr.ocr-row { background: #f0fdf4; }
+  table.t7 tfoot tr.sumrow td { background: #f1f5f9; font-weight: 900; font-size: 10px; border-top: 2px solid var(--navy); border-bottom: 0; padding: 6px 2px; color: var(--navy); white-space: nowrap; }
+  table.t7 tfoot tr.sumrow td.c-work { text-align: left; }
+  .flag { display: inline-block; font-size: 8px; font-weight: 900; border-radius: 4px; padding: 1px 3px; margin-bottom: 1px; white-space: nowrap; }
+  .flag.add { background: #dcfce7; color: #166534; }
+  .flag.ed { background: #fef3c7; color: #92400e; }
+
+  .foot-links { display: flex; flex-direction: column; gap: 5px; margin: 10px 8px 0; font-size: 12.5px; font-weight: 800; }
+
+  /* ── 모달 ── */
+  .modal-bg { position: fixed; inset: 0; background: rgba(6, 20, 42, .62); z-index: 90; display: none; align-items: flex-end; justify-content: center; padding: 0; }
+  .modal-bg.open { display: flex; }
+  .modal { width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 18px 18px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(0, 0, 0, .25); }
+  .modal h3 { margin: 0 0 6px; font-size: 16px; font-weight: 900; color: var(--navy); }
+  .modal-sub { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .field { margin-bottom: 8px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 800; color: #475569; margin-bottom: 3px; }
+  .field input, .field select { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 9px 10px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--orange); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 10px; }
+  .btn-cancel { background: #f3f4f6; color: #374151; border: 0; border-radius: 10px; padding: 12px; font-weight: 800; cursor: pointer; }
+  .btn-save { background: var(--navy); color: #fff; border: 0; border-radius: 10px; padding: 12px; font-weight: 900; cursor: pointer; }
+
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(12px); background: rgba(15, 23, 42, .94); color: #fff; font-size: 12.5px; font-weight: 800; padding: 10px 14px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .18s; z-index: 200; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-l"><span class="tb-title">🧾 매출</span><span class="tb-ver" aria-label="화면 버전 1">v1</span></div>
+  <a class="tb-back" href="../index.html?staff=1">← 직원홈</a>
+</div>
+<div class="topnav">
+  <a href="../index.html?staff=1">← 직원홈</a>
+  <a href="../dispatch/?v=56">📊 사업성과</a>
+  <a class="on" href="./?v=1">🧾 매출</a>
+  <a href="../collection/?v=2&tab=income">💰 수입</a>
+  <a href="../expense/?v=1">💸 지출</a>
+  <a href="../dispatch/?v=56#lib">📂 자료실</a>
+  <a href="../records/support.html?v=5">📁 지원서류</a>
+</div>
+
+<div class="wrap">
+  <div id="testBar" class="testbar" hidden>🧪 테스트 모드 — 실제 장부·드라이브에는 보내지 않고 이 기기에서만 확인합니다.</div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab on" id="tabBtnScan" role="tab" aria-selected="true" onclick="setTab('scan')">① 작업확인서 스캔</button>
+    <button type="button" class="tab" id="tabBtnSheet" role="tab" aria-selected="false" onclick="setTab('sheet')">② 작업내용정리표</button>
+  </div>
+
+  <!-- ───────── ① 작업확인서 스캔 ───────── -->
+  <section id="tabScan" aria-label="작업확인서 스캔">
+    <div class="card">
+      <h2>📷 작업확인서 스캔</h2>
+      <p class="sub">작업확인서 사진·PDF를 올리면 1~2초 안에 자동 판독해 <b>일월 · 거래회사 · 내용 · 시간 · 금액 · 작업자 · 비고</b> 7칸으로 풀어 정리표에 바로 보여 줍니다. 틀린 칸은 <b>✏️ 수정</b>으로 고치세요.</p>
+      <div class="scan-btns">
+        <label class="btn-scan" for="camInput">📸 카메라로 촬영</label>
+        <label class="btn-scan alt" for="galInput">🖼️ 갤러리·PDF 선택</label>
+      </div>
+      <input type="file" id="camInput" accept="image/*,application/pdf" capture="environment" hidden>
+      <input type="file" id="galInput" accept="image/*,application/pdf" multiple hidden>
+      <div id="scanStatus" class="scan-status" role="status"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-add" id="openAddBtnScan" onclick="openAddModal()">＋ 추가</button>
+        <a class="btn-ghost" id="editLinkScan" href="../records/?v=73">✏️ 수정 · 정리 화면</a>
+      </div>
+    </div>
+
+    <div class="sec-head"><span>🆕 최근 스캔 · 자동 판독</span><span id="recentCount"></span></div>
+    <div id="scanList" class="scan-list"></div>
+    <a class="oneline-link" href="../records/?v=73">📂 작업확인서 스캔 정리 화면에서 전부 보기 ›</a>
+  </section>
+
+  <!-- ───────── ② 작업내용정리표 ───────── -->
+  <section id="tabSheet" aria-label="작업내용정리표" hidden>
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title">📋 작업내용정리표</h2>
+        <div class="sheet-sub" id="sheetMeta"></div>
+      </div>
+      <button type="button" class="btn-add" id="openAddBtnSheet" onclick="openAddModal()">＋ 추가</button>
+    </div>
+    <div class="sheet-hint">일월 | 거래회사 | 내용 | 시간 | 금액 | 작업자 | 비고 · 날짜 오름차순 · 합계 맨 아래 · 마감된 건은 🔒 마감</div>
+    <div id="ocrWrap" class="ocr-wrap"></div>
+    <div class="tbl-box">
+      <table class="t7" id="sheetTable" aria-label="작업내용정리표 일월 거래회사 내용 시간 금액 작업자 비고">
+        <colgroup>
+          <col style="width:30px"><col style="width:50px"><col><col style="width:20px">
+          <col style="width:52px"><col style="width:40px"><col style="width:46px"><col style="width:34px">
+        </colgroup>
+        <thead>
+          <tr><th>일월</th><th>거래회사</th><th>내용</th><th>시간</th><th>금액</th><th>작업자</th><th>비고</th><th>수정</th></tr>
+        </thead>
+        <tbody id="sheetBody"></tbody>
+        <tfoot id="sheetFoot"></tfoot>
+      </table>
+    </div>
+    <div class="foot-links">
+      <a href="../records/?v=73">📂 작업확인서 스캔 정리 화면 (✏️ 수정 · 🗑 삭제 도장)</a>
+      <a href="../dispatch/?v=56">📊 사업성과(작업일보)에서 거래처별 · 작업자별로 보기 ›</a>
+    </div>
+  </section>
+</div>
+
+<!-- ＋ 추가 — 수동 배차 입력 (배차추가 저장 형식 그대로) -->
+<div class="modal-bg" id="addModal" onclick="if(event.target===this) closeAddModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="작업내용 추가">
+    <h3>＋ 작업내용 추가 (배차추가)</h3>
+    <p class="modal-sub">저장하면 이 표에 바로 들어가고, 사월이가 5분 안에 장부(배차일보·매출표)에 자동 반영해요.</p>
+    <div class="row2">
+      <div class="field"><label for="aDate">일월(날짜)</label><input type="date" id="aDate"></div>
+      <div class="field"><label for="aWorker">작업자</label><select id="aWorker"></select></div>
+    </div>
+    <div class="field"><label for="aClient">거래회사</label><input type="text" id="aClient" placeholder="예: 오엔건설, 현금"></div>
+    <div class="field"><label for="aWork">내용</label><input type="text" id="aWork" placeholder="예: 철근 하차, 자재 운반"></div>
+    <div class="row2">
+      <div class="field"><label for="aHours">시간</label><input type="number" id="aHours" step="0.5" inputmode="decimal" placeholder="1"></div>
+      <div class="field"><label for="aAmount">금액 (원)</label><input type="number" id="aAmount" step="10000" inputmode="numeric" placeholder="80000"></div>
+    </div>
+    <div class="field"><label for="aNote">비고</label><input type="text" id="aNote" placeholder="선택 입력"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeAddModal()">취소</button>
+      <button type="button" class="btn-save" id="saveAddBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✏️ 수정 — 작업내용정리표 행 -->
+<div class="modal-bg" id="editModal" onclick="if(event.target===this) closeEditModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="작업내용정리표 수정">
+    <h3>✏️ 작업내용정리표 수정</h3>
+    <p class="modal-sub">저장하면 화면·합계에 바로 반영되고, 사월이가 장부(배차일보·매출표)에도 기계 반영해요. 적은 그대로 들어갑니다.</p>
+    <div class="field"><label for="eDate">일월(날짜)</label><input type="date" id="eDate"></div>
+    <div class="field"><label for="eClient">거래회사</label><input type="text" id="eClient"></div>
+    <div class="field"><label for="eWork">내용</label><input type="text" id="eWork"></div>
+    <div class="row2">
+      <div class="field"><label for="eHours">시간</label><input type="number" id="eHours" step="0.5" inputmode="decimal"></div>
+      <div class="field"><label for="eAmount">금액 (원)</label><input type="number" id="eAmount" step="10000" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label for="eWorker">작업자</label><input type="text" id="eWorker" list="workerList"><datalist id="workerList"></datalist></div>
+    <div class="field"><label for="eNote">비고</label><input type="text" id="eNote"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeEditModal()">취소</button>
+      <button type="button" class="btn-save" id="saveEditBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✏️ 수정 — OCR 판독 항목 -->
+<div class="modal-bg" id="ocrModal" onclick="if(event.target===this) closeOcrModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="OCR 판독값 수정">
+    <h3>✏️ OCR 판독값 수정</h3>
+    <p class="modal-sub">저장하면 이 표와 작업확인서 정리 화면에 바로 바뀌고, 사월이가 장부에도 반영해요.</p>
+    <div class="field"><label for="oDate">일월(날짜)</label><input type="date" id="oDate"></div>
+    <div class="field"><label for="oClient">거래회사</label><input type="text" id="oClient"></div>
+    <div class="field"><label for="oWork">내용</label><input type="text" id="oWork"></div>
+    <div class="row2">
+      <div class="field"><label for="oHours">시간</label><input type="number" id="oHours" step="0.5" inputmode="decimal"></div>
+      <div class="field"><label for="oAmount">금액 (원)</label><input type="number" id="oAmount" step="10000" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label for="oWorker">작업자</label><select id="oWorker"></select></div>
+    <div class="field"><label for="oNote">비고</label><input type="text" id="oNote"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeOcrModal()">취소</button>
+      <button type="button" class="btn-save" id="saveOcrBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
+   Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
+var GAEOP_COMMON = (function () {
+  var WEBAPP = 'https://script.google.com/macros/s/AKfycbyDet1VqdOmR1R_-Yk6O0vJjzrXyD69w53pR9AjMVjBPe84aEZ-pwaR8mGYTaCjeBfm/exec';
+  var TOKEN = 'gaeop-1258-8003';
+  var ENTRIES_KEY = 'gaeop_staff_entries_v1';
+  var EDITS_KEY = 'gaeop_edits_v1';
+  var TEST_MODE = false;
+  try { TEST_MODE = new URLSearchParams(location.search).get('test') === '1'; } catch (e) {}
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 지금(한국시간) 기준 'YYYY-MM-DD HH:MM' — offsetMin 으로 몇 분 전/후 */
+  function kstNow(offsetMin) {
+    var d = new Date(Date.now() + 9 * 3600 * 1000 + (offsetMin || 0) * 60000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function todayKST() { return kstNow().slice(0, 10); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function currentStaff() {
+    try {
+      var nm = sessionStorage.getItem('gaeop_staff_name') || '';
+      if (nm) return nm;
+      var pin = localStorage.getItem('gaeop_staff_pin') || '';
+      var m = { '8019': '김차현', '7115': '김영건', '6386': '권철오' };
+      if (m[pin]) return m[pin];
+    } catch (e) {}
+    return '';
+  }
+
+  function jsonp(params, done) {
+    var cb = 'gaeopV48_' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 25000);
+    function finish(res) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(res);
+    }
+    window[cb] = function (res) { finish(res); };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = WEBAPP + '?token=' + encodeURIComponent(TOKEN) + '&cb=' + cb + '&t=' + Date.now() + params;
+    document.head.appendChild(script);
+  }
+  function fetchRecent(kind, sinceStr, done) {
+    jsonp('&action=recent&kinds=' + encodeURIComponent(kind) + '&since=' + encodeURIComponent(sinceStr), done);
+  }
+
+  /* 이 기기 최근 등록(24시간 안) 중 그 종류만 */
+  function readEntries(kind) {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(ENTRIES_KEY) || '[]'); } catch (e) { arr = null; }
+    if (Object.prototype.toString.call(arr) !== '[object Array]') arr = [];
+    var nowMs = Date.now();
+    return arr.filter(function (e) {
+      if (!e || e.kind !== kind) return false;
+      var t = Date.parse(String(e.created_at || '').replace(' ', 'T') + '+09:00');
+      if (!isNaN(t) && (nowMs - t > 24 * 3600 * 1000 || t - nowMs > 10 * 60000)) return false;
+      return true;
+    });
+  }
+  function saveEntry(entry) {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(ENTRIES_KEY) || '[]'); } catch (e) { arr = null; }
+    if (Object.prototype.toString.call(arr) !== '[object Array]') arr = [];
+    var toStore = entry;
+    if (entry.mimeType === 'application/pdf' && entry.image && entry.image.length > 40000) {
+      toStore = {};
+      for (var k in entry) if (Object.prototype.hasOwnProperty.call(entry, k)) toStore[k] = entry[k];
+      toStore.image = ''; toStore.hasPdf = true;
+    }
+    arr.unshift(toStore);
+    try { localStorage.setItem(ENTRIES_KEY, JSON.stringify(arr.slice(0, 40))); return true; }
+    catch (e) { try { localStorage.setItem(ENTRIES_KEY, JSON.stringify(arr.slice(0, 8))); return true; } catch (e2) { return false; } }
+  }
+
+  /* 정리 화면(records)의 ✏️ 수정 저장소(gaeop_edits_v1)와 같은 모양 — 같은 출처라 서로 그대로 보인다 */
+  function readEdits() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(EDITS_KEY) || '{}'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (o.edits && typeof o.edits === 'object') o = o.edits;
+    return o;
+  }
+  function writeEdits(edits) { try { localStorage.setItem(EDITS_KEY, JSON.stringify(edits)); } catch (e) {} }
+  function saveOcrEdit(kind, key, item, fields, done) {
+    var edits = readEdits();
+    var now = kstNow();
+    var e = { k: key, kind: kind, at: now, up: item.at || item.up || '', staff: item.staff || '', title: item.title || '', fid: item.fid || '', fields: fields, state: 'pending', s: 0 };
+    edits[key] = e;
+    writeEdits(edits);
+    if (TEST_MODE) { if (done) done({ ok: true, test: true }); return e; }
+    jsonp('&action=mark_edit&k=' + encodeURIComponent(key) + '&kind=' + encodeURIComponent(kind)
+      + '&at=' + encodeURIComponent(e.at) + '&up=' + encodeURIComponent(e.up) + '&staff=' + encodeURIComponent(e.staff)
+      + '&title=' + encodeURIComponent(e.title) + '&fid=' + encodeURIComponent(e.fid)
+      + '&fields=' + encodeURIComponent(JSON.stringify(fields)), function (res) {
+        if (res && res.ok) {
+          var cur = readEdits();
+          if (cur[key]) { cur[key].s = 1; if (res.state) cur[key].state = res.state; writeEdits(cur); }
+        }
+        if (done) done(res);
+      });
+    return e;
+  }
+
+  /* 사진 → 최대 긴 변 1600px JPEG(품질 0.82)로 줄여 업로드·OCR 에 맞춘다. PDF 는 그대로 data URL */
+  function fileToDataUrl(file, cb) {
+    var isPdf = /pdf/i.test(file.type || '') || /\.pdf$/i.test(file.name || '');
+    var fr = new FileReader();
+    fr.onload = function () {
+      if (isPdf) { cb({ dataUrl: fr.result, mime: 'application/pdf', name: file.name || '문서.pdf' }); return; }
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var max = 1600;
+          var sc = Math.min(1, max / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cw, ch); cx.drawImage(img, 0, 0, cw, ch);
+          cb({ dataUrl: c.toDataURL('image/jpeg', 0.82), mime: 'image/jpeg', name: (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg' });
+        } catch (e) { cb({ dataUrl: fr.result, mime: file.type || 'image/jpeg', name: file.name || 'photo.jpg' }); }
+      };
+      img.onerror = function () { cb({ dataUrl: fr.result, mime: file.type || 'image/jpeg', name: file.name || 'photo.jpg' }); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { cb(null); };
+    fr.readAsDataURL(file);
+  }
+
+  /* 직원앱(index.html)의 sendEntryToDrive 와 같은 payload — doPost 업로드 직후 OCR 결과를 ocr_results.json 에 남긴다 */
+  function uploadScan(kind, title, fileData, cb) {
+    var staff = currentStaff();
+    var at = kstNow();
+    var noteForDrive = staff ? '[등록자: ' + staff + ']' : '';
+    var entry = { id: Date.now(), kind: kind, category: '', title: title, note: '', image: fileData.dataUrl, created_at: at, staff: staff, mimeType: fileData.mime, fileName: fileData.name };
+    saveEntry(entry);
+    if (TEST_MODE) { if (cb) cb({ ok: true, test: true, entry: entry }); return entry; }
+    var payload = { token: TOKEN, kind: kind, category: '', title: title, note: noteForDrive, image: fileData.dataUrl, created_at: at, staff: staff, docType: '', mimeType: fileData.mime, fileName: fileData.name };
+    try {
+      fetch(WEBAPP, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(function () { if (cb) cb({ ok: true, entry: entry }); })
+        .catch(function () { if (cb) cb({ ok: false, entry: entry }); });
+    } catch (e) { if (cb) cb({ ok: false, entry: entry }); }
+    return entry;
+  }
+
+  return {
+    WEBAPP: WEBAPP, TOKEN: TOKEN, TEST_MODE: TEST_MODE,
+    pad2: pad2, kstNow: kstNow, todayKST: todayKST, esc: esc, fmt: fmt, currentStaff: currentStaff,
+    jsonp: jsonp, fetchRecent: fetchRecent, readEntries: readEntries, saveEntry: saveEntry,
+    readEdits: readEdits, writeEdits: writeEdits, saveOcrEdit: saveOcrEdit,
+    fileToDataUrl: fileToDataUrl, uploadScan: uploadScan
+  };
+})();
+
+const BASE_ROWS = [{"id": "r1623", "date": "2026-12-01", "client": "오엔건설", "work": "1동렌탈운반 3,4동 자재 정리·운반, 폐기물 정리", "hours": 3.0, "amount": 240000, "worker": "권철오", "note": ""}, {"id": "r1624", "date": "2026-12-01", "client": "오엔건설", "work": "시스템 하차 및 각동 운반 4동자재운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1625", "date": "2026-12-01", "client": "서한산업", "work": "자재 및 폐기물 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1626", "date": "2026-12-01", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1627", "date": "2026-12-01", "client": "오엔건설", "work": "철근 하차 및 운반", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1628", "date": "2026-12-01", "client": "현금", "work": "자재상차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "열라동 오륙사"}, {"id": "r1629", "date": "2026-12-02", "client": "청우개발", "work": "각재류 상차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1630", "date": "2026-12-02", "client": "오엔건설", "work": "유로폼 하차, 철근 하차, 6동 자재 정리", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": ""}, {"id": "r1631", "date": "2026-12-02", "client": "오엔건설", "work": "6동 자재 정리 및 이동", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": ""}, {"id": "r1632", "date": "2026-12-02", "client": "와이에스테크", "work": "환기 자재 하차 및 지하 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1633", "date": "2026-12-02", "client": "신아산업개발", "work": "파이프 하차 및 지하 운반", "hours": 3.0, "amount": 240000, "worker": "김영건", "note": ""}, {"id": "r1634", "date": "2026-12-02", "client": "오엔건설", "work": "시스템하차 및 철근 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1635", "date": "2026-12-02", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1636", "date": "2026-12-02", "client": "다온산업", "work": "안전시설물 자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1637", "date": "2026-12-02", "client": "천년건설", "work": "벽돌 및 레미탈 하차", "hours": 3.0, "amount": 240000, "worker": "권철오", "note": ""}, {"id": "r1638", "date": "2026-12-02", "client": "대광건영", "work": "컨테이너 운반", "hours": 1.0, "amount": 50000, "worker": "권철오", "note": ""}, {"id": "r1639", "date": "2026-12-02", "client": "서한산업", "work": "방수 자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1640", "date": "2026-12-02", "client": "서한디앤씨", "work": "자재 정리", "hours": 1.0, "amount": 80000, "worker": "오학지게차", "note": ""}, {"id": "r1641", "date": "2026-12-02", "client": "천년건설", "work": "레미탈 하차 및 정리", "hours": 1.0, "amount": 80000, "worker": "오학지게차", "note": ""}, {"id": "r1642", "date": "2026-12-02", "client": "현금", "work": "폐기물 상차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "나래자동차"}, {"id": "r1643", "date": "2026-12-02", "client": "현금", "work": "환기자재 상차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "여주남로 184-5"}, {"id": "r1644", "date": "2026-12-03", "client": "서한디앤씨", "work": "레미탈 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1645", "date": "2026-12-03", "client": "오엔건설", "work": "목재 하차, 펌프카 작업, 6동~1동 자재 이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1646", "date": "2026-12-03", "client": "천년건설", "work": "벽돌 하차 및 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": ""}, {"id": "r1647", "date": "2026-12-03", "client": "천년건설", "work": "벽돌 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1648", "date": "2026-12-03", "client": "오엔건설", "work": "펌프카 자리 작업 및 철물 하차, 6동~2동자재 이동", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1649", "date": "2026-12-03", "client": "오엔건설", "work": "세륜장 슬러지마대 교체, 1동자재 하차·1~6동자재이동정리", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": ""}, {"id": "r1650", "date": "2026-12-03", "client": "더원종합건설(15번지)", "work": "간이화장실 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1651", "date": "2026-12-03", "client": "삼보이엔씨", "work": "단열재 3동 운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1652", "date": "2026-12-03", "client": "에이치케이", "work": "안전 자재 하차 및 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1653", "date": "2026-12-03", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1654", "date": "2026-12-03", "client": "더원종합건설(15번지)", "work": "15번지 컨테이너 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1655", "date": "2026-12-03", "client": "가온이엔씨", "work": "빔 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1656", "date": "2026-12-03", "client": "서한디앤씨", "work": "레미탈 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1657", "date": "2026-12-03", "client": "현금", "work": "주유기 하차 교체", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": "남여주 주유소"}, {"id": "r1658", "date": "2026-12-03", "client": "현금", "work": "지게차 구난", "hours": 0.0, "amount": 100000, "worker": "권철오", "note": "경수환경"}, {"id": "r1659", "date": "2026-12-04", "client": "덕산피씨", "work": "렌탈 장비 및 빔 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1660", "date": "2026-12-04", "client": "오엔건설", "work": "PC 자재 하차 및 철판 이동", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1661", "date": "2026-12-04", "client": "오엔건설", "work": "철근 하차·운반, 5동 앞 자재 운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1662", "date": "2026-12-04", "client": "삼보이엔씨", "work": "단열재 하차 및 102·103동 운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1663", "date": "2026-12-04", "client": "가온이엔씨", "work": "발전기 작업", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1664", "date": "2026-12-04", "client": "디에스씨대성", "work": "방통기계하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1665", "date": "2026-12-04", "client": "서한산업", "work": "폐기물 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1666", "date": "2026-12-04", "client": "오엔건설", "work": "써포트 각파이프 데크,십자조인트하차 6동자재및 유로폼 이동", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": ""}, {"id": "r1667", "date": "2026-12-04", "client": "금강호이스트", "work": "호이스트 자재 이동 및 하차", "hours": 3.0, "amount": 240000, "worker": "오학지게차", "note": ""}, {"id": "r1668", "date": "2026-12-05", "client": "오엔건설", "work": "철판·렌탈 이동, 1·5·6동 자재 이동", "hours": 5.0, "amount": 400000, "worker": "김차현", "note": ""}, {"id": "r1669", "date": "2026-12-05", "client": "덕산피씨", "work": "렌탈 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1670", "date": "2026-12-05", "client": "오엔건설", "work": "지게차 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1671", "date": "2026-12-07", "client": "넥스로지텍", "work": "자재 상차", "hours": 1.0, "amount": 100000, "worker": "김영건", "note": ""}, {"id": "r1672", "date": "2026-12-07", "client": "포스코이앤씨", "work": "물통 운반, 이미지휀스 운반", "hours": 1.0, "amount": 50000, "worker": "김차현", "note": ""}, {"id": "r1673", "date": "2026-12-07", "client": "삼보이엔씨", "work": "단열재 하차 및 운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": ""}, {"id": "r1674", "date": "2026-12-07", "client": "삼보이엔씨", "work": "폐기물 정리, 자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1675", "date": "2026-12-07", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1676", "date": "2026-12-08", "client": "오엔건설", "work": "톤백 자재, 파이프 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1677", "date": "2026-12-08", "client": "영이엔씨", "work": "소방자재 1층 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1678", "date": "2026-12-08", "client": "스마일테크", "work": "각파이프 1층 양중", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1679", "date": "2026-12-08", "client": "현금", "work": "컨테이너 작업(7톤)", "hours": 0.0, "amount": 120000, "worker": "권철오", "note": ""}, {"id": "r1680", "date": "2026-12-08", "client": "오엔건설", "work": "4·5동 자재 이동, 렌탈 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1681", "date": "2026-12-08", "client": "서한산업", "work": "방수자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1682", "date": "2026-12-09", "client": "오엔건설", "work": "6동 자재 정리 및 보데크 하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": ""}, {"id": "r1683", "date": "2026-12-09", "client": "오엔건설", "work": "목재 하차 및 자재 1동으로 이동", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1684", "date": "2026-12-09", "client": "오엔건설", "work": "6동·1동 자재 이동", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1685", "date": "2026-12-10", "client": "오엔건설", "work": "파이프 하차, 자재 운반, 컨테이너 하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": ""}, {"id": "r1686", "date": "2026-12-10", "client": "오엔건설", "work": "합판 하차, 렌탈, 철판 운반, 6층 자재 이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1687", "date": "2026-12-10", "client": "삼보이엔씨", "work": "단열재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1688", "date": "2026-12-10", "client": "영이엔씨", "work": "파이프 하차 1층 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1689", "date": "2026-12-11", "client": "덕산피씨", "work": "렌탈 운반", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1690", "date": "2026-12-11", "client": "오엔건설", "work": "6동 자재 이동, 펌프카 작업, 야적장 단열재·폼판넬 운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": ""}, {"id": "r1691", "date": "2026-12-11", "client": "오엔건설", "work": "6동 앞 자재 이동", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": ""}, {"id": "r1692", "date": "2026-12-11", "client": "오엔건설", "work": "5동 자재 이동, 열풍기 석유 운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": ""}, {"id": "r1693", "date": "2026-12-11", "client": "오엔건설", "work": "야적장~5동 자재 운반, 5동 자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1694", "date": "2026-12-11", "client": "디에스씨대성", "work": "벽돌 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1695", "date": "2026-12-11", "client": "아주스틸", "work": "자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": ""}, {"id": "r1696", "date": "2026-12-11", "client": "청우개발", "work": "현장 자재 정리", "hours": 1.0, "amount": 70000, "worker": "김영건", "note": ""}, {"id": "r1697", "date": "2026-12-11", "client": "아주스틸", "work": "방화문 하차 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": ""}, {"id": "r1698", "date": "2026-12-11", "client": "현금", "work": "난간대하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광성우"}, {"id": "r1702", "date": "2026-12-11", "client": "현금", "work": "화물차 자재옮겨실음", "hours": 0.0, "amount": 100000, "worker": "김차현", "note": "남여주근처"}, {"id": "r1703", "date": "2026-12-11", "client": "선광이엔지", "work": "전선드럼상차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "카드입금"}, {"id": "r1699", "date": "2026-12-12", "client": "오엔건설", "work": "철근, 폼 하차, 야적장 자재운반, 폐기물 운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": ""}, {"id": "r1700", "date": "2026-12-12", "client": "오엔건설", "work": "써포트 하차 및 6동 자재이동", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1701", "date": "2026-12-12", "client": "신의실업", "work": "샷시 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": ""}, {"id": "r1704", "date": "2026-12-12", "client": "오엔건설", "work": "자재운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "13:00~13:50"}, {"id": "r1705", "date": "2026-12-12", "client": "금강호이스트", "work": "호이스트 자재하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장"}, {"id": "r1706", "date": "2026-12-12", "client": "삼보이엔씨", "work": "석고하차, 단열재운반, 석고운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "대광현장"}, {"id": "r1707", "date": "2026-12-12", "client": "오엔건설", "work": "1동자재→2동운반, 4동자재운반", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "14:00~15:40"}, {"id": "r1708", "date": "2026-12-12", "client": "대영유리", "work": "유리 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "대광현장"}, {"id": "r1716", "date": "2026-12-12", "client": "지오건설", "work": "철근하차 철근운반", "hours": 2.0, "amount": 140000, "worker": "권철오", "note": "대광현장"}, {"id": "r1719", "date": "2026-12-12", "client": "지오건설", "work": "철근하차", "hours": 2.0, "amount": 140000, "worker": "오학지게차", "note": ""}, {"id": "r1709", "date": "2026-12-14", "client": "현금", "work": "태양광자재 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "지B / 연라동300 · 13시"}, {"id": "r1710", "date": "2026-12-14", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "대광현장"}, {"id": "r1711", "date": "2026-12-14", "client": "청우개발", "work": "써포트 상차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": ""}, {"id": "r1712", "date": "2026-12-14", "client": "다온산업", "work": "안전자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장"}, {"id": "r1713", "date": "2026-12-14", "client": "지티일렉콘", "work": "전선운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "포스코"}, {"id": "r1714", "date": "2026-12-14", "client": "삼보이엔씨", "work": "석고하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장"}, {"id": "r1715", "date": "2026-12-14", "client": "신의실업", "work": "창호하차 7동 8동 2동 5동", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "대광현장"}, {"id": "r1717", "date": "2026-12-14", "client": "오엔건설", "work": "철근하차. 야적장. 6동. 2동자재이동", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": "07:10~11:40"}, {"id": "r1718", "date": "2026-12-14", "client": "오엔건설", "work": "2동유로폼하차. 6동→2동자재이동", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": "13:00~16:30"}, {"id": "r1720", "date": "2026-12-15", "client": "가온이엔씨", "work": "빔 하차", "hours": 1.0, "amount": 80000, "worker": "오학지게차", "note": ""}, {"id": "r1721", "date": "2026-12-15", "client": "대영유리", "work": "유리 하차 3동, 6동", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장"}, {"id": "r1722", "date": "2026-12-15", "client": "신승에프앤티", "work": "파이프 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장"}, {"id": "r1723", "date": "2026-12-15", "client": "현금", "work": "배터리 설치작업", "hours": 1.0, "amount": 200000, "worker": "김영건", "note": "에셈컴퍼니 · 천남리199-9 · 동양비엔에프"}, {"id": "r1724", "date": "2026-12-15", "client": "오엔건설", "work": "6동 자재 하차 이동, 폐목, 폐기물 운반", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": "07:10~11:40"}, {"id": "r1725", "date": "2026-12-15", "client": "대영유리", "work": "유리하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광건영"}, {"id": "r1726", "date": "2026-12-15", "client": "신아산업개발", "work": "자재하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광건영"}, {"id": "r1727", "date": "2026-12-15", "client": "오엔건설", "work": "자재하차 써포트, 각재 각종 자재운반", "hours": 4.0, "amount": 320000, "worker": "권철오", "note": "07:40~10:40 · 포스코"}, {"id": "r1728", "date": "2026-12-15", "client": "와이에스테크", "work": "환기 자재 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장"}, {"id": "r1729", "date": "2026-12-15", "client": "덕산피씨", "work": "몰탈, 지그 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "포스코현장"}, {"id": "r1730", "date": "2026-12-15", "client": "청우개발", "work": "시스템 상차", "hours": 1.0, "amount": 70000, "worker": "김영건", "note": "여주초교 복합시설 (골조) · 차 7115"}, {"id": "r1731", "date": "2026-12-15", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "대광 · 차 6386"}, {"id": "r1732", "date": "2026-12-15", "client": "한국지엔피", "work": "유리다이 상차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광 · 차 6386"}, {"id": "r1733", "date": "2026-12-15", "client": "오엔건설", "work": "야적장→1동, 5동 자재이동, 1동 폐기물운반", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": "13:10~16:30 · 차 5910"}, {"id": "r1734", "date": "2026-12-16", "client": "오엔건설", "work": "철근, 집수정하차, 형틀자재운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "07:10~09:20 · 차 5910"}, {"id": "r1735", "date": "2026-12-16", "client": "대영유리", "work": "유리하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "대광현장"}, {"id": "r1736", "date": "2026-12-16", "client": "임정산업", "work": "자재하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장"}, {"id": "r1737", "date": "2026-12-16", "client": "현금", "work": "타워자재하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장 한성타워"}, {"id": "r1738", "date": "2026-12-16", "client": "금강호이스트", "work": "자재하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장"}, {"id": "r1739", "date": "2026-12-16", "client": "신의실업", "work": "창호 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광현장"}, {"id": "r1740", "date": "2026-12-16", "client": "신승에프앤티", "work": "렌탈 운반, PVC 자재하차 및 파이프 지하 운반", "hours": 5.0, "amount": 400000, "worker": "김영건", "note": "대광현장"}, {"id": "r1741", "date": "2026-12-16", "client": "오엔건설", "work": "유로폼하차, 각파이프하차운반, 야적장자재이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "13:00~14:10 · 차 6910"}, {"id": "r1742", "date": "2026-12-17", "client": "성실철거", "work": "경량재, 석고 하차", "hours": 1.0, "amount": 100000, "worker": "김영건", "note": "신세계아울렛 · 차 7115 · 확인 용정민"}, {"id": "r1743", "date": "2026-12-17", "client": "현금", "work": "각 파이프 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "월드스틸 · 여주CC · 차 7115 · 확인 박학진"}, {"id": "r1744", "date": "2026-12-17", "client": "신아산업개발", "work": "파이프 하차 지하 운반", "hours": 6.0, "amount": 480000, "worker": "김영건", "note": "대광현장 · 차 7115"}, {"id": "r1745", "date": "2026-12-17", "client": "유광토건", "work": "컨테이너 상차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "대광 · 차 6386"}, {"id": "r1746", "date": "2026-12-17", "client": "청우개발", "work": "써포트 각파이프 유로폼 상차", "hours": 2.0, "amount": 140000, "worker": "권철오", "note": "차 6386"}, {"id": "r1747", "date": "2026-12-17", "client": "다온산업", "work": "안전자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "대광 · 차 6386"}, {"id": "r1748", "date": "2026-12-17", "client": "오엔건설", "work": "유로폼 하차, 2동·6동 자재 이동, 폐기물 운반", "hours": 5.0, "amount": 400000, "worker": "김차현", "note": "07:20~11:40 · 확인 손도영 · 차 5910"}, {"id": "r1749", "date": "2026-12-17", "client": "오엔건설", "work": "렌탈 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "확인 손도영 · 차 5910"}, {"id": "r1750", "date": "2026-12-17", "client": "오엔건설", "work": "서포트 합판 각파이프 하차, 1·2·6동 자재 이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "13:00~15:10 · 확인 손도영 · 차 5910"}, {"id": "r1751", "date": "2026-12-17", "client": "덕산피씨", "work": "자재 하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "확인 윤지우 · 차 5910"}, {"id": "r1752", "date": "2026-12-17", "client": "덕산피씨", "work": "렌탈 및 자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 이광철 · 차 6386"}, {"id": "r1753", "date": "2026-12-17", "client": "넥스로지텍", "work": "콘테이너 자재 상차", "hours": 2.0, "amount": 240000, "worker": "오학지게차", "note": "오학지게차 양식"}, {"id": "r1754", "date": "2026-12-17", "client": "넥스로지텍", "work": "컨테이너 자재 반출, 자재 상차", "hours": 4.0, "amount": 400000, "worker": "김영건", "note": "확인 김경호 · 차 7115"}, {"id": "r1760", "date": "2026-12-17", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "대광 · 확인 이광철 · 차 6386"}, {"id": "r1767", "date": "2026-12-17", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "대광 · 확인 이광철 · 차 6386"}, {"id": "r1854", "date": "2026-12-17", "client": "서한디앤씨", "work": "단열재하차 및 폐기물운반", "hours": 2.0, "amount": 160000, "worker": "오학지게차", "note": ""}, {"id": "r1755", "date": "2026-12-18", "client": "오엔건설", "work": "2동 단열재 하차, 2동 5동 자재이동", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "07:50~09:20 · 확인 손도영 · 차 5910"}, {"id": "r1756", "date": "2026-12-18", "client": "오엔건설", "work": "철자재 하차 및 야적장 자재 운반", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "10:00~10:50 · 확인 손도영 · 차 5910"}, {"id": "r1757", "date": "2026-12-18", "client": "와이에스테크", "work": "환기자재 하차 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장 · 확인 이연대 · 차 7115"}, {"id": "r1758", "date": "2026-12-18", "client": "더지음건축", "work": "금속구조물(발판) 하차 운반작업", "hours": 4.0, "amount": 320000, "worker": "김영건", "note": "이마트 물류센터 · 확인 고정재 · 차 7115"}, {"id": "r1759", "date": "2026-12-18", "client": "신승에프앤티", "work": "자재 하차 운반, 파이프 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": "대광현장 · 확인 설비 이별환 · 차 7115"}, {"id": "r1761", "date": "2026-12-18", "client": "서한산업", "work": "방수자재 운반 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1762", "date": "2026-12-18", "client": "삼보이엔씨", "work": "석고 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "차 6386"}, {"id": "r1763", "date": "2026-12-18", "client": "삼보이엔씨", "work": "석고 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1764", "date": "2026-12-18", "client": "SB공영", "work": "타일 하차 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 임병화 · 차 6386"}, {"id": "r1765", "date": "2026-12-18", "client": "명인건업", "work": "자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1766", "date": "2026-12-18", "client": "한국지엔피", "work": "유리다이 상차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1768", "date": "2026-12-19", "client": "신승에프앤티", "work": "렌탈 지하 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장 · 확인 성후정 · 차 7115"}, {"id": "r1769", "date": "2026-12-19", "client": "천일디자인", "work": "석고 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "여주CC · 차 7115"}, {"id": "r1770", "date": "2026-12-19", "client": "오엔건설", "work": "유로폼, 앵글, 인양함 하차 / 2, 5, 6층 자재 이동", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": "07:20~10:10 · 확인 손도영 · 차 5910"}, {"id": "r1771", "date": "2026-12-19", "client": "현금", "work": "벽돌레미탈", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "쌍용건재 · 여주CC"}, {"id": "r1772", "date": "2026-12-19", "client": "넥스로지텍", "work": "컨테이너 자재 반출, 자재상차", "hours": 3.0, "amount": 360000, "worker": "오학지게차", "note": "7톤 · 차 7388"}, {"id": "r1773", "date": "2026-12-19", "client": "넥스로지텍", "work": "컨테이너 자재 반출, 상차", "hours": 4.0, "amount": 400000, "worker": "김영건", "note": "차 7118"}, {"id": "r1774", "date": "2026-12-19", "client": "서한산업", "work": "방수 자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1775", "date": "2026-12-19", "client": "덕산피씨", "work": "렌탈 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 손호탁 · 차 6386"}, {"id": "r1776", "date": "2026-12-19", "client": "오엔건설", "work": "5동→2동 자재운반, 철근 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "13:30~15:10 · 확인 손도영 · 차 6386"}, {"id": "r1777", "date": "2026-12-20", "client": "지오건설", "work": "철근 운반 작업", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "확인 이광철 · 차 6386"}, {"id": "r1778", "date": "2026-12-21", "client": "오엔건설", "work": "파이프운반, 지게차구난", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "10:00~10:40 · 확인 손도영 · 차 5910"}, {"id": "r1779", "date": "2026-12-21", "client": "현금", "work": "냉장고 하차 지하 운반", "hours": 1.0, "amount": 100000, "worker": "김영건", "note": "트리코 시스템 · 썬벨리호텔 · 5톤 · 확인 김상현 · 차 7115"}, {"id": "r1780", "date": "2026-12-21", "client": "청우개발", "work": "자재 상차", "hours": 1.0, "amount": 70000, "worker": "김영건", "note": "여주초교 복합시설 · 차 7115"}, {"id": "r1781", "date": "2026-12-21", "client": "대윤기술공영", "work": "파이프 하차 1층운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "여주초교 복합시설 · 차 7115"}, {"id": "r1782", "date": "2026-12-21", "client": "삼보이엔씨", "work": "단열재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1783", "date": "2026-12-21", "client": "청우개발", "work": "자재 상차", "hours": 3.0, "amount": 210000, "worker": "권철오", "note": "차 6386"}, {"id": "r1784", "date": "2026-12-21", "client": "현금", "work": "콘테이너 상차.동양자원", "hours": 0.0, "amount": 150000, "worker": "권철오", "note": "차 6386"}, {"id": "r1785", "date": "2026-12-21", "client": "오엔건설", "work": "4동 자재이동, 1동 자재정리", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "14:30~16:40 · 확인 손도영 · 차 5910"}, {"id": "r1786", "date": "2026-12-22", "client": "대영석건", "work": "경량 철골 하차 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": "여주초교 체육관 · 확인 김종관 · 차 7115"}, {"id": "r1787", "date": "2026-12-22", "client": "오엔건설", "work": "철근하차, 시스템, 데크하차, 1-6동 자재이동, 5동 정리", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": "07:20~10:20 · 확인 손도영 · 차 5910"}, {"id": "r1788", "date": "2026-12-22", "client": "넥스로지텍", "work": "발전기 하차", "hours": 1.0, "amount": 120000, "worker": "권철오", "note": "7톤 · 확인 김경호 · 차 6386"}, {"id": "r1789", "date": "2026-12-22", "client": "대광건영", "work": "콘테이너 운반", "hours": 1.0, "amount": 50000, "worker": "권철오", "note": "차 6386"}, {"id": "r1790", "date": "2026-12-22", "client": "오엔건설", "work": "철물, 합판, 목재 하차 운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "13:00~14:40 · 확인 손도영 · 차 5910"}, {"id": "r1791", "date": "2026-12-22", "client": "오엔건설", "work": "PC 자재 상차 (금형건설)", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "15:30~16:20 · 확인 손도영 · 차 6386"}, {"id": "r1792", "date": "2026-12-23", "client": "오엔건설", "work": "데크. 인코너하차, 철근운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "확인 손도영 · 차 5910"}, {"id": "r1793", "date": "2026-12-23", "client": "현금", "work": "E/V 자재 하차 운반", "hours": 2.0, "amount": 160000, "worker": "김영건", "note": "영진 E/V · 여주초교 복합시설 · 확인 장세현 · 차 7115"}, {"id": "r1794", "date": "2026-12-23", "client": "현금", "work": "벽돌하차운반", "hours": 1.0, "amount": 100000, "worker": "김영건", "note": "연라3길11"}, {"id": "r1795", "date": "2026-12-23", "client": "오엔건설", "work": "철물하차. 폐기물운반, 2.4동 자재이동", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "13:30~15:50 · 확인 손도영 · 차 5910"}, {"id": "r1796", "date": "2026-12-23", "client": "포스코이앤씨", "work": "세륜장 스라지 및 보수작업", "hours": 1.0, "amount": 50000, "worker": "권철오", "note": "확인 정태희 · 차 6386"}, {"id": "r1797", "date": "2026-12-23", "client": "포스코이앤씨", "work": "세륜장 정비작업, 물살수기운반, 폐기물 보관소 보수작업", "hours": 3.0, "amount": 150000, "worker": "권철오", "note": "07:00~11:00 · 확인 정태희 · 차 6386"}, {"id": "r1798", "date": "2026-12-23", "client": "덕산피씨", "work": "자재하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 이광원 · 차 6386"}, {"id": "r1799", "date": "2026-12-23", "client": "현금", "work": "콘테이너 하차운반", "hours": 2.0, "amount": 200000, "worker": "권철오", "note": "금강개발 · 콘테이너 하차운반 · 차 6386"}, {"id": "r1800", "date": "2026-12-23", "client": "삼보이엔씨", "work": "단열재 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "확인 장동철 · 차 6386"}, {"id": "r1801", "date": "2026-12-23", "client": "넥스로지텍", "work": "컨테이너 자재 하차 및 상차", "hours": 2.0, "amount": 200000, "worker": "김영건", "note": "차 7115"}, {"id": "r1802", "date": "2026-12-23", "client": "현금", "work": "폐차상차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "채움렌트카"}, {"id": "r1803", "date": "2026-12-24", "client": "오엔건설", "work": "철근, 유로폼하차, 1,5,6동 자재이동", "hours": 4.0, "amount": 320000, "worker": "김차현", "note": "07:00~10:10 · 확인 손도영 · 차 5910"}, {"id": "r1804", "date": "2026-12-24", "client": "오엔건설", "work": "철근, 파이프, 목재하차, 5동 자재이동", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "13:10~14:40 · 확인 손도영 · 차 5910"}, {"id": "r1805", "date": "2026-12-24", "client": "덕산피씨", "work": "6동→2동 렌탈 및 자재운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "확인 손효탁 · 차 5910"}, {"id": "r1806", "date": "2026-12-24", "client": "현금", "work": "판넬 하차", "hours": 2.0, "amount": 120000, "worker": "권철오", "note": "판 하우징 · 확인 박병섭 · 차 6386"}, {"id": "r1807", "date": "2026-12-24", "client": "다온산업", "work": "안전자재 정리운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 이민의 · 차 6386"}, {"id": "r1808", "date": "2026-12-24", "client": "신아산업개발", "work": "소방자재 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 진한철 · 차 6386"}, {"id": "r1809", "date": "2026-12-24", "client": "서한디앤씨", "work": "폐기물 및 자재정리", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "확인 이영수 · 차 6386"}, {"id": "r1810", "date": "2026-12-24", "client": "현금", "work": "신세계 아울렛 자재하차", "hours": 1.0, "amount": 100000, "worker": "김영건", "note": "신세계 아울렛"}, {"id": "r1811", "date": "2026-12-24", "client": "성실철거", "work": "타일, 레미탈 하차", "hours": 1.0, "amount": 200000, "worker": "김영건", "note": "야간 · 신세계 아울렛 · 확인 강현석 · 차 7115"}, {"id": "r1812", "date": "2026-12-24", "client": "포스코이앤씨", "work": "슬러지, 물통 운반", "hours": 2.0, "amount": 100000, "worker": "김영건", "note": "15:00~16:15 · 확인 정태희 · 차 7115"}, {"id": "r1823", "date": "2026-12-24", "client": "대광건영", "work": "컨테이너이동", "hours": 1.0, "amount": 50000, "worker": "권철오", "note": "차 6386 · 12-28 메모 보완"}, {"id": "r1813", "date": "2026-12-25", "client": "오엔건설", "work": "철근하차. 2. 5. 6동 자재이동, 집수정하차 폐기물운반", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": "07:10~11:10 · 확인 손도영 · 차 5710"}, {"id": "r1814", "date": "2026-12-25", "client": "현금", "work": "가업동마을 기름통상차, 지게차운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "가업동마을"}, {"id": "r1815", "date": "2026-12-25", "client": "오엔건설", "work": "철근하차. 4동자재운반, 5동자재운반", "hours": 3.0, "amount": 240000, "worker": "권철오", "note": "13:30~15:30 · 확인 손도영 · 차 6386"}, {"id": "r1816", "date": "2026-12-25", "client": "덕산피씨", "work": "자재하차운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 문지우 · 차 6386"}, {"id": "r1817", "date": "2026-12-25", "client": "서한산업", "work": "방수자재 운반", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "차 6386"}, {"id": "r1818", "date": "2026-12-26", "client": "오엔건설", "work": "4동 5동 철근운반, 4동 5동 형틀자재운반, 1동 4동 자재운반", "hours": 3.0, "amount": 240000, "worker": "권철오", "note": "14:00~15:10 · 확인 손도영 · 차 6386"}, {"id": "r1819", "date": "2026-12-26", "client": "오엔건설", "work": "5동 철근운반 및 철근하차, 5동 데크 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "07:10~09:00 · 확인 손도영 · 차 6386"}, {"id": "r1820", "date": "2026-12-26", "client": "지오건설", "work": "철근하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "확인 이광철 · 차 6386"}, {"id": "r1821", "date": "2026-12-28", "client": "에이치케이", "work": "안전 자재 하차 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "포스코현장 · 차 7115"}, {"id": "r1822", "date": "2026-12-28", "client": "오엔건설", "work": "철근하차, 십자조인트하차, 5동 자재정리", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "06:50~08:50 · 확인 손도영 · 차 5910"}, {"id": "r1824", "date": "2026-12-28", "client": "오엔건설", "work": "컨테이너하차 파이프하차", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "11:00~11:50 · 확인 손도영 · 차 5910"}, {"id": "r1825", "date": "2026-12-28", "client": "신의실업", "work": "창호 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "확인 최광순 · 차 6386"}, {"id": "r1826", "date": "2026-12-28", "client": "덕산피씨", "work": "자재하차 및 부목상차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 문지우 · 차 6386"}, {"id": "r1827", "date": "2026-12-28", "client": "오엔건설", "work": "컨테이너, 철근하차 6동 2층 데크하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "13:00~14:30 · 확인 손도영 · 차 5910"}, {"id": "r1828", "date": "2026-12-28", "client": "포스코이앤씨", "work": "이미지휀스운반", "hours": 1.0, "amount": 50000, "worker": "김차현", "note": "확인 정태희 · 차 5910"}, {"id": "r1829", "date": "2026-12-28", "client": "오엔건설", "work": "6동 철근운반", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "14:40~15:20 · 확인 손도영 · 차 5910"}, {"id": "r1830", "date": "2026-12-29", "client": "오엔건설", "work": "102동 시스템 하차운반, 단열재 하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "07:20~08:50 · 확인 손도영 · 차 6386"}, {"id": "r1831", "date": "2026-12-29", "client": "포스코이앤씨", "work": "흄관, 하차", "hours": 1.0, "amount": 50000, "worker": "권철오", "note": "확인 토목 오원근 · 차 6386"}, {"id": "r1832", "date": "2026-12-29", "client": "신승에프앤티", "work": "파이프 하차 지하운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장 · 확인 성후정 · 차 7115"}, {"id": "r1833", "date": "2026-12-29", "client": "현금", "work": "각재 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "쌍용건재뒤 주택(명가의아침) · 확인 김진세 · 차 7115"}, {"id": "r1834", "date": "2026-12-29", "client": "오엔건설", "work": "철근, 솔져, 시스템하차 1·2·6동 자재이동 5동 솔져운반", "hours": 6.0, "amount": 480000, "worker": "김차현", "note": "07:20~11:20 · 확인 손도영 · 차 5910"}, {"id": "r1835", "date": "2026-12-29", "client": "지오건설", "work": "철근 하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "확인 이광철 · 차 6386"}, {"id": "r1836", "date": "2026-12-29", "client": "신의실업", "work": "자재 하차", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장 · 확인 최영순 · 차 7115"}, {"id": "r1837", "date": "2026-12-29", "client": "오엔건설", "work": "철근, 솔져, 유로폼하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "13:10~14:40 · 확인 손도영 · 차 5910"}, {"id": "r1838", "date": "2026-12-29", "client": "오엔건설", "work": "시스템, 단열재운반", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "15:20~16:40 · 확인 손도영 · 차 5910"}, {"id": "r1839", "date": "2026-12-30", "client": "신아산업개발", "work": "파이프 하차 지하운반, 지상운반", "hours": 4.0, "amount": 320000, "worker": "김영건", "note": "대광현장 · 확인 박기택 · 차 7115"}, {"id": "r1840", "date": "2026-12-30", "client": "오엔건설", "work": "철근하차, 데크하차", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "07:20~08:40 · 확인 손도영 · 차 5910"}, {"id": "r1841", "date": "2026-12-30", "client": "덕산피씨", "work": "렌탈 및 자재운반 (1-6동)", "hours": 2.0, "amount": 160000, "worker": "김차현", "note": "확인 이광원 · 차 5910"}, {"id": "r1842", "date": "2026-12-30", "client": "지오건설", "work": "철근하차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "확인 이광철 · 차 6386"}, {"id": "r1843", "date": "2026-12-30", "client": "청우개발", "work": "지게차상차", "hours": 1.0, "amount": 70000, "worker": "권철오", "note": "확인 서명 · 차 6386"}, {"id": "r1844", "date": "2026-12-30", "client": "오엔건설", "work": "철근정리운반 (2호기~3호기)", "hours": 1.0, "amount": 80000, "worker": "김차현", "note": "10:00~10:40 · 확인 손도영 · 차 5910"}, {"id": "r1845", "date": "2026-12-30", "client": "임정산업", "work": "유리 하차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 서명 · 차 6386"}, {"id": "r1846", "date": "2026-12-30", "client": "서한산업", "work": "방수자재 폐기물 정리", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 서명 · 차 6386"}, {"id": "r1847", "date": "2026-12-30", "client": "오엔건설", "work": "시스템 하차운반, 철근하차", "hours": 2.0, "amount": 160000, "worker": "권철오", "note": "07:20~09:10 · 확인 손도영 · 차 6386"}, {"id": "r1848", "date": "2026-12-30", "client": "오엔건설", "work": "폐목상차.시스템하차.폐기물운반", "hours": 3.0, "amount": 240000, "worker": "김차현", "note": "13:00~16:00 · 확인 손도영 · 차 5910"}, {"id": "r1849", "date": "2026-12-30", "client": "넥스로지텍", "work": "컨테이너 자재 반출 및 상차", "hours": 3.0, "amount": 300000, "worker": "김영건", "note": "5톤 · 확인 서명 · 차 7115"}, {"id": "r1850", "date": "2026-12-30", "client": "넥스로지텍", "work": "자재 하차, 상차", "hours": 2.0, "amount": 240000, "worker": "권철오", "note": "7톤 · 확인 서명 · 차 6386"}, {"id": "r1851", "date": "2026-12-30", "client": "성실철거", "work": "마루 하차", "hours": 1.0, "amount": 200000, "worker": "김영건", "note": "야간 · 신세계아울렛 · 확인 장원석 · 차 7115"}, {"id": "r1852", "date": "2026-12-31", "client": "신아산업개발", "work": "파이프 자재 운반", "hours": 1.0, "amount": 80000, "worker": "김영건", "note": "대광현장 · 확인 박기택 · 차 7115"}, {"id": "r1853", "date": "2026-12-31", "client": "임정산업", "work": "유리다이 상차", "hours": 1.0, "amount": 80000, "worker": "권철오", "note": "확인 서명 · 차 6386"}, {"id": "r1855", "date": "2026-12-31", "client": "넥스로지텍", "work": "발전기 상차 (카고)", "hours": 1.0, "amount": 120000, "worker": "김차현", "note": "7톤 · 확인 손이규 · 차 5910"}];
+const META = {"built_at": "2026-12-31T15:07:57+09:00", "built_label": "2026-12-31 15:07", "month_label": "12월", "count": 233, "hours": 403.0, "amount": 33160000, "order": "date_asc"};
+(function () {
+  var C = GAEOP_COMMON;
+  var esc = C.esc, fmt = C.fmt;
+  var EDIT_PREFIX = 'dispatch_202612_edit_';
+  var ADDED_PREFIX = 'dispatch_202612_item_';
+  var EDIT_FIELDS = ['date', 'client', 'work', 'hours', 'amount', 'worker', 'note'];
+  var PEOPLE = ['김차현', '권철오', '김영건'];
+  var TEST_MODE = C.TEST_MODE;
+
+  function $(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+  function parseMin(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  }
+  function normName(s) { return String(s || '').replace(/\s+/g, '').replace(/[()\[\]\-·,./]/g, '').toLowerCase(); }
+  function normWork(s) { return String(s || '').replace(/\s+/g, '').replace(/[·,ㆍ.]/g, '').toLowerCase(); }
+  function isSameDispatch(a, b) {
+    if (String(a.date) !== String(b.date)) return false;
+    if (a.worker && b.worker && String(a.worker) !== String(b.worker)) return false;
+    var ca = normName(a.client), cb = normName(b.client);
+    if (!ca || !cb) return false;
+    if (!(ca === cb || ca.indexOf(cb) >= 0 || cb.indexOf(ca) >= 0)) return false;
+    var wa = normWork(a.work), wb = normWork(b.work);
+    if (!wa || !wb) return false;
+    if (wa === wb) return true;
+    var sh = Math.min(wa.length, wb.length), lg = Math.max(wa.length, wb.length);
+    return sh / lg >= 0.6 && (wa.indexOf(wb) >= 0 || wb.indexOf(wa) >= 0);
+  }
+
+  /* ══════════ ✏️ 수정(장부 행) — dispatch/index.html v51 과 같은 저장소·mark_edit ══════════ */
+  function lockDispatchRow(r) {
+    var d = String((r && r.date) || ''), c = String((r && r.client) || '');
+    if (d && d < '2026-12-01') return '전월 마감';
+    if (c === '오엔건설' && d <= '2026-12-18') return '오엔건설 1차분 마감(12/1~12/18)';
+    if (c === '대광건영' && d <= '2026-12-25') return '대광건영 12월 마감(발송 완료)';
+    if (c === '포스코이앤씨' && d <= '2026-12-25') return '포스코이앤씨 12월 마감(25일 마감)';
+    return '';
+  }
+  function getEditRecord(id) {
+    try { var raw = localStorage.getItem(EDIT_PREFIX + id); if (!raw) return null; var o = JSON.parse(raw); return (o && o.fields && typeof o.fields === 'object') ? o : null; } catch (e) { return null; }
+  }
+  function setEditRecord(id, rec) { try { localStorage.setItem(EDIT_PREFIX + id, JSON.stringify(rec)); } catch (e) {} }
+  function getAllEditRecords() {
+    var out = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(EDIT_PREFIX) === 0) { try { var o = JSON.parse(localStorage.getItem(k)); if (o && o.fields) out.push(o); } catch (e) {} }
+    }
+    return out;
+  }
+  function applyEditToRow(r) {
+    var e = getEditRecord(r.id);
+    if (!e) return r;
+    var out = Object.assign({}, r);
+    EDIT_FIELDS.forEach(function (k) { if (e.fields[k] !== undefined) out[k] = e.fields[k]; });
+    out.edited = true;
+    out.editState = e.state || 'pending';
+    return out;
+  }
+
+  /* ══════════ ＋ 추가(배차추가) — dispatch/index.html v39 와 같은 저장소·payload ══════════ */
+  function getAddedRows() {
+    var out = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(ADDED_PREFIX) === 0) { try { var it = JSON.parse(localStorage.getItem(k)); if (it && it.id) out.push(it); } catch (e) {} }
+    }
+    return out;
+  }
+  function notInSheetRows() { return getAddedRows().filter(function (x) { return !BASE_ROWS.some(function (b) { return isSameDispatch(b, x); }); }); }
+  function getAllRows() {
+    var added = notInSheetRows().map(function (x) { return Object.assign({}, x, { isAdded: true }); });
+    var base = BASE_ROWS.map(applyEditToRow);
+    return base.concat(added).sort(function (a, b) {
+      if (a.date !== b.date) return String(a.date).localeCompare(String(b.date));
+      return String(a.id).localeCompare(String(b.id));
+    });
+  }
+  function sendDispatchToDrive(item, onDone) {
+    var title = '배차추가_' + item.client + '_' + item.date;
+    var note = ['구분: 배차추가', '날짜: ' + item.date, '거래회사: ' + item.client, '작업내용: ' + item.work,
+      '시간: ' + (item.hours === null ? '' : item.hours), '금액: ' + (item.amount === null ? '' : item.amount),
+      '작업자: ' + item.worker, '비고: ' + (item.note || '')].join('\n');
+    var staff = C.currentStaff();
+    if (staff) note += '\n[등록자: ' + staff + ']';
+    if (TEST_MODE) { if (onDone) onDone(true); return; }
+    try {
+      fetch(C.WEBAPP, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ token: C.TOKEN, kind: 'memo', category: '기타', title: title, note: note, image: '', created_at: C.kstNow() })
+      }).then(function () { if (onDone) onDone(true); }).catch(function () { if (onDone) onDone(false); });
+    } catch (e) { if (onDone) onDone(false); }
+  }
+
+  /* ══════════ 상태 ══════════ */
+  var SCANS = [];        /* 최근 스캔(이 기기 + 서버 recent) 합친 목록 */
+  var recentData = null;
+  var recentSince = C.kstNow(-24 * 60);
+  var pollTimer = null, pollCount = 0, pollMax = 0;
+  var editingId = null, ocrEditing = null;
+  var currentTab = 'scan';
+
+  /* ══════════ 최근 스캔 + OCR ══════════ */
+  function sameScan(a, b) {
+    if (a.fid && b.fid && a.fid === b.fid) return true;
+    if (String(a.staff || '') !== String(b.staff || '')) return false;
+    if (String(a.title || '') !== String(b.title || '')) return false;
+    var ta = parseMin(a.at), tb = parseMin(b.at);
+    return ta != null && tb != null && Math.abs(ta - tb) <= 60000;
+  }
+  function recomputeScans() {
+    var locals = C.readEntries('work_sheet').map(function (e) {
+      return { at: String(e.created_at || '').slice(0, 16), title: e.title || '', staff: e.staff || '', fid: e.fid || '', image: e.image || '', note: e.note || '', ocr: e.ocr || null, from: 'local' };
+    });
+    var remotes = [];
+    if (recentData && recentData.items) {
+      recentData.items.forEach(function (r) {
+        if (!r || r.kind !== 'work_sheet') return;
+        var it = { at: String(r.at || '').slice(0, 16), title: r.title || '', staff: r.staff || '', fid: r.fid || '', image: r.image || '', note: r.note || '', ocr: r.ocr || null, from: 'remote' };
+        for (var i = 0; i < locals.length; i++) {
+          if (sameScan(locals[i], it)) {
+            if (!locals[i].fid && it.fid) locals[i].fid = it.fid;
+            if (!locals[i].ocr && it.ocr) locals[i].ocr = it.ocr;
+            if (!locals[i].image && it.image) locals[i].image = it.image;
+            return;
+          }
+        }
+        remotes.push(it);
+      });
+    }
+    SCANS = locals.concat(remotes).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  }
+  function editKeyForScan(scan) {
+    if (scan.fid) return 'work_sheet:f:' + scan.fid;
+    return 'work_sheet:t:' + scan.at + '|' + (scan.staff || '') + '|' + (scan.title || '');
+  }
+  function normDate(s) {
+    var m = /^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(String(s || '').trim());
+    if (!m) return '';
+    return m[1] + '-' + C.pad2(+m[2]) + '-' + C.pad2(+m[3]);
+  }
+  function ocrRowOf(scan) {
+    var o = scan.ocr || {};
+    var base = {
+      date: normDate(o.date) || String(scan.at || '').slice(0, 10),
+      client: o.client || '',
+      work: o.work || '',
+      hours: (o.hours === null || o.hours === undefined) ? '' : o.hours,
+      amount: (o.amount === null || o.amount === undefined) ? '' : o.amount,
+      worker: o.worker || '',
+      note: [o.note || '', o.car ? ('차 ' + o.car) : ''].filter(function (x) { return String(x).trim(); }).join(' · ')
+    };
+    var e = C.readEdits()[editKeyForScan(scan)];
+    var edited = false, state = '';
+    if (e && e.fields) {
+      EDIT_FIELDS.forEach(function (k) { if (e.fields[k] !== undefined) base[k] = e.fields[k]; });
+      edited = true; state = e.state || 'pending';
+    }
+    base.edited = edited; base.state = state;
+    return base;
+  }
+  function ocrRows() {
+    var out = [];
+    SCANS.forEach(function (s) {
+      if (!s.ocr) return;
+      var row = ocrRowOf(s);
+      if (BASE_ROWS.some(function (b) { return isSameDispatch(b, row); })) return;   /* 이미 장부에 들어간 건은 숨김 */
+      out.push({ scan: s, row: row });
+    });
+    return out;
+  }
+
+  function setScanStatus(cls, text) {
+    var el = $('scanStatus');
+    el.className = 'scan-status show ' + cls;
+    el.textContent = text;
+  }
+
+  function fetchRecentNow(cb) {
+    C.fetchRecent('work_sheet', recentSince, function (res) {
+      if (res && res.ok) recentData = res;
+      recomputeScans();
+      renderAll();
+      if (cb) cb();
+    });
+  }
+  function hasPendingOcr() {
+    var now = Date.now();
+    return SCANS.some(function (s) {
+      if (s.ocr) return false;
+      var t = parseMin(s.at);
+      return t == null || (now - t) < 10 * 60000;
+    });
+  }
+  function pollRecent(times, gap) {
+    clearTimeout(pollTimer);
+    pollCount = 0; pollMax = times;
+    function step() {
+      pollCount += 1;
+      fetchRecentNow(function () {
+        if (pollCount < pollMax && hasPendingOcr()) pollTimer = setTimeout(step, gap);
+      });
+    }
+    pollTimer = setTimeout(step, gap);
+  }
+
+  function handleFiles(files) {
+    if (!files || !files.length) return;
+    var f = files[0];
+    setScanStatus('sending', '☁️ ' + (f.name || '사진') + ' 올리는 중…');
+    C.fileToDataUrl(f, function (fd) {
+      if (!fd) { setScanStatus('fail', '⚠️ 파일을 읽지 못했어요'); return; }
+      C.uploadScan('work_sheet', '작업확인서', fd, function (res) {
+        if (res && res.ok) {
+          setScanStatus(TEST_MODE ? 'ok' : 'ok', TEST_MODE ? '🧪 테스트 모드 — 이 기기에만 저장했어요' : '✅ 올렸어요 · ⏳ OCR 자동 판독 중… (1~2초)');
+          recomputeScans(); renderAll();
+          if (!TEST_MODE) pollRecent(12, 2000);
+        } else {
+          setScanStatus('fail', '⚠️ 전송 실패 · 이 기기에는 저장됨 · 잠시 뒤 다시 시도해 주세요');
+          recomputeScans(); renderAll();
+        }
+      });
+    });
+  }
+
+  /* ══════════ 그리기 — ① 스캔 목록 ══════════ */
+  function renderScanList() {
+    var box = $('scanList');
+    $('recentCount').textContent = SCANS.length ? (SCANS.length + '건 · 최근 24시간') : '';
+    if (!SCANS.length) {
+      box.innerHTML = '<div class="empty">아직 스캔한 작업확인서가 없어요.<br>위 <b>📸 카메라로 촬영</b> 또는 <b>🖼️ 갤러리·PDF 선택</b>으로 올리면 1~2초 안에 7칸으로 풀어 보여 줍니다.</div>';
+      return;
+    }
+    var html = SCANS.slice(0, 8).map(function (s, i) {
+      var r = s.ocr ? ocrRowOf(s) : null;
+      var badge = r
+        ? '<span class="scan-badge ocr">⏳ OCR 판독됨 · 자동 반영</span>'
+        : '<span class="scan-badge wait">⏳ 자동 판독 중…</span>';
+      var line = r
+        ? '<div class="scan-line">' + esc((r.date || '').slice(5).replace('-', '/')) + ' · ' + esc(r.client || '—') + ' · ' + esc(r.work || '—')
+            + (r.hours !== '' ? ' · ' + esc(r.hours) + '시간' : '') + (r.amount !== '' ? ' · ' + fmt(r.amount) + '원' : '') + (r.worker ? ' · ' + esc(r.worker) : '') + '</div>'
+        : '<div class="scan-line">' + esc((s.at || '').slice(5)) + ' 올림' + (s.staff ? ' · ' + esc(s.staff) : '') + ' · ' + esc(s.title || '작업확인서') + '<br>판독 결과를 기다리는 중이에요…</div>';
+      var meta = '<div class="scan-meta">' + esc((s.at || '').slice(5, 16)) + ' · ' + esc(s.staff || '') + (r && r.edited ? ' · ✏️ 수정 ' + (r.state === 'applied' ? '반영됨' : '반영 대기') : '') + '</div>';
+      var thumb = s.image
+        ? '<img class="scan-thumb" src="' + esc(s.image) + '" alt="작업확인서 스캔">'
+        : '<div class="scan-thumb pdf">📄</div>';
+      var tools = r
+        ? '<button type="button" class="mini-btn edit" data-ocr-idx="' + i + '">✏️ 수정</button><a class="mini-btn" href="../records/?v=73">📂 정리 화면</a>'
+        : '<a class="mini-btn edit" href="../records/?v=73">✏️ 수정 (정리 화면)</a>';
+      return '<div class="scan-item">' + thumb + '<div class="scan-body">' + badge + line + meta + '<div class="scan-tools">' + tools + '</div></div></div>';
+    }).join('');
+    box.innerHTML = html;
+  }
+
+  /* ══════════ 그리기 — ② 작업내용정리표 ══════════ */
+  function dateShort(d) { return String(d || '').slice(5).replace('-', '/'); }
+  function btnCell(r) {
+    if (r.isAdded) return '<button type="button" class="row-edit" data-edit-id="' + esc(r.id) + '">✏️ 수정</button>';
+    var lk = lockDispatchRow(r);
+    if (lk) return '<button type="button" class="row-edit lock" disabled aria-disabled="true" title="' + esc(lk) + '" aria-label="마감">🔒 마감</button>';
+    return '<button type="button" class="row-edit" data-edit-id="' + esc(r.id) + '">✏️ 수정</button>';
+  }
+  function rowHtml(r) {
+    var flag = '';
+    if (r.isAdded) flag = '<span class="flag add">＋추가</span> ';
+    else if (r.edited) flag = '<span class="flag ed">✏️</span> ';
+    var cls = r.isAdded ? 'added' : (r.edited ? 'edited' : '');
+    var title = r.isAdded ? '이 기기에서 ＋ 추가한 행' : (r.edited ? ('✏️ 수정 ' + (r.editState === 'applied' ? '반영됨' : '앱 즉시 반영됨 · 드라이브 동기화 대기')) : '');
+    var h = (r.hours === null || r.hours === undefined || r.hours === '') ? '—' : String(r.hours);
+    var a = (r.amount === null || r.amount === undefined || r.amount === '') ? '—' : fmt(r.amount);
+    return '<tr class="' + cls + '" data-row-id="' + esc(r.id) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>'
+      + '<td class="c-date">' + esc(dateShort(r.date)) + '</td>'
+      + '<td class="c-client"><span class="clamp">' + esc(r.client || '—') + '</span></td>'
+      + '<td class="c-work"><div class="clamp" title="' + esc(r.work || '') + '">' + esc(r.work || '—') + '</div></td>'
+      + '<td class="c-h">' + esc(h) + '</td>'
+      + '<td class="c-amt">' + esc(a) + '</td>'
+      + '<td class="c-worker">' + esc(r.worker || '—') + '</td>'
+      + '<td class="c-note">' + flag + '<span class="clamp" title="' + esc(r.note || '') + '">' + esc(r.note || '—') + '</span></td>'
+      + '<td class="c-act">' + btnCell(r) + '</td>'
+      + '</tr>';
+  }
+  function renderSheet() {
+    var rows = getAllRows();
+    $('sheetBody').innerHTML = rows.map(rowHtml).join('');
+    var cnt = rows.length, th = 0, ta = 0;
+    rows.forEach(function (r) { th += Number(r.hours) || 0; ta += Number(r.amount) || 0; });
+    var thRound = Math.round(th * 10) / 10;
+    $('sheetFoot').innerHTML = '<tr class="sumrow"><td colspan="3" class="c-work">합계 ' + cnt + '건</td><td>' + thRound + 'h</td><td>' + fmt(ta) + '</td><td colspan="3">' + esc((META && META.month_label) || '12월') + ' · 날짜 오름차순</td></tr>';
+    $('sheetMeta').textContent = ((META && META.month_label) || '12월') + ' · ' + cnt + '건 · ' + thRound + 'h · ' + fmt(ta) + '원 · 날짜 오름차순';
+  }
+  function renderOcrWrap() {
+    var wrap = $('ocrWrap');
+    var list = ocrRows();
+    var pend = SCANS.filter(function (s) { return !s.ocr; });
+    if (!list.length && !pend.length) { wrap.innerHTML = ''; return; }
+    var h = '';
+    if (list.length) {
+      h += '<div class="ocr-head"><span>⏳ OCR 판독됨 · 자동 반영</span><span>' + list.length + '건</span><small>방금 스캔해 판독된 항목 — 장부 반영 전 · 틀리면 ✏️ 수정</small></div>';
+      h += '<div class="tbl-box"><table class="t7" id="ocrTable" aria-label="OCR 판독 작업내용"><colgroup>'
+        + '<col style="width:30px"><col style="width:50px"><col><col style="width:20px"><col style="width:52px"><col style="width:40px"><col style="width:46px"><col style="width:34px">'
+        + '</colgroup><tbody>';
+      h += list.map(function (o, idx) {
+        var r = o.row;
+        var hh = (r.hours === '' || r.hours === null || r.hours === undefined) ? '—' : String(r.hours);
+        var aa = (r.amount === '' || r.amount === null || r.amount === undefined) ? '—' : fmt(r.amount);
+        return '<tr class="ocr-row" data-ocr-row="' + idx + '" data-ocr-state="⏳ OCR 판독됨 · 자동 반영">'
+          + '<td class="c-date">' + esc(dateShort(r.date)) + '</td>'
+          + '<td class="c-client"><span class="clamp">' + esc(r.client || '—') + '</span></td>'
+          + '<td class="c-work"><div class="clamp" title="' + esc(r.work || '') + '">' + esc(r.work || '—') + '</div></td>'
+          + '<td class="c-h">' + esc(hh) + '</td>'
+          + '<td class="c-amt">' + esc(aa) + '</td>'
+          + '<td class="c-worker">' + esc(r.worker || '—') + '</td>'
+          + '<td class="c-note"><span class="clamp" title="' + esc(r.note || '') + '">' + esc(r.note || '—') + '</span></td>'
+          + '<td class="c-act"><button type="button" class="row-edit" data-ocr-idx="' + idx + '">✏️ 수정</button></td></tr>';
+      }).join('');
+      h += '</tbody></table></div>';
+    }
+    if (pend.length) {
+      h += '<div class="ocr-head" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;border-radius:11px;margin-top:6px"><span>⏳ 자동 판독 중…</span><span>' + pend.length + '건</span><small>1~2초 뒤 판독 결과가 7칸으로 풀려요</small></div>';
+    }
+    wrap.innerHTML = h;
+  }
+  function renderAll() {
+    renderScanList();
+    renderSheet();
+    renderOcrWrap();
+  }
+
+  /* ══════════ 탭 ══════════ */
+  function setTab(tab) {
+    currentTab = (tab === 'sheet') ? 'sheet' : 'scan';
+    var isScan = currentTab === 'scan';
+    $('tabBtnScan').classList.toggle('on', isScan);
+    $('tabBtnSheet').classList.toggle('on', !isScan);
+    $('tabBtnScan').setAttribute('aria-selected', isScan ? 'true' : 'false');
+    $('tabBtnSheet').setAttribute('aria-selected', !isScan ? 'true' : 'false');
+    $('tabScan').hidden = !isScan;
+    $('tabSheet').hidden = isScan;
+    try { history.replaceState(null, '', location.pathname + '?v=1&tab=' + currentTab); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
+  /* ══════════ ＋ 추가 모달 ══════════ */
+  function workerOptions() {
+    var set = ['김차현', '권철오', '김영건', '오학지게차'];
+    BASE_ROWS.forEach(function (r) { if (r.worker && set.indexOf(r.worker) < 0) set.push(r.worker); });
+    return set;
+  }
+  function fillWorkerSelect(sel, withBlank) {
+    var opts = workerOptions();
+    sel.innerHTML = (withBlank ? '<option value="">선택</option>' : '') + opts.map(function (w) { return '<option value="' + esc(w) + '">' + esc(w) + '</option>'; }).join('');
+  }
+  function openAddModal() {
+    fillWorkerSelect($('aWorker'), false);
+    $('aDate').value = C.todayKST();
+    var st = C.currentStaff();
+    if (st) $('aWorker').value = st;
+    $('aClient').value = ''; $('aWork').value = ''; $('aHours').value = ''; $('aAmount').value = ''; $('aNote').value = '';
+    $('addModal').classList.add('open');
+  }
+  function closeAddModal() { $('addModal').classList.remove('open'); }
+  function saveAddedRow() {
+    var client = $('aClient').value.trim(), work = $('aWork').value.trim();
+    if (!client && !work) { toast('거래회사나 내용을 적어 주세요'); return; }
+    var date = $('aDate').value || C.todayKST();
+    var h = $('aHours').value, a = $('aAmount').value;
+    var item = {
+      id: 'u' + Date.now(), date: date, worker: $('aWorker').value || '김차현',
+      client: client || '미기재', work: work || '-',
+      hours: h !== '' ? Number(h) : null, amount: a !== '' ? Number(a) : null,
+      note: $('aNote').value.trim(), synced: false
+    };
+    try { localStorage.setItem(ADDED_PREFIX + item.id, JSON.stringify(item)); } catch (e) {}
+    closeAddModal();
+    if (currentTab !== 'sheet') setTab('sheet'); else renderAll();
+    sendDispatchToDrive(item, function (ok) {
+      if (ok) {
+        try { var raw = localStorage.getItem(ADDED_PREFIX + item.id); if (raw) { var sv = JSON.parse(raw); sv.synced = true; sv.sync_tried = C.kstNow(); localStorage.setItem(ADDED_PREFIX + item.id, JSON.stringify(sv)); } } catch (e) {}
+        toast(TEST_MODE ? '🧪 테스트 저장 — 표에 바로 넣었어요' : '보냈어! 사월이가 5분 안에 자동으로 반영해');
+      } else {
+        toast('이 기기에는 저장됐어 · 드라이브 전송은 열 때마다 다시 보낼게');
+      }
+      renderAll();
+    });
+  }
+
+  /* ══════════ ✏️ 수정 모달 — 정리표 행 ══════════ */
+  function openEditModal(id) {
+    var rows = getAllRows();
+    var r = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].id === id) { r = rows[i]; break; }
+    if (!r) return;
+    editingId = id;
+    $('eDate').value = r.date || '';
+    $('eClient').value = r.client || '';
+    $('eWork').value = r.work || '';
+    $('eHours').value = (r.hours === null || r.hours === undefined) ? '' : r.hours;
+    $('eAmount').value = (r.amount === null || r.amount === undefined) ? '' : r.amount;
+    $('eWorker').value = r.worker || '';
+    $('eNote').value = r.note || '';
+    $('workerList').innerHTML = workerOptions().map(function (w) { return '<option value="' + esc(w) + '"></option>'; }).join('');
+    $('editModal').classList.add('open');
+  }
+  function closeEditModal() { $('editModal').classList.remove('open'); editingId = null; }
+  function sendEditRecord(rec) {
+    if (TEST_MODE) return;
+    var q = '&action=mark_edit&k=' + encodeURIComponent(rec.k) + '&kind=dispatch'
+      + '&at=' + encodeURIComponent(rec.at || '') + '&up=' + encodeURIComponent(rec.at || '')
+      + '&staff=&title=' + encodeURIComponent('작업일보 ' + rec.id) + '&fid='
+      + '&fields=' + encodeURIComponent(JSON.stringify(rec.fields || {}));
+    C.jsonp(q, function (res) {
+      if (res && res.ok) {
+        var cur = getEditRecord(rec.id);
+        if (cur && cur.updated === rec.updated) {
+          cur.s = 1; cur.state = res.state || 'pending';
+          if (res.ed && res.ed.updated) cur.updated = res.ed.updated;
+          setEditRecord(rec.id, cur);
+        }
+      }
+    });
+  }
+  function saveEditRow() {
+    if (!editingId) return;
+    var id = editingId;
+    var rows = getAllRows();
+    var row = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].id === id) { row = rows[i]; break; }
+    if (!row) { closeEditModal(); return; }
+    var fields = {};
+    fields.date = $('eDate').value;
+    fields.client = $('eClient').value.trim();
+    fields.work = $('eWork').value.trim();
+    var hv = $('eHours').value.trim(), av = $('eAmount').value.trim();
+    if (hv === '') fields.hours = null; else { var hn = Number(hv); if (isNaN(hn) || hn < 0) { toast('시간 값이 숫자가 아니에요'); return; } fields.hours = hn; }
+    if (av === '') fields.amount = null; else { var an = Number(av.replace(/,/g, '')); if (isNaN(an) || an < 0) { toast('금액 값이 숫자가 아니에요'); return; } fields.amount = Math.round(an); }
+    fields.worker = $('eWorker').value.trim();
+    fields.note = $('eNote').value.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date || '')) { toast('날짜를 넣어 주세요'); return; }
+    if (!fields.client) { toast('거래회사를 넣어 주세요'); return; }
+    if (!fields.worker) { toast('작업자를 넣어 주세요'); return; }
+
+    if (row.isAdded) {
+      try {
+        var raw = localStorage.getItem(ADDED_PREFIX + id);
+        if (raw) {
+          var item = JSON.parse(raw);
+          EDIT_FIELDS.forEach(function (k) { if (fields[k] !== undefined) item[k] = fields[k]; });
+          localStorage.setItem(ADDED_PREFIX + id, JSON.stringify(item));
+        }
+      } catch (e) {}
+      closeEditModal(); renderAll(); toast('저장되었습니다'); return;
+    }
+
+    var base = BASE_ROWS.filter(function (b) { return b.id === id; })[0];
+    var lkOld = lockDispatchRow(base || row);
+    if (lkOld) { closeEditModal(); renderAll(); toast('🔒 마감된 건은 수정할 수 없어요 · ' + lkOld); return; }
+    var lkNew = lockDispatchRow({ date: fields.date, client: fields.client });
+    if (lkNew) { toast('🔒 마감된 구간으로는 옮길 수 없어요 · ' + lkNew); return; }
+    var same = base && EDIT_FIELDS.every(function (k) { return String(base[k] == null ? '' : base[k]) === String(fields[k] == null ? '' : fields[k]); });
+    if (same && !getEditRecord(id)) { closeEditModal(); renderAll(); toast('변경된 내용이 없어요'); return; }
+
+    var now = C.kstNow();
+    var rec = { id: id, kind: 'dispatch', k: 'dispatch:r:' + id, fields: fields, state: 'pending', at: now, updated: now, s: 0 };
+    setEditRecord(id, rec);
+    closeEditModal(); renderAll(); toast('저장되었습니다');
+    sendEditRecord(rec);
+  }
+
+  /* ══════════ ✏️ 수정 모달 — OCR 판독 항목 ══════════ */
+  function findScanByOcrIdx(idx) {
+    /* ocrRows() 와 같은 순서로 찾는다 */
+    var list = ocrRows();
+    var o = list[Number(idx)];
+    return o ? o.scan : null;
+  }
+  function scanIndexOf(scan) {
+    for (var i = 0; i < SCANS.length; i++) if (SCANS[i] === scan || sameScan(SCANS[i], scan)) return i;
+    return -1;
+  }
+  function openOcrModal(scan) {
+    if (!scan || !scan.ocr) return;
+    ocrEditing = scan;
+    var r = ocrRowOf(scan);
+    $('oDate').value = r.date || '';
+    $('oClient').value = r.client || '';
+    $('oWork').value = r.work || '';
+    $('oHours').value = (r.hours === '' || r.hours == null) ? '' : r.hours;
+    $('oAmount').value = (r.amount === '' || r.amount == null) ? '' : r.amount;
+    fillWorkerSelect($('oWorker'), true);
+    var hasOpt = Array.prototype.some.call($('oWorker').options, function (o) { return o.value === r.worker; });
+    if (r.worker && !hasOpt) {
+      var op = document.createElement('option'); op.value = r.worker; op.textContent = r.worker; $('oWorker').appendChild(op);
+    }
+    $('oWorker').value = r.worker || '';
+    $('oNote').value = r.note || '';
+    $('ocrModal').classList.add('open');
+  }
+  function closeOcrModal() { $('ocrModal').classList.remove('open'); ocrEditing = null; }
+  function saveOcrRow() {
+    if (!ocrEditing) return;
+    var scan = ocrEditing;
+    var fields = {
+      date: $('oDate').value, client: $('oClient').value.trim(), work: $('oWork').value.trim(), equip: '',
+      hours: $('oHours').value.trim() === '' ? null : Number($('oHours').value),
+      amount: $('oAmount').value.trim() === '' ? null : Math.round(Number($('oAmount').value.replace(/,/g, ''))),
+      worker: $('oWorker').value, note: $('oNote').value.trim()
+    };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date || '')) { toast('날짜를 넣어 주세요'); return; }
+    if (!fields.client) { toast('거래회사를 넣어 주세요'); return; }
+    if (fields.hours !== null && (isNaN(fields.hours) || fields.hours < 0)) { toast('시간 값이 숫자가 아니에요'); return; }
+    if (fields.amount !== null && (isNaN(fields.amount) || fields.amount < 0)) { toast('금액 값이 숫자가 아니에요'); return; }
+    var key = editKeyForScan(scan);
+    closeOcrModal();
+    C.saveOcrEdit('work_sheet', key, scan, fields, function () { renderAll(); });
+    renderAll();
+    toast('수정 저장됨 · 바로 반영');
+  }
+
+  /* ══════════ 서버 ✏️ 수정 기록 동기화(dispatch kind) ══════════ */
+  function fetchRemoteEdits() {
+    C.jsonp('&action=get_edits', function (res) {
+      if (!res || !res.ok || !res.edits) return;
+      var changed = false, remote = res.edits;
+      for (var k in remote) {
+        var e = remote[k];
+        if (!e || e.kind !== 'dispatch') continue;
+        var id = String(e.k || '').replace(/^dispatch:r:/, '');
+        if (!id) continue;
+        var cur = getEditRecord(id);
+        if (!cur) {
+          if (!BASE_ROWS.some(function (b) { return b.id === id; })) continue;
+          setEditRecord(id, { id: id, kind: 'dispatch', k: e.k, fields: e.fields || {}, state: e.state === 'applied' ? 'applied' : 'pending', at: e.at || '', updated: e.updated || '', s: 1 });
+          changed = true;
+        } else if (cur.s === 1 && e.state === 'applied' && cur.state !== 'applied') {
+          cur.state = 'applied'; cur.updated = e.updated || cur.updated; setEditRecord(id, cur); changed = true;
+        } else if (cur.s === 1 && e.updated && cur.updated && e.updated !== cur.updated) {
+          cur.fields = e.fields || cur.fields; cur.state = e.state === 'applied' ? 'applied' : 'pending'; cur.updated = e.updated; setEditRecord(id, cur); changed = true;
+        }
+      }
+      if (changed) renderAll();
+    });
+  }
+
+  /* ══════════ 이벤트 묶기 ══════════ */
+  document.addEventListener('click', function (ev) {
+    var eb = ev.target.closest ? ev.target.closest('[data-edit-id]') : null;
+    if (eb && !eb.disabled) { openEditModal(eb.getAttribute('data-edit-id')); return; }
+    var ob = ev.target.closest ? ev.target.closest('[data-ocr-idx]') : null;
+    if (ob) {
+      /* 정리표 OCR 표에서는 ocrRows() 순서, 스캔 목록에서는 SCANS 순서 */
+      var idx = Number(ob.getAttribute('data-ocr-idx'));
+      if (ob.closest('#ocrTable')) { var s1 = findScanByOcrIdx(idx); if (s1) openOcrModal(s1); }
+      else { var s2 = SCANS[idx]; if (s2 && s2.ocr) openOcrModal(s2); else if (s2) location.href = '../records/?v=73'; }
+      return;
+    }
+  });
+  $('camInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
+  $('galInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
+  $('saveAddBtn').onclick = saveAddedRow;
+  $('saveEditBtn').onclick = saveEditRow;
+  $('saveOcrBtn').onclick = saveOcrRow;
+
+  /* ══════════ 시작 ══════════ */
+  if (TEST_MODE) $('testBar').hidden = false;
+  var params = null;
+  try { params = new URLSearchParams(location.search); } catch (e) {}
+  var initTab = params ? String(params.get('tab') || '').toLowerCase() : '';
+  recomputeScans();
+  renderAll();
+  if (initTab === 'sheet' || location.hash === '#sheet') setTab('sheet'); else setTab('scan');
+  var pending = (recentData == null) && SCANS.length > 0;
+  fetchRecentNow(function () { fetchRemoteEdits(); });
+  /* 다른 탭/폰에서 올린 스캔이 있으면 1분마다 조용히 최신화 */
+  setInterval(function () { if (!document.hidden) fetchRecentNow(); }, 60000);
+
+  /* 인라인 onclick 에서 부를 수 있게 공개 */
+  window.setTab = setTab;
+  window.openAddModal = openAddModal;
+  window.closeAddModal = closeAddModal;
+  window.closeEditModal = closeEditModal;
+  window.closeOcrModal = closeOcrModal;
+})();
+</script>
+</body>
+</html>

@@ -152,14 +152,14 @@
 <body>
   <div class="topnav">
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
-    <a class="back-home" href="./?v=72">📋 작업확인서</a>
+    <a class="back-home" href="./?v=74">📋 작업확인서</a>
     <a class="back-home" href="./receipt.html?v=45">🧾 영수증</a>
     <a class="back-home" href="./memo.html?v=49">📝 메모</a>
-    <a class="back-home" href="../dispatch/?v=57">📊 사업성과</a>
+    <a class="back-home" href="../dispatch/?v=58">📊 사업성과</a>
     <a class="back-home" href="../sales/?v=6">🧾 매출</a>
-    <a class="back-home" href="../collection/?v=3&tab=income">💰 수입</a>
+    <a class="back-home" href="../collection/?v=4&tab=income">💰 수입</a>
     <a class="back-home" href="../expense/?v=3">💸 지출</a>
-    <a class="back-home on" href="./support.html?v=8">📁 지원서류</a>
+    <a class="back-home on" href="./support.html?v=9">📁 지원서류</a>
   </div>
   <div class="wrap">
     <div class="head">
@@ -168,7 +168,7 @@
         <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다. 공급자 사업자등록증 3건(김차현·권철오·김영건)은 <b>이 사이트 안 PDF</b>로 바로 열고, 나머지는 원본 그대로 드라이브에서 엽니다. 위 <b>📷 스캔 · ＋ 추가</b>로 등록증·보험증·사업자등록증을 올리고, 아래 <b>🚜 보유차량 정리표</b>에서 차량별 검사일·보험일을 확인하세요.</p>
       </div>
       <div class="head-btns">
-        <span class="ver">v6</span>
+        <span class="ver">v9</span>
         <button type="button" class="refresh scan" id="scanSupportBtn" onclick="openSupportScan()" title="등록증·보험증·사업자등록증 등을 스캔해 올리기">📷 스캔</button>
         <input type="file" id="supportCamInput" accept="image/*" capture="environment" hidden>
         <a class="refresh add" id="addSupportBtn" href="../?staff=1&quick=doc" title="지원서류 추가 (사진·PDF 업로드)">＋ 추가</a>
@@ -1310,6 +1310,8 @@
       var v = viewOf(it);
       return (v.subtype || it.subtype || '') === ST.filter;
     });
+    /* v9 (2027-01-01 차현님 "최신것이 상단"): 지원서류도 최근 올린 것이 위 — 등록 시각(at) 내림차순 */
+    list = list.slice().sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
     $('countLine').innerHTML = '<b>' + ST.items.length + '건</b> 중 <b>' + list.length + '건</b> 표시 · 원본 그대로 · 최신 등록순';
     if (!list.length) {
       tb.innerHTML = '<tr><td colspan="12" class="state">' + (ST.items.length ? '이 구분의 지원서류가 없어요.' : '지원서류가 아직 없어요. 직원앱 메모 → 기타에서 올리면 여기에 표로 정리돼요.') + '</td></tr>';

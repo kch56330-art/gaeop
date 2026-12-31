@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="gaeop-version" content="v56">
+<meta name="gaeop-version" content="v58">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>12월 작업일보</title>
 <link rel="icon" href="../logo.png">
@@ -1039,8 +1039,9 @@
 </div>
 
 <div class="sync-bar">
-  <div class="sync-info" id="syncInfo">작업일보 기준 (12/17)</div>
-  <div class="sync-hint" id="syncHint">추가하면 사월이가 5분 안에 자동으로 반영해요</div>
+  <!-- v58 (2027-01-01 차현님 "날짜가 최신것이 상단으로"): 옛 '작업일보 기준 (12/17)' 문구 → 지금 데이터 기준(건수·시간) + 실시간 상태 -->
+  <div class="sync-info" id="syncInfo">12월 기준 (234건 · 404시간) · 실시간 반영 ON</div>
+  <div class="sync-hint" id="syncHint">최신 날짜가 맨 위(내림차순) · 스캔·수정은 바로 반영돼요</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1188,9 +1189,9 @@ function syncedOutCount() {
 function getAllRows() {
   const added = notInSheetRows().map(x => Object.assign({}, x, { isAdded: true }));
   const base = LiveSync.getState().work.slice();
-  /* 날짜 오름차순(같은 날이면 id 오름차순) */
+  /* v58 (2027-01-01 차현님 "날짜가 최신것이 상단으로"): 날짜 내림차순(최신 날짜가 맨 위) · 같은 날이면 id 오름차순 */
   return base.concat(added).sort((a, b) => {
-    if (a.date !== b.date) return String(a.date).localeCompare(String(b.date));
+    if (a.date !== b.date) return String(b.date).localeCompare(String(a.date));
     return String(a.id).localeCompare(String(b.id));
   });
 }
@@ -1664,6 +1665,16 @@ function closeLibPanel() {
   updateSyncBar();
 }
 
+/* v58: 하단 상태줄 — 옛 '작업일보 기준 (12/17)' 대신 지금 데이터 기준(12월 기준 N건 · N시간) + 실시간 상태 */
+function dispatchDataLabel() {
+  const rows = getAllRows();
+  const cnt = rows.length;
+  const hours = Math.round(rows.reduce(function (s, r) { return s + (Number(r.hours) || 0); }, 0) * 10) / 10;
+  let live = '실시간 반영 ON';
+  try { if (!(window.LiveSync && LiveSync.getState().ok)) live = '실시간 연결 대기'; } catch (e) {}
+  return '12월 기준 (' + cnt + '건 · ' + hours + '시간) · ' + live;
+}
+
 function updateSyncBar() {
   const info = document.getElementById('syncInfo');
   const hint = document.getElementById('syncHint');
@@ -1683,13 +1694,13 @@ function updateSyncBar() {
         : (addedCount > 0
           ? `직접 추가한 ${addedCount}건 · 사월이가 5분 안에 반영해요`
           : (syncedOut > 0
-            ? `작업일보 기준 (12/17) · 추가분 ${syncedOut}건 반영됨`
-            : '작업일보 기준 (12/17)'));
+            ? `${dispatchDataLabel()} · 추가분 ${syncedOut}건 반영됨`
+            : dispatchDataLabel()));
       if (hint) hint.textContent = unsent > 0
         ? '안 되면 사월이에게 알려 주세요'
         : (addedCount > 0
           ? '반영되면 자동으로 정리돼요'
-          : '추가하면 사월이가 5분 안에 자동으로 반영해요');
+          : '최신 날짜가 맨 위(내림차순) · 스캔·수정은 바로 반영돼요');
     }
     if (link) link.hidden = false;
   } else if (currentView === 'suegeum') {
@@ -1712,7 +1723,7 @@ function updateSyncBar() {
     const pend = getPendingSettleEdits('cost').length;
     info.textContent = pend > 0
       ? '⚡ 수정 ' + pend + '건 앱에 즉시 반영됨'
-      : '12월 지출내역 기준 (12/29)';
+      : '12월 지출내역 기준 (실시간) · ' + LiveSync.getState().cost.length + '건';
     if (hint) hint.textContent = pend > 0 ? '드라이브 동기화 대기 · 잠시 뒤 자동 저장' : '드라이브 지출내역 표 그대로예요';
     if (link) link.hidden = true;
   }
@@ -1772,8 +1783,8 @@ function renderDispatch() {
     btn.onclick = () => { selectedWorker = btn.dataset.worker; render(); };
   });
 
-  // v54: 날짜별 필터: 데이터에 있는 날짜를 오래된 날짜부터(오름차순) 늘어놓는다
-  const dateList = Array.from(new Set(all.map(r => r.date))).sort((a, b) => a.localeCompare(b));
+  // v58: 날짜별 필터: 최신 날짜부터 왼쪽(내림차순) — 전체 날짜 | 31일 | 30일 | … | 1일
+  const dateList = Array.from(new Set(all.map(r => r.date))).sort((a, b) => b.localeCompare(a));
   if (selectedDate !== '전체' && dateList.indexOf(selectedDate) === -1) selectedDate = '전체';
   const dateChipsEl = document.getElementById('dateChips');
   dateChipsEl.innerHTML = ['전체'].concat(dateList).map(d =>
@@ -1821,7 +1832,7 @@ function renderDispatch() {
       if (!byDate[r.date]) byDate[r.date] = [];
       byDate[r.date].push(r);
     });
-    const dates = Object.keys(byDate).sort((a, b) => a.localeCompare(b));   /* v54: 날짜 오름차순 */
+    const dates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));   /* v58: 최신 날짜가 맨 위(내림차순) */
     area.innerHTML = dates.map(d => {
       const list = byDate[d];
       const dHours = list.reduce((s, r) => s + (Number(r.hours) || 0), 0);
@@ -1869,6 +1880,13 @@ function renderDispatch() {
       map[k].hours += Number(r.hours) || 0;
       map[k].amount += Number(r.amount) || 0;
       map[k].rows.push(r);
+    });
+    /* v58: 거래처별·작업자별 펼침 행도 최신 날짜가 위(내림차순) — 같은 날이면 id 오름차순 */
+    Object.keys(map).forEach(function (k) {
+      map[k].rows.sort(function (a, b) {
+        if (a.date !== b.date) return String(b.date).localeCompare(String(a.date));
+        return String(a.id).localeCompare(String(b.id));
+      });
     });
     const arr = Object.values(map).sort((a, b) => b.hours - a.hours || b.count - a.count);
     const expanded = byClient ? expandedClients : expandedWorkers;
@@ -2690,7 +2708,8 @@ function inlineEditForm(r, wrapClass) {
 function editControlHtml(r) {
   if (r && r.live) return '<span class="iedit-ctl"><span class="iedit-badge now" title="스캔 자동판독 → 화면 즉시 반영 · 엑셀 동기화 대기">⚡ 실시간 반영 · 동기화 대기</span></span>';
   const lk = lockDispatchRow(r);
-  if (lk) return '<span class="iedit-ctl"><span class="ilock-btn" title="' + esc(lk) + '">🔒 마감</span><a class="iedit-btn" href="../sales/?v=6&tab=sheet" title="매출 수정은 매출 정리표 한 곳에서">✏️ 매출표에서 수정</a></span>';
+  /* v58: 마감(🔒)된 건에는 ✏️ 매출표에서 수정 버튼을 띄우지 않는다 — 열린 건만 수정 링크 */
+  if (lk) return '<span class="iedit-ctl"><span class="ilock-btn" title="' + esc(lk) + '">🔒 마감</span></span>';
   return '<span class="iedit-ctl"><a class="iedit-btn" href="../sales/?v=6&tab=sheet" title="매출 수정은 매출 작업내용정리표 한 곳에서만 (단일 원본 LiveSync.submitEdit)">✏️ 매출표에서 수정</a></span>';
 }
 

@@ -240,7 +240,7 @@
 <div class="topbar no-print">
   <div class="tb-l">
     <span class="tb-title">💰 수금내역</span>
-    <span class="tb-ver" aria-label="화면 버전 2">v2</span>
+    <span class="tb-ver" aria-label="화면 버전 4">v4</span>
   </div>
   <a class="tb-back" href="../index.html?staff=1">← 직원화면</a>
 </div>
@@ -249,11 +249,11 @@
   <a href="../records/?v=74">📋 작업확인서</a>
   <a href="../records/receipt.html?v=45">🧾 영수증</a>
   <a href="../records/memo.html?v=49">📝 메모</a>
-  <a href="../dispatch/?v=57">📑 사업성과</a>
+  <a href="../dispatch/?v=58">📑 사업성과</a>
   <a href="../sales/?v=6">🧾 매출</a>
-  <a class="on" href="./?v=2&tab=income">💰 수입</a>
+  <a class="on" href="./?v=4&tab=income">💰 수입</a>
   <a href="../expense/?v=3">💸 지출</a>
-  <a href="../records/support.html?v=8">📁 지원서류</a>
+  <a href="../records/support.html?v=9">📁 지원서류</a>
 </div>
 
 <div class="wrap">
@@ -436,7 +436,7 @@ function setTab(tab) {
   $('tabCalc').hidden = isC;
   if (!isC) renderCalc();
   /* v2: 딥링크 ?tab=income / ?tab=settle — 주소만 바꿔도 지금 탭이 그대로 열린다 */
-  try { history.replaceState(null, '', location.pathname + '?v=3&tab=' + (isC ? 'income' : 'settle')); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + '?v=4&tab=' + (isC ? 'income' : 'settle')); } catch (e) {}
   window.scrollTo(0, 0);
 }
 
@@ -502,7 +502,9 @@ function pendingFor(name, m) {
 
 function clientHtml(c) {
   var open = !!state.open[c.name];
-  var rowsHtml = c.rows.map(function (r) {
+  /* v4 (2027-01-01 차현님 "최신것이 상단"): 미수 월은 최신 달이 위 — 12월 → 11월 → 10월 → 9월 */
+  var rowsNewest = c.rows.slice().sort(function (x, y) { return y.m - x.m; });
+  var rowsHtml = rowsNewest.map(function (r) {
     var pend = pendingFor(c.name, r.m);
     var pendHtml = pend.map(function (p) {
       return '<div class="pending-line">⏳ 방금 저장됨 · 반영 대기 — ' + fmt(p.amt) + '원 · ' + esc(p.by) + ' · ' + esc(p.date) + ' 수금</div>';
@@ -899,7 +901,11 @@ function renderCalc() {
   h += '<div class="tbl-scroll"><table class="t3 cost"><thead><tr><th>날짜</th><th class="l">항목</th><th class="l">지출자</th><th>금액</th></tr></thead><tbody>';
   varRowsRender(c.varRows);
   function varRowsRender(idxs) {
-    idxs.forEach(function (i) {
+    /* v4: 지급일까지 변동지출 내역도 최신 날짜가 위(내림차순) · 같은 날이면 나중 줄이 위 */
+    idxs.slice().sort(function (a, b) {
+      var da = String(COST_ROWS[a].d || ''), db = String(COST_ROWS[b].d || '');
+      return da !== db ? (da < db ? 1 : -1) : (b - a);
+    }).forEach(function (i) {
       var r = COST_ROWS[i];
       if (!r.amt) return;
       h += '<tr><td>' + r.d + '</td><td class="l">' + esc(r.desc) + '</td><td class="l">' + payerName(r) + '</td><td>' + fmt(r.amt) + '</td></tr>';
@@ -912,7 +918,10 @@ function renderCalc() {
   h += '<div class="sh-h3"><span>2-2 월고정비 · 관리비 — ' + (calcState.master ? '포함' : '제외') + '</span><span class="sh-sum">' + (calcState.master ? fmt(c.fixTotal) + '원' : '말일 지급 시 계산') + '</span></div>';
   h += '<div class="tbl-scroll"><table class="t3 cost"><thead><tr>'
     + '<th class="no-print chk"></th><th>날짜</th><th class="l">항목</th><th class="l">지출자</th><th>금액</th></tr></thead><tbody>';
-  FIXED_IDX.forEach(function (i) {
+  FIXED_IDX.slice().sort(function (a, b) {
+    var da = String(COST_ROWS[a].d || ''), db = String(COST_ROWS[b].d || '');
+    return da !== db ? (da < db ? 1 : -1) : (b - a);
+  }).forEach(function (i) {
     var r = COST_ROWS[i];
     var included = calcState.master && !calcState.excluded[i] && !!r.amt;
     h += '<tr class="' + (included ? '' : 'off') + '">'
@@ -935,7 +944,11 @@ function renderCalc() {
   if (!c.sRows.length) {
     h += '<tr><td colspan="9" class="c" style="color:#94a3b8;font-weight:700;">지급일까지 수금 내역이 없어요.</td></tr>';
   } else {
-    c.sRows.forEach(function (r) {
+    /* v4: 수금 내역도 최신 수금일이 위(내림차순) */
+    c.sRows.slice().sort(function (x, y) {
+      var dx = String(x.d || ''), dy = String(y.d || '');
+      return dx !== dy ? (dx < dy ? 1 : -1) : 0;
+    }).forEach(function (r) {
       h += '<tr><td>' + r.d + '</td><td class="l">' + esc(r.co) + '</td><td class="c">' + esc(r.mon) + '</td><td class="c">' + esc(r.by) + '</td>'
         + '<td>' + fmt(r.amt) + '</td><td>' + fmt(r.a) + '</td><td>' + fmt(r.b) + '</td><td>' + fmt(r.c) + '</td><td class="l">' + esc(r.note || '') + '</td></tr>';
     });

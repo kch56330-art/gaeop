@@ -420,6 +420,8 @@ window.LiveSync = (function () {
     var suegeumBase = clone(seed.suegeum);
     var recvBase = clone(seed.receivables);
     var vehicles = clone(seed.vehicles);
+    /* 이 화면이 가진 정본 조각에 해당하는 실시간 항목만 합산한다(매출 화면은 작업일보만, 지출 화면은 비용만 …) */
+    var hasWork = seed.work.length > 0, hasCost = seed.cost.length > 0, hasSue = seed.suegeum.length > 0, hasRecv = seed.receivables.length > 0;
 
     /* 이 화면의 달(정본의 마지막 작업일 기준 · 없으면 2026-12) */
     var month = SEED_META && SEED_META.month ? SEED_META.month : '';
@@ -431,7 +433,7 @@ window.LiveSync = (function () {
     /* ══ 1. 작업일보(work) ══ */
     var work = workBase;
     /* 1-① 작업확인서 OCR(판독됨) → 정본에 없으면 실시간 행, 있으면 그 행의 ✏️ 수정을 덮는다 */
-    var ocrWork = (FEED.ocr || []).filter(function (o) { return o && o.category === 'work' && o.ocr; });
+    var ocrWork = hasWork ? (FEED.ocr || []).filter(function (o) { return o && o.category === 'work' && o.ocr; }) : [];
     var liveWorkCount = 0;
     var liveWorkSeen = [];
     for (var oi = 0; oi < ocrWork.length; oi++) {
@@ -469,12 +471,13 @@ window.LiveSync = (function () {
     }
     /* 1-② ＋ 추가(배차추가) 메모 — 아직 정본에 없는 것만 */
     var memos = FEED.memos || [];
-    for (var mi = 0; mi < memos.length; mi++) {
-      var addRow = parseAddDispatchMemo(memos[mi]);
+    var memosW = hasWork ? memos : [];
+    for (var mi = 0; mi < memosW.length; mi++) {
+      var addRow = parseAddDispatchMemo(memosW[mi]);
       if (!addRow) continue;
       if (String(addRow.date).slice(0, 7) !== month) continue;
       if (findReflectedWork(work, addRow)) continue;
-      var mEdit = E.memo[memos[mi].fid ? ('f:' + memos[mi].fid) : ''] || null;
+      var mEdit = E.memo[memosW[mi].fid ? ('f:' + memosW[mi].fid) : ''] || null;
       if (mEdit && mEdit.fields) { /* 메모 수정은 곧 내용 수정 — 아래에서 다시 읽지 않고 그대로 둔다 */ }
       var d2 = false;
       for (var lk = 0; lk < liveWorkSeen.length; lk++) { if (isSameDispatch(liveWorkSeen[lk], addRow)) { d2 = true; break; } }
@@ -526,7 +529,7 @@ window.LiveSync = (function () {
       var kk = cost[ck].d + '|' + Number(cost[ck].amt);
       costCounts[kk] = (costCounts[kk] || 0) + 1;
     }
-    var ocrExp = (FEED.ocr || []).filter(function (o) { return o && o.category === 'expense' && o.ocr && o.source === 'upload'; });
+    var ocrExp = hasCost ? (FEED.ocr || []).filter(function (o) { return o && o.category === 'expense' && o.ocr && o.source === 'upload'; }) : [];
     for (var ei = 0; ei < ocrExp.length; ei++) {
       var eo = ocrExp[ei], eoOcr = eo.ocr || {};
       var rawC = {
@@ -579,10 +582,11 @@ window.LiveSync = (function () {
       var kp = cost[cp].d + '|' + (cost[cp].amt === null ? '' : Number(cost[cp].amt)) + '|' + p3;
       costPayCnt[kp] = (costPayCnt[kp] || 0) + 1;
     }
-    for (var mmi = 0; mmi < memos.length; mmi++) {
-      var memoE = parseExpenseMemo(memos[mmi]);
+    var memosC = hasCost ? memos : [];
+    for (var mmi = 0; mmi < memosC.length; mmi++) {
+      var memoE = parseExpenseMemo(memosC[mmi]);
       if (!memoE) continue;
-      var mEdit2 = E.memo[memos[mmi].fid ? ('f:' + memos[mmi].fid) : ''] || null;
+      var mEdit2 = E.memo[memosC[mmi].fid ? ('f:' + memosC[mmi].fid) : ''] || null;
       if (mEdit2 && mEdit2.fields) {
         var f2 = mEdit2.fields;
         if (f2.date) memoE.date = f2.date;
@@ -595,7 +599,7 @@ window.LiveSync = (function () {
       if (String(memoE.date).slice(0, 7) !== month) continue;
       var cRow2 = { d: memoE.d, desc: memoE.desc, amt: memoE.amt, a: 0, b: 0, c: 0, note: memoE.note || '지출메모' };
       if (memoE.person === '김차현') cRow2.a = cRow2.amt; else if (memoE.person === '권철오') cRow2.b = cRow2.amt; else if (memoE.person === '김영건') cRow2.c = cRow2.amt;
-      cRow2.id = 'live:memo:' + (memos[mmi].fid || mmi); cRow2.live = true; cRow2.fid = memos[mmi].fid || '';
+      cRow2.id = 'live:memo:' + (memosC[mmi].fid || mmi); cRow2.live = true; cRow2.fid = memosC[mmi].fid || '';
       if (mEdit2 && mEdit2.fields) { cRow2.edited = true; cRow2.editState = mEdit2.state || 'pending'; cRow2.editSummary = summaryOf(mEdit2); }
       cost.push(cRow2); liveCostCount += 1;
       costPayCnt[kpm] = 1;
@@ -633,10 +637,11 @@ window.LiveSync = (function () {
     }
     var liveSuegeumCount = 0;
     var liveCollects = [];
-    for (var cmi = 0; cmi < memos.length; cmi++) {
-      var col = parseCollectMemo(memos[cmi]);
+    var memosS = hasSue ? memos : [];
+    for (var cmi = 0; cmi < memosS.length; cmi++) {
+      var col = parseCollectMemo(memosS[cmi]);
       if (!col) continue;
-      var mEdit3 = E.memo[memos[cmi].fid ? ('f:' + memos[cmi].fid) : ''] || null;
+      var mEdit3 = E.memo[memosS[cmi].fid ? ('f:' + memosS[cmi].fid) : ''] || null;
       if (mEdit3 && mEdit3.fields) {
         var f3 = mEdit3.fields;
         if (f3.date) col.date = f3.date;
@@ -653,7 +658,7 @@ window.LiveSync = (function () {
         var q = split3(col.amt, { a: Math.round(ratioRow.amt * ratioRow.a / ratioRow.amt), b: Math.round(ratioRow.amt * ratioRow.b / ratioRow.amt), c: Math.round(ratioRow.amt * ratioRow.c / ratioRow.amt) });
         sRow.a = q[0]; sRow.b = q[1]; sRow.c = q[2];
       } else { var q2 = split3(col.amt, {}); sRow.a = q2[0]; sRow.b = q2[1]; sRow.c = q2[2]; }
-      sRow.id = 'live:memo:' + (memos[cmi].fid || cmi); sRow.live = true; sRow.fid = memos[cmi].fid || '';
+      sRow.id = 'live:memo:' + (memosS[cmi].fid || cmi); sRow.live = true; sRow.fid = memosS[cmi].fid || '';
       if (mEdit3 && mEdit3.fields) { sRow.edited = true; sRow.editState = mEdit3.state || 'pending'; sRow.editSummary = summaryOf(mEdit3); }
       suegeum.push(sRow); liveSuegeumCount += 1;
       liveCollects.push({ col: col, row: sRow });
@@ -662,7 +667,7 @@ window.LiveSync = (function () {
 
     /* ══ 4. 미수(receivables) — 실시간 수금만큼 그 자리에서 줄인다 ══ */
     var receivables = recvBase;
-    for (var li = 0; li < liveCollects.length; li++) {
+    for (var li = 0; hasRecv && li < liveCollects.length; li++) {
       var lc = liveCollects[li].col;
       var cli = null, cn = normName(lc.co);
       for (var rj = 0; rj < receivables.length; rj++) {

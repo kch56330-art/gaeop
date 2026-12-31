@@ -2455,7 +2455,7 @@ document.getElementById('stmtShareBtn').onclick = function () {
     var ym = imgMonth.slice(0, 4) + '년 ' + parseInt(imgMonth.slice(5), 10) + '월';
     titleEl.textContent = imgName + ' · ' + ym + ' 거래명세서';
     pdfEl.setAttribute('href', href);
-    pdfEl.onclick = function (ev) { ev.preventDefault(); var u = href; imgClose(); location.href = u; };
+    pdfEl.onclick = function () { setTimeout(imgClose, 0); };  /* 원래 링크 그대로(같은 창 · 미니앱은 앱이 링크 열기) — 창만 먼저 닫는다 */
     if (shareBtn) {
       var canShare = imgMonth === '2026-12' && canStatement(imgName);
       if (foot) foot.hidden = !canShare;
@@ -2470,6 +2470,7 @@ document.getElementById('stmtShareBtn').onclick = function () {
     return true;
   }
   document.addEventListener('click', function (ev) {
+    if (!/kch56330-art\.github\.io$/.test(location.hostname || '')) return;  /* 미니앱(pickle://) 안에서는 바깥 사진이 안 불러와져 원래 링크에 맡긴다 */
     var chip = ev.target && ev.target.closest ? ev.target.closest('a.lib-chip') : null;
     if (!chip || chip.classList.contains('share-mode')) return;
     var href = chip.getAttribute('href') || '';

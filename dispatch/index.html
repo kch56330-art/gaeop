@@ -2378,7 +2378,7 @@ document.getElementById('stmtShareBtn').onclick = function () {
 /* v55: 📂 자료실 거래처별 거래명세서 — '📤 링크 대신 이미지로 문자·카톡 보내기' 모드.
    켜면 12월 거래처 칩을 눌렀을 때 PDF를 여는 대신 그 거래처 거래명세서 PNG 를 만들어 공유 시트로 보낸다. */
 (function () {
-  let imgMode = false;
+  let imgMode = true;
   const toggles = Array.prototype.slice.call(document.querySelectorAll('[data-lib-share="2026-12"]'));
   function inDecBlock(el) {
     return !!(el && el.closest && (el.closest('.lib-stmt-month[data-stmt-month="2026-12"]') || el.closest('.lib-sec')));
@@ -2387,7 +2387,7 @@ document.getElementById('stmtShareBtn').onclick = function () {
     toggles.forEach(function (b) {
       b.classList.toggle('on', imgMode);
       b.setAttribute('aria-pressed', imgMode ? 'true' : 'false');
-      b.textContent = imgMode ? '📄 PDF로 보기로 돌아가기' : '📤 링크 대신 이미지로 문자·카톡 보내기';
+      b.textContent = imgMode ? '📤 이미지 발송 켜짐 · PDF 보기로 전환' : '📤 링크 대신 이미지로 문자·카톡 보내기';
     });
     document.querySelectorAll('.lib-chip').forEach(function (chip) {
       chip.classList.toggle('share-mode', imgMode && inDecBlock(chip));

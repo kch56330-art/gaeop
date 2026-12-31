@@ -40,6 +40,8 @@
   .btn-scan { display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--navy); color: #fff; border: 0; border-radius: 11px; padding: 13px 6px; font-size: 13px; font-weight: 900; cursor: pointer; text-align: center; }
   .btn-scan.alt { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
   .btn-scan:active { transform: translateY(1px); }
+  .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .scan-hint { margin: 8px 2px 0; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .scan-status { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 800; border-radius: 9px; padding: 8px 10px; line-height: 1.45; word-break: keep-all; }
   .scan-status.show { display: block; }
   .scan-status.sending { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
@@ -129,13 +131,13 @@
 </head>
 <body>
 <div class="topbar">
-  <div class="tb-l"><span class="tb-title">🧾 매출</span><span class="tb-ver" aria-label="화면 버전 3">v3</span></div>
+  <div class="tb-l"><span class="tb-title">🧾 매출</span><span class="tb-ver" aria-label="화면 버전 4">v4</span></div>
   <a class="tb-back" href="../index.html?staff=1">← 직원홈</a>
 </div>
 <div class="topnav">
   <a href="../index.html?staff=1">← 직원홈</a>
   <a href="../dispatch/?v=56">📊 사업성과</a>
-  <a class="on" href="./?v=3">🧾 매출</a>
+  <a class="on" href="./?v=4">🧾 매출</a>
   <a href="../collection/?v=2&tab=income">💰 수입</a>
   <a href="../expense/?v=1">💸 지출</a>
   <a href="../dispatch/?v=56#lib">📂 자료실</a>
@@ -156,11 +158,12 @@
       <h2>📷 작업확인서 스캔</h2>
       <p class="sub">작업확인서 사진·PDF를 올리면 1~2초 안에 자동 판독해 <b>일월 · 거래회사 · 내용 · 시간 · 금액 · 작업자 · 비고</b> 7칸으로 풀어 정리표에 바로 보여 줍니다. 틀린 칸은 <b>✏️ 수정</b>으로 고치세요.</p>
       <div class="scan-btns">
-        <label class="btn-scan" for="camInput">📸 카메라로 촬영</label>
-        <label class="btn-scan alt" for="galInput">🖼️ 갤러리·PDF 선택</label>
+        <button type="button" class="btn-scan" onclick="pickScan('camInput')">📸 카메라로 촬영</button>
+        <button type="button" class="btn-scan alt" onclick="pickScan('galInput')">🖼️ 갤러리·PDF 선택</button>
       </div>
-      <input type="file" id="camInput" accept="image/*,application/pdf" capture="environment" hidden>
-      <input type="file" id="galInput" accept="image/*,application/pdf" multiple hidden>
+      <input type="file" id="camInput" accept="image/*" capture="environment" class="sr-file" aria-label="카메라로 촬영">
+      <input type="file" id="galInput" accept="image/*,application/pdf" multiple class="sr-file" aria-label="갤러리·PDF 선택">
+      <p class="scan-hint">카메라가 안 열리면 오른쪽 ‘갤러리·PDF 선택’에서 카메라로 찍어 올리기 가능</p>
       <div id="scanStatus" class="scan-status" role="status"></div>
       <div class="btn-row">
         <button type="button" class="btn-add" id="openAddBtnScan" onclick="openAddModal()">＋ 추가</button>
@@ -864,7 +867,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     $('tabBtnSheet').setAttribute('aria-selected', !isScan ? 'true' : 'false');
     $('tabScan').hidden = !isScan;
     $('tabSheet').hidden = isScan;
-    try { history.replaceState(null, '', location.pathname + '?v=3&tab=' + currentTab); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + '?v=4&tab=' + currentTab); } catch (e) {}
     window.scrollTo(0, 0);
   }
 
@@ -1082,6 +1085,12 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
       return;
     }
   });
+  function pickScanFile(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    try { el.click(); } catch (e) {}
+  }
+
   $('camInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
   $('galInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
   $('saveAddBtn').onclick = saveAddedRow;
@@ -1102,6 +1111,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
 
   /* 인라인 onclick 에서 부를 수 있게 공개 */
   window.setTab = setTab;
+  window.pickScan = pickScanFile;
   window.openAddModal = openAddModal;
   window.closeAddModal = closeAddModal;
   window.closeEditModal = closeEditModal;

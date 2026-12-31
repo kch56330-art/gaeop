@@ -117,17 +117,17 @@
 </head>
 <body>
 <div class="topbar">
-  <div class="tb-l"><span class="tb-title">💸 지출</span><span class="tb-ver" aria-label="화면 버전 1">v1</span></div>
+  <div class="tb-l"><span class="tb-title">💸 지출</span><span class="tb-ver" aria-label="화면 버전 3">v3</span></div>
   <a class="tb-back" href="../index.html?staff=1">← 직원홈</a>
 </div>
 <div class="topnav">
   <a href="../index.html?staff=1">← 직원홈</a>
   <a href="../dispatch/?v=57">📊 사업성과</a>
-  <a href="../sales/?v=5">🧾 매출</a>
+  <a href="../sales/?v=6">🧾 매출</a>
   <a href="../collection/?v=3&tab=income">💰 수입</a>
-  <a class="on" href="./?v=1">💸 지출</a>
+  <a class="on" href="./?v=3">💸 지출</a>
   <a href="../dispatch/?v=57#lib">📂 자료실</a>
-  <a href="../records/support.html?v=7">📁 지원서류</a>
+  <a href="../records/support.html?v=8">📁 지원서류</a>
 </div>
 
 <div class="wrap">
@@ -144,8 +144,8 @@
     <h2>📷 영수증 스캔 <small>1~2초 자동 판독</small></h2>
     <p class="sub">영수증·지출 증빙을 찍거나 PDF를 고르면 1~2초 안에 자동 판독해 <b>날짜 · 가맹점 · 내역 · 금액 · 비고</b>로 풀어 줍니다. 틀린 칸은 <b>✏️ 수정</b>으로 고치세요.</p>
     <div class="scan-btns">
-      <label class="btn-scan" for="camInput">📸 카메라로 촬영</label>
-      <label class="btn-scan alt" for="galInput">🖼️ 갤러리·PDF 선택</label>
+      <button type="button" class="btn-scan" onclick="pickScan('camInput')">📸 카메라로 촬영</button>
+      <button type="button" class="btn-scan alt" onclick="pickScan('galInput')">🖼️ 갤러리·PDF 선택</button>
     </div>
     <input type="file" id="camInput" accept="image/*,application/pdf" capture="environment" hidden>
     <input type="file" id="galInput" accept="image/*,application/pdf" multiple hidden>
@@ -174,7 +174,7 @@
   <div class="quick-links">
     <a href="../?staff=1&quick=memo">📝 빠른 메모</a>
     <a href="../records/receipt.html?v=45">🧾 영수증 정리 화면</a>
-    <a href="../records/support.html?v=7">📁 지원서류 정리</a>
+    <a href="../records/support.html?v=8">📁 지원서류 정리</a>
     <a href="../dispatch/?v=57#lib">📂 자료실 PDF</a>
   </div>
 </div>
@@ -221,6 +221,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/live-sync.js"></script>
+<script src="../assets/cam-guide.js?v=202701010200"></script>
 <script>
 /* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
    Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
@@ -718,6 +719,22 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
   });
   $('camInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
   $('galInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
+  /* 2027-01-01: 카메라로 촬영은 앱 안 뷰파인더(네모 가이드선)로 — 권한 거부·미지원이면 기존 camInput(기본 카메라)로 폴백 */
+  function pickScanFile(id) {
+    if (id === 'camInput' && window.CamGuide) {
+      window.CamGuide.open({
+        title: '🧾 영수증 스캔',
+        hint: '네모 안에 영수증을 맞춰 주세요',
+        fallbackInputId: 'camInput',
+        galleryInputId: 'galInput',
+        onFile: function (file) { handleFiles([file]); }
+      });
+      return;
+    }
+    var el = document.getElementById(id);
+    if (!el) return;
+    try { el.click(); } catch (e) {}
+  }
   $('saveExpAddBtn').onclick = saveExpenseAdd;
   $('saveOcrBtn').onclick = saveOcrRow;
 
@@ -735,6 +752,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
 
   /* 인라인 onclick 에서 부를 수 있게 공개 */
   window.scrollToScan = scrollToScan;
+  window.pickScan = pickScanFile;
   window.openExpenseAdd = openExpenseAdd;
   window.closeExpenseAdd = closeExpenseAdd;
   window.closeOcrModal = closeOcrModal;

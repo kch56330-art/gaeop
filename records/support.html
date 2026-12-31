@@ -156,10 +156,10 @@
     <a class="back-home" href="./receipt.html?v=45">🧾 영수증</a>
     <a class="back-home" href="./memo.html?v=49">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=57">📊 사업성과</a>
-    <a class="back-home" href="../sales/?v=5">🧾 매출</a>
+    <a class="back-home" href="../sales/?v=6">🧾 매출</a>
     <a class="back-home" href="../collection/?v=3&tab=income">💰 수입</a>
-    <a class="back-home" href="../expense/?v=2">💸 지출</a>
-    <a class="back-home on" href="./support.html?v=7">📁 지원서류</a>
+    <a class="back-home" href="../expense/?v=3">💸 지출</a>
+    <a class="back-home on" href="./support.html?v=8">📁 지원서류</a>
   </div>
   <div class="wrap">
     <div class="head">
@@ -169,7 +169,8 @@
       </div>
       <div class="head-btns">
         <span class="ver">v6</span>
-        <a class="refresh scan" id="scanSupportBtn" href="../?staff=1&quick=doc" title="등록증·보험증·사업자등록증 등을 스캔해 올리기">📷 스캔</a>
+        <button type="button" class="refresh scan" id="scanSupportBtn" onclick="openSupportScan()" title="등록증·보험증·사업자등록증 등을 스캔해 올리기">📷 스캔</button>
+        <input type="file" id="supportCamInput" accept="image/*" capture="environment" hidden>
         <a class="refresh add" id="addSupportBtn" href="../?staff=1&quick=doc" title="지원서류 추가 (사진·PDF 업로드)">＋ 추가</a>
         <a class="refresh" href="./docs/support/supplier-all-20261231.pdf?v=202612311305" target="_blank" rel="noopener">📄 공급자 사업자등록증 모음 PDF</a>
         <button type="button" class="refresh" id="refreshBtn">🔄 새로고침</button>
@@ -226,6 +227,7 @@
   </div>
 
 <script src="../assets/live-sync.js"></script>
+<script src="../assets/cam-guide.js?v=202701010200"></script>
 <script>
 /* v48 (2026-12-29): '방금 올림 · 반영 대기'
    직원화면에서 저장(✅ 저장됨)한 작업확인서·영수증·메모를 15분 자동 정리(build2.py)를 기다리지 않고
@@ -1467,6 +1469,63 @@
     LiveSync.start({ support: true });
   }
   fetchSupport();
+})();
+</script>
+<script>
+/* 2027-01-01: 📷 스캔 — 앱 안 뷰파인더(네모 가이드선)로 찍어 [지원서류 메모 작성] 화면으로 사진을 넘긴다.
+   (권한 거부·미지원이면 supportCamInput 기본 카메라로 폴백) */
+(function () {
+  var HANDOFF_KEY = 'gaeop_doc_handoff_v1';
+  function toJpegDataUrl(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var sc = Math.min(1, 1800 / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cw, ch); cx.drawImage(img, 0, 0, cw, ch);
+          cb(c.toDataURL('image/jpeg', 0.84));
+        } catch (e) { cb(fr.result); }
+      };
+      img.onerror = function () { cb(fr.result); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { cb(''); };
+    fr.readAsDataURL(file);
+  }
+  function goDocComposer(dataUrl, name) {
+    try {
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ dataUrl: dataUrl, name: name || 'support_scan.jpg', at: Date.now() }));
+    } catch (e) {}
+    location.href = '../?staff=1&quick=doc';
+  }
+  window.openSupportScan = function () {
+    if (!window.CamGuide) { location.href = '../?staff=1&quick=doc'; return; }
+    window.CamGuide.open({
+      title: '📁 지원서류 스캔',
+      hint: '네모 안에 서류를 맞춰 주세요',
+      kind: 'doc',
+      fallbackInputId: 'supportCamInput',
+      autoFallback: true,
+      onFile: function (file) {
+        toJpegDataUrl(file, function (dataUrl) {
+          if (!dataUrl) { location.href = '../?staff=1&quick=doc'; return; }
+          goDocComposer(dataUrl, file && file.name);
+        });
+      }
+    });
+  };
+  var camIn = document.getElementById('supportCamInput');
+  if (camIn) camIn.addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    toJpegDataUrl(f, function (dataUrl) {
+      if (dataUrl) goDocComposer(dataUrl, f.name); else location.href = '../?staff=1&quick=doc';
+    });
+  });
 })();
 </script>
 </body>

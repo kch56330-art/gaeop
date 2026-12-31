@@ -2690,8 +2690,8 @@ function inlineEditForm(r, wrapClass) {
 function editControlHtml(r) {
   if (r && r.live) return '<span class="iedit-ctl"><span class="iedit-badge now" title="스캔 자동판독 → 화면 즉시 반영 · 엑셀 동기화 대기">⚡ 실시간 반영 · 동기화 대기</span></span>';
   const lk = lockDispatchRow(r);
-  if (lk) return '<span class="iedit-ctl"><span class="ilock-btn" title="' + esc(lk) + '">🔒 마감</span><a class="iedit-btn" href="../sales/?v=5&tab=sheet" title="매출 수정은 매출 정리표 한 곳에서">✏️ 매출표에서 수정</a></span>';
-  return '<span class="iedit-ctl"><a class="iedit-btn" href="../sales/?v=5&tab=sheet" title="매출 수정은 매출 작업내용정리표 한 곳에서만 (단일 원본 LiveSync.submitEdit)">✏️ 매출표에서 수정</a></span>';
+  if (lk) return '<span class="iedit-ctl"><span class="ilock-btn" title="' + esc(lk) + '">🔒 마감</span><a class="iedit-btn" href="../sales/?v=6&tab=sheet" title="매출 수정은 매출 정리표 한 곳에서">✏️ 매출표에서 수정</a></span>';
+  return '<span class="iedit-ctl"><a class="iedit-btn" href="../sales/?v=6&tab=sheet" title="매출 수정은 매출 작업내용정리표 한 곳에서만 (단일 원본 LiveSync.submitEdit)">✏️ 매출표에서 수정</a></span>';
 }
 
 function bindInlineEdits(area) {

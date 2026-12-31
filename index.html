@@ -271,6 +271,8 @@
     .staff-action-icon { font-size: 28px; line-height: 1; }
     .staff-action-label { font-size: 15px; font-weight: 800; color: var(--navy); }
     .staff-action-sub { font-size: 11px; color: var(--muted); }
+    .staff-action-sub.live-num { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 900; color: #047857; letter-spacing: -.01em; }
+    .staff-action-sub.live-num:empty { display: none; }
 
     /* Live Camera Overlay */
     .camera-overlay {
@@ -760,32 +762,36 @@
     <div class="staff-body">
       <!-- v48 (2026-12-31): 6대 메뉴 2×3 — 사업성과 / 매출 / 수입 / 지출 / 자료실 / 지원서류 -->
       <div class="staff-actions">
-        <a class="staff-action-btn" href="./dispatch/?v=56">
+        <a class="staff-action-btn" href="./dispatch/?v=57">
           <span class="staff-action-icon">📊</span>
           <span class="staff-action-label">사업성과</span>
           <span class="staff-action-sub">작업일보 · 성과</span>
+          <span class="staff-action-sub live-num" data-live-card="work"></span>
         </a>
-        <a class="staff-action-btn" href="./sales/?v=4">
+        <a class="staff-action-btn" href="./sales/?v=5">
           <span class="staff-action-icon">🧾</span>
           <span class="staff-action-label">매출</span>
           <span class="staff-action-sub">확인서 스캔 · 정리표</span>
+          <span class="staff-action-sub live-num" data-live-card="sales"></span>
         </a>
-        <a class="staff-action-btn" href="./collection/?v=2&tab=income">
+        <a class="staff-action-btn" href="./collection/?v=3&tab=income">
           <span class="staff-action-icon">💰</span>
           <span class="staff-action-label">수입</span>
           <span class="staff-action-sub">수금내역 · 미수</span>
+          <span class="staff-action-sub live-num" data-live-card="collection"></span>
         </a>
-        <a class="staff-action-btn" href="./expense/?v=1">
+        <a class="staff-action-btn" href="./expense/?v=2">
           <span class="staff-action-icon">💸</span>
           <span class="staff-action-label">지출</span>
           <span class="staff-action-sub">영수증 스캔 · 정산표</span>
+          <span class="staff-action-sub live-num" data-live-card="expense"></span>
         </a>
-        <a class="staff-action-btn" href="./dispatch/?v=56#lib">
+        <a class="staff-action-btn" href="./dispatch/?v=57#lib">
           <span class="staff-action-icon">📂</span>
           <span class="staff-action-label">자료실</span>
           <span class="staff-action-sub">명세서 · PDF 모음</span>
         </a>
-        <a class="staff-action-btn" href="./records/support.html?v=6">
+        <a class="staff-action-btn" href="./records/support.html?v=7">
           <span class="staff-action-icon">📁</span>
           <span class="staff-action-label">지원서류</span>
           <span class="staff-action-sub">등록증 · 차량 · 계약</span>
@@ -886,7 +892,7 @@
               <span id="memoPhotoStateText">📷 사진 1장이 함께 저장됩니다</span>
               <button type="button" onclick="removeMemoPhoto()">사진 빼기</button>
             </div>
-            <a class="memo-support-link" href="./records/support.html?v=6">📁 지원서류 정리 표 · ✏️ 수정하러 가기</a>
+            <a class="memo-support-link" href="./records/support.html?v=7">📁 지원서류 정리 표 · ✏️ 수정하러 가기</a>
           </div>
           <div id="smsPasteHint" class="sms-paste-hint"></div>
           <div id="smsPasteBox" class="sms-paste-box">
@@ -991,6 +997,8 @@
     <img id="imgModalView" src="" alt="확대 보기" style="max-width:94vw;max-height:86vh;border-radius:10px;background:#fff;" />
   </div>
 
+  <script src="./assets/store.js"></script>
+  <script src="./assets/live-sync.js"></script>
   <script>
     /* v42: 비밀번호를 차량번호 4자리 개인별로 나눈다 — 어느 폰(누가)에서 올렸는지 정확히 기록하기 위해.
        김차현은 8019 하나로 편집자(삭제 가능) 모드다. 옛 공용 1258 은 받지 않는다. */
@@ -3404,5 +3412,30 @@
   </script>
   <!-- v43: '저장됨' 풍선은 body 맨 끝에 두고 CSS 로 화면(뷰포트) 정중앙에 고정한다 -->
   <div id="savedToast" class="saved-toast" role="status" aria-live="polite"></div>
+  <script>
+  /* v48 (2026-12-31) 홈 카드 실시간 숫자 — 6개 화면과 같은 LiveSync.getState() 하나를 읽는다 (정본 시드는 assets/store.js) */
+  (function () {
+    function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+    function put(key, text) {
+      var els = document.querySelectorAll('[data-live-card="' + key + '"]');
+      for (var i = 0; i < els.length; i++) els[i].textContent = text;
+    }
+    function paint(st) {
+      if (!st || !st.stats) return;
+      var s = st.stats;
+      var liveW = s.liveWork ? (' · ⚡+' + s.liveWork) : '';
+      var liveS = (s.liveSuegeum || s.liveCost) ? (' · ⚡+' + ((s.liveSuegeum || 0) + (s.liveCost || 0))) : '';
+      put('work', '⚡ ' + s.workCount + '건 · ' + fmt(s.workAmount) + '원' + liveW);
+      put('sales', '⚡ ' + s.workCount + '건 · ' + fmt(s.workAmount) + '원' + liveW);
+      put('collection', '수금 ' + fmt(s.suegeumTotal) + '원 · 미수 ' + fmt(s.receivableTotal) + '원' + liveS);
+      put('expense', '지출 ' + fmt(s.costTotal) + '원 · ' + (s.costPaid || 0) + '건' + liveS);
+    }
+    if (window.LiveSync) {
+      LiveSync.onChange(paint);
+      LiveSync.start();
+      paint(LiveSync.getState());
+    }
+  })();
+  </script>
 </body>
 </html>

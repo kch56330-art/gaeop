@@ -155,11 +155,11 @@
     <a class="back-home" href="./?v=72">📋 작업확인서</a>
     <a class="back-home" href="./receipt.html?v=45">🧾 영수증</a>
     <a class="back-home" href="./memo.html?v=49">📝 메모</a>
-    <a class="back-home" href="../dispatch/?v=56">📊 사업성과</a>
-    <a class="back-home" href="../sales/?v=4">🧾 매출</a>
-    <a class="back-home" href="../collection/?v=2&tab=income">💰 수입</a>
-    <a class="back-home" href="../expense/?v=1">💸 지출</a>
-    <a class="back-home on" href="./support.html?v=6">📁 지원서류</a>
+    <a class="back-home" href="../dispatch/?v=57">📊 사업성과</a>
+    <a class="back-home" href="../sales/?v=5">🧾 매출</a>
+    <a class="back-home" href="../collection/?v=3&tab=income">💰 수입</a>
+    <a class="back-home" href="../expense/?v=2">💸 지출</a>
+    <a class="back-home on" href="./support.html?v=7">📁 지원서류</a>
   </div>
   <div class="wrap">
     <div class="head">
@@ -225,6 +225,7 @@
     </div>
   </div>
 
+<script src="../assets/live-sync.js"></script>
 <script>
 /* v48 (2026-12-29): '방금 올림 · 반영 대기'
    직원화면에서 저장(✅ 저장됨)한 작업확인서·영수증·메모를 15분 자동 정리(build2.py)를 기다리지 않고
@@ -827,6 +828,13 @@
   }
 
   function sendEdit(e, undo) {
+    /* v51 (2026-12-31): 화면에 LiveSync 단일 게이트웨이가 있으면 ✏️ 수정 전송도 그 큐 하나로 보낸다 */
+    if (window.LiveSync && window.LiveSync.markEditRaw) {
+      window.LiveSync.markEditRaw(e, !!undo, function (res) {
+        if (res && res.ok && !undo && E.edits[e.k] === e) { e.s = 1; if (res.state) e.state = res.state; writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+      });
+      return;
+    }
     var q = '&action=mark_edit'
       + '&k=' + encodeURIComponent(e.k)
       + '&kind=' + encodeURIComponent(e.kind)
@@ -865,7 +873,7 @@
           cur.state = 'applied'; changed = true;
         }
       }
-      if (changed) { writeLocal(); if (E.opts.onChange) E.opts.onChange(); }
+      if (changed) { writeLocal(); if (window.LiveSync && window.LiveSync.invalidate) window.LiveSync.invalidate(); if (E.opts.onChange) E.opts.onChange(); }
       schedulePoll();
     });
   }
@@ -1022,6 +1030,7 @@
     if (old && old.k !== k) { /* 다른 이름표의 옛 수정이 있으면 지운다 */ try { delete E.edits[old.k]; } catch (e0) {} }
     E.edits[k] = e;
     writeLocal();
+    if (window.LiveSync && window.LiveSync.invalidate) window.LiveSync.invalidate();
     if (E.opts.onChange) E.opts.onChange();       /* optimistic — 저장 누른 즉시 화면을 새 값으로 */
     sendEdit(e, false);
     showToast(kind === 'support_doc' ? '저장되었습니다 · 사월이 정리에 반영돼요' : '수정 저장됨 · 바로 반영', '#1d4ed8');
@@ -1035,6 +1044,7 @@
     if (!e) return false;
     delete E.edits[e.k];
     writeLocal();
+    if (window.LiveSync && window.LiveSync.invalidate) window.LiveSync.invalidate();
     if (E.opts.onChange) E.opts.onChange();
     sendEdit(e, true);
     showToast('수정 취소됨', '#64748b');
@@ -1101,9 +1111,9 @@
     '1tgazL2XJSkg7MX1_5stAW0Sh6R81MUsq': './docs/support/supplier-gwoncheolo.pdf',
     '1bVREquLhj7R7ZO-bT295CT6lTqwcIV_B': './docs/support/supplier-all-20261231.pdf'
   };
-  var BUILT_AT = '2026-12-31 18:07';
+  var BUILT_AT = '2026-12-31 22:19';
   var FIXED = ['공급자 사업자등록증', '거래회사 사업자등록증', '차량등록증', '임대사업 계약서', '각종 서류들', '면허증 · 교육이수증'];
-  var ST = { items: [], filter: '전체', loaded: false, error: '' };
+  var ST = { items: [], filter: '전체', loaded: false, error: '', views: {} };
   var VEHICLES = [{"plate": "경기04보5910", "model": "", "ton": "7톤", "owner": "김차현", "inspect": "2027-09-08", "insurance": "2027-09-12", "note": ""}, {"plate": "경기04보6386", "model": "", "ton": "7톤", "owner": "권철오", "inspect": "2028-07-04", "insurance": "2027-07-05", "note": ""}, {"plate": "004나7115", "model": "", "ton": "5톤", "owner": "김영건", "inspect": "2027-06-14", "insurance": "2027-06-13", "note": ""}, {"plate": "004마9349", "model": "", "ton": "3톤", "owner": "김영건", "inspect": "2027-04-06", "insurance": "2027-10-19", "note": ""}, {"plate": "경기04모8163", "model": "", "ton": "7톤", "owner": "유호섭", "inspect": "2027-01-13", "insurance": "2027-05-15", "note": ""}];
   var VEH_LOGS = {};
 
@@ -1179,6 +1189,17 @@
   }
 
   function viewOf(it) {
+    /* v7 (2026-12-31): LiveSync 단일 상태(서버 정보 + ✏️ 수정 최우선)가 있으면 그것을 그대로 그린다 */
+    if (window.LiveSync && it && it.fid) {
+      try {
+        var st = LiveSync.getState();
+        if (st && st.support) {
+          for (var si = 0; si < st.support.length; si++) {
+            if (st.support[si].item && st.support[si].item.fid === it.fid) return st.support[si].view;
+          }
+        }
+      } catch (e0) {}
+    }
     var base = baseOf(it);
     if (window.GaeopEdits) {
       try {
@@ -1375,9 +1396,20 @@
     document.head.appendChild(script);
   }
 
+  function syncSupport() {
+    if (!window.LiveSync) return;
+    var st = LiveSync.getState();
+    if (st && st.support) {
+      ST.items = st.support.map(function (x) { return x.item; });
+      ST.loaded = true; ST.error = '';
+      if (st.vehicles && st.vehicles.length) VEHICLES = st.vehicles;
+      paint(); renderVehicles();
+    }
+  }
   function fetchSupport() {
     ST.error = '';
     if (!ST.items.length) paintRows();
+    if (window.LiveSync) { LiveSync.refresh(true); return; }
     jsonp('&action=recent_support&max=200', function (res) {
       if (!res || !res.ok) {
         ST.loaded = true; ST.error = (res && res.error) ? res.error : '응답 없음'; paint(); return;
@@ -1425,9 +1457,15 @@
     fetchSupport();
   });
 
-  if (window.GaeopEdits) GaeopEdits.init('support_doc', { onChange: paint });
+  /* v7 (2026-12-31): LiveSync 단일 게이트웨이 — 새 지원서류 스캔·✏️ 수정·차량점검이 15분을 기다리지 않고 표·보유차량에 바로 반영된다 */
+  if (window.GaeopEdits) GaeopEdits.init('support_doc', { onChange: function () { if (window.LiveSync) { LiveSync.invalidate(); syncSupport(); } else paint(); } });
   renderVehicles();
   paint();
+  if (window.LiveSync) {
+    LiveSync.registerSeed({ vehicles: VEHICLES });
+    LiveSync.onChange(syncSupport);
+    LiveSync.start({ support: true });
+  }
   fetchSupport();
 })();
 </script>

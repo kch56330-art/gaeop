@@ -122,12 +122,12 @@
 </div>
 <div class="topnav">
   <a href="../index.html?staff=1">← 직원홈</a>
-  <a href="../dispatch/?v=56">📊 사업성과</a>
-  <a href="../sales/?v=4">🧾 매출</a>
-  <a href="../collection/?v=2&tab=income">💰 수입</a>
+  <a href="../dispatch/?v=57">📊 사업성과</a>
+  <a href="../sales/?v=5">🧾 매출</a>
+  <a href="../collection/?v=3&tab=income">💰 수입</a>
   <a class="on" href="./?v=1">💸 지출</a>
-  <a href="../dispatch/?v=56#lib">📂 자료실</a>
-  <a href="../records/support.html?v=6">📁 지원서류</a>
+  <a href="../dispatch/?v=57#lib">📂 자료실</a>
+  <a href="../records/support.html?v=7">📁 지원서류</a>
 </div>
 
 <div class="wrap">
@@ -165,7 +165,7 @@
   </div>
 
   <!-- 중간 정산 계산표 PDF -->
-  <a class="big-link" id="settleLink" href="../collection/?v=2&tab=settle">
+  <a class="big-link" id="settleLink" href="../collection/?v=3&tab=settle">
     <span class="bl-ico">📄</span>
     <span><b>중간 정산 계산표 PDF</b><small>지급일까지 지출만 반영 · 말일±2일이면 월고정비·관리비 포함 토글 · 3인 정산 · A4 저장/인쇄</small></span>
     <span class="bl-arrow">›</span>
@@ -174,8 +174,8 @@
   <div class="quick-links">
     <a href="../?staff=1&quick=memo">📝 빠른 메모</a>
     <a href="../records/receipt.html?v=45">🧾 영수증 정리 화면</a>
-    <a href="../records/support.html?v=6">📁 지원서류 정리</a>
-    <a href="../dispatch/?v=56#lib">📂 자료실 PDF</a>
+    <a href="../records/support.html?v=7">📁 지원서류 정리</a>
+    <a href="../dispatch/?v=57#lib">📂 자료실 PDF</a>
   </div>
 </div>
 
@@ -220,6 +220,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="../assets/live-sync.js"></script>
 <script>
 /* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
    Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
@@ -396,6 +397,9 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
   var PEND_KEY = 'gaeop_expense_pending_v1';
   var TEST_MODE = C.TEST_MODE;
 
+  /* v48 실시간 단일 게이트웨이 — 정본 COST_ROWS 는 시드로만 넘기고, 비용내역은 LiveSync.getState().cost 하나만 읽는다 */
+  LiveSync.registerSeed({ cost: COST_ROWS });
+
   function $(id) { return document.getElementById(id); }
   var toastTimer = null;
   function toast(msg) {
@@ -421,17 +425,18 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     return '—';
   }
   function renderCost() {
+    var rows = LiveSync.getState().cost;   /* v48: 정본 + 영수증 OCR 즉시 반영 + 지출메모 + ✏️ 수정 */
     var total = 0, varTotal = 0, varCnt = 0, fixTotal = 0, fixCnt = 0;
-    COST_ROWS.forEach(function (r) {
+    rows.forEach(function (r) {
       var amt = Number(r.amt) || 0;
       total += amt;
       if (FIXED_RE.test(r.desc || '')) { fixCnt++; fixTotal += amt; } else { varCnt++; varTotal += amt; }
     });
-    $('costCount').textContent = COST_ROWS.length + '행 · ' + fmt(total) + '원';
-    $('costChips').innerHTML = '<span class="chip">전체 <b>' + COST_ROWS.length + '행</b> · <b>' + fmt(total) + '원</b></span>'
+    $('costCount').textContent = rows.length + '행 · ' + fmt(total) + '원';
+    $('costChips').innerHTML = '<span class="chip">전체 <b>' + rows.length + '행</b> · <b>' + fmt(total) + '원</b></span>'
       + '<span class="chip var">변동지출 <b>' + varCnt + '행</b> · <b>' + fmt(varTotal) + '원</b></span>'
       + '<span class="chip fix">월고정비·관리비 <b>' + fixCnt + '행</b> · <b>' + fmt(fixTotal) + '원</b></span>';
-    var items = COST_ROWS.map(function (r, i) { return { r: r, i: i }; });
+    var items = rows.map(function (r, i) { return { r: r, i: i }; });
     items.sort(function (x, y) {
       var d = String(y.r.d || '').localeCompare(String(x.r.d || ''));
       return d !== 0 ? d : (y.i - x.i);
@@ -440,10 +445,11 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
       var r = o.r, amt = Number(r.amt) || 0, isFix = FIXED_RE.test(r.desc || '');
       var payer = payerOf(r);
       var sub = [];
+      if (r.live) sub.push('⚡ 실시간 반영 · 엑셀 동기화 대기');
       if (payer !== '—') sub.push(payer + ' 지출');
       else if (!amt) sub.push('금액 미입력');
       if (r.note) sub.push(r.note);
-      return '<div class="cost-row' + (isFix ? ' fix' : '') + '" data-fixed="' + (isFix ? '1' : '0') + '">'
+      return '<div class="cost-row' + (isFix ? ' fix' : '') + (r.live ? ' live' : '') + '" data-fixed="' + (isFix ? '1' : '0') + '">'
         + '<div class="cr-top"><span class="cr-date">' + esc(r.d || '') + '</span>'
         + '<span class="cr-badge ' + (isFix ? 'fix">월고정비·관리비' : 'var">변동지출') + '</span>'
         + '<span class="cr-amt' + (amt ? '' : ' zero') + '">' + (amt ? fmt(amt) + '원' : '미입력') + '</span></div>'
@@ -646,8 +652,8 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     if (fields.amount !== null && (isNaN(fields.amount) || fields.amount < 0)) { toast('금액 값이 숫자가 아니에요'); return; }
     var key = editKeyForScan(scan);
     closeOcrModal();
-    C.saveOcrEdit('receipt', key, scan, fields, function () { renderScanList(); });
-    renderScanList();
+    LiveSync.submitEdit('receipt', key, { at: C.kstNow(), up: scan.at || '', staff: scan.staff || '', title: scan.title || '', fid: scan.fid || '' }, fields, function () { renderScanList(); renderCost(); });
+    renderScanList(); renderCost();
     toast('수정 저장됨 · 바로 반영');
   }
 
@@ -689,7 +695,9 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     try { localStorage.setItem(PEND_KEY, JSON.stringify(list.slice(0, 12))); } catch (e) {}
     closeExpenseAdd();
     renderPending();
-    toast(TEST_MODE ? '🧪 테스트 저장 — 이 기기에만 남겼어요' : '저장됨 · 사월이가 5분 안에 비용내역표에 반영해');
+    /* v48: 방금 올린 지출메모를 즉시 LiveSync로 당겨와 비용 합계에 바로 반영 */
+    if (!TEST_MODE) LiveSync.refresh(true);
+    toast(TEST_MODE ? '🧪 테스트 저장 — 이 기기에만 남겼어요' : '저장됨 · ⚡ 바로 반영 — 엑셀 동기화는 15분 안에');
   }
 
   /* ══════════ 이벤트 ══════════ */
@@ -719,6 +727,9 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
   renderPending();
   recomputeScans();
   renderScanList();
+  /* v48 실시간 단일 게이트웨이 — 상태가 바뀌면(영수증 OCR·지출메모·✏️ 수정) 합계를 그 자리에서 다시 그린다 */
+  LiveSync.onChange(function () { renderCost(); renderScanList(); });
+  LiveSync.start();
   fetchRecentNow(recentSince);
   setInterval(function () { if (!document.hidden) fetchRecentNow(recentSince); }, 60000);
 

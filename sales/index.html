@@ -104,6 +104,14 @@
   table.t7 tbody tr.ocr-row { background: #f0fdf4; }
   table.t7 tfoot tr.sumrow td { background: #f1f5f9; font-weight: 900; font-size: 10px; border-top: 2px solid var(--navy); border-bottom: 0; padding: 6px 2px; color: var(--navy); white-space: nowrap; }
   table.t7 tfoot tr.sumrow td.c-work { text-align: left; }
+  /* v48 (2026-12-31) 차현님 확정: 지원서류 v6 처럼 사방 선명한 격자선 — 가로·세로 1px + 헤더 굵은 하단 선 */
+  table.t7 th, table.t7 td { border: 1px solid #cbd5e1; }
+  table.t7 thead th { border: 1px solid #94a3b8; border-bottom: 2px solid #64748b; box-shadow: inset 0 -2px 0 #64748b; }
+  table.t7 tfoot tr.sumrow td { border-top: 2px solid #64748b; border-bottom: 1px solid #94a3b8; }
+  table.t7 .flag { padding: 0 2px; font-size: 9px; margin-right: 0; }
+  /* 6열 정리표 — 비고 열을 뺀 6칸(날짜·거래처·작업내용·시간·금액·작업자) + 수정 단추 */
+  table.t6 td.c-client { white-space: normal; }
+  table.t6 td.c-work .clamp { -webkit-line-clamp: 3; }
   .flag { display: inline-block; font-size: 8px; font-weight: 900; border-radius: 4px; padding: 1px 3px; margin-bottom: 1px; white-space: nowrap; }
   .flag.add { background: #dcfce7; color: #166534; }
   .flag.ed { background: #fef3c7; color: #92400e; }
@@ -136,12 +144,12 @@
 </div>
 <div class="topnav">
   <a href="../index.html?staff=1">← 직원홈</a>
-  <a href="../dispatch/?v=56">📊 사업성과</a>
+  <a href="../dispatch/?v=57">📊 사업성과</a>
   <a class="on" href="./?v=4">🧾 매출</a>
-  <a href="../collection/?v=2&tab=income">💰 수입</a>
-  <a href="../expense/?v=1">💸 지출</a>
-  <a href="../dispatch/?v=56#lib">📂 자료실</a>
-  <a href="../records/support.html?v=6">📁 지원서류</a>
+  <a href="../collection/?v=3&tab=income">💰 수입</a>
+  <a href="../expense/?v=2">💸 지출</a>
+  <a href="../dispatch/?v=57#lib">📂 자료실</a>
+  <a href="../records/support.html?v=7">📁 지원서류</a>
 </div>
 
 <div class="wrap">
@@ -185,16 +193,16 @@
       </div>
       <button type="button" class="btn-add" id="openAddBtnSheet" onclick="openAddModal()">＋ 추가</button>
     </div>
-    <div class="sheet-hint">일월 | 거래회사 | 내용 | 시간 | 금액 | 작업자 | 비고 · 최신 날짜 위(내림차순) · 합계 맨 아래 · 마감된 건은 🔒 마감</div>
+    <div class="sheet-hint">날짜 | 거래처 | 작업내용 | 시간 | 금액 | 작업자 — 6칸 · 최신 날짜 위(내림차순) · 합계 맨 아래 · 마감된 건은 🔒 마감</div>
     <div id="ocrWrap" class="ocr-wrap"></div>
     <div class="tbl-box">
-      <table class="t7" id="sheetTable" aria-label="작업내용정리표 일월 거래회사 내용 시간 금액 작업자 비고">
+      <table class="t7 t6" id="sheetTable" aria-label="작업내용정리표 날짜 거래처 작업내용 시간 금액 작업자">
         <colgroup>
-          <col style="width:30px"><col style="width:50px"><col><col style="width:20px">
-          <col style="width:52px"><col style="width:40px"><col style="width:46px"><col style="width:34px">
+          <col style="width:38px"><col style="width:66px"><col><col style="width:26px">
+          <col style="width:64px"><col style="width:46px"><col style="width:36px">
         </colgroup>
         <thead>
-          <tr><th>일월</th><th>거래회사</th><th>내용</th><th>시간</th><th>금액</th><th>작업자</th><th>비고</th><th>수정</th></tr>
+          <tr><th>날짜</th><th>거래처</th><th>작업내용</th><th>시간</th><th>금액</th><th>작업자</th><th>수정</th></tr>
         </thead>
         <tbody id="sheetBody"></tbody>
         <tfoot id="sheetFoot"></tfoot>
@@ -202,7 +210,7 @@
     </div>
     <div class="foot-links">
       <a href="../records/?v=74">📂 작업확인서 스캔 정리 화면 (✏️ 수정 · 🗑 삭제 도장)</a>
-      <a href="../dispatch/?v=56">📊 사업성과(작업일보)에서 거래처별 · 작업자별로 보기 ›</a>
+      <a href="../dispatch/?v=57">📊 사업성과(작업일보)에서 거래처별 · 작업자별로 보기 ›</a>
     </div>
   </section>
 </div>
@@ -274,6 +282,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="../assets/live-sync.js"></script>
 <script>
 /* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
    Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
@@ -451,6 +460,9 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
   var PEOPLE = ['김차현', '권철오', '김영건'];
   var TEST_MODE = C.TEST_MODE;
 
+  /* v48 실시간 단일 게이트웨이: 정본(BASE_ROWS)은 시드로만 넘기고, 표·합계는 LiveSync.getState() 하나만 읽는다 */
+  LiveSync.registerSeed({ work: BASE_ROWS });
+
   function $(id) { return document.getElementById(id); }
   var toastTimer = null;
   function toast(msg) {
@@ -517,11 +529,15 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     }
     return out;
   }
-  function notInSheetRows() { return getAddedRows().filter(function (x) { return !BASE_ROWS.some(function (b) { return isSameDispatch(b, x); }); }); }
+  function notInSheetRows() {
+    var ww = LiveSync.getState().work;
+    return getAddedRows().filter(function (x) { return !ww.some(function (b) { return isSameDispatch(b, x); }); });
+  }
+  /* v48: 표에 그리는 모든 행은 LiveSync.getState().work 하나에서 온다 — 정본 + 스캔 OCR 즉시 반영 + ✏️ 수정 + 배차추가 */
   function getAllRows() {
     var added = notInSheetRows().map(function (x) { return Object.assign({}, x, { isAdded: true }); });
-    var base = BASE_ROWS.map(applyEditToRow);
-    /* v2: 최신 날짜가 맨 위 — 날짜 내림차순(12-31 → 12-01), 같은 날짜 안에서는 배차일보 원래 행 순서(id 오름차순) 그대로 */
+    var base = LiveSync.getState().work.slice();
+    /* 최신 날짜가 맨 위 — 날짜 내림차순(12-31 → 12-01), 같은 날짜 안에서는 id 오름차순 */
     return base.concat(added).sort(function (a, b) {
       if (a.date !== b.date) return String(b.date).localeCompare(String(a.date));
       return String(a.id).localeCompare(String(b.id));
@@ -790,22 +806,25 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     if (lk) return '<button type="button" class="row-edit lock" disabled aria-disabled="true" title="' + esc(lk) + '" aria-label="마감">🔒 마감</button>';
     return '<button type="button" class="row-edit" data-edit-id="' + esc(r.id) + '">✏️ 수정</button>';
   }
+  /* v48: 6열(날짜·거래처·작업내용·시간·금액·작업자) + 수정 — 비고 값은 수정 모달·장부에 그대로 보존하고 표에서는 뺀다 */
   function rowHtml(r) {
     var flag = '';
-    if (r.isAdded) flag = '<span class="flag add">＋추가</span> ';
-    else if (r.edited) flag = '<span class="flag ed">✏️</span> ';
-    var cls = r.isAdded ? 'added' : (r.edited ? 'edited' : '');
-    var title = r.isAdded ? '이 기기에서 ＋ 추가한 행' : (r.edited ? ('✏️ 수정 ' + (r.editState === 'applied' ? '반영됨' : '앱 즉시 반영됨 · 드라이브 동기화 대기')) : '');
+    if (r.live) flag = '<span class="flag live" title="스캔 자동판독 → 화면 즉시 반영 · 엑셀 동기화 대기">⚡</span>';
+    else if (r.isAdded) flag = '<span class="flag add" title="이 기기에서 ＋ 추가한 행">＋</span>';
+    else if (r.edited) flag = '<span class="flag ed" title="✏️ 수정">✏</span>';
+    var cls = r.live ? 'live' : (r.isAdded ? 'added' : (r.edited ? 'edited' : ''));
+    var title = r.live ? '⚡ 스캔 자동판독 → 즉시 반영 · 엑셀 동기화 대기' : (r.isAdded ? '이 기기에서 ＋ 추가한 행' : (r.edited ? ('✏️ 수정 ' + (r.editState === 'applied' ? '반영됨' : '앱 즉시 반영됨 · 드라이브 동기화 대기')) : ''));
+    if (r.edited && r.editSummary) title += ' · ' + r.editSummary;
+    if (r.note) title += ' · 비고: ' + r.note;
     var h = (r.hours === null || r.hours === undefined || r.hours === '') ? '—' : String(r.hours);
     var a = (r.amount === null || r.amount === undefined || r.amount === '') ? '—' : fmt(r.amount);
     return '<tr class="' + cls + '" data-row-id="' + esc(r.id) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>'
-      + '<td class="c-date">' + esc(dateShort(r.date)) + '</td>'
+      + '<td class="c-date">' + flag + esc(dateShort(r.date)) + '</td>'
       + '<td class="c-client"><span class="clamp">' + esc(r.client || '—') + '</span></td>'
       + '<td class="c-work"><div class="clamp" title="' + esc(r.work || '') + '">' + esc(r.work || '—') + '</div></td>'
       + '<td class="c-h">' + esc(h) + '</td>'
       + '<td class="c-amt">' + esc(a) + '</td>'
       + '<td class="c-worker">' + esc(r.worker || '—') + '</td>'
-      + '<td class="c-note">' + flag + '<span class="clamp" title="' + esc(r.note || '') + '">' + esc(r.note || '—') + '</span></td>'
       + '<td class="c-act">' + btnCell(r) + '</td>'
       + '</tr>';
   }
@@ -815,7 +834,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     var cnt = rows.length, th = 0, ta = 0;
     rows.forEach(function (r) { th += Number(r.hours) || 0; ta += Number(r.amount) || 0; });
     var thRound = Math.round(th * 10) / 10;
-    $('sheetFoot').innerHTML = '<tr class="sumrow"><td colspan="3" class="c-work">합계 ' + cnt + '건</td><td>' + thRound + 'h</td><td>' + fmt(ta) + '</td><td colspan="3">' + esc((META && META.month_label) || '12월') + ' · 최신 날짜 위(내림차순)</td></tr>';
+    $('sheetFoot').innerHTML = '<tr class="sumrow"><td colspan="3" class="c-work">합계 ' + cnt + '건</td><td>' + thRound + 'h</td><td>' + fmt(ta) + '</td><td colspan="2">' + esc((META && META.month_label) || '12월') + ' · 실시간</td></tr>';
     $('sheetMeta').textContent = ((META && META.month_label) || '12월') + ' · ' + cnt + '건 · ' + thRound + 'h · ' + fmt(ta) + '원 · 최신 날짜 위(내림차순)';
   }
   function renderOcrWrap() {
@@ -867,7 +886,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     $('tabBtnSheet').setAttribute('aria-selected', !isScan ? 'true' : 'false');
     $('tabScan').hidden = !isScan;
     $('tabSheet').hidden = isScan;
-    try { history.replaceState(null, '', location.pathname + '?v=4&tab=' + currentTab); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + '?v=5&tab=' + currentTab); } catch (e) {}
     window.scrollTo(0, 0);
   }
 
@@ -930,25 +949,23 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     $('eWorker').value = r.worker || '';
     $('eNote').value = r.note || '';
     $('workerList').innerHTML = workerOptions().map(function (w) { return '<option value="' + esc(w) + '"></option>'; }).join('');
+    /* v48: 금액이 비어 있으면 공급받는자 단가로 즉시 자동 계산 — 거래처·시간·날짜를 바꾸면 바로 다시 채운다 (LiveSync 단가표) */
+    var autoAmt = String($('eAmount').value).trim() === '';
+    function recalcAmt() {
+      if (!autoAmt) return;
+      var v = LiveSync.autoAmount($('eClient').value.trim(), $('eHours').value.trim(), $('eDate').value || C.todayKST());
+      if (v !== null) $('eAmount').value = v;
+    }
+    $('eAmount').oninput = function () { autoAmt = String($('eAmount').value).trim() === ''; };
+    $('eClient').oninput = recalcAmt; $('eHours').oninput = recalcAmt; $('eDate').onchange = recalcAmt;
+    if (autoAmt) recalcAmt();
     $('editModal').classList.add('open');
   }
   function closeEditModal() { $('editModal').classList.remove('open'); editingId = null; }
   function sendEditRecord(rec) {
+    /* v48: 보내는 곳은 LiveSync.submitEdit 하나 — (옛 경로 호환용) */
     if (TEST_MODE) return;
-    var q = '&action=mark_edit&k=' + encodeURIComponent(rec.k) + '&kind=dispatch'
-      + '&at=' + encodeURIComponent(rec.at || '') + '&up=' + encodeURIComponent(rec.at || '')
-      + '&staff=&title=' + encodeURIComponent('작업일보 ' + rec.id) + '&fid='
-      + '&fields=' + encodeURIComponent(JSON.stringify(rec.fields || {}));
-    C.jsonp(q, function (res) {
-      if (res && res.ok) {
-        var cur = getEditRecord(rec.id);
-        if (cur && cur.updated === rec.updated) {
-          cur.s = 1; cur.state = res.state || 'pending';
-          if (res.ed && res.ed.updated) cur.updated = res.ed.updated;
-          setEditRecord(rec.id, cur);
-        }
-      }
-    });
+    LiveSync.submitEdit('dispatch', rec.k, { at: rec.at, up: rec.at, title: '작업일보 ' + rec.id }, rec.fields, function () { renderAll(); });
   }
   function saveEditRow() {
     if (!editingId) return;
@@ -982,19 +999,26 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
       closeEditModal(); renderAll(); toast('저장되었습니다'); return;
     }
 
+    /* ⚡ 실시간(스캔 OCR) 행 — 작업확인서 수정 열쇠(work_sheet:f:<fid>)로 단일 큐에 넣는다 */
+    if (row.live && row.fid) {
+      closeEditModal();
+      LiveSync.submitEdit('work_sheet', 'work_sheet:f:' + row.fid, { at: C.kstNow(), up: row.ocrAt || '', staff: C.currentStaff(), title: '작업확인서', fid: row.fid }, fields, function () { renderAll(); });
+      renderAll(); toast('수정 저장됨 · 바로 반영');
+      return;
+    }
     var base = BASE_ROWS.filter(function (b) { return b.id === id; })[0];
     var lkOld = lockDispatchRow(base || row);
     if (lkOld) { closeEditModal(); renderAll(); toast('🔒 마감된 건은 수정할 수 없어요 · ' + lkOld); return; }
     var lkNew = lockDispatchRow({ date: fields.date, client: fields.client });
     if (lkNew) { toast('🔒 마감된 구간으로는 옮길 수 없어요 · ' + lkNew); return; }
+    var curEd = LiveSync.getState().edits['dispatch:r:' + id];
     var same = base && EDIT_FIELDS.every(function (k) { return String(base[k] == null ? '' : base[k]) === String(fields[k] == null ? '' : fields[k]); });
-    if (same && !getEditRecord(id)) { closeEditModal(); renderAll(); toast('변경된 내용이 없어요'); return; }
+    if (same && !curEd) { closeEditModal(); renderAll(); toast('변경된 내용이 없어요'); return; }
 
     var now = C.kstNow();
-    var rec = { id: id, kind: 'dispatch', k: 'dispatch:r:' + id, fields: fields, state: 'pending', at: now, updated: now, s: 0 };
-    setEditRecord(id, rec);
+    /* ✏️ 매출 수정은 오직 이 표(sales 7열→6열 작업내용정리표)에서만 — 단일 큐 LiveSync.submitEdit */
+    LiveSync.submitEdit('dispatch', 'dispatch:r:' + id, { at: now, up: now, staff: C.currentStaff(), title: '작업일보 ' + id }, fields, function () { renderAll(); });
     closeEditModal(); renderAll(); toast('저장되었습니다');
-    sendEditRecord(rec);
   }
 
   /* ══════════ ✏️ 수정 모달 — OCR 판독 항목 ══════════ */
@@ -1024,6 +1048,16 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     }
     $('oWorker').value = r.worker || '';
     $('oNote').value = r.note || '';
+    /* v48: 금액 빈칸이면 공급받는자 단가(시간 × 단가)로 즉시 자동 계산 */
+    var autoO = String($('oAmount').value).trim() === '';
+    function recalcO() {
+      if (!autoO) return;
+      var v = LiveSync.autoAmount($('oClient').value.trim(), $('oHours').value.trim(), $('oDate').value || C.todayKST());
+      if (v !== null) $('oAmount').value = v;
+    }
+    $('oAmount').oninput = function () { autoO = String($('oAmount').value).trim() === ''; };
+    $('oClient').oninput = recalcO; $('oHours').oninput = recalcO; $('oDate').onchange = recalcO;
+    if (autoO) recalcO();
     $('ocrModal').classList.add('open');
   }
   function closeOcrModal() { $('ocrModal').classList.remove('open'); ocrEditing = null; }
@@ -1042,35 +1076,13 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     if (fields.amount !== null && (isNaN(fields.amount) || fields.amount < 0)) { toast('금액 값이 숫자가 아니에요'); return; }
     var key = editKeyForScan(scan);
     closeOcrModal();
-    C.saveOcrEdit('work_sheet', key, scan, fields, function () { renderAll(); });
+    LiveSync.submitEdit('work_sheet', key, { at: C.kstNow(), up: scan.at || '', staff: scan.staff || '', title: scan.title || '', fid: scan.fid || '' }, fields, function () { renderAll(); });
     renderAll();
     toast('수정 저장됨 · 바로 반영');
   }
 
   /* ══════════ 서버 ✏️ 수정 기록 동기화(dispatch kind) ══════════ */
-  function fetchRemoteEdits() {
-    C.jsonp('&action=get_edits', function (res) {
-      if (!res || !res.ok || !res.edits) return;
-      var changed = false, remote = res.edits;
-      for (var k in remote) {
-        var e = remote[k];
-        if (!e || e.kind !== 'dispatch') continue;
-        var id = String(e.k || '').replace(/^dispatch:r:/, '');
-        if (!id) continue;
-        var cur = getEditRecord(id);
-        if (!cur) {
-          if (!BASE_ROWS.some(function (b) { return b.id === id; })) continue;
-          setEditRecord(id, { id: id, kind: 'dispatch', k: e.k, fields: e.fields || {}, state: e.state === 'applied' ? 'applied' : 'pending', at: e.at || '', updated: e.updated || '', s: 1 });
-          changed = true;
-        } else if (cur.s === 1 && e.state === 'applied' && cur.state !== 'applied') {
-          cur.state = 'applied'; cur.updated = e.updated || cur.updated; setEditRecord(id, cur); changed = true;
-        } else if (cur.s === 1 && e.updated && cur.updated && e.updated !== cur.updated) {
-          cur.fields = e.fields || cur.fields; cur.state = e.state === 'applied' ? 'applied' : 'pending'; cur.updated = e.updated; setEditRecord(id, cur); changed = true;
-        }
-      }
-      if (changed) renderAll();
-    });
-  }
+  function fetchRemoteEdits() { /* v48: 서버 ✏️ 수정 기록은 LiveSync(action=live → edits)가 유일하게 읽는다 */ }
 
   /* ══════════ 이벤트 묶기 ══════════ */
   document.addEventListener('click', function (ev) {
@@ -1105,8 +1117,11 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
   recomputeScans();
   renderAll();
   if (initTab === 'sheet' || location.hash === '#sheet') setTab('sheet'); else setTab('scan');
-  fetchRecentNow(recentSince, function () { fetchRemoteEdits(); });
-  /* 다른 탭/폰에서 올린 스캔이 있으면 1분마다 조용히 최신화 */
+  /* v48 실시간 — 단일 게이트웨이. 상태가 바뀌면(스캔 판독·수정·메모) 표·합계를 그 자리에서 다시 그린다 */
+  LiveSync.onChange(function () { recomputeScans(); renderAll(); });
+  LiveSync.start();
+  fetchRecentNow(recentSince);
+  /* 다른 탭/폰에서 올린 스캔 사진(썸네일)은 1분마다 조용히 최신화 */
   setInterval(function () { if (!document.hidden) fetchRecentNow(); }, 60000);
 
   /* 인라인 onclick 에서 부를 수 있게 공개 */

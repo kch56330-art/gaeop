@@ -254,7 +254,7 @@
     <a class="back-home" href="../index.html?staff=1">← 직원화면</a>
     <a class="back-home" href="../index.html?staff=1">📷 스캔으로</a>
     <a class="back-home" href="./?v=67">📋 작업확인서</a>
-    <a class="back-home" href="./memo.html?v=48">📝 메모</a>
+    <a class="back-home" href="./memo.html?v=49">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=53">📑 작업일보</a>
     <a class="back-home" href="./support.html?v=2">📁 지원서류</a>
   </div>
@@ -313,7 +313,7 @@
   var MAX_AGE_MS = 24 * 60 * 60 * 1000;      /* 하루 넘은 대기 건은 보여 주지 않는다 */
   var CAT_KEYS = ['수입', '지출', '매출', '예약', '기타'];
 
-  var S = { kind: '', opts: {}, remote: null, tried: false, lastFetch: 0 };
+  var S = { kind: '', opts: {}, remote: null, tried: false, lastFetch: 0, polls: 0, poll: null };
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   /* 'YYYY-MM-DD HH:MM' (한국시간) → UTC 기준 분(ms). 비교·뺄셈용 */
@@ -350,7 +350,9 @@
     }
     return {
       kind: S.kind, at: String(e.created_at || e.at || '').slice(0, 16), title: e.title || '', note: e.note || '',
-      staff: e.staff || '', fid: e.fid || '', image: e.image || '', from: from, id: e.id || e.fid || ''
+      staff: e.staff || '', fid: e.fid || '', image: e.image || '', from: from, id: e.id || e.fid || '',
+      /* v71: Gemini 자동 판독 결과 (Apps Script recent 응답의 ocr) */
+      ocr: e.ocr || null, ocr_ms: e.ocr_ms || 0, ocr_model: e.ocr_model || '', ocr_at: e.ocr_at || ''
     };
   }
 
@@ -377,12 +379,19 @@
         if (S.kind !== 'memo' && !it.image) return;
         /* 이 폰에서 올린 것이 이미 있으면(localStorage) 그쪽을 쓴다 — 같은 사람·같은 제목에 시각이 같거나 1분 경계를 넘은 경우)
            (다른 사람이 다른 시각에 올린 건 절대 합치지 않는다: 앞뒤 1분이라도 staff·title 이 다르면 다른 건) */
+        var merged = false;
         for (var i = 0; i < locals.length; i++) {
           var lt = parseMin(locals[i].at);
           if (lt != null && Math.abs(lt - t) <= 60000
               && String(locals[i].staff || '') === String(it.staff || '')
-              && String(locals[i].title || '') === String(it.title || '')) return;
+              && String(locals[i].title || '') === String(it.title || '')) {
+            /* v71: 이 폰에서 올린 것에도 다른 폰/서버가 붙인 판독 결과(ocr)·fid 를 얹는다 */
+            if (!locals[i].fid && it.fid) locals[i].fid = it.fid;
+            if (!locals[i].ocr && it.ocr) { locals[i].ocr = it.ocr; locals[i].ocr_ms = it.ocr_ms || 0; locals[i].ocr_model = it.ocr_model || ''; }
+            merged = true; break;
+          }
         }
+        if (merged) return;
         remotes.push(it);
       });
     }
@@ -433,8 +442,8 @@
     return kept;
   }
 
-  function fetchRemote() {
-    if (S.tried) return;
+  function fetchRemote(refetch) {
+    if (S.tried && !refetch) return;
     S.tried = true;
     S.lastFetch = Date.now();
     var base = S.opts.builtAt ? S.opts.builtAt() : '';
@@ -453,6 +462,16 @@
       if (res && res.ok && res.items) {
         S.remote = res;
         if (S.opts.onChange) S.opts.onChange();
+      }
+      /* v71: 자동 판독(ocr)이 아직 안 붙은 방금 올림 건이 있으면 2초마다 다시 물어본다(최대 10번 ≈ 20초) */
+      if (S.kind === 'work_sheet' && S.polls < 10) {
+        var needOcr = false;
+        try { needOcr = compute().some(function (it) { return !it.ocr; }); } catch (e1) { needOcr = false; }
+        if (needOcr) {
+          S.polls++;
+          if (S.poll) clearTimeout(S.poll);
+          S.poll = setTimeout(function () { fetchRemote(true); }, 2000);
+        }
       }
     }
     window[cbName] = function (res) { finish(res); };
@@ -1140,7 +1159,7 @@
 })();
 </script>
 <script>
-const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-31 10:02"};
+const DATA = {"rows":[{"d":"2026-12-03","t":"11:14","m":"터미널주유소","x":"경유 #03 · 92.442L","a":170000,"p":"김차현","n":"KB국민카드","img":"r1203_01.jpg","fid":"1Qqfxa6732i9v5MmHgJNnq5ipyaRj2qU2"},{"d":"2026-12-03","t":"17:09","m":"터미널주유소","x":"경유 #03 · 101L","a":185739,"p":"김차현","n":"KB국민카드","img":"r1203_02.jpg","fid":"1SouwoOPQkaoWlW8IawSkhGP3awssO13w"},{"d":"2026-12-04","t":"07:50","m":"터미널주유소","x":"경유 #03 · 81.023L","a":149000,"p":"김영건","n":"KB국민카드","img":"r1204_03.jpg","fid":"1aTJTyUrNjMpWdmYCoqBORtSBx6uLyTE4"},{"d":"2026-12-08","t":"13:39","m":"터미널주유소","x":"경유 #02 · 81.567L","a":150000,"p":"김차현","n":"KB국민카드","img":"r1208_05.jpg","fid":"1yVFykqE374ylzB4Dp16yxNYLoVJ6Clny"},{"d":"2026-12-11","t":"","m":"HD현대오일뱅크","x":"경유 주유","a":196791,"p":"김차현","n":"현대오일뱅크","img":"r1211_04.jpg","fid":"1rLlAzz8n_Dup8aRajdMznuFVjgnRqtC9"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"요소수 6386","a":13000,"p":"김차현","n":"KB국민카드","img":"r1215_01.jpg","fid":"1Rp6mU59H_nzgApetIiwzkRqf8I6jmFNu"},{"d":"2026-12-15","t":"10:36","m":"터미널주유소","x":"경유 #03 · 100.056L","a":180000,"p":"김차현","n":"KB국민카드","img":"r1215_02.jpg","fid":"1QqFwUJXjQbw3Etf-ysV4qCvqMvgl9BDB"},{"d":"2026-12-15","t":"10:44","m":"터미널주유소","x":"경유 7115 · 83.38L","a":150000,"p":"김영건","n":"KB국민카드","img":"r1215_03.jpg","fid":"18g-htBCb8jGIHI8SXkluinPi7HpDX-CG"},{"d":"2026-12-17","t":"12:31","m":"HD현대오일뱅크","x":"경유 주유","a":204433,"p":"김차현","n":"현대카드","img":"r1217_01.jpg","fid":"1FML8_dBVsOQDnN84U-F4f0yJrCP8MAxe"},{"d":"2026-12-19","t":"08:06","m":"터미널주유소","x":"경유 #02 · 98.036L","a":176367,"p":"김차현","n":"KB국민카드","img":"r1219_02.jpg","fid":"1KJLfIvSN-9ROUg2MJSINWCqM87sHdBIR"},{"d":"2026-12-19","t":"16:57","m":"터미널주유소","x":"경유 (7115)","a":141000,"p":"김영건","n":"KB국민카드","img":"r1219_01.jpg","fid":"1UP7olIMwb8KbvqhyVYoG0LuXjtp8Wuzk"},{"d":"2026-12-23","t":"15:01","m":"탑골주유소","x":"경유 · 96.4L","a":174000,"p":"김차현","n":"KB국민카드","img":"r1223_01.jpg","fid":"1DpD5KT1XT-c3g5TC0GYbanuvCSQqrYHE"},{"d":"2026-12-25","t":"06:49","m":"교리주유소","x":"경유 · 111.173L","a":200000,"p":"김차현","n":"KB국민카드","img":"r1225_01.jpg","fid":"1Tufnp5sX0IO458WXbJvRxORVranrzQCc"},{"d":"2026-12-29","t":"07:13","m":"터미널주유소","x":"경유 94.497L (6386)","a":170000,"p":"김차현","n":"KB국민","img":"r1229_01.jpg","fid":"1BNScEVZnVOcyxWhygoy028AmHtaDh1qQ"},{"d":"2026-12-29","t":"09:01","m":"터미널주유소","x":"경유 72.818L (7115)","a":131000,"p":"김영건","n":"KB국민카드","img":"r1229_02.jpg","fid":"1DCmcW2gCpv4T3YBIukHDGlu1sy4mUF1B"}],"people":["김차현","권철오","김영건"],"folder":"1WEKH5f4RV4CcyTf3H0JSIHDmu6bNIDjn","builtAt":"2026-12-31 10:40"};
 const FOLDER = 'https://drive.google.com/drive/folders/' + DATA.folder;
 const FILE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
 

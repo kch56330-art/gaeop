@@ -783,7 +783,7 @@
           <span class="composer-head-left"><span id="composerTitle">메모 작성</span><span id="multiProgress" class="multi-progress"></span></span>
           <button type="button" class="btn-cancel" style="padding:6px 12px;font-size:12px;" onclick="closeComposer()">닫기</button>
         </div>
-        <a id="memoOrganizeLink" class="cam-organize-btn in-composer" href="./records/memo.html?v=48">
+        <a id="memoOrganizeLink" class="cam-organize-btn in-composer" href="./records/memo.html?v=49">
           <span>📝 메모 정리</span>
           <span class="arrow">›</span>
         </a>
@@ -899,7 +899,7 @@
       <strong id="cameraLabel">📋 작업확인서 스캔</strong>
       <button type="button" class="cam-alt-btn" onclick="closeCamera()">닫기</button>
     </div>
-    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=71">
+    <a id="camOrganizeLink" class="cam-organize-btn" href="./records/?v=72">
       <span id="camOrganizeLabel">📂 작업확인서 정리</span>
       <span class="arrow">›</span>
     </a>
@@ -1380,7 +1380,7 @@
       /* 스캔 화면 위쪽 '정리' 단추: 지금 찍는 종류의 정리 화면으로 바로 들어간다 */
       var org = document.getElementById('camOrganizeLink');
       var orgLabel = document.getElementById('camOrganizeLabel');
-      if (org) org.href = kind === 'work_sheet' ? './records/?v=71' : './records/receipt.html?v=44';
+      if (org) org.href = kind === 'work_sheet' ? './records/?v=72' : './records/receipt.html?v=45';
       if (orgLabel) orgLabel.textContent = kind === 'work_sheet' ? '📂 작업확인서 정리' : '🧾 영수증 정리';
       var fb = document.getElementById('cameraFallbackBox');
       if (fb) fb.classList.remove('show');

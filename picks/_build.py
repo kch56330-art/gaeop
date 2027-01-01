@@ -16,6 +16,11 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    # 📹 2027-01-01 인스타(테크유니 tech_unnie_secret 릴스, 댓글 526개)에서 확인한 지넷 사이드캠 2채널 사이드 블랙박스
+    # (쿠팡 파트너스 AF1559399 · 간편 링크 만들기 → 302 Location에서 상품ID 9783130261·itemId 29289355240·vendorItemId 96205133951·lptag=AF1559399 확인)
+    # 실시간 가격 확인 불가(쿠팡 403, 파트너스 상품검색 0건) → 0(카드에 "가격 확인 →"). 참고: lowestprice.kr 기록 2026-11-23 249,000원
+    ("gnet-sidecam-2ch-blackbox-wifi", "지넷 사이드캠 2채널 사이드 블랙박스 + WIFI 동글이 포함 측면 문콕 사각지대 사고 녹화 스마트폰 연동", "차량·생활", None, 0, None, None, None,
+     "https://link.coupang.com/a/jXgUSG6dlA", "downloads/2027-01-01_지넷_사이드캠_블랙박스/01_지넷_사이드캠_쿠팡대표이미지_1000.jpg"),
     # 🔧 2027-01-01 인스타(_bestitem_ 릴스 Dhmc5zYuqhV)에서 확인한 공툴즈 휴대용 에어타카 콤프레샤 2종
     # (쿠팡 파트너스 AF1559399 · 간편 링크 만들기로 생성 → 302 Location에서 상품ID·lptag=AF1559399 확인)
     # 가격·정가·할인율은 쿠팡 스토어프론트(추천템 모음😀, influencers.coupang.com 공개 검색) 2027-01-01 18:45 KST 값

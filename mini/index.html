@@ -252,6 +252,13 @@
   /* 2027-01-02: 수입 제목 옆 [분배구조: 현재모드] — 390px에서 수입 · 분배구조 · 수금 N건·금액 한 줄 정렬 */
   .incdist-headbtn { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--card); color: #1E3A5F; border: 1.5px solid #1E3A5F; }
   @media (prefers-color-scheme: dark) { .incdist-headbtn { color: #FFFFFF; border-color: #6BA4FF; } }
+  /* 2027-01-02: 지출내역·개인별매출표 상단 분배구조 배지 — 지금 적용 중인 모드 (누르면 분배구조 선택으로 이동) */
+  .incdist-badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .incdist-modebadge { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; width: auto; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #1E3A5F; background: #EEF3FA; color: #13304D; font-family: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .incdist-modebadge:active { transform: scale(.97); }
+  .incdist-modebadge[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) { .incdist-modebadge { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } }
+  .incdist-badge-note { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
   .collect-head .list-sum { margin-left: auto; flex: 0 1 auto; min-width: 0; font-size: 12px; white-space: nowrap; text-align: right; overflow: hidden; text-overflow: ellipsis; }
   .dist-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .dist-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 58px; padding: 0 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-align: left; }
@@ -441,6 +448,7 @@
   /* ---------- statement ---------- */
   .stmt-fields { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stmt-chips-empty { margin: 0; }
   .chip {
     display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
     min-height: 48px; padding: 8px 14px; border: 0; border-radius: 14px;
@@ -2171,6 +2179,9 @@
           <button type="button" class="btn sm ssm-close" id="salesSheetClose">‹ <span data-i18n="salesStmtBack">매출로</span></button>
           <h2 class="list-title" id="salesSheetTitle"></h2>
         </div>
+        <!-- 2027-01-02: 개인별매출표 — 지금 적용 중인 분배구조 배지 (누르면 분배구조 선택으로 이동) -->
+        <button type="button" class="incdist-modebadge" id="salesDistBadge" aria-haspopup="dialog" aria-label="분배구조" hidden>분배구조</button>
+        <p class="incdist-badge-note" id="salesDistNote" hidden></p>
         <div id="salesSheetMonthsView" class="tabpane">
           <p class="rep-sub" id="salesSheetSub"></p>
           <div id="salesSheetMonths" class="ssm-months"></div>
@@ -2252,7 +2263,9 @@
         <p class="empty-sub" data-i18n="stmtEmptySub">수금·미수 탭에서 거래처를 추가하거나, 작업일보에 거래처를 직접 입력해 보세요.</p>
       </div>
       <div id="stmtForm" class="tabpane">
-        <section class="card" aria-label="거래처별 거래명세서 PDF">
+        <!-- 2027-01-02: 차현님 지시("이부분삭제") — 거래처별 거래명세서 PDF 목록 카드 숨김.
+             거래명세서 자체 보기·인쇄·PDF 저장 로직(renderStmtPdfList·printClientStatementPdf)은 그대로 보존하므로 DOM 은 남기고 hidden 만 준다. -->
+        <section class="card" aria-label="거래처별 거래명세서 PDF" hidden>
           <h2 class="card-title" data-i18n="stmtPdfTitle">거래처별 거래명세서 PDF</h2>
           <p class="card-sub" data-i18n="stmtPdfSub">거래처 옆 📄 PDF를 누르면 그 거래처만의 A4 거래명세서를 바로 인쇄·PDF로 저장해요.</p>
           <div class="stmt-pdf-list" id="stmtPdfList"></div>
@@ -3365,6 +3378,8 @@
       dupMonthsBadge: '{n}개월 중복', collectAllUnpaid: '전체 미수', incomePaidSum: '수금 {n}건 · {v}', incomePaidNone: '수금 완료 내역 없음',
       btnPdfSave: '📄 PDF 저장·인쇄',
       stmtPdfTitle: '거래처별 거래명세서 PDF', stmtPdfSub: '거래처 옆 📄 PDF를 누르면 그 거래처만의 A4 거래명세서를 바로 인쇄·PDF로 저장해요.',
+      stmtNoPeriodClients: '이 기간에 매출이 있는 거래처가 없어요',
+      stmtNoPeriodClientsHint: '기간(시작일 ~ 종료일)을 바꾸면 그 기간에 매출이 있는 거래처만 여기에 보여요.',
       pdfBtnShort: '📄 PDF', fileWork: '사업성과', fileCollect: '수입', fileExpense: '지출', fileScan: '스캔증빙', fileScanAll: '전체',
       pdfWorkList: '작업 목록', pdfByDriver: '기사별 매출', pdfByClient: '거래처별 매출', pdfExpList: '지출 내역', pdfCatSum: '항목별 지출', pdfScanList: '스캔·증빙 정리 표', pdfCollectList: '수금·미수 내역',
       pdfColDate: '날짜', pdfColClient: '거래처', pdfColDriver: '기사', pdfColItem: '내용', pdfColQty: '수량', pdfColPrice: '단가', pdfColAmt: '금액', pdfColStatus: '상태', pdfColCnt: '건수', pdfColRev: '매출', pdfColPaid: '수금', pdfColUnpaid: '미수', pdfColCat: '항목', pdfColMemo: '메모', pdfColKind: '종류', pdfColTitle: '제목 / 거래처', pdfColDday: '만료·오일',
@@ -3373,7 +3388,7 @@
       ,salesDriverTitle: '개인별매출표', salesClientTitle: '거래처별매출표', salesStmtTitle: '거래명세서', salesUnpaidTitle: '미수금관리',
       salesDriverSub: '월을 누르면 그 달의 개인별매출표가 격자로 열려요.', salesClientSub: '월을 누르면 그 달의 거래처별매출표가 격자로 열려요.',
       salesStmtSub: '월을 누르면 거래처별 거래명세서 PDF가 펼쳐져요. 보낸 명세서는 🔒 발송 마감으로 잠겨요.',
-      salesMonthMetaDriver: '{c}명 · {n}건 · {v}', salesMonthMetaClient: '{c}곳 · {n}건 · {v}', salesMonthSent: '발송 마감 {k}건',
+      salesMonthMetaDriver: '{c}명 · {n}건 · {v}', salesMonthMetaDriverAll: '{n}건 · {v}', salesMonthMetaClient: '{c}곳 · {n}건 · {v}', salesMonthSent: '발송 마감 {k}건',
       salesSheetEmptyTitle: '표시할 매출이 없어요', salesSheetEmptySub: '매출을 입력하면 월별로 자동 정리돼요.', salesSheetPdfBtn: 'PDF 저장·인쇄',
       salesStmtBack: '매출로', salesStmtMonthBack: '월 목록', salesStmtGoLibrary: '자료실 거래명세서로 가기',
       salesStmtEmptyTitle: '저장된 거래명세서가 없어요', salesStmtEmptySub: "자료실의 거래명세서에서 '거래처별 저장'을 누르면 월별로 여기에 정리돼요.",
@@ -3404,11 +3419,17 @@
       incDistTitle: '분배구조', incDistBtn: '분배구조: {mode}', incDistCompany: '회사통합', incDistPersonal: '개인매출', incDistEqual: '균등분할',
       incDistHint: '방식을 고르면 수금 금액이 이 방식으로 바로 다시 나뉘어 저장돼요.',
       incDistManualNote: '직접 고친 칸 {n}개가 있어요 — 방식을 고르면 새 방식으로 다시 나눠요.',
-      incDistApplied: '분배구조 · {mode} 방식으로 다시 나눴어요',
+      incDistApplied: '분배구조 · {mode} — 수입·지출내역·개인별매출표에 함께 적용했어요',
       incDistNoteCompany: '회사통합 · 수금액을 개인별로 나누지 않고 회사 합계로 집계해요',
       incDistNotePersonal: '개인매출 · 수금 순서대로 그 시점의 개인별 남은 미수 잔액 비율로 나눠요',
       incDistNoteEqual: '균등분할 · 각 행 금액을 사람 열 수만큼 똑같이 나눠요',
       incDistFbEqual: '매출 기록이 없어 균등분할로 나눈 행: {n}건',
+      incDistBadgeAria: '분배구조 바꾸기 — 누르면 분배구조 선택으로 이동해요',
+      expSetFormulaCompany: '계산식 · 회사통합 — 지출을 사람별로 분배하지 않고 총합계만 보여 줘요 (지출 데이터·사람 열 입력은 그대로 보관 · 단위: 원)',
+      expSetFormulaPersonal: '계산식 · 개인매출 — 각자 본인이 쓴 금액 그대로 합계만 보여 줘요 · 균등분할·정산금액 없음 (단위: 원)',
+      salesDriverNoteCompany: '회사통합 — 개인별로 쪼개지 않고 이 달 전체 매출·수금·미수 합계만 보여 줘요',
+      salesDriverNotePersonal: '개인매출 — 잔액 비율 분배 없이 각자 본인 작업의 매출·수금·미수 그대로 보여 줘요',
+      salesDriverNoteEqual: '균등분할 — 수금액을 그 시점의 개인별 남은 미수 잔액 비율로 나눠 보여 줘요',
       incSetFormulaCompany: '계산식 · 회사통합 — 수금미입금액 없음 · 정산금액 = 합계 · 최종지급액 = 정산금액 − 지출정산금액 (단위: 원)',
       expSetTitle: '지출내역', expSetColDate: '월일', expSetColContent: '내용', expSetColAmt: '금액', expSetColNote: '비고',
       expSetBarHint: '열 이름을 누르면 이름 변경 · × 누르면 삭제', expSetColAdd: '열 추가', expSetDefCol: '사람 {n}',
@@ -3595,6 +3616,8 @@
       dupMonthsBadge: '{n} months overdue', collectAllUnpaid: 'All unpaid', incomePaidSum: 'Collected {n} · {v}', incomePaidNone: 'No collections yet',
       btnPdfSave: '📄 Save / print PDF',
       stmtPdfTitle: 'Statement PDF per client', stmtPdfSub: 'Tap 📄 PDF beside a client to print or save that client’s A4 statement at once.',
+      stmtNoPeriodClients: 'No client has sales in this period',
+      stmtNoPeriodClientsHint: 'Change the period (start ~ end) and only the clients with sales in that period appear here.',
       pdfBtnShort: '📄 PDF', fileWork: 'BusinessResults', fileCollect: 'Income', fileExpense: 'Expenses', fileScan: 'Scans', fileScanAll: 'All',
       pdfWorkList: 'Work list', pdfByDriver: 'Sales by driver', pdfByClient: 'Sales by client', pdfExpList: 'Expense list', pdfCatSum: 'Spending by category', pdfScanList: 'Scans · documents', pdfCollectList: 'Collections · unpaid',
       pdfColDate: 'Date', pdfColClient: 'Client', pdfColDriver: 'Driver', pdfColItem: 'Item', pdfColQty: 'Qty', pdfColPrice: 'Unit price', pdfColAmt: 'Amount', pdfColStatus: 'Status', pdfColCnt: 'Jobs', pdfColRev: 'Sales', pdfColPaid: 'Paid', pdfColUnpaid: 'Unpaid', pdfColCat: 'Category', pdfColMemo: 'Memo', pdfColKind: 'Type', pdfColTitle: 'Title / client', pdfColDday: 'Expiry · Oil',
@@ -3613,7 +3636,7 @@
       ,salesDriverTitle: 'Sales by worker', salesClientTitle: 'Sales by client', salesStmtTitle: 'Statements', salesUnpaidTitle: 'Unpaid',
       salesDriverSub: 'Tap a month to open that month’s sales-by-worker grid.', salesClientSub: 'Tap a month to open that month’s sales-by-client grid.',
       salesStmtSub: 'Tap a month to open each client’s statement PDF. Sent statements are locked (🔒 sent & locked).',
-      salesMonthMetaDriver: '{c} workers · {n} items · {v}', salesMonthMetaClient: '{c} clients · {n} items · {v}', salesMonthSent: '{k} sent & locked',
+      salesMonthMetaDriver: '{c} workers · {n} items · {v}', salesMonthMetaDriverAll: '{n} items · {v}', salesMonthMetaClient: '{c} clients · {n} items · {v}', salesMonthSent: '{k} sent & locked',
       salesSheetEmptyTitle: 'No sales to show', salesSheetEmptySub: 'Add sales and they are organized by month here.', salesSheetPdfBtn: 'Save · Print PDF',
       salesStmtBack: 'Sales', salesStmtMonthBack: 'Months', salesStmtGoLibrary: 'Go to Library statements',
       salesStmtEmptyTitle: 'No saved statements yet', salesStmtEmptySub: 'Tap “Save per client” in Library › Statements and they are listed here by month.',
@@ -3643,11 +3666,17 @@
       incDistTitle: 'Distribution', incDistBtn: 'Split: {mode}', incDistCompany: 'Company total', incDistPersonal: 'By sales', incDistEqual: 'Equal split',
       incDistHint: 'Pick a way to divide each collected amount right away.',
       incDistManualNote: '{n} cells edited by hand — picking a way recalculates them.',
-      incDistApplied: 'Distribution · recalculated by {mode}',
+      incDistApplied: 'Distribution · {mode} — applied to income, expenses and sales by worker',
       incDistNoteCompany: 'Company total · collected amounts are kept as one company total, not split per person',
       incDistNotePersonal: 'By sales · in collection order, split by each person\'s remaining unpaid balance at that time',
       incDistNoteEqual: 'Equal split · each row is divided equally across the people columns',
       incDistFbEqual: 'Rows split equally for lack of sales records: {n}',
+      incDistBadgeAria: 'Change distribution — opens the distribution options',
+      expSetFormulaCompany: 'Company total — expenses are not split per person; only the grand total is shown (expense data and people-column entries are kept · KRW)',
+      expSetFormulaPersonal: 'By sales — only the total of what each person actually spent is shown · no equal split or settled row (KRW)',
+      salesDriverNoteCompany: 'Company total — no per-person rows; only the month’s total sales, paid and unpaid',
+      salesDriverNotePersonal: 'By sales — each person’s own sales, paid and unpaid, without balance-ratio splitting',
+      salesDriverNoteEqual: 'Equal split — payments are divided by each person’s remaining unpaid balance at the time of each payment',
       incSetFormulaCompany: 'Settled = Total (no uncollected line in company total) · Final payout = Settled − Expense settled (KRW)',
       expSetTitle: 'Expense details', expSetColDate: 'Date', expSetColContent: 'Item', expSetColAmt: 'Amount', expSetColNote: 'Note',
       expSetBarHint: 'Tap a column name to rename · × to delete', expSetColAdd: 'Add column', expSetDefCol: 'Person {n}',
@@ -3834,6 +3863,8 @@
       dupMonthsBadge: '{n}个月重复', collectAllUnpaid: '全部未收', incomePaidSum: '已收 {n}件 · {v}', incomePaidNone: '暂无收款记录',
       btnPdfSave: '📄 保存·打印 PDF',
       stmtPdfTitle: '按客户的交易明细单 PDF', stmtPdfSub: '点击客户旁的 📄 PDF，即可直接打印·保存该客户的 A4 交易明细单。',
+      stmtNoPeriodClients: '该期间没有有业绩的客户',
+      stmtNoPeriodClientsHint: '更改期间（开始日 ~ 结束日）后，这里只显示该期间有业绩的客户。',
       pdfBtnShort: '📄 PDF', fileWork: '经营成果', fileCollect: '收入', fileExpense: '支出', fileScan: '扫描凭证', fileScanAll: '全部',
       pdfWorkList: '工作列表', pdfByDriver: '按司机销售额', pdfByClient: '按客户销售额', pdfExpList: '支出明细', pdfCatSum: '按项目支出', pdfScanList: '扫描·凭证整理表', pdfCollectList: '收款·未收明细',
       pdfColDate: '日期', pdfColClient: '客户', pdfColDriver: '司机', pdfColItem: '内容', pdfColQty: '数量', pdfColPrice: '单价', pdfColAmt: '金额', pdfColStatus: '状态', pdfColCnt: '件数', pdfColRev: '销售额', pdfColPaid: '收款', pdfColUnpaid: '未收', pdfColCat: '项目', pdfColMemo: '备注', pdfColKind: '种类', pdfColTitle: '标题 / 客户', pdfColDday: '到期·机油',
@@ -3852,7 +3883,7 @@
       ,salesDriverTitle: '按人员销售表', salesClientTitle: '按客户销售表', salesStmtTitle: '交易明细单', salesUnpaidTitle: '未收款管理',
       salesDriverSub: '点击月份即可打开该月的按人员销售表（网格）。', salesClientSub: '点击月份即可打开该月的按客户销售表（网格）。',
       salesStmtSub: '点击月份即可查看各客户的交易明细单 PDF。已发送的明细单会被锁定为 🔒 已发送锁定。',
-      salesMonthMetaDriver: '{c}人 · {n}件 · {v}', salesMonthMetaClient: '{c}处 · {n}件 · {v}', salesMonthSent: '已发送锁定 {k}件',
+      salesMonthMetaDriver: '{c}人 · {n}件 · {v}', salesMonthMetaDriverAll: '{n}件 · {v}', salesMonthMetaClient: '{c}处 · {n}件 · {v}', salesMonthSent: '已发送锁定 {k}件',
       salesSheetEmptyTitle: '没有可显示的销售', salesSheetEmptySub: '输入销售后将按月自动整理。', salesSheetPdfBtn: 'PDF 保存·打印',
       salesStmtBack: '销售', salesStmtMonthBack: '月份列表', salesStmtGoLibrary: '前往资料库交易明细单',
       salesStmtEmptyTitle: '还没有保存的交易明细单', salesStmtEmptySub: '在资料库的交易明细单中点击“按客户保存”后，就会按月整理在这里。',
@@ -3882,11 +3913,17 @@
       incDistTitle: '分配结构', incDistBtn: '分配结构: {mode}', incDistCompany: '公司合计', incDistPersonal: '个人业绩', incDistEqual: '平均分配',
       incDistHint: '选择方式后，收款金额会立即按该方式重新分配并保存。',
       incDistManualNote: '有 {n} 个手动修改的格子 — 重新选择方式将按新方式重新分配。',
-      incDistApplied: '分配结构 · 已按{mode}重新分配',
+      incDistApplied: '分配结构 · {mode} — 已同时应用到收入、支出明细与个人业绩表',
       incDistNoteCompany: '公司合计 · 收款不按个人拆分，汇总为公司合计',
       incDistNotePersonal: '个人业绩 · 按收款顺序，以当时各人剩余未收余额的比例分配',
       incDistNoteEqual: '平均分配 · 每行金额按人员列数平均分配',
       incDistFbEqual: '没有业绩记录而按平均分配的行: {n}件',
+      incDistBadgeAria: '更改分配结构 — 点击后打开分配结构选项',
+      expSetFormulaCompany: '公司合计 — 支出不按人分配，只显示总合计（支出数据与人员列输入原样保留 · 单位：韩元）',
+      expSetFormulaPersonal: '个人业绩 — 只显示各自实际支出金额的合计 · 无均摊·结算金额（单位：韩元）',
+      salesDriverNoteCompany: '公司合计 — 不按人拆分，只显示本月整体业绩·收款·未收合计',
+      salesDriverNotePersonal: '个人业绩 — 不按余额比例分配，原样显示各自本人工作的业绩·收款·未收',
+      salesDriverNoteEqual: '平均分配 — 收款额按收款时各人剩余未收余额比例分配显示',
       incSetFormulaCompany: '公司合计无未收行 · 结算额 = 合计 · 最终支付额 = 结算额 − 支出结算额（韩元）',
       expSetTitle: '支出明细', expSetColDate: '月日', expSetColContent: '内容', expSetColAmt: '金额', expSetColNote: '备注',
       expSetBarHint: '点列名可改名 · 点 × 可删除', expSetColAdd: '添加列', expSetDefCol: '人员 {n}',
@@ -4073,6 +4110,8 @@
       dupMonthsBadge: '{n}か月重複', collectAllUnpaid: '未収全体', incomePaidSum: '入金 {n}件・{v}', incomePaidNone: '入金履歴なし',
       btnPdfSave: '📄 PDF保存・印刷',
       stmtPdfTitle: '取引先別 取引明細書PDF', stmtPdfSub: '取引先の横の 📄 PDF を押すと、その取引先だけのA4取引明細書をすぐ印刷・PDF保存できます。',
+      stmtNoPeriodClients: 'この期間に売上のある取引先がありません',
+      stmtNoPeriodClientsHint: '期間（開始日 ~ 終了日）を変えると、その期間に売上のある取引先だけがここに表示されます。',
       pdfBtnShort: '📄 PDF', fileWork: '事業成果', fileCollect: '収入', fileExpense: '支出', fileScan: 'スキャン証憑', fileScanAll: 'すべて',
       pdfWorkList: '作業リスト', pdfByDriver: 'ドライバー別売上', pdfByClient: '取引先別売上', pdfExpList: '支出明細', pdfCatSum: '項目別支出', pdfScanList: 'スキャン・証憑整理表', pdfCollectList: '入金・未収明細',
       pdfColDate: '日付', pdfColClient: '取引先', pdfColDriver: 'ドライバー', pdfColItem: '内容', pdfColQty: '数量', pdfColPrice: '単価', pdfColAmt: '金額', pdfColStatus: '状態', pdfColCnt: '件数', pdfColRev: '売上', pdfColPaid: '入金', pdfColUnpaid: '未収', pdfColCat: '項目', pdfColMemo: 'メモ', pdfColKind: '種類', pdfColTitle: 'タイトル / 取引先', pdfColDday: '期限・オイル',
@@ -4091,7 +4130,7 @@
       ,salesDriverTitle: '個人別売上表', salesClientTitle: '取引先別売上表', salesStmtTitle: '取引明細書', salesUnpaidTitle: '未収金管理',
       salesDriverSub: '月を押すと、その月の個人別売上表（罫線格子）が開きます。', salesClientSub: '月を押すと、その月の取引先別売上表（罫線格子）が開きます。',
       salesStmtSub: '月を押すと取引先ごとの取引明細書 PDF が開きます。送信済みは 🔒 送信ロック になります。',
-      salesMonthMetaDriver: '{c}名 · {n}件 · {v}', salesMonthMetaClient: '{c}先 · {n}件 · {v}', salesMonthSent: '送信ロック {k}件',
+      salesMonthMetaDriver: '{c}名 · {n}件 · {v}', salesMonthMetaDriverAll: '{n}件 · {v}', salesMonthMetaClient: '{c}先 · {n}件 · {v}', salesMonthSent: '送信ロック {k}件',
       salesSheetEmptyTitle: '表示する売上がありません', salesSheetEmptySub: '売上を入力すると月別に自動で整理されます。', salesSheetPdfBtn: 'PDF 保存·印刷',
       salesStmtBack: '売上へ', salesStmtMonthBack: '月一覧', salesStmtGoLibrary: '書類室の取引明細書へ',
       salesStmtEmptyTitle: '保存された取引明細書がありません', salesStmtEmptySub: '書類室の取引明細書で「取引先別保存」を押すと、月別にここへ整理されます。',
@@ -4121,11 +4160,17 @@
       incDistTitle: '配分構造', incDistBtn: '配分構造: {mode}', incDistCompany: '会社合算', incDistPersonal: '個人売上', incDistEqual: '均等割り',
       incDistHint: '方式を選ぶと入金金額がすぐにその方式で配分し直され保存されます。',
       incDistManualNote: '手で直したセルが {n} 個あります — 方式を選ぶと新しく配分し直します。',
-      incDistApplied: '配分構造 · {mode}で配分し直しました',
+      incDistApplied: '配分構造 · {mode} — 収入・支出内訳・個人別売上表にまとめて適用しました',
       incDistNoteCompany: '会社合算 · 入金を個人別に分けず会社合計として集計します',
       incDistNotePersonal: '個人売上 · 入金順に、その時点の担当別の残り未収残高の比率で配分します',
       incDistNoteEqual: '均等割り · 各行の金額を担当列の数で均等に配分します',
       incDistFbEqual: '売上記録がなく均等割りで配分した行: {n}件',
+      incDistBadgeAria: '配分構造を変更 — 押すと配分構造の選択が開きます',
+      expSetFormulaCompany: '会社合算 — 支出を担当別に分けず合計のみ表示します（支出データ・担当列の入力はそのまま保存 · 単位：ウォン）',
+      expSetFormulaPersonal: '個人売上 — 各自が使った金額そのままの合計のみ表示 · 均等割り・精算額なし（単位：ウォン）',
+      salesDriverNoteCompany: '会社合算 — 担当別に分けず、この月全体の売上・入金・未収合計のみ表示します',
+      salesDriverNotePersonal: '個人売上 — 残高比率配分なしで、各自本人の作業の売上・入金・未収をそのまま表示します',
+      salesDriverNoteEqual: '均等割り — 入金額をその時点の担当別の残る未収残高の比率で分けて表示します',
       incSetFormulaCompany: '会社合算では入金未済行なし · 精算額 = 合計 · 最終支給額 = 精算額 − 支出精算額（ウォン）',
       expSetTitle: '支出内訳', expSetColDate: '月日', expSetColContent: '内容', expSetColAmt: '金額', expSetColNote: '備考',
       expSetBarHint: '列名を押すと名前変更 · × で削除', expSetColAdd: '列を追加', expSetDefCol: '担当 {n}',
@@ -4275,6 +4320,26 @@
   var stmtKey = null;
   var stmtStart = '';
   var stmtEnd = '';
+  /* 2027-01-02: 거래명세서 기간 달력에서 사용자가 고른 시작~종료 날짜 — 다시 고치기 전까지
+     새로고침·탭 이동·재진입·거래처 변경 후에도 그대로 유지한다 (fieldLedger:stmtPeriod) */
+  var K_STMT_PERIOD = PFX + 'stmtPeriod';
+  function stmtPeriodSaved() {
+    try {
+      var v = JSON.parse(localStorage.getItem(K_STMT_PERIOD) || 'null');
+      var s = String((v && v.start) || ''), e = String((v && v.end) || '');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s) && /^\d{4}-\d{2}-\d{2}$/.test(e) && s <= e) return { start: s, end: e };
+    } catch (err) {}
+    return null;
+  }
+  function stmtPeriodStore(start, end) {
+    start = String(start || ''); end = String(end || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(start) && /^\d{4}-\d{2}-\d{2}$/.test(end) && start <= end) {
+      try { localStorage.setItem(K_STMT_PERIOD, JSON.stringify({ start: start, end: end })); } catch (err) {}
+      return true;
+    }
+    if (!start && !end) { try { localStorage.removeItem(K_STMT_PERIOD); } catch (err2) {} }
+    return false;
+  }
   var periodEdit = null;   /* 2027-01-02: 거래명세서 반영기간 시트에서 편집 중인 값 { id, start, end } */
   var viewSaved = null;
   var lockPreview = false;
@@ -10870,6 +10935,12 @@
     var plan = incDistPlan(mode, paid, cols);
     missing.forEach(function (w) { incSetWriteRowVals(w, plan[w.id]); });
   }
+  /* 2027-01-02: 지출내역·개인별매출표 상단 배지 → [분배구조] 시트로 바로 이동 */
+  function incDistGotoSheet() {
+    try { if (salesSheetKind) closeSalesSheet(); } catch (e) {}
+    showView('income');
+    openDistSheet();
+  }
   function openDistSheet() {
     var sh = $('#sheetDist');
     if (!sh) return;
@@ -10895,6 +10966,9 @@
         incSetApplyDist(m);
         closeDistSheet();
         renderCollect();
+        /* 2027-01-02: 분배구조를 바꾸면 수입 · 지출내역 · 개인별매출표 3곳 모두 즉시 다시 그린다 */
+        try { renderExpList(); } catch (eE) {}
+        try { renderSalesSheet(); } catch (eS) {}
         toast(t('incDistApplied', { mode: incDistLabel(m) }));
       });
       host.appendChild(b);
@@ -11862,6 +11936,19 @@
     var frows = expSet.frows;
     var ncol = 4 + cols.length + 1;   /* 월일·내용·금액 + 사람 열 + 비고 */
 
+    /* 2027-01-02: 분배구조(회사통합·개인매출·균등분할) 연동 — 지출내역도 fieldLedger:incDistMode 를 따른다
+       · 회사통합: 분배 없이 총합계만 (합계 줄만 · 사람 열 합계 없음)
+       · 개인매출: 각자 본인이 쓴 금액 그대로 합계만 (합계 줄만 · 사람 열별 실제 쓴 금액 합계)
+       · 균등분할: 합계 / 균등분할 / 정산금액(= 합계 − 균등분할) 3줄 모두
+       어떤 모드에서도 지출 데이터·사람 열 입력값은 지우지 않는다 */
+    var distMode = incDistCur();
+    var distEqual = distMode === 'equal';
+    var badgeRow = h('div', { class: 'incdist-badge-row' });
+    var badgeBtn = h('button', { type: 'button', class: 'incdist-modebadge', id: 'expSetDistBadge', 'data-mode': distMode, 'aria-haspopup': 'dialog', 'aria-label': t('incDistBadgeAria') }, t('incDistBtn', { mode: incDistLabel(distMode) }));
+    badgeBtn.addEventListener('click', function () { incDistGotoSheet(); });
+    badgeRow.appendChild(badgeBtn);
+    host.appendChild(badgeRow);
+
     /* ① 표 위 막대 — 안내 + [＋ 열 추가] */
     var bar = h('div', { class: 'incset-bar expset-bar' });
     bar.appendChild(h('p', { class: 'incset-bar-hint' }, t('expSetBarHint')));
@@ -11975,29 +12062,37 @@
       tbody.appendChild(tr);
     });
 
-    /* ⑤ 맨 아래 3줄 — 합계 · 균등분할 · 정산금액(= 합계 − 균등분할, 네이비 강조) */
+    /* ⑤ 맨 아래 합계 줄 — 분배구조에 따라 모양이 달라진다
+       · 회사통합: 합계 한 줄만 (사람 열 합계는 분배하지 않으므로 —)
+       · 개인매출: 합계 한 줄만 (금액 총합 + 사람 열별 실제 쓴 금액 합계 그대로)
+       · 균등분할: 합계 · 균등분할 · 정산금액(= 합계 − 균등분할, 네이비 강조) 3줄 모두 */
     var trTotal = h('tr', { class: 'expset-sum', 'data-sumrow': 'total' });
     trTotal.appendChild(h('th', { colspan: '2', scope: 'row', class: 'expset-lbl' }, t('expSetSumTotal')));
     trTotal.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'total:amt' }, '0'));
-    cols.forEach(function (c) { trTotal.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'total:' + c.id }, '0')); });
+    cols.forEach(function (c) {
+      if (distMode === 'company') trTotal.appendChild(h('td', { class: 'expset-val expset-val-off', 'data-coloff': c.id, 'aria-label': c.name }, '—'));
+      else trTotal.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'total:' + c.id }, '0'));
+    });
     trTotal.appendChild(h('td', {}));
     tbody.appendChild(trTotal);
 
-    var trEq = h('tr', { class: 'expset-sum expset-mid', 'data-sumrow': 'equal' });
-    trEq.appendChild(h('th', { colspan: '2', scope: 'row', class: 'expset-lbl' }, t('expSetSumEqual')));
-    trEq.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'equal:amt' }, '0'));
-    cols.forEach(function (c) { trEq.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'equal:' + c.id }, '0')); });
-    trEq.appendChild(h('td', {}));
-    tbody.appendChild(trEq);
+    if (distEqual) {
+      var trEq = h('tr', { class: 'expset-sum expset-mid', 'data-sumrow': 'equal' });
+      trEq.appendChild(h('th', { colspan: '2', scope: 'row', class: 'expset-lbl' }, t('expSetSumEqual')));
+      trEq.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'equal:amt' }, '0'));
+      cols.forEach(function (c) { trEq.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'equal:' + c.id }, '0')); });
+      trEq.appendChild(h('td', {}));
+      tbody.appendChild(trEq);
 
-    var trSt = h('tr', { class: 'expset-sum expset-final', 'data-sumrow': 'settle' });
-    var thS = h('th', { colspan: '2', scope: 'row', class: 'expset-lbl' });
-    thS.textContent = t('expSetSumSettle');
-    trSt.appendChild(thS);
-    trSt.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'settle:amt' }, '0'));
-    cols.forEach(function (c) { trSt.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'settle:' + c.id }, '0')); });
-    trSt.appendChild(h('td', {}));
-    tbody.appendChild(trSt);
+      var trSt = h('tr', { class: 'expset-sum expset-final', 'data-sumrow': 'settle' });
+      var thS = h('th', { colspan: '2', scope: 'row', class: 'expset-lbl' });
+      thS.textContent = t('expSetSumSettle');
+      trSt.appendChild(thS);
+      trSt.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'settle:amt' }, '0'));
+      cols.forEach(function (c) { trSt.appendChild(h('td', { class: 'expset-val', 'data-expcalc': 'settle:' + c.id }, '0')); });
+      trSt.appendChild(h('td', {}));
+      tbody.appendChild(trSt);
+    }
 
     tbl.appendChild(tbody);
     wrap.appendChild(tbl);
@@ -12016,7 +12111,7 @@
     foot.appendChild(bAddRow);
     host.appendChild(foot);
     if (expSetPanel && (expSetPanel.type === 'row-add' || expSetPanel.type === 'row-edit')) host.appendChild(buildExpSetRowPanel());
-    host.appendChild(h('p', { class: 'incset-formula' }, t('expSetFormula')));
+    host.appendChild(h('p', { class: 'incset-formula', 'data-dist-mode': distMode }, t(distMode === 'company' ? 'expSetFormulaCompany' : distMode === 'personal' ? 'expSetFormulaPersonal' : 'expSetFormula')));
     host.appendChild(h('p', { class: 'incset-hint' }, t('expSetHint')));
 
     if (expSetHeadEdit) expSetFocusHeadInput();
@@ -12062,6 +12157,9 @@
     return d0 ? docStmtPeriodOf(d0) : null;
   }
   function applyStmtDefault(c) {
+    /* 2027-01-02: 사용자가 달력에서 고른 기간이 있으면 거래처를 바꿔도 그 기간을 그대로 유지한다 (다시 고칠 때까지) */
+    var uP = stmtPeriodSaved();
+    if (uP) { stmtStart = uP.start; stmtEnd = uP.end; return; }
     /* 거래처 사업자정보에 저장한 거래명세서 반영기간이 있으면 그 기간이 기본값 (없는 거래처는 기존 마감일 기준 그대로) */
     var sp0 = clientStmtPeriod(c);
     if (sp0) { stmtStart = sp0.start; stmtEnd = sp0.end; return; }
@@ -12772,7 +12870,38 @@
 
     var chips = $('#stmtChips');
     chips.textContent = '';
-    clients.forEach(function (x) {
+    /* 2027-01-02: 거래처 칩 목록 = 지금 기간(시작일 ~ 종료일) 안에 매출(works)이 있는 거래처만.
+       기간을 바꾸면 그 기간에 매출이 있는 거래처로 즉시 다시 필터링하고, 고르고 있던 거래처가 빠졌으면
+       그 기간에 매출이 있는 첫 거래처로 옮긴다. 어느 경우에도 기간 날짜(stmtStart·stmtEnd)는 건드리지 않는다. */
+    var chipRangeOk = !!(stmtStart && stmtEnd && stmtStart <= stmtEnd);
+    var periodHit = {};
+    if (chipRangeOk) {
+      works.forEach(function (w) { if (w && w.client && w.date >= stmtStart && w.date <= stmtEnd) periodHit[w.client] = true; });
+    }
+    var periodClients = clients.filter(function (x) { return !!periodHit[x.id]; });
+    if (!periodClients.length) {
+      /* 이 기간에 매출이 있는 거래처가 하나도 없을 때 — 칩 자리에 안내만 (기간 날짜는 그대로) */
+      chips.appendChild(h('p', { class: 'hint stmt-chips-empty', id: 'stmtChipsEmpty' }, t('stmtNoPeriodClients')));
+      var sInE = $('#stmtStart'), eInE = $('#stmtEnd');
+      if (document.activeElement !== sInE) sInE.value = stmtStart || '';
+      if (document.activeElement !== eInE) eInE.value = stmtEnd || '';
+      var errElE = $('#stmtErr'), paperElE = $('#paper');
+      errElE.hidden = true;
+      paperElE.hidden = true;
+      $('#stmtHint').textContent = t('stmtNoPeriodClientsHint');
+      var outElE = $('#stmtOutside');
+      if (outElE) outElE.hidden = true;
+      ['#printBtn', '#imgShareBtn', '#fileShareBtn', '#saveStmtBtn'].forEach(function (sE) { var bE = $(sE); if (bE) bE.disabled = true; });
+      renderSavedList();
+      return;
+    }
+    if (!periodHit[stmtKey]) {
+      /* 고르고 있던 거래처가 이 기간에 매출이 없으면 → 이 기간에 매출이 있는 첫 거래처로 자동 선택 (날짜는 그대로) */
+      c = periodClients[0];
+      stmtKey = c.id;
+      viewSaved = null;
+    }
+    periodClients.forEach(function (x) {
       var on = x.id === stmtKey;
       var b = h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false' },
         h('b', null, x.name), h('small', null, closingShort(x.closing)));
@@ -12811,6 +12940,7 @@
         var mp = boundsOf(monthSel) || monthPeriod();
         stmtStart = mp.start;
         stmtEnd = mp.end;
+        stmtPeriodStore(stmtStart, stmtEnd);   /* 2027-01-02: 사용자가 고른 기간이니 저장해 두고 유지 */
         renderStatement();
       });
       outEl.appendChild(mb);
@@ -13032,14 +13162,169 @@
   function driverSalesRows(ym) {
     var mw = works.filter(function (w) { return monthKeyOf(w.date) === ym; });
     var rows = drivers.map(function (d) {
-      return aggSalesRow(d.name, d.order || 0, mw.filter(function (w) { return w.driver === d.id; }));
+      var r0 = aggSalesRow(d.name, d.order || 0, mw.filter(function (w) { return w.driver === d.id; }));
+      r0.did = String(d.id);
+      return r0;
     });
     var known = {}; drivers.forEach(function (d) { known[d.id] = true; });
     var orphan = {}; mw.forEach(function (w) { if (!known[w.driver || '']) orphan[w.driver || ''] = true; });
     Object.keys(orphan).forEach(function (id) {
-      rows.push(aggSalesRow(driverName(id), 9999, mw.filter(function (w) { return (w.driver || '') === id; })));
+      var r1 = aggSalesRow(driverName(id), 9999, mw.filter(function (w) { return (w.driver || '') === id; }));
+      r1.did = String(id);
+      rows.push(r1);
     });
     return rows.filter(function (r) { return r.cnt > 0; }).sort(function (a, b) { return (b.rev - a.rev) || (a.order - b.order); });
+  }
+  /* 2027-01-02: 분배구조 = 균등분할일 때 개인별매출표 —
+     수금액을 '거래처·월분 수금 시점'의 개인별 남은 미수 잔액 비율로 나눈다 (1원 오차 0).
+     · 수금 기록(col:*)으로 묶이지 않은 입금완료·현금 매출은 그 작업 기사 본인 몫으로 먼저 뺀다
+       → 예: 김차현 200,000 · 권철오 100,000 중 김차현 현금 100,000 선수금이면 잔액 100,000 : 100,000 (1:1)
+     · 수금 기록은 오래된 수금부터 그 시점의 '그 거래처·그 달' 개인별 남은 잔액 비율로 분배
+       (그 거래처 잔액이 0이면 그 달 전체 잔액 비율 → 나머지 원은 나머지가 큰 사람부터 1원씩 → 합 == 수금액)
+     · 사람별 수금 = 본인 매출 − 남은 잔액 · 미수 = 남은 잔액 → Σ수금 == 그 달 수금 합계, Σ미수 == 그 달 미수 합계 */
+  function driverSalesAlloc(ym) {
+    var mw = works.filter(function (w) { return monthKeyOf(w.date) === ym; });
+    var byId = {};
+    mw.forEach(function (w) { byId[w.id] = w; });
+    var order = [];
+    function addKey(id) { var s = String(id == null ? '' : id); if (order.indexOf(s) < 0) order.push(s); return s; }
+    drivers.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (d) { if (d && d.id != null) addKey(d.id); });
+    var sales = {};
+    var rem = {};   /* 거래처별 남은 잔액: rem[client][driver] */
+    var paid = {};
+    function bucket(cid) {
+      var k = String(cid == null ? '' : cid);
+      if (!rem[k]) { rem[k] = {}; order.forEach(function (s) { rem[k][s] = 0; }); }
+      return rem[k];
+    }
+    mw.forEach(function (w) {
+      var s = addKey(w.driver);
+      var a0 = Math.round(amt(w));
+      sales[s] = (sales[s] || 0) + a0;
+      var b0 = bucket(w.client);
+      b0[s] = (b0[s] || 0) + a0;
+    });
+    order.forEach(function (s) { paid[s] = 0; });
+    /* 이 달 작업이 걸린 수금 기록 → 이 달 몫 금액(작업별 allocs 합) */
+    var covered = {};
+    var events = [];
+    ((typeof collections !== 'undefined' && collections) ? collections : []).forEach(function (cr) {
+      if (!cr) return;
+      var hasAllocs = !!(cr.allocs && cr.allocs.length);
+      var hit = 0, cid = cr.client != null ? String(cr.client) : '';
+      (cr.workIds || []).forEach(function (id) { if (byId[id]) covered[id] = true; });
+      if (hasAllocs) {
+        cr.allocs.forEach(function (a) {
+          if (!a || !byId[a.id]) return;
+          covered[a.id] = true;
+          hit += Math.round(num(a.amt));
+          if (!cid) cid = String(byId[a.id].client == null ? '' : byId[a.id].client);
+        });
+      } else {
+        (cr.workIds || []).forEach(function (id) {
+          if (!byId[id]) return;
+          hit += Math.round(amt(byId[id]));
+          if (!cid) cid = String(byId[id].client == null ? '' : byId[id].client);
+        });
+      }
+      if (hit > 0) events.push({ own: -1, client: cid, date: String(cr.date || ''), ts: num(cr.createdAt || 0), id: String(cr.id || ''), amt: hit });
+    });
+    /* 수금 기록으로 묶이지 않은 입금완료·현금 매출은 그 작업 기사 몫으로 먼저 */
+    mw.forEach(function (w) {
+      if (!isPaid(w) || covered[w.id]) return;
+      events.push({ own: order.indexOf(String(w.driver == null ? '' : w.driver)), client: String(w.client == null ? '' : w.client), date: String(w.date || ''), ts: num(w.order || 0), id: String(w.id || ''), amt: Math.round(amt(w)) });
+    });
+    events.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (a.ts !== b.ts) return a.ts - b.ts;
+      if ((a.own >= 0) !== (b.own >= 0)) return a.own >= 0 ? -1 : 1;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+    /* 그 거래처의 남은 잔액 비율로 나눈다 */
+    function giveFromBucket(b, amount) {
+      var bal = order.map(function (s) { return Math.max(0, b[s] || 0); });
+      var sumBal = 0; bal.forEach(function (v) { sumBal += v; });
+      if (!(sumBal > 0) || !(amount > 0)) return amount;
+      var give = Math.min(amount, sumBal);
+      var vals = incDistWeighted(give, bal);
+      if (!vals) return amount;
+      order.forEach(function (s, i) { var v = Math.round(num(vals[i])); b[s] = Math.max(0, (b[s] || 0) - v); paid[s] += v; });
+      return amount - give;
+    }
+    /* 그 거래처 잔액이 모자라면 그 달 전체 남은 잔액 비율로 */
+    function giveFromAll(amount) {
+      var left = Math.round(num(amount)), guard = 0;
+      while (left > 0 && guard < 60) {
+        guard++;
+        var keys = Object.keys(rem);
+        var sumAll = 0;
+        var bal = order.map(function (s) {
+          var t0 = 0; keys.forEach(function (k) { t0 += Math.max(0, rem[k][s] || 0); });
+          sumAll += t0; return t0;
+        });
+        if (!(sumAll > 0)) break;
+        var give = Math.min(left, sumAll);
+        var vals = incDistWeighted(give, bal);
+        if (!vals) break;
+        order.forEach(function (s, i) {
+          var v = Math.round(num(vals[i])), need = v;
+          if (need <= 0) return;
+          keys.forEach(function (k) {
+            if (need <= 0) return;
+            var have = Math.max(0, rem[k][s] || 0);
+            var take = Math.min(have, need);
+            rem[k][s] = have - take; need -= take;
+          });
+          paid[s] += v;
+        });
+        left -= give;
+      }
+      return left;
+    }
+    events.forEach(function (ev) {
+      var left = ev.amt;
+      if (ev.own >= 0 && order[ev.own] != null) {
+        var s0 = order[ev.own];
+        var b0 = bucket(ev.client);
+        var g0 = Math.min(Math.max(0, b0[s0] || 0), ev.amt);
+        b0[s0] = Math.max(0, (b0[s0] || 0) - g0); paid[s0] += g0;
+        left = ev.amt - g0;
+      }
+      if (left > 0) left = giveFromBucket(bucket(ev.client), left);
+      if (left > 0) left = giveFromAll(left);
+      /* 잔액보다 수금이 많은 예외 → 남은 금액은 맨 앞 사람에게 (아래 마무리 맞춤이 합계를 1원까지 맞춘다) */
+      if (left > 0 && order.length) { paid[order[0]] += left; }
+    });
+    /* 마무리 맞춤 — 그 달 수금 합계(ΣgotOf)와 사람별 수금 합을 1원까지 맞춘다 */
+    var wantPaid = Math.round(sum(mw.map(gotOf)));
+    var havePaid = 0; order.forEach(function (s) { havePaid += paid[s]; });
+    var diff = wantPaid - havePaid;
+    if (diff > 0) {
+      var leftD = giveFromAll(diff);
+      if (leftD > 0 && order.length) paid[order[0]] += leftD;
+    } else if (diff < 0) {
+      var cut = -diff;
+      order.slice().sort(function (a, b) { return paid[b] - paid[a]; }).forEach(function (s) {
+        if (cut <= 0) return;
+        var d0 = Math.min(paid[s], cut);
+        paid[s] -= d0; cut -= d0;
+      });
+    }
+    var out = {};
+    order.forEach(function (s) { out[s] = { paid: paid[s], unpaid: (sales[s] || 0) - paid[s] }; });
+    return out;
+  }
+  /* 균등분할 개인별매출표 행 — 매출·시간은 본인 작업 그대로, 미수금만 잔액 비율 분배 결과로 */
+  function driverSalesRowsEqual(ym) {
+    var rows = driverSalesRows(ym);
+    var alloc = driverSalesAlloc(ym);
+    rows.forEach(function (r) {
+      var a = alloc[String(r.did == null ? '' : r.did)];
+      if (!a) return;
+      r.paid = a.paid;
+      r.unpaid = r.rev - a.paid;
+    });
+    return rows;
   }
   function clientSalesRows(ym) {
     var mw = works.filter(function (w) { return monthKeyOf(w.date) === ym; });
@@ -13083,7 +13368,8 @@
     return Object.keys(wmap).sort().reverse().map(function (k) {
       var m = wmap[k];
       var c = Object.keys(m.ids).length;
-      return { ym: k, meta: t(kind === 'driver' ? 'salesMonthMetaDriver' : 'salesMonthMetaClient', { c: c, n: m.n, v: money(m.total) }), n: m.n, total: m.total, c: c };
+      var metaK = kind === 'driver' ? (incDistCur() === 'company' ? 'salesMonthMetaDriverAll' : 'salesMonthMetaDriver') : 'salesMonthMetaClient';
+      return { ym: k, meta: t(metaK, { c: c, n: m.n, v: money(m.total) }), n: m.n, total: m.total, c: c };
     });
   }
   function sheetStmtMonth(ym) {
@@ -13184,7 +13470,12 @@
       { l: repHead(kind, 0) }, { l: repHead(kind, 1), num: true },
       { l: repHead(kind, 2), num: true }, { l: repHead(kind, 3), num: true }
     ];
-    var prow = (kind === 'driver' ? driverSalesRows(ym) : clientSalesRows(ym)).map(function (r) {
+    /* 2027-01-02: PDF 도 화면과 같은 분배구조를 따른다 — 회사통합: 합계 1줄만 · 균등분할: 수금액 잔액 비율 분배 · 개인매출: 본인 작업 그대로 */
+    var dmP = incDistCur();
+    var pRows = kind === 'driver'
+      ? (dmP === 'company' ? [] : (dmP === 'equal' ? driverSalesRowsEqual(ym) : driverSalesRows(ym)))
+      : clientSalesRows(ym);
+    var prow = pRows.map(function (r) {
       return [r.name, qtyPartsText(r.qtyParts), fmt(r.rev), r.unpaid ? { v: fmt(r.unpaid), cls: 'unpaid' } : fmt(r.unpaid)];
     });
     prow.push([t('repSumRow'), qtyText(mw), fmt(total), fmt(unpaid)]);
@@ -13210,6 +13501,24 @@
     if (!open) return;
     var kind = salesSheetKind;
     $('#salesSheetTitle').textContent = t(sheetTitleKey(kind));
+    /* 2027-01-02: 개인별매출표 상단 분배구조 배지 — 지금 적용 중인 모드 + 한 줄 안내 */
+    var dmSheet = incDistCur();
+    var sBadge = $('#salesDistBadge');
+    if (sBadge) {
+      var bShow = kind === 'driver';
+      sBadge.hidden = !bShow;
+      if (bShow) {
+        sBadge.textContent = t('incDistBtn', { mode: incDistLabel(dmSheet) });
+        sBadge.setAttribute('data-mode', dmSheet);
+        sBadge.setAttribute('aria-label', t('incDistBadgeAria'));
+      }
+    }
+    var sNote = $('#salesDistNote');
+    if (sNote) {
+      var nShow = kind === 'driver';
+      sNote.hidden = !nShow;
+      if (nShow) sNote.textContent = t(dmSheet === 'company' ? 'salesDriverNoteCompany' : dmSheet === 'personal' ? 'salesDriverNotePersonal' : 'salesDriverNoteEqual');
+    }
     var monthsView = $('#salesSheetMonthsView'), monthView = $('#salesSheetMonthView');
     var inMonth = salesSheetView === 'month' && !!salesSheetMonth;
     monthsView.hidden = inMonth;
@@ -13272,8 +13581,9 @@
     card.appendChild(head);
     var tRows = [];
     if (kind === 'driver') {
-      /* 2027-01-01b: 건수 대신 단가 적용 시간 — 매출 = 시간 × 단가 로 검산되게 */
-      rows.forEach(function (r) {
+      /* 2027-01-02: 분배구조 연동 — 회사통합: 개인별 행 없이 합계 1줄만 · 균등분할: 수금액을 잔액 비율로 분배 · 개인매출: 본인 작업 그대로 */
+      var rowsD = dmSheet === 'company' ? [] : (dmSheet === 'equal' ? driverSalesRowsEqual(ym) : rows);
+      rowsD.forEach(function (r) {
         tRows.push(repRow([r.name, { v: qtyPartsText(r.qtyParts), num: true },
           { v: money(r.rev), num: true }, { v: money(r.unpaid), num: true }]));
       });
@@ -14253,6 +14563,8 @@
     $('#stmtActScan').addEventListener('click', function () { startGuideScan('work', 'library'); });
     $('#salesActAdd').addEventListener('click', function () { focusAddForm('#workAddHost'); });
     $('#salesDriverBtn').addEventListener('click', function () { openSalesSheet('driver'); });
+    var sdBadgeEl = $('#salesDistBadge');
+    if (sdBadgeEl) sdBadgeEl.addEventListener('click', function () { incDistGotoSheet(); });
     $('#salesClientBtn').addEventListener('click', function () { openSalesSheet('client'); });
     /* 2027-01-01: 매출 3번째 버튼 = 미수금관리 — 수입 화면의 미수금내역으로 바로 이동, 뒤로가기 누르면 매출로 복귀 */
     $('#salesUnpaidBtn').addEventListener('click', function () { showView('income', 'unpaid'); navPush('view', function () { showView('sales'); }); });
@@ -14600,8 +14912,9 @@
     })();
     // 거래명세서 inputs
     // 거래명세서 inputs
-    $('#stmtStart').addEventListener('change', function () { stmtStart = $('#stmtStart').value; viewSaved = null; hideShareHint(); renderStatement(); });
-    $('#stmtEnd').addEventListener('change', function () { stmtEnd = $('#stmtEnd').value; viewSaved = null; hideShareHint(); renderStatement(); });
+    /* 2027-01-02: 달력에서 날짜를 고르면 그 기간을 저장한다 — 새로고침·탭 이동·재진입·거래처 변경 후에도 유지 */
+    $('#stmtStart').addEventListener('change', function () { stmtStart = $('#stmtStart').value; stmtPeriodStore(stmtStart, stmtEnd); viewSaved = null; hideShareHint(); renderStatement(); });
+    $('#stmtEnd').addEventListener('change', function () { stmtEnd = $('#stmtEnd').value; stmtPeriodStore(stmtStart, stmtEnd); viewSaved = null; hideShareHint(); renderStatement(); });
     [['#profBiz', 'biz'], ['#profCeo', 'ceo'], ['#profReg', 'reg'], ['#profBizType', 'bizType'], ['#profBizItem', 'bizItem'], ['#profTel', 'tel'], ['#profAddr', 'addr'], ['#profBank', 'bank']].forEach(function (pair) {
       var inp = $(pair[0]);
       inp.addEventListener('input', function () {
@@ -14656,7 +14969,8 @@
       collections: function () { return collections; },
       remainOf: remainOf, gotOf: gotOf,
       misuGroups: function () { return misuClientModel(); },
-      incDist: function () { return { cur: incDistCur(), saved: incDistSaved(), manual: incSetManualCount() }; }
+      incDist: function () { return { cur: incDistCur(), saved: incDistSaved(), manual: incSetManualCount() }; },
+      driverSalesRows: driverSalesRows, driverSalesRowsEqual: driverSalesRowsEqual, driverSalesAlloc: driverSalesAlloc
     };
 
     if (shouldLock()) showLock(false);

@@ -588,7 +588,7 @@
   /* ---------- print ---------- */
   #printArea { display: none; }
   @media print {
-    @page { size: A4 portrait; margin: 12mm; }
+    @page { size: A4 portrait; margin: 12mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 9pt; color: #4A5A70; font-family: Pretendard, sans-serif; } }
     html, body { background: #fff !important; }
     body > *:not(#printArea) { display: none !important; }
     #printArea { display: block !important; }
@@ -696,22 +696,25 @@
   :root {
     --pr-ink: #12233A; --pr-quiet: #4A5A70; --pr-line: #1E3A5F; --pr-head-bg: #E8EEF6;
     --pr-grid: #C9D4E2; --pr-on-line: #FFFFFF; --pr-unpaid: #B42318;
+    --pr-navy: #1E3A5F; --pr-title: #13304D; --pr-zebra: #F2F6FB; --pr-box: #F1F6FC;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --pr-ink: #F4F5F7; --pr-quiet: #AEB6C4; --pr-line: #8AA6C8; --pr-head-bg: #223047;
       --pr-grid: #33415A; --pr-on-line: #0E1622; --pr-unpaid: #FCA5A5;
+      --pr-navy: #1E3A5F; --pr-title: #F4F5F7; --pr-zebra: #202A38; --pr-box: #1C2634;
     }
   }
   .paper { padding: 16px 14px; }
   .pr-doc { color: var(--pr-ink); min-width: 0; }
   .pr-head { text-align: center; }
-  .pr-title { margin: 0; text-align: center; font-size: 23px; font-weight: 800; letter-spacing: .24em; color: var(--pr-ink); }
+  .pr-band { height: 6px; border-radius: 3px; background: var(--pr-navy, #1E3A5F); margin: 0 0 12px; }
+  .pr-title { margin: 0; text-align: center; font-size: 23px; font-weight: 800; letter-spacing: .24em; color: var(--pr-title, var(--pr-ink)); }
   .pr-title-sub { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--pr-quiet); }
   .pr-subline { display: flex; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; margin-top: 12px; padding: 6px 8px; border-top: 2px solid var(--pr-line); border-bottom: 1px solid var(--pr-line); font-size: 13px; font-weight: 600; color: var(--pr-quiet); }
   .pr-subline b { color: var(--pr-ink); font-weight: 700; }
   .pr-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .pr-party { border: 1.5px solid var(--pr-line); border-radius: 8px; overflow: hidden; min-width: 0; }
+  .pr-party { border: 1px solid var(--pr-grid); border-radius: 6px; overflow: hidden; min-width: 0; background: var(--pr-box, #F1F6FC); }
   .pr-party-h { padding: 4px 7px; background: var(--pr-head-bg); color: var(--pr-line); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
   .pr-party-b { padding: 6px 7px 7px; display: flex; flex-direction: column; gap: 2px; }
   .pr-pname { font-size: 13px; font-weight: 800; color: var(--pr-ink); margin-bottom: 2px; word-break: keep-all; }
@@ -721,19 +724,30 @@
   .pr-grand { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: var(--pr-line); color: var(--pr-on-line); }
   .pr-grand-l { font-size: 13px; font-weight: 700; }
   .pr-grand-v { font-size: 14px; font-weight: 800; }
-  .pr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px; }
-  .pr-table col.pr-c-date { width: 34px; }
-  .pr-table col.pr-c-spec { width: 36px; }
-  .pr-table col.pr-c-qty { width: 26px; }
-  .pr-table col.pr-c-price { width: 48px; }
-  .pr-table col.pr-c-supply { width: 54px; }
-  .pr-table col.pr-c-tax { width: 38px; }
-  .pr-table th { padding: 5px 2px; background: var(--pr-head-bg); border-top: 1.5px solid var(--pr-line); border-bottom: 1.5px solid var(--pr-line); font-size: 13px; font-weight: 700; color: var(--pr-ink); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 2027-01-01: 청우개발 골드 스탠다드 — 진한 네이비 머리글 바(흰 글씨·가운데·nowrap) + 교대 줄무늬 + 보호 열 폭 */
+  .pr-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: var(--stmt-minw-lg, 0px); margin-top: 10px; border: 1px solid var(--pr-navy, #1E3A5F); }
+  .pr-table col.pr-c-date { width: 62px; }
+  .pr-table col.pr-c-spec { width: 58px; }
+  .pr-table col.pr-c-qty { width: 52px; }
+  .pr-table col.pr-c-price { width: 86px; }
+  .pr-table col.pr-c-supply { width: 94px; }
+  .pr-table col.pr-c-tax { width: 72px; }
+  .pr-table col.pr-c-vehicle { width: 82px; }
+  .pr-table col.pr-c-note { width: 128px; }
+  .pr-table col.pr-c-driver { width: 80px; }
+  .pr-table col.pr-c-extra { width: 70px; }
+  .pr-table th { padding: 7px 4px; background: var(--pr-navy, #1E3A5F); border: 1px solid var(--pr-navy, #1E3A5F); font-size: 13px; font-weight: 800; color: #FFFFFF; text-align: center; white-space: nowrap; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; word-break: normal; }
   .pr-table th.num { text-align: center; }
-  .pr-table td { padding: 5px 2px; border-bottom: 1px solid var(--pr-grid); font-size: 13px; font-weight: 600; color: var(--pr-ink); vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
-  .pr-table td.num { text-align: right; white-space: nowrap; font-weight: 700; }
-  .pr-table td.pr-date { white-space: nowrap; color: var(--pr-quiet); }
-  .pr-table td.pr-unit { white-space: nowrap; }
+  .pr-table td { padding: 7px 5px; border: 1px solid var(--pr-grid); font-size: 13px; font-weight: 600; color: var(--pr-ink); vertical-align: middle; word-break: keep-all; overflow-wrap: anywhere; }
+  .pr-table td.num { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pr-table tbody tr.pr-alt td { background: var(--pr-zebra, #F2F6FB); }
+  .pr-table td.pr-date { white-space: nowrap; color: var(--pr-quiet); text-align: center; }
+  .pr-table td.pr-unit { white-space: nowrap; text-align: center; }
+  .pr-table td.pr-item-cell { text-align: left; }
+  .pr-table td.pr-extra-note { text-align: left; white-space: normal; }
+  .pr-nw { white-space: nowrap; }
+  .pr-swipe-hint { margin: 5px 2px 0; font-size: 11.5px; font-weight: 600; color: var(--pr-quiet); text-align: right; }
+  .pr-swipe-hint[hidden] { display: none; }
   .pr-item { font-weight: 800; }
   .pr-sub { margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--pr-quiet); }
   .pr-spec { margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--pr-quiet); white-space: nowrap; }
@@ -741,6 +755,9 @@
   .pr-empty { text-align: center !important; color: var(--pr-quiet) !important; padding: 16px 0 !important; font-weight: 500; }
   .pr-foot { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   .pr-foot-l { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .pr-qsum { margin: 0; font-size: 14px; font-weight: 800; color: var(--pr-ink); }
+  .pr-qsum b { font-weight: 800; color: var(--pr-title, var(--pr-ink)); }
+  .pr-pagefoot { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--pr-grid); font-size: 11px; font-weight: 600; color: var(--pr-quiet); }
   .pr-acct { border: 1px solid var(--pr-grid); border-radius: 6px; padding: 6px 9px; }
   .pr-acct-h { font-size: 13px; font-weight: 700; color: var(--pr-quiet); }
   .pr-acct-v { margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--pr-ink); overflow-wrap: anywhere; }
@@ -752,13 +769,13 @@
   .pr-sums { border-top: 2px solid var(--pr-line); }
   .pr-sums > div { display: flex; justify-content: space-between; padding: 5px 3px; border-bottom: 1px solid var(--pr-grid); font-size: 13px; font-weight: 600; color: var(--pr-ink); }
   .pr-sums b { font-weight: 800; }
-  .pr-sums .grand { font-size: 13.5px; background: var(--pr-head-bg); }
+  .pr-sums .grand { font-size: 13.5px; background: var(--pr-navy, #1E3A5F); color: #FFFFFF; }
   .pr-sums .unpaid b { color: var(--pr-unpaid); }
   .pr-note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--pr-quiet); }
 
   /* ---------- 인쇄 (A4 정식 양식) ---------- */
   @media print {
-    @page { size: A4 portrait; margin: 12mm; }
+    @page { size: A4 portrait; margin: 12mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 9pt; color: #4A5A70; font-family: Pretendard, sans-serif; } }
     #printArea .pr-table thead { display: table-header-group; }
     #printArea .pr-table tbody { display: table-row-group; }
     #printArea .pr-table tr { break-inside: avoid; page-break-inside: avoid; page-break-after: auto; }
@@ -782,26 +799,35 @@
     #printArea .pr-grand { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 6px; background: #1E3A5F; color: #FFFFFF; }
     #printArea .pr-grand-l { font-size: 13px; font-weight: 700; }
     #printArea .pr-grand-v { font-size: 16px; font-weight: 800; }
-    #printArea .pr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 12px; }
-    #printArea .pr-table col.pr-c-date { width: 56px; }
-    #printArea .pr-table col.pr-c-spec { width: 76px; }
-    #printArea .pr-table col.pr-c-qty { width: 54px; }
-    #printArea .pr-table col.pr-c-price { width: 88px; }
-    #printArea .pr-table col.pr-c-supply { width: 96px; }
-    #printArea .pr-table col.pr-c-tax { width: 84px; }
-    #printArea .pr-table th { padding: 7px 5px; background: #E2E8F0; border: 1px solid #94A3B8; border-bottom: 2px solid #64748B; font-size: 13px; font-weight: 800; color: #12233A; text-align: center; white-space: nowrap; }
+    #printArea .pr-band { height: 6px; background: #1E3A5F; border-radius: 2px; margin: 0 0 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #printArea .pr-table { width: 100%; min-width: 0 !important; border-collapse: collapse; table-layout: fixed; margin-top: 12px; border: 1px solid #1E3A5F; }
+    #printArea .pr-table col.pr-c-date { width: 60px; }
+    #printArea .pr-table col.pr-c-spec { width: 50px; }
+    #printArea .pr-table col.pr-c-qty { width: 48px; }
+    #printArea .pr-table col.pr-c-price { width: 80px; }
+    #printArea .pr-table col.pr-c-supply { width: 90px; }
+    #printArea .pr-table col.pr-c-tax { width: 70px; }
+    #printArea .pr-table col.pr-c-vehicle { width: 68px; }
+    #printArea .pr-table col.pr-c-note { width: 104px; }
+    #printArea .pr-table col.pr-c-driver { width: 70px; }
+    #printArea .pr-table col.pr-c-extra { width: 58px; }
+    #printArea .pr-table th { padding: 7px 4px; background: #1E3A5F !important; border: 1px solid #1E3A5F; font-size: 12.5px; font-weight: 800; color: #FFFFFF !important; text-align: center; white-space: nowrap; letter-spacing: -0.02em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #printArea .pr-table th.num { text-align: center; }
-    #printArea .pr-table td.num { text-align: right; }
-    #printArea .pr-table td { padding: 6px 5px; border: 1px solid #CBD5E1; font-size: 13.5px; font-weight: 600; color: #12233A; vertical-align: top; }
-    #printArea .pr-table td.num { white-space: nowrap; font-weight: 700; }
+    #printArea .pr-table td { padding: 6px 5px; border: 1px solid #C9D4E2; font-size: 12.5px; font-weight: 600; color: #12233A; vertical-align: middle; }
+    #printArea .pr-table td.num { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+    #printArea .pr-table tbody tr.pr-alt td { background: #F2F6FB !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #printArea .pr-table td.pr-date { white-space: nowrap; color: #4A5A70; font-size: 12px; }
     #printArea .pr-table td.pr-unit { white-space: nowrap; }
     #printArea .pr-item { font-weight: 800; }
     #printArea .pr-sub { margin-top: 2px; font-size: 11px; font-weight: 500; color: #4A5A70; }
     #printArea .pr-spec { margin-top: 1px; font-size: 10.5px; font-weight: 600; color: #4A5A70; }
     #printArea .pr-table td.pr-date, #printArea .pr-table td.pr-unit, #printArea .pr-table td.pr-qty, #printArea .pr-table td.pr-extra { text-align: center; }
+    #printArea .pr-table td.pr-item-cell { text-align: left; }
+    #printArea .pr-table td.pr-extra-note { text-align: left; white-space: normal; }
     #printArea .pr-table td.pr-qty { white-space: nowrap; font-weight: 700; }
-    #printArea .pr-table col.pr-c-extra { width: 62px; }
+    #printArea .pr-nw { white-space: nowrap; }
+    #printArea .pr-qsum { margin: 0; font-size: 13px; font-weight: 800; color: #12233A; }
+    #printArea .pr-pagefoot { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 6px; border-top: 1px solid #C9D4E2; font-size: 10.5px; font-weight: 600; color: #4A5A70; }
     #printArea .pr-blank td { height: 26px; }
     #printArea .pr-empty { text-align: center !important; color: #4A5A70 !important; padding: 18px !important; font-weight: 500; }
     #printArea .pr-foot { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 14px; margin-top: 10px; align-items: flex-start; }
@@ -817,7 +843,7 @@
     #printArea .pr-sums { border-top: 2px solid #1E3A5F; flex: 0 0 300px; width: 300px; }
     #printArea .pr-sums > div { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px solid #C9D4E2; font-size: 13.5px; font-weight: 600; color: #12233A; }
     #printArea .pr-sums b { font-weight: 800; }
-    #printArea .pr-sums .grand { font-size: 15px; background: #E8EEF6; padding-top: 6px; border-top: 2px solid #000; }
+    #printArea .pr-sums .grand { font-size: 15px; background: #1E3A5F !important; color: #FFFFFF; padding-top: 6px; border-top: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #printArea .pr-sums .unpaid b { color: #B42318; }
     #printArea .pr-note { margin: 12px 0 0; font-size: 11.5px; line-height: 1.5; color: #4A5A70; }
     #printArea .pr-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
@@ -826,6 +852,18 @@
     #printArea .pr-tbl .num { text-align: right; white-space: nowrap; }
     #printArea .pr-tbl .grp td { background: #F4F7FB; font-weight: 800; }
     #printArea .pr-tbl .unpaid { color: #B42318; font-weight: 800; }
+    /* 2027-01-01: 개인별·거래처별 매출표 PDF — 네이비 머리글 바 + zebra + 진한 합계 바 */
+    #printArea .pr-tbl.pr-rep-tbl { table-layout: fixed; border: 1px solid #1E3A5F; border-collapse: collapse; margin-top: 12px; }
+    #printArea .pr-tbl.pr-rep-tbl thead th { background: #1E3A5F !important; color: #FFFFFF !important; border: 1px solid #1E3A5F; font-size: 12.5px; font-weight: 800; text-align: center !important; white-space: nowrap; padding: 7px 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #printArea .pr-tbl.pr-rep-tbl td { border: 1px solid #C9D4E2; padding: 6px 8px; font-size: 12.5px; font-weight: 600; vertical-align: middle; white-space: nowrap; }
+    #printArea .pr-tbl.pr-rep-tbl tbody tr:nth-child(even) td { background: #F2F6FB !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #printArea .pr-tbl.pr-rep-tbl tbody tr:last-child td { background: #16304F !important; color: #FFFFFF !important; font-weight: 800; border-color: #16304F; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #printArea .pr-tbl.pr-rep-tbl th:nth-child(1), #printArea .pr-tbl.pr-rep-tbl td:nth-child(1) { width: auto; text-align: left; }
+    #printArea .pr-tbl.pr-rep-tbl thead th:nth-child(1) { text-align: center; }
+    #printArea .pr-tbl.pr-rep-tbl th:nth-child(2), #printArea .pr-tbl.pr-rep-tbl td:nth-child(2) { width: 26mm; }
+    #printArea .pr-tbl.pr-rep-tbl th:nth-child(3), #printArea .pr-tbl.pr-rep-tbl td:nth-child(3) { width: 36mm; }
+    #printArea .pr-tbl.pr-rep-tbl th:nth-child(4), #printArea .pr-tbl.pr-rep-tbl td:nth-child(4) { width: 36mm; }
+    #printArea .pr-tbl.pr-rep-tbl td.num { text-align: right; }
     /* 2026-12-31: 지원서류 세부내용 11열 표 (A4 세로에 맞춰 작은 글씨·줄바꿈) */
     #printArea .pr-tbl.pr-sup { table-layout: fixed; font-size: 9.5px; }
     #printArea .pr-tbl.pr-sup th, #printArea .pr-tbl.pr-sup td { padding: 4px 3px; font-size: 9.5px; word-break: break-all; white-space: normal; }
@@ -1310,22 +1348,27 @@
   .scan-mode button { flex: 1; min-height: 46px; font-size: 15px; font-weight: 800; }
   .dec-cb { vertical-align: middle; }
   #scanCamInput, #scanGalleryInput { position: fixed; left: 0; top: 0; width: 1px; height: 1px; }
-  /* 2027-01-01: 앱 안 거래명세서 7열 표 — 선명한 격자 + 큰 글씨 (가로 스크롤은 표 안에서만) */
-  .paper .pr-table-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--tbl-line); border-radius: 8px; }
-  .paper .pr-table { margin-top: 0; min-width: 680px; border-collapse: collapse; }
+  /* 2027-01-01: 앱 안 거래명세서 — 청우개발 골드 스탠다드(네이비 머리글 바·zebra·보호 폭·표 안 가로 스크롤) */
+  .paper .pr-table-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--pr-navy, #1E3A5F); border-radius: 8px; }
+  .paper .pr-table { margin-top: 0; width: 100%; min-width: var(--stmt-minw-lg, 0px); border-collapse: collapse; border: 0; }
   .paper .pr-table col.pr-c-date { width: 62px; }
-  .paper .pr-table col.pr-c-spec { width: 64px; }
+  .paper .pr-table col.pr-c-spec { width: 58px; }
   .paper .pr-table col.pr-c-qty { width: 52px; }
-  .paper .pr-table col.pr-c-price { width: 90px; }
-  .paper .pr-table col.pr-c-supply { width: 96px; }
-  .paper .pr-table col.pr-c-tax { width: 78px; }
-  .paper .pr-table th { padding: 9px 7px; background: var(--tbl-head); border: 1px solid var(--tbl-line); border-bottom: 2px solid var(--tbl-head-line); font-size: 15px; font-weight: 800; color: var(--text); text-align: center; }
+  .paper .pr-table col.pr-c-price { width: 86px; }
+  .paper .pr-table col.pr-c-supply { width: 94px; }
+  .paper .pr-table col.pr-c-tax { width: 72px; }
+  .paper .pr-table col.pr-c-vehicle { width: 82px; }
+  .paper .pr-table col.pr-c-note { width: 128px; }
+  .paper .pr-table col.pr-c-driver { width: 80px; }
+  .paper .pr-table col.pr-c-extra { width: 70px; }
+  .paper .pr-table th { padding: 8px 5px; background: var(--pr-navy, #1E3A5F); border: 1px solid var(--pr-navy, #1E3A5F); font-size: 13px; font-weight: 800; color: #FFFFFF; text-align: center; white-space: nowrap; letter-spacing: -0.02em; }
   .paper .pr-table th.num { text-align: center; }
-  .paper .pr-table td { padding: 9px 7px; border: 1px solid var(--tbl-line); font-size: 15px; font-weight: 600; color: var(--pr-ink); }
-  .paper .pr-table td.num { font-size: 15px; font-weight: 800; }
-  .paper .pr-date { font-size: 15px !important; }
-  .paper .pr-item { font-size: 15px; font-weight: 800; }
-  .paper .pr-sub { font-size: 13px; }
+  .paper .pr-table td { padding: 8px 6px; border: 1px solid var(--pr-grid); font-size: 13px; font-weight: 600; color: var(--pr-ink); vertical-align: middle; }
+  .paper .pr-table td.num { font-size: 13px; font-weight: 700; }
+  .paper .pr-table tbody tr.pr-alt td { background: var(--pr-zebra, #F2F6FB); }
+  .paper .pr-date { font-size: 12.5px !important; color: var(--pr-quiet); }
+  .paper .pr-item { font-size: 13.5px; font-weight: 800; }
+  .paper .pr-sub { font-size: 11.5px; }
   /* 2027-01-01: 360~390px 폰에서 거래명세서 미리보기 카드가 양쪽 여백까지 화면 안에 딱 맞게 (인쇄는 A4 그대로) */
   @media (max-width: 640px) {
     .paper { padding: 12px 10px; border-radius: 16px; }
@@ -1340,33 +1383,29 @@
     .paper .pr-grand { padding: 7px 9px; margin-top: 8px; }
     .paper .pr-grand-l { font-size: 11px; }
     .paper .pr-grand-v { font-size: 12.5px; }
-    .paper .pr-table-wrap { margin-top: 8px; overflow-x: auto; }
-    .paper .pr-table { min-width: 0; width: 100%; }
-    .paper .pr-table col.pr-c-date { width: 34px; }
-    .paper .pr-table col.pr-c-spec { width: 50px; }
-    .paper .pr-table col.pr-c-qty { width: 26px; }
-    .paper .pr-table col.pr-c-price { width: 42px; }
-    .paper .pr-table col.pr-c-supply { width: 48px; }
-    .paper .pr-table col.pr-c-tax { width: 36px; }
-    .paper .pr-table col.pr-c-extra { width: 42px; }
-    .paper .pr-table col.pr-c-vehicle { width: 46px; }
-    .paper .pr-table col.pr-c-note { width: 56px; }
-    .paper .pr-table col.pr-c-driver { width: 46px; }
-    .paper .pr-table.has-extra { table-layout: auto; width: max-content; min-width: 100%; }
-    .paper .pr-table.has-extra col { width: auto !important; }
-    .paper .pr-table.has-extra th { white-space: nowrap; word-break: keep-all; padding: 5px 5px; }
-    .paper .pr-table.has-extra td { white-space: nowrap; padding: 5px 5px; }
-    .paper .pr-table.has-extra td:nth-child(2) { white-space: normal; min-width: 108px; max-width: 148px; }
-    .paper .pr-table.has-extra td.pr-extra-note { white-space: normal; min-width: 76px; max-width: 120px; }
-    .paper .pr-table th { padding: 5px 2px; font-size: 10px; line-height: 1.15; letter-spacing: -0.02em; white-space: normal; overflow: visible; text-overflow: clip; word-break: break-all; }
-    .paper .pr-table td { padding: 5px 2px; font-size: 10.5px; line-height: 1.3; }
-    .paper .pr-table td.num { font-size: 10.5px; }
-    .paper .pr-table td.pr-qty { font-size: 10.5px; }
-    .paper .pr-table td.pr-extra { font-size: 9.5px; line-height: 1.25; }
-    .paper .pr-date { font-size: 10.5px !important; }
-    .paper .pr-item { font-size: 11px; line-height: 1.3; }
-    .paper .pr-sub { font-size: 10px; }
-    .paper .pr-spec { font-size: 9.5px; }
+    .paper .pr-table-wrap { margin-top: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .paper .pr-table { min-width: var(--stmt-minw, 0px); width: 100%; table-layout: fixed; }
+    .paper .pr-table col.pr-c-date { width: 46px; }
+    .paper .pr-table col.pr-c-spec { width: 44px; }
+    .paper .pr-table col.pr-c-qty { width: 44px; }
+    .paper .pr-table col.pr-c-price { width: 62px; }
+    .paper .pr-table col.pr-c-supply { width: 74px; }
+    .paper .pr-table col.pr-c-tax { width: 58px; }
+    .paper .pr-table col.pr-c-vehicle { width: 64px; }
+    .paper .pr-table col.pr-c-note { width: 116px; }
+    .paper .pr-table col.pr-c-driver { width: 68px; }
+    .paper .pr-table col.pr-c-extra { width: 56px; }
+    .paper .pr-table th { padding: 7px 3px; font-size: 11px; line-height: 1.2; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; }
+    .paper .pr-table td { padding: 6px 4px; font-size: 11.5px; line-height: 1.3; word-break: keep-all; overflow-wrap: break-word; }
+    .paper .pr-table td.num { font-size: 11.5px; }
+    .paper .pr-table td.pr-qty { font-size: 11.5px; }
+    .paper .pr-table td.pr-extra { font-size: 10.5px; line-height: 1.3; }
+    .paper .pr-table td.pr-extra-note { white-space: normal; text-align: left; }
+    .paper .pr-table td.pr-item-cell { white-space: normal; text-align: left; }
+    .paper .pr-date { font-size: 11px !important; }
+    .paper .pr-item { font-size: 12px; line-height: 1.3; }
+    .paper .pr-sub { font-size: 10.5px; }
+    .paper .pr-spec { font-size: 10px; }
     .paper .pr-foot { gap: 8px; margin-top: 8px; }
     .paper .pr-acct { padding: 5px 7px; }
     .paper .pr-acct-h, .paper .pr-status, .paper .pr-sign, .paper .pr-note { font-size: 10.5px; }
@@ -1403,21 +1442,23 @@
   .ssm-empty .empty-sub { margin: 0; }
   .ssm-table-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1.5px solid var(--tbl-line); border-radius: 16px; background: var(--card); min-width: 0; }
   /* 2027-01-01b: 월별 거래처별·개인별매출표 — 360px 폰에서도 전 열이 잘림 없이 딱 들어맞게(표 밖으로 넘치지 않는다) */
-  .ssm-sum-tbl, .ssm-sum-tbl.rep-tbl-wrap { overflow-x: hidden; scroll-snap-type: none; }
-  table.ledger-tbl.ssm-sum-tbl { table-layout: fixed; width: 100%; }
-  table.ledger-tbl.ssm-sum-tbl th, table.ledger-tbl.ssm-sum-tbl td { padding: 9px 3px; font-size: 12px; letter-spacing: -0.03em; border-left: 0; border-right: 0; overflow: hidden; }
-  table.ledger-tbl.ssm-sum-tbl th { font-size: 12px; font-weight: 800; text-align: right; }
+  /* 2027-01-01: 개인별·거래처별 매출표 — 청우개발 골드 스탠다드(네이비 머리글·zebra·보호 폭·표 안 가로 스크롤·합계 바) */
+  .ssm-sum-tbl, .ssm-sum-tbl.rep-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: none; }
+  table.ledger-tbl.ssm-sum-tbl { table-layout: fixed; width: 100%; min-width: 330px; border-collapse: collapse; border: 1px solid #1E3A5F; border-radius: 0; }
+  table.ledger-tbl.ssm-sum-tbl th, table.ledger-tbl.ssm-sum-tbl td { padding: 8px 5px; font-size: 12px; letter-spacing: -0.02em; border: 1px solid #C9D4E2; overflow: hidden; white-space: nowrap; }
+  table.ledger-tbl.ssm-sum-tbl thead th { background: #1E3A5F !important; color: #FFFFFF !important; border-color: #1E3A5F !important; font-size: 12px; font-weight: 800; text-align: center !important; white-space: nowrap; letter-spacing: -0.02em; }
+  table.ledger-tbl.ssm-sum-tbl td { font-weight: 600; color: var(--text); background: var(--card); }
   table.ledger-tbl.ssm-sum-tbl td.num { font-size: 12px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
-  table.ledger-tbl.ssm-sum-tbl th:first-child, table.ledger-tbl.ssm-sum-tbl td:first-child { text-align: left; white-space: normal; word-break: keep-all; line-height: 1.22; }
-  table.ledger-tbl.ssm-sum-tbl tr.total-row td { background: var(--tbl-head); font-weight: 800; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(1) { width: auto; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(2) { width: 50px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(3) { width: 78px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(4) { width: 78px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(1) { width: auto; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(2) { width: 50px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(3) { width: 78px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(4) { width: 78px; }
+  table.ledger-tbl.ssm-sum-tbl tbody tr:nth-child(even) td { background: var(--pr-zebra, #F2F6FB); }
+  table.ledger-tbl.ssm-sum-tbl td:first-child { text-align: left; white-space: normal; word-break: keep-all; line-height: 1.22; font-weight: 700; }
+  table.ledger-tbl.ssm-sum-tbl tr.total-row td { background: #16304F !important; color: #FFFFFF !important; font-weight: 800; border-color: #16304F; }
+  table.ledger-tbl.ssm-sum-tbl tr.total-row td:first-child { text-align: left; }
+  .rep-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
+  .rep-th-edit:hover, .rep-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(1), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(1) { width: auto; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(2), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(2) { width: 76px; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(3), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(3) { width: 98px; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(4), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(4) { width: 84px; }
   .ssm-table-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .ssm-table-title { margin: 0; font-size: 15px; font-weight: 800; min-width: 0; }
   .ssm-pdf-btn { min-height: 44px; font-size: 13.5px; font-weight: 800; background: var(--key); color: var(--on-key); }
@@ -2777,9 +2818,10 @@
       prGrandLabel: '합계금액 (VAT 포함)', prGrandKo: '일금 {words}원정',
       thDate: '월/일', thItem: '품목', thSpec: '규격/단위', thSpecShort: '단위', thQty: '수량', thPrice: '단가', thSupply: '공급가액', thTax: '세액',
       prDriver: '담당 {name}', prEmptyPeriod: '이 기간에 해당하는 작업 내역이 없어요.',
-      prSubtotal: '공급가액 합계', prVat: '부가가치세 (10%)', prTotal: '총 합계', prPaidAmt: '기입금액', prUnpaidAmt: '미수잔액',
+      prSubtotal: '공급가액', prVat: '부가세', prTotal: '합계 (부가세 포함)', prTotalHours: '총 작업시간', prTotalQty: '총 수량', prPaidAmt: '기입금액', prUnpaidAmt: '미수잔액',
       prAccount: '입금 계좌', prAccountEmpty: '계좌번호를 입력하면 여기에 표시돼요', prSignBuyer: '인수자 (서명)', prSignConfirm: '확인 (서명)',
       prStatus: '입금 완료 {a}건 · 미수 {b}건',
+      prSwipeHint: '표를 좌우로 밀면 모든 열이 보여요',
       noteHometax: '홈택스 전자세금계산서 발행과 사진 스캔 자동 입력은 앱 단독이 아니라 피클 비서 연동으로 쓸 수 있어요.',
       btnPrint: '인쇄 · PDF 저장', btnSaveStmt: '거래처별 저장', btnImgShare: '이미지 공유 (문자용)', btnFileShare: '메일·카톡 파일 보내기',
       stmtNote: "인쇄 창에서 'PDF로 저장'을 고르면 PDF로 받을 수 있어요. '이미지 공유'는 PNG 이미지, '파일 보내기'는 정식 HTML 파일로 공유·저장해요.",
@@ -2972,9 +3014,10 @@
       prGrandLabel: 'Total (incl. VAT)', prGrandKo: 'KRW {words}',
       thDate: 'Date', thItem: 'Description', thSpec: 'Unit', thSpecShort: 'Unit', thQty: 'Qty', thPrice: 'Unit Price', thSupply: 'Subtotal', thTax: 'VAT',
       prDriver: 'Driver: {name}', prEmptyPeriod: 'No jobs in this period.',
-      prSubtotal: 'Subtotal', prVat: 'VAT (10%)', prTotal: 'Total', prPaidAmt: 'Paid', prUnpaidAmt: 'Balance Due',
+      prSubtotal: 'Subtotal', prVat: 'VAT', prTotal: 'Total (incl. VAT)', prTotalHours: 'Total hours', prTotalQty: 'Total quantity', prPaidAmt: 'Paid', prUnpaidAmt: 'Balance Due',
       prAccount: 'Bank Account', prAccountEmpty: 'Add a bank account above to show it here', prSignBuyer: 'Received by (sign)', prSignConfirm: 'Confirmed by (sign)',
       prStatus: 'Paid {a} · Unpaid {b}',
+      prSwipeHint: 'Swipe the table sideways to see every column',
       noteHometax: 'Hometax e-tax invoice filing and photo-scan auto entry work through Pickle assistant integration, not the app alone.',
       btnPrint: 'Print / PDF', btnSaveStmt: 'Save Invoice', btnImgShare: 'Share Image (SMS)', btnFileShare: 'Send File (Mail·Kakao)',
       stmtNote: "Choose 'Save as PDF' in the print dialog to get a PDF. 'Share Image' sends a PNG, 'Send File' shares or saves a standalone HTML file.",
@@ -3166,9 +3209,10 @@
       prGrandLabel: '合计金额（含VAT）', prGrandKo: '壹拾 {words} 圆整',
       thDate: '月/日', thItem: '品名', thSpec: '规格/单位', thSpecShort: '单位', thQty: '数量', thPrice: '单价', thSupply: '供应价额', thTax: '税额',
       prDriver: '司机：{name}', prEmptyPeriod: '该期间没有作业记录。',
-      prSubtotal: '供应价额合计', prVat: '增值税（10%）', prTotal: '总计', prPaidAmt: '已收金额', prUnpaidAmt: '未收余额',
+      prSubtotal: '供应价额合计', prVat: '增值税', prTotal: '总计（含VAT）', prTotalHours: '总工作时间', prTotalQty: '总数量', prPaidAmt: '已收金额', prUnpaidAmt: '未收余额',
       prAccount: '入账账号', prAccountEmpty: '输入账号后会显示在这里', prSignBuyer: '收货人（签字）', prSignConfirm: '确认（签字）',
       prStatus: '已收 {a}件 · 未收 {b}件',
+      prSwipeHint: '左右滑动表格可查看所有列',
       noteHometax: 'Hometax电子税务发票开具与照片扫描自动输入需连接Pickle助理，无法仅靠应用完成。',
       btnPrint: '打印 / 保存PDF', btnSaveStmt: '按客户保存', btnImgShare: '分享图片（短信）', btnFileShare: '发送文件（邮件·Kakao）',
       stmtNote: '在打印窗口选择“另存为PDF”即可获得PDF。“分享图片”发送PNG，“发送文件”以独立HTML文件分享或保存。',
@@ -3360,9 +3404,10 @@
       prGrandLabel: '合計金額（税込）', prGrandKo: '{words}ウォン也',
       thDate: '月/日', thItem: '品目', thSpec: '規格/単位', thSpecShort: '単位', thQty: '数量', thPrice: '単価', thSupply: '供給価額', thTax: '税額',
       prDriver: '担当：{name}', prEmptyPeriod: 'この期間に該当する作業はありません。',
-      prSubtotal: '供給価額合計', prVat: '付加価値税（10%）', prTotal: '合計', prPaidAmt: '入金済額', prUnpaidAmt: '未収残高',
+      prSubtotal: '供給価額合計', prVat: '付加価値税', prTotal: '合計（税込）', prTotalHours: '総作業時間', prTotalQty: '総数量', prPaidAmt: '入金済額', prUnpaidAmt: '未収残高',
       prAccount: '入金口座', prAccountEmpty: '口座番号を入力するとここに表示されます', prSignBuyer: '受領者（署名）', prSignConfirm: '確認（署名）',
       prStatus: '入金済 {a}件・未収 {b}件',
+      prSwipeHint: '表を左右にスクロールするとすべての列が見えます',
       noteHometax: 'Hometax電子税務請求書の発行と写真スキャン自動入力は、アプリ単体ではなくPickleアシスタント連携で利用できます。',
       btnPrint: '印刷・PDF保存', btnSaveStmt: '取引先別に保存', btnImgShare: '画像共有（SMS用）', btnFileShare: 'ファイル送信（メール・Kakao）',
       stmtNote: '印刷ダイアログで「PDFとして保存」を選ぶとPDFで保存できます。「画像共有」はPNG、「ファイル送信」は独立したHTMLファイルで共有・保存します。',
@@ -4716,9 +4761,14 @@
   }
   function ocrCleanCar(v) { var s = ocrTxt(v).replace(/차\s*량?\s*번?호?/g, ' '); var m = /(\d{3,4})/.exec(s) || /(\d{2,4})/.exec(s); return m ? m[1] : ''; }
   function ocrCleanNote(v, work) {
-    var s = ocrTxt(v).replace(/사용자\s*확인\s*\(?성명\)?\s*[:·]?/g, ' ').replace(/\s*,\s*/g, ' · ').replace(/\s+/g, ' ').trim();
-    s = s.replace(/^[\s·:;\-]+|[\s·:;\-]+$/g, '');
+    var s = ocrTxt(v).replace(/사용자\s*확인\s*\(?성명\)?\s*[:·]?/g, ' ').replace(/\s*,\s*/g, ' · ');
+    /* 2027-01-01: OCR이 차량 줄 끝에 남긴 '톤 지게차' 잔재는 비고에서 지운다 */
+    s = s.replace(/\d+(?:\.\d+)?\s*톤\s*지게차/g, ' ').replace(/톤\s*지게차/g, ' ');
+    /* 시간대는 중간에 쪼개지지 않게 한 토막으로: '11:10 ~ 14:40' → '11:10~14:40' */
+    s = s.replace(/(\d{1,2})\s*:\s*(\d{2})\s*[~∼\-–—]\s*(\d{1,2})\s*:\s*(\d{2})/g, '$1:$2~$3:$4').replace(/(\d{1,2})\s*:\s*(\d{2})/g, '$1:$2');
+    s = s.split(/\s*·\s*/).map(function (x) { return ocrTxt(x); }).filter(Boolean).join(' · ');
     if (work && s.indexOf(work) === 0) s = s.slice(work.length).replace(/^[\s·,:;\-]+/, '');
+    s = s.split(/\s*·\s*/).map(function (x) { return ocrTxt(x); }).filter(Boolean).join(' · ');
     return s.length > 60 ? s.slice(0, 60).trim() : s;
   }
   function applyOcrToScan(sc, o, ms, model, demo) {
@@ -5917,7 +5967,7 @@
       return '<div' + (r[2] ? ' class="' + r[2] + '"' : '') + '><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
     }).join('') + '</div>';
   }
-  function pdfTable(cols, rows) {
+  function pdfTable(cols, rows, cls) {
     var head = '<thead><tr>' + cols.map(function (c) {
       return '<th' + (c.num ? ' class="num"' : '') + '>' + esc(c.l) + '</th>';
     }).join('') + '</tr></thead>';
@@ -5936,7 +5986,7 @@
         }).join('') + '</tr>';
       }).join('');
     }
-    return '<table class="pr-tbl">' + head + '<tbody>' + body + '</tbody></table>';
+    return '<table class="pr-tbl' + (cls ? ' ' + cls : '') + '">' + head + '<tbody>' + body + '</tbody></table>';
   }
   /* 2027-01-01: PDF 도 같은 미수금내역 — 거래처별 그룹(총 미수 큰 순) · 그룹 안 월별 한 줄(오래된 달부터) · 같은 달 누계 */
   function pdfMisuHtml() {
@@ -7165,11 +7215,16 @@
     return tr;
   }
   /* ---------- 사업성과 보고서용 집계표 부품 (읽기 전용 격자표) ---------- */
-  function renderReportTable(label, cols, rows, cls) {
+  function renderReportTable(label, cols, rows, cls, editKind) {
     var wrap = h('div', { class: 'tbl-wrap rep-tbl-wrap' + (cls ? ' ' + cls : ''), role: 'region', 'aria-label': label, tabindex: '0' });
     var tbl = h('table', { class: 'ledger-tbl' + (cls ? ' ' + cls : ''), 'aria-label': label });
     var thead = h('thead'); var tr = h('tr');
-    cols.forEach(function (c) { tr.appendChild(h('th', { class: c.num ? 'num' : '' }, c.l)); });
+    cols.forEach(function (c, ci) {
+      var th = h('th', { class: c.num ? 'num' : '' });
+      if (editKind) th.appendChild(h('button', { type: 'button', class: 'rep-th-edit', 'data-kind': editKind, 'data-ci': String(ci), title: '눌러서 제목 수정' }, c.l));
+      else th.textContent = c.l;
+      tr.appendChild(th);
+    });
     thead.appendChild(tr); tbl.appendChild(thead);
     var tbody = h('tbody');
     rows.forEach(function (r) { tbody.appendChild(r); });
@@ -8528,6 +8583,37 @@
     st.extra = st.extra.filter(function (x) { return x.id !== id; });
     stmtHeadsPersist();
   }
+  /* 2027-01-01: 개인별매출표 · 거래처별매출표 머리글 — 눌러서 직접 수정, localStorage에 영구 저장 (화면·PDF 공통) */
+  var K_REP_HEADS = PFX + 'repHeads';
+  var REP_HEAD_COLS = {
+    driver: ['repColWorker', 'repColTime', 'repColRev', 'repColUnpaid'],
+    client: ['tblClient', 'repColTime', 'repColRev', 'repColUnpaid']
+  };
+  var _repHeads = null;
+  function repHeadsLoad() {
+    if (_repHeads) return _repHeads;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(K_REP_HEADS) || '{}') || {}; } catch (e) { raw = {}; }
+    var st = { driver: [], client: [] };
+    ['driver', 'client'].forEach(function (kind) {
+      var arr = (raw && Object.prototype.toString.call(raw[kind]) === '[object Array]') ? raw[kind] : [];
+      st[kind] = REP_HEAD_COLS[kind].map(function (k, i) { return (typeof arr[i] === 'string' && arr[i].trim()) ? arr[i].trim().slice(0, 12) : ''; });
+    });
+    _repHeads = st;
+    return st;
+  }
+  function repHead(kind, i) {
+    var st = repHeadsLoad();
+    var saved = (st[kind] && st[kind][i]) || '';
+    return saved || t(REP_HEAD_COLS[kind][i]);
+  }
+  function repHeadSave(kind, i, val) {
+    if (!REP_HEAD_COLS[kind] || !(i >= 0 && i < REP_HEAD_COLS[kind].length)) return;
+    var st = repHeadsLoad();
+    var v = String(val == null ? '' : val).replace(/\s+/g, ' ').trim().slice(0, 12);
+    st[kind][i] = (v && v !== t(REP_HEAD_COLS[kind][i])) ? v : '';
+    try { localStorage.setItem(K_REP_HEADS, JSON.stringify(st)); } catch (e) {}
+  }
   /* 스캔(OCR) 결과에서 의미(role)에 맞는 값을 꺼낸다 — 결과 키 이름이 달라도 동의어로 찾는다 */
   function ocrRoleValue(o, role) {
     if (!o || typeof o !== 'object') return '';
@@ -8571,20 +8657,24 @@
         if (/^차\s*\d+/.test(sg)) { if (!carTxt) carTxt = sg.replace(/\s+/g, ' '); continue; }
         if (/^\d+(\.\d+)?\s*(?:시간|시)$/.test(sg)) continue;
         if (/^담당\s/.test(sg)) continue;
+        /* 2027-01-01: '톤 지게차' 잔재·기종 이름만 남은 토막은 뺀다 */
+        if (/^(\d+(\.\d+)?\s*)?톤\s*지게차$/.test(ocrTxt(sg))) continue;
         if (!workTxt) {
           var w1 = ocrCleanWork(sg, {});
           if (w1) { workTxt = w1; continue; }
-          noteParts.push(sg); continue;
+          var n0 = ocrCleanNote(sg); if (n0) noteParts.push(n0); continue;
         }
+        /* 시간대 토막은 차량번호로 잘못 읽지 않게 먼저 비고로 보낸다 */
+        if (/^\d{1,2}:\d{2}/.test(ocrTxt(sg))) { var n1 = ocrCleanNote(sg); if (n1) noteParts.push(n1); continue; }
         if (!carTxt) { var c2 = ocrCleanCar(sg); if (c2) { carTxt = '차 ' + c2; continue; } }
-        noteParts.push(sg);
+        var n2 = ocrCleanNote(sg); if (n2) noteParts.push(n2);
       }
       if (!workTxt) workTxt = ocrCleanWork(rawMemo, {});
       title = workTxt || equip || t('jobFallback');
       memo = '';
       spec = carTxt;
       car = carTxt;
-      note = noteParts.join(' · ');
+      note = noteParts.filter(Boolean).join(' · ');
       driver = '';   /* 품목 칸 아래 '담당 대표(본인)' 서명 줄은 넣지 않는다 (작업자 열에는 driverName 으로 남음) */
     } else {
       note = rawMemo;
@@ -8671,7 +8761,7 @@
       var sub = '';
       if (it.memo) sub += '<div class="pr-sub">' + esc(it.memo) + '</div>';
       if (it.driver) sub += '<div class="pr-sub">' + esc(t('prDriver', { name: it.driver })) + '</div>';
-      return '<td><div class="pr-item">' + esc(it.title) + '</div>' + sub + '</td>';
+      return '<td class="pr-item-cell"><div class="pr-item">' + esc(it.title) + '</div>' + sub + '</td>';
     }
     /* 2027-01-01: 단위 칸은 순수 단위만 — 차량번호(차 5910)는 차량 열이 있으면 그곳, 없으면 비고 열에 붙인다 */
     if (role === 'spec') return '<td class="pr-unit">' + esc(unitLabel(it.unit)) + '</td>';
@@ -8683,10 +8773,30 @@
     if (role === 'note') {
       var noteTxt = it.note || '';
       if (opts && opts.carInNote && it.car) noteTxt = it.car + (noteTxt ? ' · ' + noteTxt : '');
-      return '<td class="pr-extra pr-extra-note">' + esc(noteTxt) + '</td>';
+      return '<td class="pr-extra pr-extra-note">' + stmtNoteHtml(noteTxt) + '</td>';
     }
     if (role === 'driver') return '<td class="pr-extra">' + esc(it.driverName || '') + '</td>';
     return '<td class="pr-extra"></td>';
+  }
+  /* 2027-01-01: 비고 칸 — 시간대(11:10~14:40)·차량번호(차 5910)는 중간에 줄바꿈되지 않게 묶어 표시 */
+  function stmtNoteHtml(txt) {
+    var s = esc(txt);
+    s = s.replace(/(\d{1,2}:\d{2})\s*([~∼\-–])\s*(\d{1,2}:\d{2})/g, '<span class="pr-nw">$1$2$3</span>');
+    s = s.replace(/차\s*(\d{3,4})/g, '<span class="pr-nw">차 $1</span>');
+    return s;
+  }
+  /* 2027-01-01: 하단 왼쪽 총 수량 요약 — 선택한 단위 그대로(총 작업시간 11시간 / 총 수량 2대 · 3박스) */
+  function stmtQtySummary(m) {
+    var map = {}, arr = [];
+    (m.items || []).forEach(function (it) {
+      var u = String((it && it.unit) || '').trim() || jobDef().defUnit || '시간';
+      if (!map[u]) { map[u] = { unit: u, sum: 0, at: arr.length }; arr.push(map[u]); }
+      map[u].sum += num(it && (it.qtyText != null ? it.qtyText : it.qty));
+    });
+    arr = arr.filter(function (x) { return num(x.sum) !== 0; });
+    if (!arr.length) return { text: '', allHour: true };
+    var allHour = arr.every(function (x) { return x.unit === '시간' || x.unit === 'h' || x.unit === 'hr' || x.unit === '時'; });
+    return { text: qtyPartsText(arr), allHour: allHour };
   }
   function statementHtml(m, opts) {
     opts = opts || {};
@@ -8732,12 +8842,21 @@
       return '<th' + (c.extra ? ' class="pr-th-extra"' : '') + '>' + ed + del + '</th>';
     }
     var colgroup = '<colgroup>' + cols.map(function (c) {
-      var role = rolesByCol[c.key];
-      return (role === 'item') ? '<col>' : '<col class="pr-c-' + (role || 'extra') + '">';
+      var role = rolesByCol[c.key] || 'extra';
+      return '<col class="pr-c-' + role + '">';
     }).join('') + '</colgroup>';
+    /* 2027-01-01: 보호 최소 폭 — 역할별 폭 합계를 표 min-width 로 준다. 390px를 넘으면 표 컨테이너 안에서만 가로 스크롤 */
+    var STMT_MOB_W = { date: 46, item: 132, spec: 44, qty: 44, price: 62, supply: 74, tax: 58, vehicle: 64, note: 116, driver: 68, extra: 56 };
+    var STMT_LG_W = { date: 62, item: 220, spec: 58, qty: 52, price: 86, supply: 94, tax: 72, vehicle: 82, note: 128, driver: 80, extra: 70 };
+    var stmtMinW = 2, stmtMinWLg = 2;
+    cols.forEach(function (c) {
+      var r0 = rolesByCol[c.key] || 'extra';
+      stmtMinW += (STMT_MOB_W[r0] || 56);
+      stmtMinWLg += (STMT_LG_W[r0] || 70);
+    });
     var thead = '<thead><tr>' + cols.map(thCell).join('') + '</tr></thead>';
-    var rowsHtml = (m.items || []).map(function (it) {
-      return '<tr>' + cols.map(function (c) { return stmtCellHtml(rolesByCol[c.key], it, { carInNote: carInNote }); }).join('') + '</tr>';
+    var rowsHtml = (m.items || []).map(function (it, ix) {
+      return '<tr' + (ix % 2 ? ' class="pr-alt"' : '') + '>' + cols.map(function (c) { return stmtCellHtml(rolesByCol[c.key], it, { carInNote: carInNote }); }).join('') + '</tr>';
     }).join('');
     var blanks = '';
     if ((m.items || []).length) {
@@ -8751,7 +8870,9 @@
     var bodyRows = (rowsHtml + blanks) || '<tr><td colspan="' + ncol + '" class="pr-empty">' + esc(t('prEmptyPeriod')) + '</td></tr>';
     var acct = sup.bank ? esc(sup.bank) : '<span class="pr-muted">' + esc(t('prAccountEmpty')) + '</span>';
 
+    var qs = stmtQtySummary(m);
     return '<div class="pr-doc">' +
+      '<div class="pr-band" aria-hidden="true"></div>' +
       '<div class="pr-head">' +
         '<h2 class="pr-title">' + esc(t('prDocTitle')) + '</h2>' +
         '<p class="pr-title-sub">' + esc(t('prDocSub')) + '</p>' +
@@ -8765,13 +8886,15 @@
         '<span class="pr-grand-l">' + esc(t('prGrandLabel')) + '</span>' +
         '<span class="pr-grand-v">' + esc(grandValue(m)) + '</span>' +
       '</div>' +
-      '<div class="pr-table-wrap"><table class="pr-table' + (ncol > 7 ? ' has-extra' : '') + '">' +
+      '<div class="pr-table-wrap"><table class="pr-table' + (ncol > 7 ? ' has-extra' : '') + '" style="--stmt-minw:' + stmtMinW + 'px;--stmt-minw-lg:' + stmtMinWLg + 'px">' +
         colgroup +
         thead +
         '<tbody>' + bodyRows + '</tbody>' +
       '</table></div>' +
+      '<p class="pr-swipe-hint" hidden>' + esc(t('prSwipeHint')) + '</p>' +
       '<div class="pr-foot">' +
         '<div class="pr-foot-l">' +
+          (qs.text ? '<p class="pr-qsum">' + esc(qs.allHour ? t('prTotalHours') : t('prTotalQty')) + ' <b>' + esc(qs.text) + '</b></p>' : '') +
           '<div class="pr-acct"><div class="pr-acct-h">' + esc(t('prAccount')) + '</div><div class="pr-acct-v">' + acct + '</div></div>' +
           '<div class="pr-status">' + esc(t('prStatus', { a: m.paidCount, b: m.unpaidCount })) + '</div>' +
           '<div class="pr-signs">' +
@@ -8788,9 +8911,33 @@
         '</div>' +
       '</div>' +
       '<p class="pr-note">' + esc(t('noteHometax')) + '</p>' +
+      '<div class="pr-pagefoot"><span>' + esc(sup.biz || '') + '</span><span>' + esc(dotDate(m.writtenDate || todayYMD())) + '</span></div>' +
     '</div>';
   }
 
+  /* 2027-01-01: 개인별·거래처별 매출표 머리글 눌러 이름 바꾸기 */
+  function startRepHeadEdit(btn) {
+    var kind = btn.getAttribute('data-kind'); var ci = parseInt(btn.getAttribute('data-ci'), 10);
+    if (!kind || !(ci >= 0) || !REP_HEAD_COLS[kind]) return;
+    var th = btn.parentNode; if (!th || th.querySelector('.pr-th-input')) return;
+    var inp = h('input', { type: 'text', class: 'pr-th-input rep-th-input', maxlength: '12', 'aria-label': '열 제목 수정', value: repHead(kind, ci) });
+    btn.style.display = 'none';
+    th.insertBefore(inp, btn);
+    try { inp.focus(); inp.select(); } catch (e) {}
+    var done = false;
+    function commit(save) {
+      if (done) return; done = true;
+      if (save) repHeadSave(kind, ci, inp.value);
+      renderSalesSheet();
+      try { renderReport(); } catch (e) {}
+    }
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commit(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); commit(false); }
+    });
+    inp.addEventListener('click', function (e) { e.stopPropagation(); });
+    inp.addEventListener('blur', function () { commit(true); });
+  }
   /* 2027-01-01: 거래명세서 머리글 눌러 이름 바꾸기 · 추가한 열 삭제 */
   function bindStmtHeadEdit() {
     var host = $('#paper'); if (!host) return;
@@ -8826,6 +8973,13 @@
     inp.addEventListener('blur', function () { commit(true); });
     inp.addEventListener('click', function (e) { e.stopPropagation(); });
   }
+  /* 2027-01-01: 표가 화면보다 넓을 때만 '좌우로 밀면 모든 열이 보여요' 안내를 보여 준다 */
+  function stmtShowSwipeHint() {
+    var paperEl = $('#paper'); if (!paperEl) return;
+    var wrap = paperEl.querySelector('.pr-table-wrap'); var hint = paperEl.querySelector('.pr-swipe-hint');
+    if (!wrap || !hint) return;
+    hint.hidden = !(wrap.scrollWidth > wrap.clientWidth + 1);
+  }
   function renderPaper() {
     var errEl = $('#stmtErr'), paperEl = $('#paper');
     var sv = viewedSaved();
@@ -8834,6 +8988,7 @@
       paperEl.hidden = false;
       paperEl.innerHTML = statementHtml(sv.model, { editable: true });
       bindStmtHeadEdit();
+      stmtShowSwipeHint();
       $('#savedBanner').hidden = false;
       $('#savedBannerTxt').textContent = (sv.sent ? '🔒 ' + t('salesStmtSent') + ' · ' : '') + t('savedViewing') + ' · ' + t('savedAt', { d: savedDate(sv) });
     } else {
@@ -8844,6 +8999,7 @@
         paperEl.hidden = false;
         paperEl.innerHTML = statementHtml(cur, { editable: true });
         bindStmtHeadEdit();
+        stmtShowSwipeHint();
       } else if (cur) {
         errEl.textContent = cur.err || t('errStmtPeriod');
         errEl.hidden = false;
@@ -9293,17 +9449,15 @@
       pdfGrand(t('repKpiTotal'), money(total)) +
       pdfTotals([[t('repKpiPaid'), money(paid)], [t('repKpiUnpaid'), money(unpaid), unpaid > 0 ? 'unpaid' : '']]);
     var hrsAll = sum(mw.map(function (w) { return num(w.qty); }));
-    if (kind === 'driver') {
-      html += pdfTable([{ l: t('repColWorker') }, { l: t('repColTime'), num: true }, { l: t('repColRev'), num: true }, { l: t('repColUnpaid'), num: true }],
-        driverSalesRows(ym).map(function (r) {
-          return [r.name, qtyPartsText(r.qtyParts), fmt(r.rev), r.unpaid ? { v: fmt(r.unpaid), cls: 'unpaid' } : fmt(r.unpaid)];
-        }));
-    } else {
-      html += pdfTable([{ l: t('pdfColClient') }, { l: t('repColTime'), num: true }, { l: t('pdfColRev'), num: true }, { l: t('pdfColUnpaid'), num: true }],
-        clientSalesRows(ym).map(function (r) {
-          return [r.name, qtyPartsText(r.qtyParts), fmt(r.rev), r.unpaid ? { v: fmt(r.unpaid), cls: 'unpaid' } : fmt(r.unpaid)];
-        }));
-    }
+    var pcols = [
+      { l: repHead(kind, 0) }, { l: repHead(kind, 1), num: true },
+      { l: repHead(kind, 2), num: true }, { l: repHead(kind, 3), num: true }
+    ];
+    var prow = (kind === 'driver' ? driverSalesRows(ym) : clientSalesRows(ym)).map(function (r) {
+      return [r.name, qtyPartsText(r.qtyParts), fmt(r.rev), r.unpaid ? { v: fmt(r.unpaid), cls: 'unpaid' } : fmt(r.unpaid)];
+    });
+    prow.push([t('repSumRow'), qtyText(mw), fmt(total), fmt(unpaid)]);
+    html += pdfTable(pcols, prow, 'pr-rep-tbl');
     return html + pdfDocClose();
   }
   function printSalesSheetMonth() {
@@ -9395,9 +9549,9 @@
       tRows.push(repRow([t('repSumRow'), { v: monthQtyTxt, num: true },
         { v: money(total), num: true }, { v: money(unpaid), num: true }], 'total-row'));
       card.appendChild(renderReportTable(t('salesDriverTitle'), [
-        { l: t('repColWorker') }, { l: t('repColTime'), num: true },
-        { l: t('repColRev'), num: true }, { l: t('repColUnpaid'), num: true }
-      ], tRows, 'ssm-sum-tbl ssm-sum-driver'));
+        { l: repHead('driver', 0) }, { l: repHead('driver', 1), num: true },
+        { l: repHead('driver', 2), num: true }, { l: repHead('driver', 3), num: true }
+      ], tRows, 'ssm-sum-tbl ssm-sum-driver', 'driver'));
     } else {
       /* 2027-01-01b: 건수 대신 단가 적용 시간 — 거래처 | 시간 | 매출 | 미수금 (360~390px 화면에 딱 맞춤) */
       rows.forEach(function (r) {
@@ -9407,9 +9561,9 @@
       tRows.push(repRow([t('repSumRow'), { v: monthQtyTxt, num: true },
         { v: money(total), num: true }, { v: money(unpaid), num: true }], 'total-row'));
       card.appendChild(renderReportTable(t('salesClientTitle'), [
-        { l: t('tblClient') }, { l: t('repColTime'), num: true },
-        { l: t('repColRev'), num: true }, { l: t('repColUnpaid'), num: true }
-      ], tRows, 'ssm-sum-tbl ssm-sum-client'));
+        { l: repHead('client', 0) }, { l: repHead('client', 1), num: true },
+        { l: repHead('client', 2), num: true }, { l: repHead('client', 3), num: true }
+      ], tRows, 'ssm-sum-tbl ssm-sum-client', 'client'));
     }
     list.appendChild(card);
   }
@@ -9419,13 +9573,14 @@
     '*{box-sizing:border-box}',
     'body{margin:0;padding:24px 18px 40px;background:#F3F4F6;color:#12233A;font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}',
     '.pr-doc{max-width:820px;margin:0 auto;background:#fff;padding:34px 34px 30px;color:#12233A}',
+    '.pr-band{height:6px;border-radius:3px;background:#1E3A5F;margin:0 0 12px}',
     '.pr-head{text-align:center}',
-    '.pr-title{margin:0;font-size:26px;font-weight:800;letter-spacing:.28em;color:#12233A}',
+    '.pr-title{margin:0;font-size:26px;font-weight:800;letter-spacing:.28em;color:#13304D}',
     '.pr-title-sub{margin:6px 0 0;font-size:13px;font-weight:600;color:#4A5A70}',
     '.pr-subline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding:7px 10px;border-top:2px solid #1E3A5F;border-bottom:1px solid #1E3A5F;font-size:13px;font-weight:600;color:#4A5A70}',
     '.pr-subline b{color:#12233A;font-weight:700}',
     '.pr-parties{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}',
-    '.pr-party{border:1.5px solid #1E3A5F;border-radius:6px;overflow:hidden;min-width:0}',
+    '.pr-party{border:1px solid #C9D4E2;border-radius:6px;overflow:hidden;min-width:0;background:#F1F6FC}',
     '.pr-party-h{padding:5px 10px;background:#E8EEF6;color:#1E3A5F;font-size:12.5px;font-weight:800}',
     '.pr-party-b{padding:8px 10px 9px;display:flex;flex-direction:column;gap:2px}',
     '.pr-pname{font-size:15px;font-weight:800;color:#12233A;margin-bottom:2px}',
@@ -9435,22 +9590,30 @@
     '.pr-grand{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:6px;background:#1E3A5F;color:#FFFFFF}',
     '.pr-grand-l{font-size:13px;font-weight:700}',
     '.pr-grand-v{font-size:16px;font-weight:800}',
-    '.pr-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px}',
-    '.pr-table col.pr-c-date{width:56px}',
-    '.pr-table col.pr-c-spec{width:76px}',
-    '.pr-table col.pr-c-qty{width:54px}',
-    '.pr-table col.pr-c-price{width:88px}',
-    '.pr-table col.pr-c-supply{width:96px}',
-    '.pr-table col.pr-c-tax{width:84px}',
-    '.pr-table th{padding:7px 5px;background:#E8EEF6;border:1px solid #1E3A5F;font-size:12px;font-weight:700;color:#12233A;text-align:center;white-space:nowrap}',
+    '.pr-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}',
+    '.pr-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:var(--stmt-minw-lg,0px);margin-top:12px;border:1px solid #1E3A5F}',
+    '.pr-table col.pr-c-date{width:62px}',
+    '.pr-table col.pr-c-spec{width:58px}',
+    '.pr-table col.pr-c-qty{width:52px}',
+    '.pr-table col.pr-c-price{width:86px}',
+    '.pr-table col.pr-c-supply{width:94px}',
+    '.pr-table col.pr-c-tax{width:72px}',
+    '.pr-table col.pr-c-vehicle{width:82px}',
+    '.pr-table col.pr-c-note{width:128px}',
+    '.pr-table col.pr-c-driver{width:80px}',
+    '.pr-table col.pr-c-extra{width:70px}',
+    '.pr-table th{padding:7px 4px;background:#1E3A5F;border:1px solid #1E3A5F;font-size:12.5px;font-weight:800;color:#FFFFFF;text-align:center;white-space:nowrap;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;word-break:normal}',
     '.pr-table th.num{text-align:center}.pr-table td.num{text-align:right}',
+    '.pr-table td{padding:6px 5px;border:1px solid #C9D4E2;font-size:12.5px;font-weight:600;color:#12233A;vertical-align:middle}',
+    '.pr-table tbody tr.pr-alt td{background:#F2F6FB}',
+    '.pr-table td.num{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}',
+    '.pr-table td.pr-date{white-space:nowrap;color:#4A5A70;text-align:center}',
+    '.pr-table td.pr-unit{white-space:nowrap;text-align:center}',
     '.pr-table td.pr-date,.pr-table td.pr-unit,.pr-table td.pr-qty,.pr-table td.pr-extra{text-align:center}',
     '.pr-table td.pr-qty{white-space:nowrap;font-weight:700}',
-    '.pr-table col.pr-c-extra{width:62px}',
-    '.pr-table td{padding:6px 5px;border:1px solid #C9D4E2;font-size:12.5px;font-weight:600;color:#12233A;vertical-align:top}',
-    '.pr-table td.num{white-space:nowrap;font-weight:700}',
-    '.pr-table td.pr-date{white-space:nowrap;color:#4A5A70}',
-    '.pr-table td.pr-unit{white-space:nowrap}',
+    '.pr-table td.pr-item-cell{text-align:left}',
+    '.pr-table td.pr-extra-note{text-align:left;white-space:normal}',
+    '.pr-nw{white-space:nowrap}',
     '.pr-item{font-weight:800}',
     '.pr-sub{margin-top:2px;font-size:11px;font-weight:500;color:#4A5A70}',
     '.pr-spec{margin-top:1px;font-size:10px;font-weight:600;color:#4A5A70}',
@@ -9458,6 +9621,9 @@
     '.pr-empty{text-align:center!important;color:#4A5A70!important;padding:18px!important;font-weight:500}',
     '.pr-foot{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;align-items:flex-start}',
     '.pr-foot-l{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px}',
+    '.pr-qsum{margin:0;font-size:14px;font-weight:800;color:#12233A}',
+    '.pr-qsum b{font-weight:800;color:#13304D}',
+    '.pr-pagefoot{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:6px;border-top:1px solid #C9D4E2;font-size:10.5px;font-weight:600;color:#4A5A70}',
     '.pr-acct{border:1px solid #C9D4E2;border-radius:4px;padding:7px 10px}',
     '.pr-acct-h{font-size:11.5px;font-weight:700;color:#4A5A70}',
     '.pr-acct-v{margin-top:2px;font-size:13.5px;font-weight:700;color:#12233A;overflow-wrap:anywhere}',
@@ -9469,11 +9635,11 @@
     '.pr-sums{flex:0 0 300px;border-top:2px solid #1E3A5F}',
     '.pr-sums>div{display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #C9D4E2;font-size:13.5px;font-weight:600;color:#12233A}',
     '.pr-sums b{font-weight:800}',
-    '.pr-sums .grand{font-size:15px;background:#E8EEF6}',
+    '.pr-sums .grand{font-size:15px;background:#1E3A5F;color:#FFFFFF}',
     '.pr-sums .unpaid b{color:#B42318}',
     '.pr-note{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#4A5A70}',
-    '@media print{@page{size:A4 portrait;margin:12mm}body{padding:0;background:#fff}.pr-doc{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr-table thead{display:table-header-group}.pr-table tr{break-inside:avoid;page-break-inside:avoid;page-break-after:auto}.pr-table th,.pr-table td{break-inside:avoid;page-break-inside:avoid}}',
-    '@media (max-width:640px){.pr-doc{padding:20px 14px}.pr-parties{grid-template-columns:1fr}.pr-sums{flex-basis:100%}.pr-table th,.pr-table td{font-size:10px;padding:4px 2px}.pr-table col.pr-c-date{width:38px}.pr-table col.pr-c-spec{width:40px}.pr-table col.pr-c-qty{width:28px}.pr-table col.pr-c-price{width:52px}.pr-table col.pr-c-supply{width:58px}.pr-table col.pr-c-tax{width:44px}}'
+    '@media print{@page{size:A4 portrait;margin:12mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:9pt;color:#4A5A70}}body{padding:0;background:#fff}.pr-doc{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr-table{min-width:0!important;table-layout:fixed;width:100%}.pr-table col.pr-c-date{width:60px}.pr-table col.pr-c-spec{width:50px}.pr-table col.pr-c-qty{width:48px}.pr-table col.pr-c-price{width:80px}.pr-table col.pr-c-supply{width:90px}.pr-table col.pr-c-tax{width:70px}.pr-table col.pr-c-vehicle{width:68px}.pr-table col.pr-c-note{width:104px}.pr-table col.pr-c-driver{width:70px}.pr-table col.pr-c-extra{width:58px}.pr-table thead{display:table-header-group}.pr-table tr{break-inside:avoid;page-break-inside:avoid;page-break-after:auto}.pr-table th,.pr-table td{break-inside:avoid;page-break-inside:avoid}}',
+    '@media (max-width:640px){.pr-doc{padding:20px 12px}.pr-parties{grid-template-columns:1fr}.pr-sums{flex-basis:100%}.pr-table{min-width:var(--stmt-minw,0px)!important}.pr-table col.pr-c-date{width:46px}.pr-table col.pr-c-spec{width:44px}.pr-table col.pr-c-qty{width:44px}.pr-table col.pr-c-price{width:62px}.pr-table col.pr-c-supply{width:74px}.pr-table col.pr-c-tax{width:58px}.pr-table col.pr-c-vehicle{width:64px}.pr-table col.pr-c-note{width:116px}.pr-table col.pr-c-driver{width:68px}.pr-table col.pr-c-extra{width:56px}.pr-table th{padding:7px 3px;font-size:11px}.pr-table td{padding:6px 4px;font-size:11.5px}}'
   ].join('\n');
 
   function safeFileName(s) { return String(s || '거래처').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 30); }
@@ -9520,6 +9686,19 @@
   }
 
   /* ---------- Canvas PNG (2x, 900px 폭) ---------- */
+  /* 2027-01-01: PNG 공유 비고 줄 — ' · ' 토막(차 5910 / 손도영 / 11:10~14:40) 단위로 줄을 바꿔 시간대가 중간에 쪼개지지 않게 */
+  function wrapCanvasTokens(ctx, text, maxWidth) {
+    var toks = String(text == null ? '' : text).split(/\s*·\s*/).filter(Boolean);
+    if (toks.length < 2) return wrapCanvasText(ctx, text, maxWidth);
+    var out = [], line = '';
+    toks.forEach(function (tk) {
+      var tryLn = line ? line + ' · ' + tk : tk;
+      if (ctx.measureText(tryLn).width <= maxWidth || !line) { line = tryLn; }
+      else { out.push(line); line = tk; }
+    });
+    if (line) out.push(line);
+    return out;
+  }
   function wrapCanvasText(ctx, text, maxWidth) {
     var s = String(text == null ? '' : text);
     if (!s) return [];
@@ -9599,7 +9778,7 @@
           if (carInNote && it.car) noteTxt = it.car + (noteTxt ? ' · ' + noteTxt : '');
           var noteLines = [];
           for (var nci = 0; nci < colsDef.length; nci++) if (rolesByCol[colsDef[nci].key] === 'note' && noteTxt) {
-            mc.font = f(13.5, 500); noteLines = wrapCanvasText(mc, noteTxt, cols[nci] - 12); break;
+            mc.font = f(13.5, 500); noteLines = wrapCanvasTokens(mc, noteTxt, cols[nci] - 12); break;
           }
           var hRow = 12 + titleLines.length * 22 + Math.max(subLines.length * 18, noteLines.length * 18) + 10;
           return { it: it, titleLines: titleLines, subLines: subLines, noteLines: noteLines, h: Math.max(46, hRow) };
@@ -9616,7 +9795,7 @@
         var yTitle = 46;
         var titleBlockH = 86;
         var sublineH = 42;
-        var footH = 176;
+        var footH = 190;
         var H = yTitle + titleBlockH + sublineH + partyH + 16 + 54 + 16 + tableH + 18 + footH + 12 + noteH + 34;
 
         var c = document.createElement('canvas');
@@ -9687,11 +9866,11 @@
 
         // table
         var tableTop = y;
-        ctx.fillStyle = HEAD_BG;
+        ctx.fillStyle = LINE;
         ctx.fillRect(PAD, y, CW, 40);
         ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
         ctx.strokeRect(PAD, y, CW, 40);
-        ctx.font = f(13, 700); ctx.fillStyle = INK;
+        ctx.font = f(13, 800); ctx.fillStyle = '#FFFFFF';
         var heads = colsDef.map(function (c) { return c.label; });
         for (var hi = 0; hi < heads.length; hi++) {
           ctx.textAlign = 'center';
@@ -9700,8 +9879,9 @@
         }
         y += 40;
         ctx.lineWidth = 1;
-        rows.forEach(function (r) {
+        rows.forEach(function (r, rix) {
           var it = r.it;
+          if (rix % 2) { ctx.fillStyle = '#F2F6FB'; ctx.fillRect(PAD + 1, y, CW - 2, r.h); }
           // vertical grid
           ctx.strokeStyle = GRID;
           for (var v = 1; v < cols.length; v++) {
@@ -9756,16 +9936,20 @@
         // footer left: account + status + signs
         var fx = PAD;
         var accW = 420;
+        var qs = stmtQtySummary(m);
+        var qsTxt = qs.text ? ((qs.allHour ? t('prTotalHours') : t('prTotalQty')) + ' ' + qs.text) : '';
+        if (qsTxt) { ctx.fillStyle = INK; ctx.font = f(15, 800); ctx.textAlign = 'left'; ctx.fillText(fitCanvasText(ctx, qsTxt, accW), fx, y + 14); }
+        var fy = y + (qsTxt ? 26 : 0);
         ctx.strokeStyle = GRID; ctx.lineWidth = 1;
-        ctx.strokeRect(fx, y, accW, 64);
+        ctx.strokeRect(fx, fy, accW, 64);
         ctx.fillStyle = QUIET; ctx.font = f(13, 700); ctx.textAlign = 'left';
-        ctx.fillText(t('prAccount'), fx + 12, y + 22);
+        ctx.fillText(t('prAccount'), fx + 12, fy + 22);
         ctx.fillStyle = sup.bank ? INK : QUIET; ctx.font = f(16, sup.bank ? 700 : 500);
-        ctx.fillText(fitCanvasText(ctx, sup.bank || t('prAccountEmpty'), accW - 24), fx + 12, y + 47);
+        ctx.fillText(fitCanvasText(ctx, sup.bank || t('prAccountEmpty'), accW - 24), fx + 12, fy + 47);
         ctx.fillStyle = QUIET; ctx.font = f(13.5, 700);
-        ctx.fillText(t('prStatus', { a: m.paidCount, b: m.unpaidCount }), fx + 2, y + 90);
+        ctx.fillText(t('prStatus', { a: m.paidCount, b: m.unpaidCount }), fx + 2, fy + 90);
         var signW = (accW - 16) / 2;
-        var sy = y + 116;
+        var sy = fy + 116;
         ctx.font = f(13, 600); ctx.fillStyle = QUIET;
         ctx.fillText(t('prSignBuyer'), fx + 2, sy + 13);
         ctx.fillText(t('prSignConfirm'), fx + signW + 18, sy + 13);
@@ -9788,10 +9972,10 @@
         var ry = y;
         sumRows.forEach(function (sr) {
           var rh = 34;
-          if (sr[2]) { ctx.fillStyle = HEAD_BG; ctx.fillRect(sx, ry, sw, rh); }
-          ctx.fillStyle = INK; ctx.font = f(sr[2] ? 16 : 14, sr[2] ? 800 : 600); ctx.textAlign = 'left';
+          if (sr[2]) { ctx.fillStyle = LINE; ctx.fillRect(sx, ry, sw, rh); }
+          ctx.fillStyle = sr[2] ? '#FFFFFF' : INK; ctx.font = f(sr[2] ? 16 : 14, sr[2] ? 800 : 600); ctx.textAlign = 'left';
           ctx.fillText(sr[0], sx + 6, ry + 23);
-          ctx.fillStyle = sr[3]; ctx.font = f(sr[2] ? 16 : 14, 800); ctx.textAlign = 'right';
+          ctx.fillStyle = sr[2] ? '#FFFFFF' : sr[3]; ctx.font = f(sr[2] ? 16 : 14, 800); ctx.textAlign = 'right';
           ctx.fillText(sr[1], sx + sw - 6, ry + 23);
           ctx.strokeStyle = GRID; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(sx, ry + rh); ctx.lineTo(sx + sw, ry + rh); ctx.stroke();
@@ -10478,6 +10662,18 @@
       toast(t('toastUnlocked'));
     });
 
+    // 개인별·거래처별 매출표 머리글 눌러 수정 (목록 위임)
+    (function () {
+      var host = $('#salesSheetList');
+      if (!host) return;
+      host.addEventListener('click', function (ev) {
+        var tEl = ev.target;
+        var btn = (tEl && tEl.closest) ? tEl.closest('.rep-th-edit') : null;
+        if (!btn || !host.contains(btn)) return;
+        ev.preventDefault(); ev.stopPropagation();
+        startRepHeadEdit(btn);
+      });
+    })();
     // 거래명세서 열 추가 바
     (function () {
       var addBtn = $('#stmtColAddBtn'), wrap = $('#stmtColAddWrap'), inp = $('#stmtColAddInput');

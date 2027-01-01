@@ -16,6 +16,13 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    # 🔧 2027-01-01 인스타(_bestitem_ 릴스 Dhmc5zYuqhV)에서 확인한 공툴즈 휴대용 에어타카 콤프레샤 2종
+    # (쿠팡 파트너스 AF1559399 · 간편 링크 만들기로 생성 → 302 Location에서 상품ID·lptag=AF1559399 확인)
+    # 가격·정가·할인율은 쿠팡 스토어프론트(추천템 모음😀, influencers.coupang.com 공개 검색) 2027-01-01 18:45 KST 값
+    ("gongtools-airtaka-compressor-makita", "공툴즈 휴대용 에어타카 콤프레샤 컴프레셔 미니 무선 마끼다 배터리호환 (에어 없이 배터리로 공압 타카를 쏘는 미니 콤프레서)", "차량·생활", 20, 119000, 150000, None, "무료배송",
+     "https://link.coupang.com/a/jXgrxjVyP6", "downloads/2027-01-01_공툴즈_에어타카_콤프레샤/01_공툴즈_에어타카_콤프레샤_쿠팡대표이미지_1000.png"),
+    ("gongtools-airtaka-compressor-dewalt", "공툴즈 휴대용 에어타카 콤프레샤 컴프레셔 미니 무선 디월트 배터리호환 (영상에 나온 디월트 배터리용 · 에어 없이 공압 타카를 쏘는 미니 콤프레서)", "차량·생활", 20, 119000, 150000, None, "로켓배송",
+     "https://link.coupang.com/a/jXgsOQb0iO", "downloads/2027-01-01_공툴즈_에어타카_콤프레샤/01_공툴즈_에어타카_콤프레샤_쿠팡대표이미지_1000.png"),
     # 🧽 2027-01-01 인스타에서 확인한 행주 6종 (쿠팡 파트너스 AF1559399 · 간편 링크로 생성 → 302에서 lptag=AF1559399 확인)
     ("oilpang-viscose-hangju-gray", "오일팡 비스코스 행주 그레이 (비스코스 100% · 세제 없이 물로 닦는 만능 행주)", "주방·욕실", None, 11550, None, None, "로켓배송",
      "https://link.coupang.com/a/jWJMUml0Nw", "downloads/2027-01-01_인스타_오일팡행주/01_오일팡행주_제품라벨.jpg"),

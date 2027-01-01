@@ -388,6 +388,14 @@
 "date": "2027-01-01",
 "no": 450
 },
+"gongtools-airtaka-compressor-dewalt": {
+"date": "2027-01-01",
+"no": 454
+},
+"gongtools-airtaka-compressor-makita": {
+"date": "2027-01-01",
+"no": 455
+},
 "grayhair": {
 "date": "2026-12-19",
 "no": 1
@@ -1813,5 +1821,5 @@
 "no": 205
 }
 },
-"next": 454
+"next": 456
 }

@@ -1246,6 +1246,22 @@
   .sup-gubun { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--fill); color: var(--text); }
   .sup-gubun.sup { background: var(--c1-bg); color: var(--c1-ink); }
   .sup-gubun.cli { background: var(--warn-bg); color: var(--warn-ink); }
+  /* 2027-01-02: 거래명세서 반영기간 — 사업자정보 표 거래처 행의 기간 칸(시작 ~ 마감) + 시작·마감 선택 시트 */
+  table.sup-tbl td.sup-period-td { padding: 6px 8px; white-space: nowrap; }
+  .sup-period-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--key); color: var(--text); font-size: 14px; font-weight: 800; white-space: nowrap; }
+  .sup-period-btn.is-empty { border-color: var(--tbl-line); color: var(--quiet); font-weight: 700; }
+  .sup-period-btn:active { background: var(--fill); transform: scale(.97); }
+  .pd-who { margin: -4px 0 0; font-size: 15px; font-weight: 800; color: var(--text); }
+  .pd-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pd-btns .btn { min-height: 54px; font-size: 17px; font-weight: 800; background: var(--fill); color: var(--text); border: 1.5px solid var(--key); }
+  .pd-btns .btn:active { background: var(--tbl-head); }
+  .pd-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pd-date { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .pd-cap { font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .pd-date .pd-in { width: 100%; min-width: 0; min-height: 46px; font-size: 15px; }
+  table.sup-tbl tr.is-editing td.pd-edit-td { min-width: 150px; }
+  .pd-edit { display: flex; flex-direction: column; gap: 6px; }
+  table.sup-tbl tr.is-editing td .pd-edit .cell-in { min-width: 136px; }
   .sup-empty { margin: 10px 2px 0; font-size: 13px; color: var(--quiet); line-height: 1.5; word-break: keep-all; }
   .sup-empty[hidden] { display: none; }
   .pyr-empty-guide { margin: 6px 6px 0; font-size: 13px; font-weight: 600; color: #E8C06A; line-height: 1.5; text-align: center; word-break: keep-all; }
@@ -2290,6 +2306,31 @@
   </div>
 </div>
 
+<!-- ===== 거래명세서 반영기간 sheet — 📁 사업자정보 표 거래처 행의 '거래명세서 반영기간' 칸 ===== -->
+<div class="backdrop" id="sheetPeriod" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="pdTitle" data-i18n="supColStmtPeriod">거래명세서 반영기간</h2>
+      <button type="button" class="icon-btn" id="pdClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <p class="pd-who" id="pdWho"></p>
+    <div class="pd-btns">
+      <button type="button" class="btn pd-btn" id="pdStartBtn" data-i18n="supPeriodStart">시작</button>
+      <button type="button" class="btn pd-btn" id="pdEndBtn" data-i18n="supPeriodEnd">마감</button>
+    </div>
+    <div class="pd-dates">
+      <label class="pd-date"><span class="pd-cap" data-i18n="stmtStartAria">시작일</span><input type="date" class="input pd-in" id="pdStart" data-i18n-al="stmtStartAria" aria-label="시작일"></label>
+      <label class="pd-date"><span class="pd-cap" data-i18n="stmtEndAria">종료일</span><input type="date" class="input pd-in" id="pdEnd" data-i18n-al="stmtEndAria" aria-label="종료일"></label>
+    </div>
+    <p class="form-err" id="pdErr" hidden></p>
+    <p class="hint" data-i18n="supPeriodHint">거래명세서에서 이 거래처를 고르면 시작일~마감일이 기간 기본값으로 자동으로 채워져요.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="pdCancel" data-i18n="btnCancel">취소</button>
+      <button type="button" class="btn key" id="pdSave" data-i18n="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 잠금 화면 ===== -->
 <div class="lock" id="lock" hidden>
   <div class="lock-inner">
@@ -3060,6 +3101,11 @@
       supDocMergedCli: '기존 거래처 "{name}" 행에 합쳐 저장했어요 — 표에서 보여드려요', supDocNewCli: '새 거래처 "{name}"로 등록됐어요',
       supDocMergedSup: '기존 공급자 "{name}" 행에 합쳐 저장했어요 — 표에서 보여드려요', supDocNewSup: '새 공급자 "{name}"로 등록됐어요',
       supBankMerged: '기존 공급자 "{name}" 행에 은행명·계좌번호·예금주를 입력했어요 — 거래명세서 입금계좌에 바로 나와요', ocrBankSaved: '통장사본 판독 — 은행명·계좌번호·예금주를 채웠어요 (맞는 공급자 행이 없어 새 행으로 둡니다)',
+      supColStmtPeriod: '거래명세서 반영기간', supPeriodPick: '시작 · 마감 선택', supPeriodAria: '거래명세서 반영기간 선택',
+      supPeriodStart: '시작', supPeriodEnd: '마감',
+      supPeriodHint: '거래명세서에서 이 거래처를 고르면 시작일~마감일이 기간 기본값으로 자동으로 채워져요.',
+      supPeriodSaved: '거래명세서 반영기간을 저장했어요 — {p}', supPeriodCleared: '거래명세서 반영기간을 비웠어요',
+      stmtHintSet: '거래처에 저장한 거래명세서 반영기간({s} ~ {e})으로 채웠어요. 날짜를 바꿔 뽑을 수도 있어요.',
       supNeedName: '상호(거래처명)를 먼저 적어 주세요', supPdfSaved: 'PDF를 보관했어요 — 자동으로 판독해 채우고 있어요. 확인하고 [저장]을 눌러 주세요',
       /* 2027-01-01d 지원서류 PDF 판독 — 자동 판독 상태·실패 안내 */
       ocrStatusPending: '⏳ 자동 판독 중…', ocrStatusFail: '⚠ 자동 판독 실패 — ✏️ 수정으로 직접 적어 주세요',
@@ -3252,6 +3298,11 @@
       supDocMergedCli: 'Merged into the existing client row "{name}" — shown in the table', supDocNewCli: 'Registered as a new client: "{name}"',
       supDocMergedSup: 'Merged into the existing supplier row "{name}" — shown in the table', supDocNewSup: 'Registered as a new supplier: "{name}"',
       supBankMerged: 'Added the bank, account number and holder to the existing supplier row "{name}" — shown as the bank account on statements', ocrBankSaved: 'Bank passbook read — bank, account number and holder filled (no matching supplier row, kept as a new row)',
+      supColStmtPeriod: 'Invoice period', supPeriodPick: 'Start · end', supPeriodAria: 'Set invoice period',
+      supPeriodStart: 'Start', supPeriodEnd: 'End',
+      supPeriodHint: 'Pick this client on an invoice and the start~end dates fill the period automatically.',
+      supPeriodSaved: 'Saved the invoice period — {p}', supPeriodCleared: 'Cleared the invoice period',
+      stmtHintSet: 'Filled from the invoice period saved for this client ({s} ~ {e}). You can still change the dates.',
       supNeedName: 'Enter the company name first', supPdfSaved: 'PDF kept — reading it now. Check the fields and tap Save',
       ocrStatusPending: '⏳ Reading…', ocrStatusFail: '⚠ Auto-read failed — enter it with ✏️ Edit',
       ocrStatusEmpty: '⚠ Could not read the company name — enter it with ✏️ Edit', ocrStatusWait: '⏳ Not read yet — 🔄 Retry',
@@ -3453,6 +3504,11 @@
       supDocMergedCli: '已合并保存到现有客户"{name}"那一行 — 已在表格中显示', supDocNewCli: '已注册为新客户"{name}"',
       supDocMergedSup: '已合并保存到现有供应商"{name}"那一行 — 已在表格中显示', supDocNewSup: '已注册为新供应商"{name}"',
       supBankMerged: '已在现有供应商"{name}"那一行填入银行名·账号·户名 — 交易明细单的入账账号会直接显示', ocrBankSaved: '已识别存折复印件 — 已填入银行名·账号·户名（没有匹配的供应商行，保留为新行）',
+      supColStmtPeriod: '交易明细单适用期间', supPeriodPick: '选择开始·结束', supPeriodAria: '设置交易明细单适用期间',
+      supPeriodStart: '开始', supPeriodEnd: '结束',
+      supPeriodHint: '在交易明细单中选择该客户时，开始日~结束日会自动填入期间。',
+      supPeriodSaved: '已保存交易明细单适用期间 — {p}', supPeriodCleared: '已清除交易明细单适用期间',
+      stmtHintSet: '已按客户保存的交易明细单适用期间（{s} ~ {e}）填入，也可修改日期开具。',
       supNeedName: '请先填写公司名称', supPdfSaved: '已保存PDF — 正在自动识别填入，请确认后点击[保存]',
       ocrStatusPending: '⏳ 自动识别中…', ocrStatusFail: '⚠ 自动识别失败 — 请用 ✏️ 修改直接填写',
       ocrStatusEmpty: '⚠ 未能识别公司名 — 请用 ✏️ 修改直接填写', ocrStatusWait: '⏳ 尚未识别 — 🔄 重新识别',
@@ -3654,6 +3710,11 @@
       supDocMergedCli: '既存の取引先「{name}」の行にまとめて保存しました — 表に表示しています', supDocNewCli: '新しい取引先「{name}」として登録されました',
       supDocMergedSup: '既存の供給者「{name}」の行にまとめて保存しました — 表に表示しています', supDocNewSup: '新しい供給者「{name}」として登録されました',
       supBankMerged: '既存の供給者「{name}」の行に銀行名・口座番号・名義を入力しました — 取引明細書の入金口座にそのまま出ます', ocrBankSaved: '通帳コピーを読取 — 銀行名・口座番号・名義を入れました（合う供給者の行がないため新しい行のままです）',
+      supColStmtPeriod: '取引明細書の反映期間', supPeriodPick: '開始・終了を選択', supPeriodAria: '取引明細書の反映期間を選択',
+      supPeriodStart: '開始', supPeriodEnd: '終了',
+      supPeriodHint: '取引明細書でこの取引先を選ぶと、開始日〜終了日が期間に自動で入ります。',
+      supPeriodSaved: '取引明細書の反映期間を保存しました — {p}', supPeriodCleared: '取引明細書の反映期間を消しました',
+      stmtHintSet: '取引先に保存した取引明細書の反映期間（{s} ~ {e}）を入れました。日付は変えても作れます。',
       supNeedName: 'まず会社名を入力してください', supPdfSaved: 'PDFを保管しました — 自動読取中です。確認して[保存]を押してください',
       ocrStatusPending: '⏳ 自動読取中…', ocrStatusFail: '⚠ 自動読取に失敗 — ✏️ 修正で直接入力してください',
       ocrStatusEmpty: '⚠ 会社名を読めませんでした — ✏️ 修正で直接入力してください', ocrStatusWait: '⏳ まだ読取前 — 🔄 再読取',
@@ -3829,6 +3890,7 @@
   var stmtKey = null;
   var stmtStart = '';
   var stmtEnd = '';
+  var periodEdit = null;   /* 2027-01-02: 거래명세서 반영기간 시트에서 편집 중인 값 { id, start, end } */
   var viewSaved = null;
   var lockPreview = false;
   var lastWriteNote = '';
@@ -5890,6 +5952,99 @@
       String(sc.memo || '').trim()
     ];
   }
+  /* 2027-01-02: 거래명세서 반영기간 — 📁 사업자정보 표의 '개업연월일' 칸을 '거래명세서 반영기간'(시작 ~ 마감)으로 바꿔 쓴다.
+     저장은 지원서류 행(S.docs)의 stmtStart·stmtEnd 에 한다. 예전에 판독한 openDate(extra['개업연월일'])는 유실 없이 그대로 보관만 한다. */
+  function docColTitle(nm) { return nm === '개업연월일' ? t('supColStmtPeriod') : nm; }
+  function docPeriodYmd(v) { v = String(v == null ? '' : v).trim(); return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''; }
+  function docStmtPeriodOf(d) {
+    if (!d) return null;
+    var s0 = docPeriodYmd(d.stmtStart), e0 = docPeriodYmd(d.stmtEnd);
+    return (s0 && e0 && s0 <= e0) ? { start: s0, end: e0 } : null;
+  }
+  function docStmtPeriodShort(sc) {
+    var s0 = docPeriodYmd(sc && sc.stmtStart), e0 = docPeriodYmd(sc && sc.stmtEnd);
+    if (!s0 && !e0) return '';
+    return (s0 ? mmdd(s0) : '—') + ' ~ ' + (e0 ? mmdd(e0) : '—');
+  }
+  function docExtraCellText(sc, nm) {
+    if (nm === '개업연월일') return docStmtPeriodShort(sc);
+    var v = ((sc && sc.extra) || {})[nm];
+    return String(v == null ? '' : v).trim();
+  }
+  /* 표 읽기 행의 '거래명세서 반영기간' 칸 — 거래처(공급받는자) 행은 눌러서 시작·마감을 고른다 */
+  function docPeriodSheetCell(sc) {
+    var editable = supGubunCode(sc) === 'cli';
+    var txt = docStmtPeriodShort(sc);
+    if (!editable && !txt) return h('td', { class: 'sup-cp sup-extra is-empty' }, '—');
+    var btn = h('button', { type: 'button', class: 'sup-period-btn' + (txt ? '' : ' is-empty'), 'aria-label': t('supPeriodAria') + (supBizName(sc) ? ' — ' + supBizName(sc) : '') }, txt || t('supPeriodPick'));
+    btn.addEventListener('click', function (ev) { ev.stopPropagation(); openPeriodSheet(sc); });
+    return h('td', { class: 'sup-period-td' }, btn);
+  }
+  /* 인라인 수정 행의 '거래명세서 반영기간' 칸 — 시작일·마감일 달력 두 칸 */
+  function docPeriodEditCell(dr) {
+    var box = h('div', { class: 'pd-edit' });
+    [['stmtStart', 'stmtStartAria'], ['stmtEnd', 'stmtEndAria']].forEach(function (p) {
+      var inp = h('input', { type: 'date', class: 'input cell-in pd-edit-in', 'aria-label': t('supColStmtPeriod') + ' ' + t(p[1]) });
+      inp.value = docPeriodYmd(dr[p[0]]);
+      var on = function () { dr[p[0]] = inp.value || ''; };
+      inp.addEventListener('input', on);
+      inp.addEventListener('change', on);
+      box.appendChild(inp);
+    });
+    return h('td', { class: 'pd-edit-td' }, box);
+  }
+  function openPeriodSheet(sc) {
+    if (!sc) return;
+    var sh = $('#sheetPeriod');
+    if (!sh) return;
+    periodEdit = { id: sc.id, start: docPeriodYmd(sc.stmtStart), end: docPeriodYmd(sc.stmtEnd) };
+    var who = $('#pdWho'); if (who) who.textContent = supBizName(sc) || supGubunLabel(sc) || '';
+    var sIn = $('#pdStart'), eIn = $('#pdEnd');
+    if (sIn) sIn.value = periodEdit.start;
+    if (eIn) eIn.value = periodEdit.end;
+    var er = $('#pdErr'); if (er) er.hidden = true;
+    openSheet(sh);
+  }
+  function closePeriodSheet() {
+    var sh = $('#sheetPeriod');
+    if (sh && !sh.hidden) closeSheet(sh);
+    periodEdit = null;
+  }
+  /* [시작]·[마감] 버튼 → 네이티브 달력 즉시 열기 (showPicker 우선, 안 되면 입력칸으로 초점·클릭) */
+  function pdOpenCalendar(inp) {
+    if (!inp) return;
+    try { if (inp.showPicker) { inp.showPicker(); return; } } catch (e0) {}
+    try { inp.focus(); inp.click(); } catch (e1) {}
+  }
+  function savePeriodSheet() {
+    if (!periodEdit) return;
+    var sc = scanById(periodEdit.id);
+    if (!sc) { closePeriodSheet(); return; }
+    var s0 = docPeriodYmd(periodEdit.start), e0 = docPeriodYmd(periodEdit.end);
+    if (s0 && e0 && s0 > e0) {
+      var er = $('#pdErr');
+      if (er) { er.textContent = t('errStmtOrder'); er.hidden = false; }
+      return;
+    }
+    if (s0) sc.stmtStart = s0; else delete sc.stmtStart;
+    if (e0) sc.stmtEnd = e0; else delete sc.stmtEnd;
+    if (!writeScan(sc)) { toast(t('errScanSave')); return; }
+    var txt = docStmtPeriodShort(sc);
+    closePeriodSheet();
+    /* 거래명세서에서 지금 이 거래처를 보고 있었으면 기간도 바로 맞춘다 */
+    var cli = sc.linkClient ? clientOf(sc.linkClient) : null;
+    if (!cli) {
+      var nk = normBizNameKey(supBizName(sc));
+      cli = clients.filter(function (x) { return nk && normBizNameKey(x.name) === nk; })[0] || null;
+    }
+    if (cli && stmtKey === cli.id) {
+      var sp = docStmtPeriodOf(sc);
+      if (sp) { stmtStart = sp.start; stmtEnd = sp.end; }
+      else { var dp = defaultPeriod(cli.closing); stmtStart = dp.start; stmtEnd = dp.end; }
+    }
+    syncAll();
+    toast(txt ? t('supPeriodSaved', { p: txt }) : t('supPeriodCleared'));
+  }
   function copyToClipboard(text) {
     /* Pickle 미니앱 화면의 클립보드 API는 막혀 있다 — 선택한 글자를 execCommand('copy') 로 복사한다.
        둘 다 막힌 환경에서는 셀 글자를 그대로 길게 눌러 복사할 수 있게 안내한다. */
@@ -5915,7 +6070,7 @@
      상호만 빈 초안 행(미입력)은 아래로 내린다 */
   function docHasEnteredData(sc) {
     if (!sc || sc.cat !== 'doc') return false;
-    var f = ['bizName', 'bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel', 'calcSup', 'memo'];
+    var f = ['bizName', 'bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel', 'calcSup', 'memo', 'stmtStart', 'stmtEnd'];
     for (var i = 0; i < f.length; i++) if (String(sc[f[i]] || '').trim()) return true;
     var ex = sc.extra || {};
     for (var k in ex) { if (Object.prototype.hasOwnProperty.call(ex, k) && String(ex[k] == null ? '' : ex[k]).trim()) return true; }
@@ -5976,6 +6131,8 @@
           tre.appendChild(h('td', null, inpC));
         });
         exLabels.concat(custCols.filter(function (nm) { return exLabels.indexOf(nm) < 0; })).forEach(function (nm) {
+          /* 2027-01-02: 개업연월일 칸 → 거래명세서 반영기간(시작일·마감일 달력 두 칸) */
+          if (nm === '개업연월일') { tre.appendChild(docPeriodEditCell(dr)); return; }
           tre.appendChild(h('td', null, cellInput('text', (dr.extra || {})[nm] || '', nm, { on: function (v) { if (!dr.extra) dr.extra = {}; dr.extra[nm] = v; } })));
         });
         var actTd0 = inlineActions();
@@ -6019,7 +6176,11 @@
         tr.appendChild(td);
       });
       var exv = sc.extra || {};
-      exLabels.forEach(function (nm) { tr.appendChild(h('td', { class: 'sup-cp sup-extra' + ((exv[nm] || '') ? '' : ' is-empty') }, exv[nm] || '—')); });
+      exLabels.forEach(function (nm) {
+        /* 2027-01-02: 개업연월일 칸 → 거래명세서 반영기간(시작 ~ 마감) — 거래처 행은 눌러서 고친다 */
+        if (nm === '개업연월일') { tr.appendChild(docPeriodSheetCell(sc)); return; }
+        tr.appendChild(h('td', { class: 'sup-cp sup-extra' + ((exv[nm] || '') ? '' : ' is-empty') }, exv[nm] || '—'));
+      });
       custCols.forEach(function (nm) {
         var val = String(exv[nm] == null ? '' : exv[nm]).trim();
         var td = h('td', { class: 'sup-cp sup-extra' + (val ? '' : ' is-empty') }, val || '—');
@@ -6830,7 +6991,7 @@
     var exLabels = [];
     Object.keys(DOC_EXTRA_COLS).forEach(function (k) { if (present[k]) DOC_EXTRA_COLS[k].forEach(function (nm) { if (exLabels.indexOf(nm) < 0) exLabels.push(nm); }); });
     custCols.forEach(function (nm) { if (exLabels.indexOf(nm) < 0) exLabels.push(nm); });
-    var heads = DOC_BIZ_COLS.map(function (c) { return c[1]; }).concat(exLabels);
+    var heads = DOC_BIZ_COLS.map(function (c) { return c[1]; }).concat(exLabels.map(docColTitle));
     var out = '<table class="pr-tbl pr-sup"><colgroup>';
     heads.forEach(function () { out += '<col style="width:' + Math.max(5, Math.floor(100 / heads.length)) + '%">'; });
     out += '</colgroup><thead><tr>';
@@ -6841,7 +7002,7 @@
     } else {
       list.forEach(function (sc) {
         var exv = sc.extra || {};
-        var cells = DOC_BIZ_COLS.map(function (c) { return docBizVal(sc, c[0]); }).concat(exLabels.map(function (nm) { return exv[nm] || ''; }));
+        var cells = DOC_BIZ_COLS.map(function (c) { return docBizVal(sc, c[0]); }).concat(exLabels.map(function (nm) { return docExtraCellText(sc, nm); }));
         out += '<tr>' + cells.map(function (v) { return '<td>' + esc(v || '') + '</td>'; }).join('') + '</tr>';
       });
     }
@@ -7602,6 +7763,7 @@
     return { gubun: supGubunCode(sc), calcSup: sc.calcSup || '', bizName: sc.bizName || '', bizNo: sc.bizNo || '', ceo: sc.ceo || '',
       addr: sc.addr || '', bizType: sc.bizType || '', item: sc.item || '', email: sc.email || '',
       contactTel: sc.contactTel || '', officeTel: sc.officeTel || '', memo: sc.memo || '',
+      stmtStart: docPeriodYmd(sc.stmtStart), stmtEnd: docPeriodYmd(sc.stmtEnd),
       extra: JSON.parse(JSON.stringify(sc.extra || {})) };
   }
   /* 지원서류 종류별 사용자 정의 열 제목 — 지금 고른 종류(scanSub)의 열이 먼저, 나머지 종류의 열이 뒤에 온다(중복 제거) */
@@ -7671,7 +7833,7 @@
         thRow.appendChild(thB);
       } else thRow.appendChild(h('th', null, c[1]));
     });
-    (exCols || []).forEach(function (nm) { if (custCols.indexOf(nm) < 0) thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
+    (exCols || []).forEach(function (nm) { if (custCols.indexOf(nm) < 0) thRow.appendChild(h('th', { class: 'sup-extra-th' }, docColTitle(nm))); });
     custCols.forEach(function (nm) { thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
     thRow.appendChild(h('th', null, t('tblManage')));
   }
@@ -7731,7 +7893,7 @@
     if (!d || d.cat !== 'doc') return false;
     if (d.data || d.kind === 'image' || d.kind === 'pdf') return false;
     if (String(d.title || '').trim() || String(d.bizName || '').trim()) return false;
-    var f = ['bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel', 'memo'];
+    var f = ['bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel', 'memo', 'stmtStart', 'stmtEnd'];
     for (var i = 0; i < f.length; i++) if (String(d[f[i]] || '').trim()) return false;
     if (String(d.calcSup || '').trim()) return false;
     /* 2027-01-01i: 통장사본의 은행명·계좌번호·예금주 같은 추가 칸에 값이 있으면 빈 행이 아니다 */
@@ -8004,6 +8166,13 @@
     } else if (type === 'support') {
       var sc = scanById(id);
       if (!sc) { cancelInlineEdit(); return; }
+      /* 2027-01-02: 거래명세서 반영기간 — 시작·마감 둘 다 있으면 시작이 마감보다 늦을 수 없다 */
+      var pdS = docPeriodYmd(d.stmtStart), pdE = docPeriodYmd(d.stmtEnd);
+      if (pdS && pdE && pdS > pdE) {
+        toast(t('errStmtOrder'));
+        try { var pdEl = document.querySelector('#supBody tr.is-editing input.pd-edit-in'); if (pdEl) { pdEl.focus({ preventScroll: true }); alignEditingCell(pdEl); } } catch (ePD) {}
+        return;
+      }
       /* 2027-01-01d 지원서류 PDF 판독: 파일(사진·PDF)을 보관한 지원서류는 상호 없이 '-' 빈 행으로 조용히 저장하지 않는다 —
          상호를 직접 적거나 [다시 판독] 으로 채운 뒤 저장하게 안내한다 */
       var bkHeld = sc.sub === 'bank' && (String((d.extra || {})['예금주'] || '').trim() || String((d.extra || {})['계좌번호'] || '').trim());
@@ -8043,6 +8212,9 @@
       /* 2027-01-01d: 예전엔 여기서 officeTel 을 지워 — OCR 로 읽은 사무실 전화번호가 [저장]을 누르면 사라졌다. 초안 값을 유지한다 */
       if (d.officeTel !== undefined) sc.officeTel = String(d.officeTel || '').trim();
       sc.extra = JSON.parse(JSON.stringify(d.extra || {}));
+      /* 2027-01-02: 거래명세서 반영기간 저장(비어 있으면 삭제) — 예전 openDate(extra['개업연월일'])는 그대로 보관 */
+      if (pdS) sc.stmtStart = pdS; else delete sc.stmtStart;
+      if (pdE) sc.stmtEnd = pdE; else delete sc.stmtEnd;
       if (d.contactTel !== undefined) sc.contactTel = String(d.contactTel || '').trim();
       /* 2027-01-01g: 통장사본을 직접 적어 저장해도 예금주·상호가 맞는 기존 공급자 행이 있으면 그 행에 은행명·계좌번호·예금주를 넣는다 */
       if (sc.sub === 'bank') {
@@ -9817,7 +9989,30 @@
      ============================================================ */
   var savedDelId = null;
 
+  /* 2027-01-02: 거래명세서 반영기간 — 거래처(공급받는자) 사업자정보 행에 저장한 stmtStart·stmtEnd 를 찾는다 */
+  function docForStmtClient(clientObj) {
+    if (!clientObj) return null;
+    var docs = (scans || []).filter(function (d) { return d && d.cat === 'doc' && supGubunCode(d) === 'cli'; });
+    var nameKey0 = normBizNameKey(clientObj.name);
+    var regD0 = String(clientObj.bizNo || '').replace(/\D/g, '');
+    var hits = docs.filter(function (d) {
+      if (d.linkClient && d.linkClient === clientObj.id) return true;
+      if (nameKey0 && normBizNameKey(supBizName(d)) === nameKey0) return true;
+      var dn0 = String(d.bizNo || '').replace(/\D/g, '');
+      return !!(regD0 && regD0.length >= 10 && dn0 === regD0);
+    });
+    if (!hits.length) return null;
+    var withP = hits.filter(function (d) { return !!docStmtPeriodOf(d); });
+    return withP[0] || hits[0];
+  }
+  function clientStmtPeriod(c) {
+    var d0 = docForStmtClient(c);
+    return d0 ? docStmtPeriodOf(d0) : null;
+  }
   function applyStmtDefault(c) {
+    /* 거래처 사업자정보에 저장한 거래명세서 반영기간이 있으면 그 기간이 기본값 (없는 거래처는 기존 마감일 기준 그대로) */
+    var sp0 = clientStmtPeriod(c);
+    if (sp0) { stmtStart = sp0.start; stmtEnd = sp0.end; return; }
     var p = defaultPeriod(c.closing);
     stmtStart = p.start;
     stmtEnd = p.end;
@@ -10544,7 +10739,11 @@
 
     var def = defaultPeriod(c.closing);
     var isDef = stmtStart === def.start && stmtEnd === def.end;
-    $('#stmtHint').textContent = isDef ? t('stmtHintDef', { c: closingFull(c.closing) }) : t('stmtHintManual');
+    /* 2027-01-02: 거래처 사업자정보에 저장한 거래명세서 반영기간이 채워졌으면 그렇게 안내 */
+    var spDef = clientStmtPeriod(c);
+    var isSetP = !!(spDef && stmtStart === spDef.start && stmtEnd === spDef.end);
+    $('#stmtHint').textContent = isSetP ? t('stmtHintSet', { s: dotDate(spDef.start), e: dotDate(spDef.end) })
+      : (isDef ? t('stmtHintDef', { c: closingFull(c.closing) }) : t('stmtHintManual'));
 
     var outEl = $('#stmtOutside');
     var rangeOk = !!(stmtStart && stmtEnd && stmtStart <= stmtEnd);
@@ -12107,11 +12306,25 @@
     $('#sheetClient').addEventListener('click', function (ev) { if (ev.target === this) closeClientSheet(); });
     $('#sheetDriver').addEventListener('click', function (ev) { if (ev.target === this) closeDriverSheet(); });
     $('#sheetSub').addEventListener('click', function (ev) { if (ev.target === this) closeSheet($('#sheetSub')); });
+    // 2027-01-02: 거래명세서 반영기간 sheet — [시작]·[마감] 버튼 → 달력, 날짜 입력칸 → 고른 날짜, [저장]
+    $('#sheetPeriod').addEventListener('click', function (ev) { if (ev.target === this) closePeriodSheet(); });
+    $('#pdClose').addEventListener('click', closePeriodSheet);
+    $('#pdCancel').addEventListener('click', closePeriodSheet);
+    $('#pdSave').addEventListener('click', savePeriodSheet);
+    $('#pdStartBtn').addEventListener('click', function () { pdOpenCalendar($('#pdStart')); });
+    $('#pdEndBtn').addEventListener('click', function () { pdOpenCalendar($('#pdEnd')); });
+    [['#pdStart', 'start'], ['#pdEnd', 'end']].forEach(function (pp) {
+      var inpP = $(pp[0]); if (!inpP) return;
+      var onP = function () { if (periodEdit) periodEdit[pp[1]] = inpP.value || ''; var erP = $('#pdErr'); if (erP) erP.hidden = true; };
+      inpP.addEventListener('input', onP);
+      inpP.addEventListener('change', onP);
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
         if (!$('#photoModal').hidden) { closePhotoModal(); return; }
         if (!$('#sheetClient').hidden) { closeClientSheet(); return; }
         if (!$('#sheetDriver').hidden) { closeDriverSheet(); return; }
+        if (!$('#sheetPeriod').hidden) { closePeriodSheet(); return; }
         if (!$('#sheetSub').hidden) closeSheet($('#sheetSub'));
       }
     });

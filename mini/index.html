@@ -1215,6 +1215,8 @@
   /* 2027-01-01b: 표가 화면보다 훨씬 넓게 늘어나지 않게 — 내용 폭만큼만 차지한다(첫 화면에 구분·상호가 나란히 보인다) */
   table.sup-tbl { border-collapse: collapse; min-width: 0; }
   table.sup-tbl th, table.sup-tbl td { padding: 12px 10px; border: 1px solid var(--tbl-line); text-align: left; vertical-align: middle; font-size: 15px; white-space: nowrap; }
+  /* 2027-01-01: 사업자정보 표 — 입력된 값이 행 높이(관리 단추 2줄로 커진 행) 한가운데가 아니라 위쪽에 붙게 */
+  table.sup-tbl tbody td { vertical-align: top; }
   table.sup-tbl thead th { background: var(--tbl-head); font-size: 15px; font-weight: 800; color: var(--text); border-bottom: 2px solid var(--tbl-head-line); }
   table.sup-tbl td.sup-act { white-space: nowrap; }
   table.sup-tbl td.sup-cp { cursor: pointer; color: var(--text); font-weight: 700; -webkit-user-select: text; user-select: text; }
@@ -5836,13 +5838,36 @@
     } catch (e) { ok = false; }
     toast(ok ? t('supCopied') : t('supCopyFail'));
   }
+  /* 2027-01-01: 사업자정보 표에서 '값이 입력된 행'인지 — 상호·사업자등록번호·대표자·계산서 공급자 등 칸에 값이 하나라도 있으면 참.
+     상호만 빈 초안 행(미입력)은 아래로 내린다 */
+  function docHasEnteredData(sc) {
+    if (!sc || sc.cat !== 'doc') return false;
+    var f = ['bizName', 'bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel', 'calcSup', 'memo'];
+    for (var i = 0; i < f.length; i++) if (String(sc[f[i]] || '').trim()) return true;
+    var ex = sc.extra || {};
+    for (var k in ex) { if (Object.prototype.hasOwnProperty.call(ex, k) && String(ex[k] == null ? '' : ex[k]).trim()) return true; }
+    return false;
+  }
   function renderScanSup() {
     var body = $('#supBody'), wrap = $('#supWrap'), empty = $('#supEmpty');
     if (!body) return;
     var docs = (S.docs || []).slice();
-    if (sortState.support === 'old') docs.sort(function (a, b) { return -scanDateDesc(a, b); });
-    /* 2027-01-01: 구분=공급자 행은 고른 정리(최신순/오래된순)와 상관없이 항상 맨 위 그룹으로 — 그룹 안팎의 순서는 고른 정리 그대로 */
-    docs = docs.filter(function (sc) { return supGubunCode(sc) === 'sup'; }).concat(docs.filter(function (sc) { return supGubunCode(sc) !== 'sup'; }));
+    var oldSup = sortState.support === 'old';
+    var editSupId = (inlineEdit && inlineEdit.type === 'support') ? inlineEdit.id : '';
+    /* 2027-01-01: 구분=공급자 행은 고른 정리(최신순/오래된순)와 상관없이 항상 맨 위 그룹으로.
+       2027-01-01: 그 위에 — 지금 입력·수정 중인 행은 표 맨 위(중간에 끼지 않고 바로 보이게),
+       그룹 안에서는 방금 저장한 행 → 값이 채워진 입력 행 → 빈 미입력 행 순으로 놓고 같은 순위끼리는 고른 정리(최신순/오래된순) 그대로 */
+    function supRowRank(sc) {
+      if (editSupId && sc.id === editSupId) return 0;
+      var g = supGubunCode(sc) === 'sup' ? 0 : 10;
+      if (recentSupDocId && sc.id === recentSupDocId) return g + 1;
+      return g + (docHasEnteredData(sc) ? 2 : 3);
+    }
+    docs.sort(function (a, b) {
+      var ra = supRowRank(a), rb = supRowRank(b);
+      if (ra !== rb) return ra - rb;
+      return oldSup ? -scanDateDesc(a, b) : scanDateDesc(a, b);
+    });
     var cnt = $('#supCount');
     if (cnt) cnt.textContent = t('sumCnt', { n: docs.length });
     body.textContent = '';
@@ -7325,6 +7350,7 @@
      대상: 매출(sales) · 수입(income) · 지출(expense) · 지원서류(support)
      ============================================================ */
   var inlineEdit = null;   /* { type:'sales'|'income'|'expense'|'support', id, draft } */
+  var recentSupDocId = ''; /* 2027-01-01: 사업자정보 표에서 방금 저장한 행 — 그룹 안 맨 위로 */
   function itemTextOf(w) {
     var s = (w.equip || t('jobFallback'));
     if ((w.memo || '').trim()) s += ' · ' + w.memo.trim();
@@ -7747,8 +7773,10 @@
       if (d.contactTel !== undefined) sc.contactTel = String(d.contactTel || '').trim();
       /* 2027-01-01: 구분=공급자 행 — 같은 이름의 사업자등록증 값이 있으면 빈 사업자 정보 칸을 자동으로 채운다 */
       fillDocFieldsFromSameName(sc);
+      sc.at = Date.now(); /* 2027-01-01: 방금 입력·수정한 행이 그룹 안 맨 위로 — 같은 날짜 행 중 최신 */
       var linked = autoLinkSupportDoc(sc);
       if (!writeScan(sc)) { toast(t('errScanSave')); return; }
+      recentSupDocId = sc.id;
       inlineEdit = null; scanEditId = null; scanEdit = null;
       syncAll();
       /* 2027-01-01: 스캔 확인에서 [거래처등록]으로 넘어온 경우 — 상호만 적어 저장해도 그 이름으로 거래처가 등록되므로

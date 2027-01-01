@@ -1412,13 +1412,20 @@
   table.ledger-tbl tr.is-editing td.td-actions, table.sup-tbl tr.is-editing td.sup-act { background-color: var(--ground); }
   table.ledger-tbl tr.edit-row td.td-actions { background-color: var(--ground); }
   table.ledger-tbl tr.total-row td.td-actions { background-color: var(--tbl-head); }
-  /* 2027-01-01b: 지원서류 표 — 구분 칸은 배지 폭만큼만, 첫 화면에 상호(거래처명)가 바로 보이게 */
-  table.sup-tbl th:first-child, table.sup-tbl td:first-child { width: 96px; min-width: 96px; max-width: 96px; box-sizing: border-box; }
+  /* 2027-01-01b: 지원서류 표 — 구분 칸은 배지 폭만큼만, 첫 화면에 (계산서 공급자)·상호(거래처명)가 나란히 보이게 좁힌다 */
+  table.sup-tbl th:first-child, table.sup-tbl td:first-child { width: 82px; min-width: 82px; max-width: 82px; box-sizing: border-box; padding-left: 6px; padding-right: 6px; }
+  /* 2027-01-01: 구분 바로 다음 [계산서 공급자] 열 — 좁게(머리글은 두 줄, 값은 13px) */
+  table.sup-tbl th:nth-child(2), table.sup-tbl td:nth-child(2) { width: 78px; min-width: 78px; box-sizing: border-box; padding-left: 6px; padding-right: 6px; font-size: 13px; }
+  table.sup-tbl thead th:nth-child(2) { white-space: normal; word-break: keep-all; line-height: 1.3; padding-left: 4px; padding-right: 4px; }
+  table.sup-tbl tr.is-editing td:nth-child(2) .cell-in { min-width: 96px; }
   /* 2027-01-01c: 폰 첫 화면에서 고정 [관리] 열 왼쪽에 다음 열(사업자등록번호) 조각이 잘려 비쳐 보이지 않게 — [상호(거래처명)] 열이 [관리] 열 앞자리를 딱 채운다 */
-  table.sup-tbl th:nth-child(2), table.sup-tbl td:nth-child(2) { min-width: min(calc(100vw - 228px), 632px); }
+  table.sup-tbl th:nth-child(3), table.sup-tbl td:nth-child(3) { min-width: min(calc(100vw - 304px), 632px); }
+  /* 2027-01-01: 좁은 첫 화면에서도 머리글이 잘리지 않게 상호 머리글은 두 줄(상호 / (거래처명))로 */
+  table.sup-tbl th.sup-th-biz { white-space: normal; line-height: 1.3; }
+  table.sup-tbl td:nth-child(3) { padding-left: 8px; padding-right: 8px; }
   table.sup-tbl tr.is-editing td:first-child { padding: 8px 4px; }
   table.sup-tbl tr.is-editing td:first-child .cell-in { min-width: 100px; width: 100%; padding-left: 6px; padding-right: 22px; font-size: 13.5px; background-position: right 5px center; background-size: 14px 14px; }
-  table.sup-tbl .sup-gubun { padding: 3px 7px; font-size: 12.5px; }
+  table.sup-tbl .sup-gubun { padding: 2px 5px; font-size: 11.5px; }
   .sup-file-btn { min-width: 32px; min-height: 32px; font-size: 15px; padding: 0; vertical-align: middle; }
   /* 2027-01-01d 지원서류 PDF 판독: 판독 상태 글자 · 다시 판독 단추 */
   .sup-ocr-st { display: inline-block; white-space: normal; font-size: 13px; font-weight: 800; line-height: 1.4; color: #b45309; word-break: keep-all; }
@@ -2097,7 +2104,7 @@
         <div class="scan-subs" id="supSubs"></div>
         <section class="card" id="supCard" aria-label="지원서류 정리표">
           <div class="dr-head">
-            <h2 class="card-title"><span data-i18n="supTableTitle">📁 지원서류 정리표</span> <span class="title-small" id="supCount"></span></h2>
+            <h2 class="card-title"><span data-i18n="supTableTitle">📁 사업자정보</span> <span class="title-small" id="supCount"></span></h2>
           </div>
           <p class="card-sub" data-i18n="supTableHint">칸을 누르면 복사돼요 — 홈택스·메일로 세금계산서·명세서를 보낼 때 바로 붙여넣으세요.</p>
           <p class="hint" data-i18n="supLinkHint">구분=공급자는 기사 목록, 공급받는자는 거래처 목록·단가에 저장 즉시 자동 연결돼요.</p>
@@ -2109,6 +2116,7 @@
               <thead>
                 <tr>
                   <th data-i18n="supColGubun">구분</th>
+                  <th>계산서 공급자</th>
                   <th data-i18n="supColBizName">회사명</th>
                   <th data-i18n="supColBizNo">사업자등록번호</th>
                   <th data-i18n="supColCeo">대표자</th>
@@ -3011,7 +3019,7 @@
       scanMemoDetectCollect: '→ 💰 수금·입금으로 정리돼요', scanMemoDetectExpense: '→ 🧾 지출·경비로 정리돼요', scanMemoDetectPick: '메모 한 줄은 지출·경비로만 정리돼요 (수금은 거래처별 미수금의 수금 단추로)',
       errMemoEmpty: '메모 내용을 적어 주세요.', errMemoAmount: '금액을 찾지 못했어요. 예: 주유 50,000원 · ○○건설 입금 300,000원',
       defaultDriver: '대표(본인)', homeEmptyGuide: '설정에서 기사·거래처를 추가하거나 스캔·메모로 바로 시작하세요.',
-      supTableTitle: '📁 지원서류 세부내용 정리표',
+      supTableTitle: '📁 사업자정보',
       supTableHint: '칸을 누르면 복사돼요 — 홈택스·메일로 세금계산서·명세서를 보낼 때 바로 붙여넣으세요.',
       supEmpty: '기타 지원서류로 사업자등록증 등을 올리고 ✏️ 수정에서 회사 정보를 적으면 여기에 11칸 표로 정리돼요.',
       supColGubun: '구분', supColBizName: '회사명', supColBizNo: '사업자등록번호', supColCeo: '대표자', supColAddr: '주소', supColBizType: '업태', supColItem: '종목', supColEmail: '이메일', supColContactTel: '담당자전번', supColOfficeTel: '사무실전번', supColNote: '비고',
@@ -3202,7 +3210,7 @@
       scanMemoDetectCollect: '→ Sorted as 💰 Payment in', scanMemoDetectExpense: '→ Sorted as 🧾 Expense', scanMemoDetectPick: 'Tap Payment in or Expense (keywords sort it automatically)',
       errMemoEmpty: 'Type a memo first.', errMemoAmount: 'No amount found. e.g. Fuel 50,000 · ○○ Construction paid 300,000',
       defaultDriver: 'Owner (me)', homeEmptyGuide: 'Add drivers and clients in Settings, or start right away with a scan or memo.',
-      supTableTitle: '📁 Document details table',
+      supTableTitle: '📁 Business info',
       supTableHint: 'Tap a cell to copy — paste it straight into your tax invoice or email.',
       supEmpty: 'Upload a business license under Other documents, tap ✏️ Edit and fill in the company details — they are listed here in an 11-column table.',
       supColGubun: 'Side', supColBizName: 'Company', supColBizNo: 'Business No.', supColCeo: 'CEO', supColAddr: 'Address', supColBizType: 'Business type', supColItem: 'Item', supColEmail: 'Email', supColContactTel: 'Contact phone', supColOfficeTel: 'Office phone', supColNote: 'Note',
@@ -3402,7 +3410,7 @@
       scanMemoDetectCollect: '→ 归类为 💰 收款·入账', scanMemoDetectExpense: '→ 归类为 🧾 支出·经费', scanMemoDetectPick: '请点击 收款·入账 或 支出·经费 (有关键词自动分类)',
       errMemoEmpty: '请先输入备注内容。', errMemoAmount: '没有找到金额。例：加油 50,000 · ○○建设 入账 300,000',
       defaultDriver: '老板(本人)', homeEmptyGuide: '在设置中添加司机·客户，或用扫描·备注立即开始。',
-      supTableTitle: '📁 资料详细内容整理表',
+      supTableTitle: '📁 企业信息',
       supTableHint: '点击单元格即可复制 — 开票或发邮件时直接粘贴。',
       supEmpty: '在“其他资料”中上传营业执照等，点击 ✏️ 修改填写公司信息后，会在这里整理成11列的表。',
       supColGubun: '区分', supColBizName: '公司名', supColBizNo: '营业执照号', supColCeo: '代表人', supColAddr: '地址', supColBizType: '业态', supColItem: '项目', supColEmail: '邮箱', supColContactTel: '负责人电话', supColOfficeTel: '办公室电话', supColNote: '备注',
@@ -3602,7 +3610,7 @@
       scanMemoDetectCollect: '→ 💰 入金・受取 として整理', scanMemoDetectExpense: '→ 🧾 支出・経費 として整理', scanMemoDetectPick: '入金・受取 か 支出・経費 を押してください (キーワードがあれば自動分類)',
       errMemoEmpty: 'メモ内容を入力してください。', errMemoAmount: '金額が見つかりません。例：給油 50,000・○○建設 入金 300,000',
       defaultDriver: '代表(本人)', homeEmptyGuide: '設定でドライバー・取引先を追加するか、スキャン・メモですぐ始めましょう。',
-      supTableTitle: '📁 書類の詳細整理表',
+      supTableTitle: '📁 事業者情報',
       supTableHint: 'セルを押すとコピーされます — 請求書発行やメール送信時にそのまま貼り付け。',
       supEmpty: '「その他の書類」で事業者登録証などを上げ、✏️ 編集で会社情報を入れると、ここに11列の表で整理されます。',
       supColGubun: '区分', supColBizName: '会社名', supColBizNo: '事業者番号', supColCeo: '代表者', supColAddr: '住所', supColBizType: '業態', supColItem: '業種', supColEmail: 'メール', supColContactTel: '担当者電話', supColOfficeTel: '事務所電話', supColNote: '備考',
@@ -5667,9 +5675,141 @@
   }
   /* 2027-01-01d 지원서류 PDF 판독: 상호는 OCR 판독값(bizName)만 — 파일 이름(sc.title)을 상호로 쓰지 않는다 */
   function supBizName(sc) { return String(sc.bizName || (sc.cat === 'doc' ? '' : sc.title) || '').trim(); }
+  /* 2027-01-01: 계산서 공급자 — 지원서류 표에서 거래처(공급받는자) 행마다 지정하는 공급자 이름.
+     등록된 공급자(구분=공급자) 상호를 고르거나 직접 입력하고, 같은 이름의 사업자등록증 값을 거래명세서 공급자 칸에 넣는다 */
+  function docSupplierNames(exceptId) {
+    var out = [];
+    (scans || []).forEach(function (d) {
+      if (!d || d.cat !== 'doc' || d.id === exceptId || supGubunCode(d) !== 'sup') return;
+      var nm = supBizName(d);
+      if (nm && out.indexOf(nm) < 0) out.push(nm);
+    });
+    return out;
+  }
+  /* 같은 이름(정규화)의 지원서류 중 사업자 정보가 가장 많이 찬 행 — 공급자 이름으로 사업자등록증 값을 찾을 때 쓴다 */
+  function bestDocByNameKey(key, exceptId) {
+    if (!key) return null;
+    var hit = null, best = 0;
+    (scans || []).forEach(function (d) {
+      if (!d || d.cat !== 'doc' || d.id === exceptId) return;
+      if (normBizNameKey(supBizName(d)) !== key) return;
+      var score = (supGubunCode(d) === 'sup' ? 8 : 0) + (String(d.bizNo || '').replace(/\D/g, '').length >= 10 ? 4 : 0);
+      ['ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel'].forEach(function (k) { if (String(d[k] || '').trim()) score++; });
+      if (score > best) { best = score; hit = d; }
+    });
+    return hit;
+  }
+  /* 2027-01-01: 구분=공급자 행에 상호를 넣었을 때 같은 이름의 사업자등록증 값으로 빈 사업자 정보 칸을 채운다(직접 채운 칸은 그대로) */
+  function fillDocFieldsFromSameName(sc) {
+    if (!sc || sc.cat !== 'doc' || supGubunCode(sc) !== 'sup') return false;
+    var src = bestDocByNameKey(normBizNameKey(supBizName(sc)), sc.id);
+    if (!src) return false;
+    var ch = false;
+    ['bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel'].forEach(function (k) {
+      var nv = String(src[k] || '').trim();
+      if (nv && !String(sc[k] || '').trim()) { sc[k] = nv; ch = true; }
+    });
+    if (src.extra && src.extra['개업연월일'] && !(sc.extra && sc.extra['개업연월일'])) {
+      if (!sc.extra) sc.extra = {};
+      sc.extra['개업연월일'] = src.extra['개업연월일']; ch = true;
+    }
+    return ch;
+  }
+  /* 인라인 편집 중(저장 전)에도 상호·대표자 이름을 넣고 벗어나면 빈 칸을 바로 채운다 */
+  function supAutoFillDraft(dr, exceptId, tr) {
+    if (!dr || dr.gubun !== 'sup') return false;
+    var nm = String(dr.bizName || '').trim() || String(dr.ceo || '').trim();
+    var src = bestDocByNameKey(normBizNameKey(nm), exceptId);
+    if (!src) return false;
+    var ch = false;
+    if (!String(dr.bizName || '').trim() && supBizName(src)) {
+      dr.bizName = supBizName(src); ch = true;
+      if (tr) { var bEl = tr.querySelector('input[aria-label="상호(거래처명)"]'); if (bEl) bEl.value = dr.bizName; }
+    }
+    [['bizNo', '사업자등록번호'], ['ceo', '대표자'], ['addr', '주소'], ['bizType', '업태'], ['item', '종목'], ['email', '이메일'], ['contactTel', '전화']].forEach(function (p) {
+      var nv = String(src[p[0]] || '').trim();
+      if (!nv || String(dr[p[0]] || '').trim()) return;
+      dr[p[0]] = nv; ch = true;
+      if (tr) { var el = tr.querySelector('input[aria-label="' + p[1] + '"]'); if (el) el.value = nv; }
+    });
+    if (src.extra && src.extra['개업연월일'] && !(dr.extra && dr.extra['개업연월일'])) {
+      if (!dr.extra) dr.extra = {};
+      dr.extra['개업연월일'] = src.extra['개업연월일']; ch = true;
+      if (tr) { var eEl = tr.querySelector('input[aria-label="개업연월일"]'); if (eEl) eEl.value = dr.extra['개업연월일']; }
+    }
+    return ch;
+  }
+  /* 인라인 편집 행의 '계산서 공급자' 칸 — 등록된 공급자 상호를 고르는 목록 + '✏️ 직접 입력'으로 전환 */
+  function calcSupCell(dr, scId) {
+    var td = h('td', null);
+    var names = docSupplierNames(scId);
+    function setVal(v) { dr.calcSup = String(v == null ? '' : v).trim(); }
+    function buildType() {
+      td.textContent = '';
+      var inp = h('input', { type: 'text', class: 'input cell-in', 'aria-label': '계산서 공급자', placeholder: '공급자 이름', maxlength: '40' });
+      inp.value = String(dr.calcSup || '');
+      var dl = h('datalist', { id: uid('dlcs') });
+      names.forEach(function (nm) { dl.appendChild(h('option', { value: nm })); });
+      inp.setAttribute('list', dl.id);
+      inp.addEventListener('input', function () { setVal(inp.value); });
+      td.appendChild(inp); td.appendChild(dl);
+      try { inp.focus(); } catch (e) {}
+    }
+    var cur = String(dr.calcSup || '').trim();
+    var opts = [['', '—']];
+    names.forEach(function (nm) { opts.push([nm, nm]); });
+    if (cur && names.indexOf(cur) < 0) opts.push([cur, cur]);
+    opts.push(['__type', '✏️ 직접 입력']);
+    var sel = cellSelect(opts, cur, '계산서 공급자', function (v) {
+      if (v === '__type') { buildType(); return; }
+      setVal(v);
+    });
+    td.appendChild(sel);
+    return td;
+  }
+  /* 2027-01-01: 거래명세서 공급자 바 — 거래처(공급받는자) 행의 '계산서 공급자'에 지정한 공급자의 사업자등록증 값 */
+  function calcSupDocForClient(clientObj) {
+    if (!clientObj) return null;
+    var docs = (scans || []).filter(function (d) { return d && d.cat === 'doc'; });
+    var hit = docs.filter(function (d) { return d.linkClient && d.linkClient === clientObj.id; })[0];
+    if (!hit) {
+      var key0 = normBizNameKey(clientObj.name);
+      hit = docs.filter(function (d) { return supGubunCode(d) === 'cli' && key0 && normBizNameKey(supBizName(d)) === key0; })[0];
+    }
+    if (!hit) return null;
+    return bestDocByNameKey(normBizNameKey(hit.calcSup), hit.id);
+  }
+  function supplierFromDoc(sd) {
+    var key = normBizNameKey(supBizName(sd));
+    var reg = String(sd.bizNo || '').trim();
+    var regD = reg.replace(/\D/g, ''), profRegD = String(profile.reg || '').replace(/\D/g, '');
+    var sameCo = !!(regD && profRegD && regD === profRegD) || (!reg && !!key && key === normBizNameKey(profile.biz));
+    var bank = bankFromDocExtra(sd);
+    if (!bank) {
+      (scans || []).forEach(function (d) {
+        if (bank || !d || d.cat !== 'doc' || d.id === sd.id || normBizNameKey(supBizName(d)) !== key) return;
+        var b = bankFromDocExtra(d); if (b) bank = b;
+      });
+    }
+    function pick(v, pv) { v = String(v == null ? '' : v).trim(); return v || (sameCo ? String(pv == null ? '' : pv).trim() : ''); }
+    return {
+      biz: pick(supBizName(sd), profile.biz), ceo: pick(sd.ceo, profile.ceo), reg: pick(reg, profile.reg),
+      bizType: pick(sd.bizType, profile.bizType), bizItem: pick(sd.item, profile.bizItem), addr: pick(sd.addr, profile.addr),
+      tel: pick(sd.officeTel || sd.contactTel, profile.tel), email: pick(sd.email, profile.email),
+      bank: bank || (sameCo ? String(profile.bank || '').trim() : '')
+    };
+  }
+  function stmtSupplierFor(clientObj) {
+    var sd = calcSupDocForClient(clientObj);
+    if (sd) return supplierFromDoc(sd);
+    return {
+      biz: profile.biz || '', ceo: profile.ceo || '', reg: profile.reg || '', bizType: profile.bizType || '',
+      bizItem: profile.bizItem || '', addr: profile.addr || '', tel: profile.tel || '', bank: profile.bank || ''
+    };
+  }
   function supCellVals(sc) {
     return [
-      supGubunLabel(sc), supBizName(sc), String(sc.bizNo || '').trim(), String(sc.ceo || '').trim(),
+      supGubunLabel(sc), docBizVal(sc, 'calcSup'), supBizName(sc), String(sc.bizNo || '').trim(), String(sc.ceo || '').trim(),
       String(sc.addr || '').trim(), String(sc.bizType || '').trim(), String(sc.item || '').trim(),
       String(sc.email || '').trim(), String(sc.contactTel || '').trim(), String(sc.officeTel || '').trim(),
       String(sc.memo || '').trim()
@@ -5701,6 +5841,8 @@
     if (!body) return;
     var docs = (S.docs || []).slice();
     if (sortState.support === 'old') docs.sort(function (a, b) { return -scanDateDesc(a, b); });
+    /* 2027-01-01: 구분=공급자 행은 고른 정리(최신순/오래된순)와 상관없이 항상 맨 위 그룹으로 — 그룹 안팎의 순서는 고른 정리 그대로 */
+    docs = docs.filter(function (sc) { return supGubunCode(sc) === 'sup'; }).concat(docs.filter(function (sc) { return supGubunCode(sc) !== 'sup'; }));
     var cnt = $('#supCount');
     if (cnt) cnt.textContent = t('sumCnt', { n: docs.length });
     body.textContent = '';
@@ -5724,10 +5866,15 @@
         var tre = h('tr', { 'data-id': sc.id, class: 'is-editing' });
         var gOpts = [['', t('supGubunPick')], ['sup', t('supGubunSup')], ['cli', t('supGubunCli')]];
         tre.appendChild(h('td', null, cellSelect(gOpts, dr.gubun, '구분', function (v) { dr.gubun = v; })));
+        /* 2027-01-01: 구분 바로 다음에 계산서 공급자 — 등록된 공급자 상호를 고르거나 직접 입력 */
+        tre.appendChild(calcSupCell(dr, sc.id));
         /* 2027-01-01b: 머리글·읽기 행과 같은 순서 — 구분 다음은 상호(거래처명), 그다음 사업자등록번호 */
         [['bizName', '상호(거래처명)', 'text'], ['bizNo', '사업자등록번호', 'text'], ['ceo', '대표자', 'text'], ['addr', '주소', 'text'], ['bizType', '업태', 'text'],
           ['item', '종목', 'text'], ['email', '이메일', 'email'], ['contactTel', '전화', 'text'], ['memo', '현장명(비고)', 'text']].forEach(function (f) {
-          tre.appendChild(h('td', null, cellInput(f[2], dr[f[0]], f[1], { on: function (v) { dr[f[0]] = v; } })));
+          var inpC = cellInput(f[2], dr[f[0]], f[1], { on: function (v) { dr[f[0]] = v; } });
+          /* 2027-01-01: 구분=공급자 행 — 상호·대표자에 이름을 넣고 벗어나면 같은 이름의 사업자등록증 값으로 빈 칸을 바로 채운다 */
+          if (f[0] === 'bizName' || f[0] === 'ceo') inpC.addEventListener('change', function () { supAutoFillDraft(dr, sc.id, tre); });
+          tre.appendChild(h('td', null, inpC));
         });
         exLabels.concat(custCols.filter(function (nm) { return exLabels.indexOf(nm) < 0; })).forEach(function (nm) {
           tre.appendChild(h('td', null, cellInput('text', (dr.extra || {})[nm] || '', nm, { on: function (v) { if (!dr.extra) dr.extra = {}; dr.extra[nm] = v; } })));
@@ -5803,7 +5950,7 @@
         id: sc.id, title: sc.title || '', date: sc.date || todayYMD(), amount: num(sc.amount) > 0 ? num(sc.amount) : 0,
         memo: sc.memo || '', expiry: sc.expiry || '', oilDue: sc.oilDue || '', oilType: sc.oilType || '',
         driver: sc.driver || (drivers[0] ? drivers[0].id : ''),
-        gubun: supGubunCode(sc), bizName: sc.bizName || '', bizNo: sc.bizNo || '', ceo: sc.ceo || '',
+        gubun: supGubunCode(sc), calcSup: sc.calcSup || '', bizName: sc.bizName || '', bizNo: sc.bizNo || '', ceo: sc.ceo || '',
         addr: sc.addr || '', bizType: sc.bizType || '', item: sc.item || '', email: sc.email || '',
         contactTel: sc.contactTel || '', officeTel: sc.officeTel || ''
       };
@@ -5927,6 +6074,15 @@
       var gchev = icon('chevron-down'); gchev.classList.add('sel-chev');
       gw.append(gsel, gchev);
       form.appendChild(fld(t('supColGubun'), gw));
+      /* 2027-01-01: 계산서 공급자 — 등록된 공급자 상호를 목록에서 고르거나 직접 입력 */
+      var csIn = h('input', { class: 'input scan-f-calcsup', type: 'text', maxlength: '40', 'aria-label': '계산서 공급자', placeholder: '공급자 이름 (목록에서 고르거나 직접 입력)', autocomplete: 'off' });
+      csIn.value = draft.calcSup || '';
+      var csDl = h('datalist', { id: 'docSupListForm' });
+      docSupplierNames(sc.id).forEach(function (nm) { csDl.appendChild(h('option', { value: nm })); });
+      csIn.setAttribute('list', csDl.id);
+      csIn.addEventListener('input', function () { draft.calcSup = csIn.value; });
+      form.appendChild(csDl);
+      form.appendChild(fld('계산서 공급자', csIn));
       var SUP_TXT = [
         ['bizName', 'supColBizName', 'text', 60], ['bizNo', 'supColBizNo', 'text', 24],
         ['ceo', 'supColCeo', 'text', 30], ['addr', 'supColAddr', 'text', 140],
@@ -6231,6 +6387,8 @@
     if (sc.cat === 'work' || sc.cat === 'collect') sc.driver = scanEdit.driver || sc.driver || '';
     if (sc.cat === 'doc') {
       sc.gubun = (scanEdit.gubun === 'sup' || scanEdit.gubun === 'cli') ? scanEdit.gubun : '';
+      sc.calcSup = (supGubunCode(sc) === 'sup') ? '' : String(scanEdit.calcSup || '').trim();
+      if (!sc.calcSup) delete sc.calcSup;
       sc.bizName = (scanEdit.bizName || '').trim();
       sc.bizNo = (scanEdit.bizNo || '').trim();
       sc.ceo = (scanEdit.ceo || '').trim();
@@ -6240,6 +6398,8 @@
       sc.email = (scanEdit.email || '').trim();
       sc.contactTel = (scanEdit.contactTel || '').trim();
       sc.officeTel = (scanEdit.officeTel || '').trim();
+      /* 2027-01-01: 구분=공급자 행 — 같은 이름의 사업자등록증 값으로 빈 칸을 자동으로 채운다 */
+      fillDocFieldsFromSameName(sc);
     }
     /* 2027-01-01 단일 창구: 저장 즉시 장부/기사/거래처 연동 → writeScan → syncAll */
     var linked = '';
@@ -7177,7 +7337,7 @@
     return { equip: s, memo: '' };
   }
   function supDocDraft(sc) {
-    return { gubun: supGubunCode(sc), bizName: sc.bizName || '', bizNo: sc.bizNo || '', ceo: sc.ceo || '',
+    return { gubun: supGubunCode(sc), calcSup: sc.calcSup || '', bizName: sc.bizName || '', bizNo: sc.bizNo || '', ceo: sc.ceo || '',
       addr: sc.addr || '', bizType: sc.bizType || '', item: sc.item || '', email: sc.email || '',
       contactTel: sc.contactTel || '', officeTel: sc.officeTel || '', memo: sc.memo || '',
       extra: JSON.parse(JSON.stringify(sc.extra || {})) };
@@ -7187,13 +7347,19 @@
     var out = [];
     var order = [scanSub].concat(Object.keys(docColumns));
     order.forEach(function (k) {
-      (docColumns[k] || []).forEach(function (nm) { if (out.indexOf(nm) < 0) out.push(nm); });
+      (docColumns[k] || []).forEach(function (nm) {
+        /* 2027-01-01: 기본 열(구분·계산서 공급자·…)과 같은 이름의 사용자 열은 뒤에 중복으로 내보내지 않는다 */
+        if (out.indexOf(nm) >= 0 || nm === '구분') return;
+        if (DOC_BIZ_COLS.some(function (c) { return c[1] === nm; })) return;
+        out.push(nm);
+      });
     });
     return out;
   }
   /* 2027-01-01: 지원서류 서류 종류별 기본 열 제목 — 사업자등록증 9열 + 종류별 열(그 종류 서류가 있을 때 표에 자동 표시) */
   /* 2027-01-01b: 첫 화면에 상호(거래처명)가 바로 보이도록 구분 다음에 상호를 둔다 */
-  var DOC_BIZ_COLS = [['gubun', '구분'], ['bizName', '상호(거래처명)'], ['bizNo', '사업자등록번호'], ['ceo', '대표자'], ['addr', '주소'], ['bizType', '업태'], ['item', '종목'], ['email', '이메일'], ['tel', '전화'], ['memo', '현장명(비고)']];
+  /* 2027-01-01: 구분 바로 다음에 계산서 공급자(거래처 행에 지정하는 공급자 이름) — 구분=공급자 행은 빈 칸('—') */
+  var DOC_BIZ_COLS = [['gubun', '구분'], ['calcSup', '계산서 공급자'], ['bizName', '상호(거래처명)'], ['bizNo', '사업자등록번호'], ['ceo', '대표자'], ['addr', '주소'], ['bizType', '업태'], ['item', '종목'], ['email', '이메일'], ['tel', '전화'], ['memo', '현장명(비고)']];
   var DOC_EXTRA_COLS = {
     /* 2027-01-01d: 사업자등록증 OCR 이 개업연월일을 주면 이 칸에 채워진다 */
     bizsup: ['개업연월일'], bizcli: ['개업연월일'],
@@ -7201,11 +7367,18 @@
     insurance: ['차량번호', '보험사', '증권번호', '피보험자', '만료일'],
     license: ['성명', '면허종류', '면허번호', '발급기관', '갱신일'],
     safety: ['성명', '교육명', '이수번호', '교육기관', '만료일'],
-    bank: ['구분', '은행명', '계좌번호', '예금주'],
+    /* 2027-01-01: 뒤쪽에 중복으로 보이던 '구분' 열 삭제 — 저장된 값은 앞 구분 칸으로 보여 준다(docBizVal) */
+    bank: ['은행명', '계좌번호', '예금주'],
     etc: ['항목명', '내용', '비고']
   };
   function docBizVal(sc, key) {
-    if (key === 'gubun') return supGubunLabel(sc) || '';
+    if (key === 'gubun') {
+      var gl = supGubunLabel(sc);
+      if (gl) return gl;
+      /* 2027-01-01: 뒤 구분 열을 없애면서, 예전 통장사본 '구분'에 적혀 있던 값은 앞 구분 칸에 그대로 보여 준다(유실 방지) */
+      return String(((sc && sc.extra) || {})['구분'] || '').trim();
+    }
+    if (key === 'calcSup') return supGubunCode(sc) === 'sup' ? '' : String(sc.calcSup || '').trim();
     if (key === 'bizName') return supBizName(sc);
     if (key === 'tel') return String(sc.contactTel || sc.officeTel || '').trim();
     if (key === 'memo') return String(sc.memo || '').trim();
@@ -7222,7 +7395,14 @@
   var docsForCols = [];
   function docColHeadBuild(thRow, custCols, exCols) {
     thRow.textContent = '';
-    DOC_BIZ_COLS.forEach(function (c) { thRow.appendChild(h('th', null, c[1])); });
+    DOC_BIZ_COLS.forEach(function (c) {
+      if (c[0] === 'bizName') {
+        /* 2027-01-01: 첫 화면 좁은 폭에서도 머리글이 잘리지 않게 두 줄로 */
+        var thB = h('th', { class: 'sup-th-biz' });
+        thB.append(h('span', null, '상호'), h('br'), h('span', null, '(거래처명)'));
+        thRow.appendChild(thB);
+      } else thRow.appendChild(h('th', null, c[1]));
+    });
     (exCols || []).forEach(function (nm) { if (custCols.indexOf(nm) < 0) thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
     custCols.forEach(function (nm) { thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
     thRow.appendChild(h('th', null, t('tblManage')));
@@ -7549,6 +7729,8 @@
         return;
       }
       sc.gubun = (d.gubun === 'sup' || d.gubun === 'cli') ? d.gubun : '';
+      sc.calcSup = (supGubunCode(sc) === 'sup') ? '' : String(d.calcSup || '').trim();
+      if (!sc.calcSup) delete sc.calcSup;
       sc.bizName = String(d.bizName || '').trim();
       sc.bizNo = String(d.bizNo || '').trim();
       sc.ceo = String(d.ceo || '').trim();
@@ -7563,6 +7745,8 @@
       if (d.officeTel !== undefined) sc.officeTel = String(d.officeTel || '').trim();
       sc.extra = JSON.parse(JSON.stringify(d.extra || {}));
       if (d.contactTel !== undefined) sc.contactTel = String(d.contactTel || '').trim();
+      /* 2027-01-01: 구분=공급자 행 — 같은 이름의 사업자등록증 값이 있으면 빈 사업자 정보 칸을 자동으로 채운다 */
+      fillDocFieldsFromSameName(sc);
       var linked = autoLinkSupportDoc(sc);
       if (!writeScan(sc)) { toast(t('errScanSave')); return; }
       inlineEdit = null; scanEditId = null; scanEdit = null;
@@ -9579,10 +9763,7 @@
       buyer: {
         bizNo: clientObj.bizNo || '', ceo: clientObj.ceo || '', addr: clientObj.addr || ''
       },
-      supplier: {
-        biz: profile.biz || '', ceo: profile.ceo || '', reg: profile.reg || '', bizType: profile.bizType || '',
-        bizItem: profile.bizItem || '', addr: profile.addr || '', tel: profile.tel || '', bank: profile.bank || ''
-      },
+      supplier: stmtSupplierFor(clientObj),
       items: items,
       supply: supply, vat: vat, total: total, paid: paid, unpaid: total - paid,
       paidCount: paidItems.length, unpaidCount: items.length - paidItems.length,
@@ -11145,7 +11326,7 @@
     var sc = {
       id: uid('sc'), cat: 'doc', sub: scanSub, title: '', date: todayYMD(), amount: 0, memo: '',
       expiry: '', oilDue: '', oilType: '', kind: 'memo', data: '', fileName: '', size: 0,
-      at: Date.now(), ledger: '', driver: '', gubun: (scanSub === 'bizsup' ? 'sup' : (scanSub === 'bizcli' ? 'cli' : '')),
+      at: Date.now(), ledger: '', driver: '', gubun: (scanSub === 'bizsup' ? 'sup' : (scanSub === 'bizcli' ? 'cli' : '')), calcSup: '',
       bizName: '', bizNo: '', ceo: '', addr: '', bizType: '', item: '', email: '', contactTel: '', officeTel: ''
     };
     if (prefillBizName) sc.bizName = String(prefillBizName).trim().slice(0, 60);

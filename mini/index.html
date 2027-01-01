@@ -1078,6 +1078,29 @@
   .pyr-staff:active { transform: scale(.96); background: rgb(255 255 255 / .16); }
   .pyr-staff .pyr-staff-l { font-size: 13.5px; font-weight: 700; color: #E8D9FF; }
   .pyr-staff b { font-size: 16px; font-weight: 900; color: #F3D48A; }
+  /* 2027-01-02: [사원수] 바로 위 [업종: 건설기계] 단추 — 누르면 업종 선택 시트(7가지 + 직접 입력) */
+  .pyr-job { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-height: 44px; margin-top: 6px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(232 192 106 / .45); background: rgb(255 255 255 / .06); color: #F3E9FF; font-family: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .pyr-job:active { transform: scale(.96); background: rgb(255 255 255 / .16); }
+  .pyr-job .pyr-job-l { font-size: 13.5px; font-weight: 700; color: #D9CBFF; }
+  .pyr-job b { font-size: 15px; font-weight: 900; color: #F3D48A; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+  /* 2027-01-02: 홈 카드 안 [업종: ○○] 단추로 옮겼으므로 맨 위 작은 업종 배지는 숨긴다 (화면 중복 방지) */
+  #jobBadge { display: none; }
+  /* 2027-01-02: 사원수 · 이름 입력 sheet — − / N / ＋ 로 숫자를 정하면 그 수만큼 이름 칸이 생긴다 */
+  .staff-cnt-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--fill); }
+  .staff-cnt-ctl { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+  .staff-cnt-btn { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #1E3A5F; background: var(--card); color: #1E3A5F; font-family: inherit; font-size: 22px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .staff-cnt-btn:active { transform: scale(.94); background: #EEF3FA; }
+  .staff-cnt-btn:disabled { opacity: .35; }
+  .staff-cnt-n { min-width: 34px; text-align: center; font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .staff-cnt-max { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .staff-names { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-height: 44vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .staff-names .fld { min-width: 0; }
+  /* 2027-01-02: 업종 선택 sheet — 기본 7가지 + 직접 입력 */
+  .jobtype-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .jobtype-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer; }
+  .jobtype-opt:active { transform: scale(.98); }
+  .jobtype-opt.is-on { border-color: #1E3A5F; background: #EEF3FA; color: #13304D; }
+  @media (prefers-color-scheme: dark) { .jobtype-opt.is-on { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } .staff-cnt-btn { border-color: #6BA4FF; color: #FFFFFF; } .staff-cnt-btn:active { background: #1B2A3D; } }
   /* 2027-01-02: 홈 [회사통합 | 개인별 | 균등분할] — 회사 운영 방식(분배구조) 3택1, 선택은 골드로 강조 */
   .pyr-dist { display: flex; align-items: stretch; justify-content: center; gap: 5px; width: 100%; max-width: 318px; margin-top: 8px; padding: 4px; border-radius: 14px; background: rgb(8 3 26 / .30); border: 1px solid rgb(232 192 106 / .30); box-sizing: border-box; }
   .pyr-dist-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: transparent; color: #D9CBFF; font-family: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform 120ms ease-out, background-color 120ms ease-out; }
@@ -1995,7 +2018,8 @@
           <p class="pyr-crown"><span data-i18n="homeBoss">회사구조</span> · <span class="pyr-month" id="homeMonth" aria-live="polite">2026년 12월</span></p>
           <button type="button" class="pyr-arrow" id="homeNext" data-i18n-al="nextMonth" aria-label="다음 달"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
         </div>
-        <button type="button" class="pyr-staff" id="homeStaffBtn" aria-label="기사·사원 관리 열기"><span class="pyr-staff-l" data-i18n="homeStaffL">사원수</span> <b id="homeStaffN">1명</b></button>
+        <button type="button" class="pyr-job" id="homeJobBtn" aria-label="업종 선택 열기"><span class="pyr-job-l" data-i18n="homeJobL">업종:</span> <b id="homeJobV">건설기계</b></button>
+        <button type="button" class="pyr-staff" id="homeStaffBtn" aria-label="사원수·이름 입력 열기"><span class="pyr-staff-l" data-i18n="homeStaffL">사원수</span> <b id="homeStaffN">1명</b></button>
         <div class="pyr-dist" id="homeDist" role="radiogroup" data-i18n-al="homeDistAria" aria-label="회사 운영 방식(분배구조)">
           <button type="button" class="pyr-dist-btn" role="radio" data-dist="company" aria-checked="false"><span data-i18n="homeDistCompany">회사통합</span></button>
           <button type="button" class="pyr-dist-btn" role="radio" data-dist="personal" aria-checked="false"><span data-i18n="homeDistPersonal">개인별</span></button>
@@ -2625,6 +2649,71 @@
   </div>
 </div>
 
+<!-- ===== 홈 [사원수 N명] → 사원수 · 이름 입력 sheet (최대 5명 · 6명째는 안내) ===== -->
+<div class="backdrop" id="sheetStaff" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stfTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="stfTitle" data-i18n="staffSheetTitle">사원수 · 이름 입력</h2>
+      <button type="button" class="icon-btn" id="stfClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="form-stack">
+      <div class="staff-cnt-row">
+        <span class="fld-l" data-i18n="staffCntL">사원수</span>
+        <span class="staff-cnt-max" data-i18n="staffCntMax">최대 5명</span>
+        <div class="staff-cnt-ctl">
+          <button type="button" class="staff-cnt-btn" id="stfMinus" data-i18n-al="staffCntDec" aria-label="사원수 줄이기">−</button>
+          <b class="staff-cnt-n" id="stfCount" aria-live="polite">1</b>
+          <button type="button" class="staff-cnt-btn" id="stfPlus" data-i18n-al="staffCntInc" aria-label="사원수 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="staff-names" id="stfNames"></div>
+      <p class="hint" data-i18n="staffSheetHint">숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.</p>
+      <p class="form-err" id="stfErr" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="stfCancel" data-i18n="btnCancel">취소</button>
+        <button type="button" class="btn key" id="stfSave" data-i18n="btnSave">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 사원수 6명째 안내 — 이 미니 앱은 5명까지 (기업용 앱은 별도) ===== -->
+<div class="backdrop" id="sheetStaffMax" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stfMaxTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="stfMaxTitle" data-i18n="staffMaxTitle">사원수 안내</h2>
+      <button type="button" class="icon-btn" id="stfMaxClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="form-stack">
+      <p class="del-msg" id="stfMaxMsg" data-i18n="staffMaxMsg">이 미니 앱은 5명까지 지원해요. 6명 이상 회사는 기업용 앱으로 이용해 주세요!</p>
+      <p class="hint" id="stfMaxCompany" hidden data-i18n="staffMaxCompany">기업용 앱은 5명 이상 회사·부서별 업무까지 담는 별도 상품이에요. 준비가 끝나면 이 앱에서 안내해 드릴게요.</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="stfMaxInfo" data-i18n="staffMaxInfoBtn">기업용 앱 안내</button>
+        <button type="button" class="btn key" id="stfMaxOk" data-i18n="staffMaxOk">확인 (5명 유지)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 홈 [업종: ○○] → 업종 선택 sheet (건설기계 · 일반화물 · 덤프 · 레미콘 · 프리랜서 · 창고업 · 식품도매업 + 직접 입력) ===== -->
+<div class="backdrop" id="sheetJobType" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jtTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="jtTitle" data-i18n="jobTypeSheetTitle">업종 선택</h2>
+      <button type="button" class="icon-btn" id="jtClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="form-stack">
+      <div class="jobtype-opts" id="jtOpts" role="radiogroup" aria-label="업종"></div>
+      <label class="fld"><span class="fld-l" data-i18n="jobTypeCustomL">직접 입력</span><input class="input" id="jtCustom" data-i18n-ph="jobTypeCustomPh" data-i18n-al="jobTypeCustomPh" placeholder="직접 입력 (예: 소방설비)" maxlength="20" autocomplete="off"></label>
+      <p class="hint" data-i18n="jobTypeHint">고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="jtCancel" data-i18n="btnCancel">취소</button>
+        <button type="button" class="btn key" id="jtSave" data-i18n="btnSave">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 잠금 화면 ===== -->
 <div class="lock" id="lock" hidden>
   <div class="lock-inner">
@@ -3226,7 +3315,7 @@
   var I18N = {
     ko: {
       badge: '건설장비', appTitle: '우리회사현황판 미니', langLabel: '언어', unit: '원', jobLabel: '업종',
-      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '기사·사원 관리 열기 — 사원수 {n}명', homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원', backHome: '현황판', setTitle: '설정',
+      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 5명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 안내', staffMaxMsg: '이 미니 앱은 5명까지 지원해요. 6명 이상 회사는 기업용 앱으로 이용해 주세요!', staffMaxCompany: '기업용 앱은 5명 이상 회사·부서별 업무까지 담는 별도 상품이에요. 준비가 끝나면 이 앱에서 안내해 드릴게요.', staffMaxInfoBtn: '기업용 앱 안내', staffMaxOk: '확인 (5명 유지)', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업', homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원', backHome: '현황판', setTitle: '설정',
       tileWorkVal: '{n}건 · 매출 {v}', tileUnpaidVal: '미수 {v}', tileExpenseVal: '지출 {v}', tileStmtVal: '보관 {n}건 · PDF/문자',
       tileWorkCap: '한 줄 입력 · 매출 확인', tileCollectCap: '거래처별 미수 · 입금 체크', tileExpenseCap: '주유 · 수리 · 식대 기록', tileStmtCap: 'PDF · 문자 이미지 공유',
       tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 5종 · 기사/거래처 추가 · 4개국어 · 7일 무료 후 월 3만 원',
@@ -3479,7 +3568,7 @@
     },
     en: {
       badge: 'EQUIP', appTitle: 'My Company Board Mini', langLabel: 'Language', unit: 'KRW', jobLabel: 'Trade',
-      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open driver · staff settings — {n} people', homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 7 days free, then ₩1,000/day', backHome: 'Board', setTitle: 'Settings',
+      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 5', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff limit', staffMaxMsg: 'This mini app supports up to 5 staff. For 6 or more, please use the enterprise app!', staffMaxCompany: 'The enterprise app is a separate product for companies of 5+ with department workflows. We will guide you here once it is ready.', staffMaxInfoBtn: 'About enterprise app', staffMaxOk: 'OK (keep 5)', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale', homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 7 days free, then ₩1,000/day', backHome: 'Board', setTitle: 'Settings',
       tileWorkVal: '{n} jobs · {v}', tileUnpaidVal: 'Unpaid {v}', tileExpenseVal: 'Spent {v}', tileStmtVal: 'Saved {n} · PDF/text',
       tileWorkCap: 'One-line entry · check sales', tileCollectCap: 'Unpaid by client · mark paid', tileExpenseCap: 'Fuel · repair · meals', tileStmtCap: 'Share PDF · text image',
       tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '5 trades · add drivers/clients · 4 languages · 7 days free, then ₩30,000/mo',
@@ -3729,7 +3818,7 @@
     },
     zh: {
       badge: '工程机械', appTitle: '我们公司看板 迷你版', langLabel: '语言', unit: '韩元', jobLabel: '行业',
-      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开司机·员工管理 — 员工数 {n}名', homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 7天免费后每天1,000韩元', backHome: '看板', setTitle: '设置',
+      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多5名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数提示', staffMaxMsg: '本迷你应用最多支持5名员工。6名以上的公司请使用企业版应用！', staffMaxCompany: '企业版应用是面向5名以上公司·部门业务的另一款产品，准备好后会在这里通知。', staffMaxInfoBtn: '企业版应用介绍', staffMaxOk: '确认（保持5名）', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业', homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 7天免费后每天1,000韩元', backHome: '看板', setTitle: '设置',
       tileWorkVal: '{n}件 · 销售额 {v}', tileUnpaidVal: '未收 {v}', tileExpenseVal: '支出 {v}', tileStmtVal: '已存 {n}件 · PDF/短信',
       tileWorkCap: '一行输入 · 查看销售', tileCollectCap: '按客户未收 · 入账勾选', tileExpenseCap: '加油 · 维修 · 餐费', tileStmtCap: '分享PDF · 短信图片',
       tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '5种行业 · 添加司机/客户 · 4种语言 · 7天免费后每月3万韩元',
@@ -3979,7 +4068,7 @@
     },
     ja: {
       badge: '建設機械', appTitle: 'わが社ダッシュボード ミニ', langLabel: '言語', unit: 'ウォン', jobLabel: '業種',
-      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: 'ドライバー・社員管理を開く — 社員数 {n}名', homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・7日無料後 1日1,000ウォン', backHome: 'ボード', setTitle: '設定',
+      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大5名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数のご案内', staffMaxMsg: 'このミニアプリは5名まで対応しています。6名以上の会社は企業向けアプリをご利用ください！', staffMaxCompany: '企業向けアプリは5名以上の会社・部署業務までの別商品です。準備ができたらこのアプリでご案内します。', staffMaxInfoBtn: '企業向けアプリのご案内', staffMaxOk: '確認（5名を維持）', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業', homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・7日無料後 1日1,000ウォン', backHome: 'ボード', setTitle: '設定',
       tileWorkVal: '{n}件・売上 {v}', tileUnpaidVal: '未収 {v}', tileExpenseVal: '経費 {v}', tileStmtVal: '保存 {n}件・PDF/文字',
       tileWorkCap: '一行入力・売上確認', tileCollectCap: '取引先別の未収・入金チェック', tileExpenseCap: '燃料・修理・食事代', tileStmtCap: 'PDF・文字用画像を共有',
       tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種5種・ドライバー/取引先追加・4言語・7日無料後 月3万ウォン',
@@ -4785,9 +4874,11 @@
       }
     }
     docSubs = normalizeDocSubs(savedDocSubs, customSubs);
+    drivers.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     incSetLoad();
+    incSetSyncDrivers();   /* 2027-01-02: 수입표 사람 열 = 사원 명단(S.drivers) 자동 동기화 */
     expSetLoad();
-    expSetEnsureSeed();   /* 2027-01-02: 지출내역 사람 열·고정비 기본값(수입 고정비 값 이전 포함) — 처음 한 번만 */
+    expSetEnsureSeed();   /* 2027-01-02: 지출내역 사람 열(사원 명단 자동)·고정비 기본값(수입 고정비 값 이전 포함) — 처음 한 번만 */
     if (savedLang && I18N[savedLang]) lang = savedLang;
     if (savedJob && JOBS[savedJob]) jobType = savedJob;
     clients.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
@@ -7962,6 +8053,7 @@
     if (stN) stN.textContent = t('homeStaffN', { n: drivers.length });
     var stB = $('#homeStaffBtn');
     if (stB) stB.setAttribute('aria-label', t('homeStaffAria', { n: drivers.length }));
+    paintHomeJob();
     syncStaffDist();
   }
 
@@ -10508,14 +10600,14 @@
   var K_INCSET = PFX + 'incSet:';
   var INCSET_PRESETS = ['관리비', '지입사관리비', '건강보험료', '종합소득세 (5월)'];
   var INCSET_W = { date: 64, client: 76, ym: 54, who: 70, amt: 84, dist: 66, note: 112 };   /* 2027-01-02: 수금일 다음 '거래처' 열 */
-  var incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, manual: {}, seeded: false };
+  var incSet = { cols: [], allCols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, manual: {}, seeded: false };
   var incSetEdit = null;      /* 표 위/아래 편집 패널: { type:'col-add'|'col-edit'|'row-add'|'row-edit', id, name, delAsk } */
   var incSetUndoAsk = null;   /* 수금 되돌리기 두 번 누르기 확인 중인 수금 기록 id */
   var incSetColEditId = null;   /* 2027-01-02: 표 머리글에서 제목을 입력 중인 분배액 열 id ([＋ 열 추가] → 바로 입력 모드) */
   var incSetRowDelAsk = null;   /* 2027-01-02: 수금 데이터 행 삭제 두 번 누르기 확인 중인 행 id */
 
   function incSetLoad() {
-    incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, manual: {}, seeded: false };
+    incSet = { cols: [], allCols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, manual: {}, seeded: false };
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (!k || k.indexOf(K_INCSET) !== 0) continue;
@@ -10523,7 +10615,7 @@
       var raw = localStorage.getItem(k);
       if (rest === 'seeded') { incSet.seeded = true; continue; }
       if (rest.indexOf('col:') === 0) {
-        try { var c = JSON.parse(raw); if (c && c.id) incSet.cols.push({ id: String(c.id), name: String(c.name == null ? '' : c.name), order: num(c.order) }); } catch (e) {}
+        try { var c = JSON.parse(raw); if (c && c.id) incSet.allCols.push({ id: String(c.id), name: String(c.name == null ? '' : c.name), order: num(c.order), did: c.did ? String(c.did) : '' }); } catch (e) {}
       } else if (rest.indexOf('row:') === 0) {
         try { var r = JSON.parse(raw); if (r && r.id) incSet.rows.push({ id: String(r.id), label: String(r.label == null ? '' : r.label), order: num(r.order) }); } catch (e) {}
       } else if (rest.indexOf('cell:') === 0) incSet.cells[rest.slice(5)] = raw == null ? '' : String(raw);
@@ -10540,22 +10632,10 @@
     if (val == null || val === '') { try { localStorage.removeItem(kk); } catch (e) {} return; }
     safeSetItem(kk, String(val));
   }
-  /* 처음 한 번만 기본값 — 분배액 열 = 등록된 기사(없으면 분배 1·2·3) · 고정비는 2027-01-02 지출 탭 지출내역 표로 옮겼다 */
+  /* 2027-01-02: 분배액 사람 열 = 사원 명단(S.drivers) 그대로 — 자동 생성·이름 동기화 (수동 [＋ 열 추가] 없음) */
   function incSetEnsureSeed() {
+    incSetSyncDrivers();
     if (incSet.seeded) return;
-    if (!incSet.cols.length) {
-      var names = [];
-      drivers.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (d) {
-        var nm = String((d && d.name) || '').trim();
-        if (nm && names.indexOf(nm) < 0 && names.length < 6) names.push(nm);
-      });
-      if (!names.length) names = [t('incSetDefCol', { n: 1 }), t('incSetDefCol', { n: 2 }), t('incSetDefCol', { n: 3 })];
-      names.forEach(function (nm, i) {
-        var c = { id: uid('ic'), name: nm, order: i + 1 };
-        incSet.cols.push(c);
-        safeSetItem(K_INCSET + 'col:' + c.id, JSON.stringify(c));
-      });
-    }
     incSet.seeded = true;
     safeSetItem(K_INCSET + 'seeded', '1');
   }
@@ -10617,7 +10697,7 @@
     var totals = { amt: 0 };
     var unpaid = { amt: 0 };
     incSet.cols.forEach(function (c) { totals[c.id] = 0; unpaid[c.id] = 0; });
-    var mode = incDistCur();
+    var mode = effDistMode();
     var names = incSet.cols.map(function (c) { return incDistNameKey(c.name); });
     paid.forEach(function (w) {
       totals.amt += amt(w);
@@ -10953,20 +11033,276 @@
       b.removeAttribute('aria-disabled');
     });
   }
+  /* 2027-01-02: 지금 실제로 적용되는 분배구조 — 사원수 1명(또는 0명)이면 언제나 회사통합 */
+  function effDistMode() { return staffDistSingle() ? 'company' : incDistCur(); }
+  var STAFF_MAX = 5;   /* 이 미니 앱은 사원 5명까지 — 6명째를 넣으려 하면 저장하지 않고 기업용 앱 안내를 띄운다 */
+
+  /* ============================================================
+     2027-01-02: 수입표 · 지출표 '사람 열'을 사원 명단(S.drivers)과 1:1 자동 동기화
+     - 열 저장값: { id, name, order, did } — did = 사원(driver) id
+     - 사원 이름을 바꾸면 열 이름도 바로, 사원을 추가하면 열이 저절로 생기고, 사원이 사라지면 그 열은 화면에서만 빠진다
+     - 저장된 금액(cell:*)은 절대 지우지 않는다 — 같은 이름의 사원이 다시 생기면 그 금액이 되살아난다
+     - 사원과 짝이 없는 예전 열(기본 분배 1·2·3 등)은 저장소에만 남겨 두고 화면에서는 숨긴다
+     ============================================================ */
+  function personColsSync(allCols, driversList, saveCol, newId) {
+    var ds = (driversList || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    var exists = {};
+    ds.forEach(function (d) { exists[String(d.id == null ? '' : d.id)] = true; });
+    var used = {}, out = [], changed = false, dirty = {};
+    ds.forEach(function (d, idx) {
+      var nm = String((d && d.name) || '').trim();
+      var did = String(d.id == null ? '' : d.id);
+      var col = null, i;
+      for (i = 0; i < allCols.length && !col; i++) {
+        var c = allCols[i];
+        if (c && !used[c.id] && did && c.did === did) col = c;
+      }
+      if (!col && nm) {
+        for (i = 0; i < allCols.length && !col; i++) {
+          var c2 = allCols[i];
+          if (!c2 || used[c2.id]) continue;
+          if (String(c2.name || '').trim() !== nm) continue;
+          if (c2.did && exists[c2.did]) continue;   /* 살아 있는 다른 사원의 열은 가져오지 않는다 */
+          col = c2;
+        }
+      }
+      if (!col) {
+        col = { id: newId(), name: nm || ('사원 ' + (idx + 1)), order: idx + 1, did: did };
+        allCols.push(col);
+        dirty[col.id] = true; changed = true;
+      } else {
+        if ((col.did || '') !== did) { col.did = did; dirty[col.id] = true; changed = true; }
+        if (col.name !== nm) { col.name = nm; dirty[col.id] = true; changed = true; }
+        if (num(col.order) !== idx + 1) { col.order = idx + 1; dirty[col.id] = true; changed = true; }
+      }
+      used[col.id] = true;
+      out.push(col);
+    });
+    Object.keys(dirty).forEach(function (id) { for (var i = 0; i < allCols.length; i++) if (allCols[i].id === id) { saveCol(allCols[i]); break; } });
+    return { cols: out, changed: changed };
+  }
+  function incSetSyncDrivers() {
+    var res = personColsSync(incSet.allCols, drivers, function (c) { safeSetItem(K_INCSET + 'col:' + c.id, JSON.stringify(c)); }, function () { return uid('ic'); });
+    incSet.cols = res.cols;
+    return res.changed;
+  }
+  function expSetSyncDrivers() {
+    var res = personColsSync(expSet.allCols, drivers, function (c) { safeSetItem(K_EXPSET + 'col:' + c.id, JSON.stringify(c)); }, function () { return uid('ec'); });
+    expSet.cols = res.cols;
+    return res.changed;
+  }
   function syncStaffDist() {
     var single = staffDistSingle();
-    var changed = false;
+    var colsChanged = false, changed = false;
+    /* 2027-01-02: 사원 명단이 바뀌면 수입표 · 지출표 사람 열을 먼저 맞춘다 */
+    try { if (incSetSyncDrivers()) colsChanged = true; } catch (e1) {}
+    try { if (expSetSyncDrivers()) colsChanged = true; } catch (e2) {}
     if (single && incDistSaved() !== 'company') {
       incSetApplyDist('company');
+      changed = true;
+    } else if (!single && colsChanged) {
+      /* 사원 추가·삭제·이름 변경 → 사람 열 칸 수가 바뀌었으니 수입 분배액을 새 열로 다시 나눈다 */
+      incSetApplyDist(incDistSaved() || incDistCur());
       changed = true;
     }
     paintHomeDist();
     if (changed) {
-      /* 수입 · 지출내역 · 개인별매출표도 자동 회사통합으로 다시 그린다 */
+      /* 수입 · 지출내역 · 개인별매출표도 자동으로 다시 그린다 */
       try { renderCollect(); } catch (eC) {}
       try { renderExpList(); } catch (eE) {}
       try { renderSalesSheet(); } catch (eS) {}
     }
+  }
+
+  /* ============================================================
+     2027-01-02: 홈 [사원수  N명] → 사원수 · 이름 입력 시트 (최대 5명)
+     - − / ＋ 로 사원수를 정하면 그 수만큼 이름 칸이 생긴다 → [저장] 하면 S.drivers 에 반영
+     - 수입표 · 지출표 · 개인별매출표의 사람 열이 이 이름으로 바로 바뀐다 (1명이면 회사통합 자동)
+     - 5명에서 한 번 더 올리거나 6명 이상을 저장하려 하면 저장하지 않고 기업용 앱 안내를 띄운다
+     ============================================================ */
+  var staffDraft = null;
+  function openStaffSheet() {
+    var ds = drivers.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    staffDraft = { count: Math.max(1, Math.min(STAFF_MAX, ds.length || 1)), names: ds.map(function (d) { return { id: d.id, name: String(d.name || '') }; }) };
+    var er = $('#stfErr'); if (er) er.hidden = true;
+    paintStaffSheet();
+    openSheet($('#sheetStaff'));
+  }
+  function closeStaffSheet() { staffDraft = null; var sh = $('#sheetStaff'); if (sh && !sh.hidden) closeSheet(sh); }
+  function staffDraftEntry(i) {
+    while (staffDraft.names.length <= i) staffDraft.names.push({ id: null, name: '' });
+    return staffDraft.names[i];
+  }
+  function paintStaffSheet() {
+    if (!staffDraft) return;
+    $('#stfCount').textContent = String(staffDraft.count);
+    var host = $('#stfNames');
+    host.textContent = '';
+    for (var i = 0; i < staffDraft.count; i++) {
+      (function (idx) {
+        var ent = staffDraftEntry(idx);
+        var inp = h('input', { type: 'text', class: 'input staff-name-in', autocomplete: 'off', enterkeyhint: 'done', 'data-idx': String(idx), 'aria-label': t('staffNameL', { n: idx + 1 }), placeholder: t('staffNamePh'), maxlength: '20', value: ent.name || '' });
+        inp.addEventListener('input', function () { ent.name = inp.value; var er = $('#stfErr'); if (er) er.hidden = true; });
+        host.appendChild(h('label', { class: 'fld' }, h('span', { class: 'fld-l' }, t('staffNameL', { n: idx + 1 })), inp));
+      })(i);
+    }
+    var minus = $('#stfMinus'); if (minus) minus.disabled = staffDraft.count <= 1;
+  }
+  function staffCountPlus() {
+    if (!staffDraft) return;
+    if (staffDraft.count >= STAFF_MAX) { openStaffMaxSheet(); return; }   /* 6명째 → 저장하지 않고 안내 */
+    staffDraft.count += 1;
+    paintStaffSheet();
+    var ins = document.querySelectorAll('#stfNames .staff-name-in');
+    if (ins.length) {
+      var last = ins[ins.length - 1];
+      try { last.focus(); } catch (e) {}
+      try { last.scrollIntoView({ block: 'center' }); } catch (e2) {}
+    }
+  }
+  function staffCountMinus() {
+    if (!staffDraft || staffDraft.count <= 1) return;
+    staffDraft.count -= 1;
+    paintStaffSheet();
+  }
+  function openStaffMaxSheet() {
+    var el = $('#sheetStaffMax');
+    if (!el) return;
+    var info = $('#stfMaxCompany'); if (info) info.hidden = true;
+    openSheet(el);
+  }
+  function closeStaffMaxSheet() { var el = $('#sheetStaffMax'); if (el && !el.hidden) closeSheet(el); }
+  function saveStaffSheet() {
+    if (!staffDraft) return;
+    var err = $('#stfErr');
+    var n = staffDraft.count;
+    if (n > STAFF_MAX) { openStaffMaxSheet(); return; }   /* 6명 이상은 저장하지 않는다 */
+    var list = [], seen = {};
+    for (var i = 0; i < n; i++) {
+      var ent = staffDraft.names[i] || { id: null, name: '' };
+      var nm = String(ent.name || '').trim();
+      if (!nm) {
+        err.textContent = t('staffErrName'); err.hidden = false;
+        var fi = document.querySelector('#stfNames .staff-name-in[data-idx="' + i + '"]');
+        if (fi) { try { fi.focus(); } catch (e0) {} }
+        return;
+      }
+      var lk = nm.toLowerCase();
+      if (seen[lk]) { err.textContent = t('staffErrDup'); err.hidden = false; return; }
+      seen[lk] = true;
+      list.push({ id: ent.id || null, name: nm });
+    }
+    err.hidden = true;
+    var old = drivers.slice();
+    var nextDrivers = [];
+    list.forEach(function (x, idx) {
+      var d = x.id ? old.filter(function (y) { return y.id === x.id; })[0] : null;
+      if (!d) d = old.filter(function (y) { return nextDrivers.indexOf(y) < 0 && String(y.name || '').trim().toLowerCase() === x.name.toLowerCase(); })[0] || null;
+      if (!d) d = { id: uid('dr'), name: x.name, order: idx + 1 };
+      d.name = x.name; d.order = idx + 1;
+      nextDrivers.push(d);
+    });
+    var fallback = nextDrivers[0];
+    old.forEach(function (d) {
+      if (nextDrivers.indexOf(d) >= 0) return;
+      try { localStorage.removeItem(kDriver(d.id)); } catch (e1) {}
+      works.forEach(function (w) { if (w.driver === d.id) { w.driver = fallback.id; writeWork(w); } });
+      if (addDraft && addDraft.driverId === d.id) addDraft.driverId = fallback.id;
+      if (wlEdit && wlEdit.driverId === d.id) wlEdit.driverId = fallback.id;
+      if (driverFilter === d.id) driverFilter = 'all';
+    });
+    drivers.length = 0;
+    nextDrivers.forEach(function (d) { drivers.push(d); writeDriver(d); });
+    staffDraft = null;
+    closeSheet($('#sheetStaff'));
+    syncStaffDist();
+    render();
+    toast(t('staffSaved', { n: list.length }));
+  }
+
+  /* ============================================================
+     2027-01-02: 홈 회사구조 카드 [업종: ○○] — 업종 선택 시트
+     기본 7가지(건설기계·일반화물·덤프·레미콘·프리랜서·창고업·식품도매업) + 직접 입력
+     - 저장: fieldLedger:companyType (영구) · 홈 [업종] 단추와 상단 업종 배지(#jobBadge)에 같은 값이 보인다
+     - 기본 7가지 중 하나를 고르면 기존 업종 프리셋(품목·단위·지출 항목)도 함께 맞춘다
+     ============================================================ */
+  var K_CTYPE = PFX + 'companyType';
+  var CT_OPTIONS = ['ctEquip', 'ctCargo', 'ctDump', 'ctMixer', 'ctFree', 'ctWarehouse', 'ctFood'];
+  var CT_JOBMAP = { ctEquip: 'equip', ctCargo: 'cargo', ctDump: 'cargo', ctMixer: 'equip', ctFree: 'general', ctWarehouse: 'general', ctFood: 'general' };
+  var jobPick = '';
+  function companyTypeSaved() { var v = ''; try { v = String(localStorage.getItem(K_CTYPE) || '').trim(); } catch (e) {} return v; }
+  function companyTypeLabel() {
+    var s = companyTypeSaved();
+    if (s) return s;
+    if (jobType === 'equip') return t('ctEquip');
+    if (jobType === 'cargo') return t('ctCargo');
+    if (jobType === 'general') return t('ctFree');
+    return t(JOBS[jobType] ? JOBS[jobType].name : 'ctEquip');
+  }
+  function paintHomeJob() {
+    var v = $('#homeJobV'), b = $('#homeJobBtn');
+    var cur = companyTypeLabel();
+    if (v) v.textContent = cur;
+    if (b) b.setAttribute('aria-label', t('homeJobAria', { v: cur }));
+  }
+  function applyCompanyType(value) {
+    var nm = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!nm) return '';
+    safeSetItem(K_CTYPE, nm);
+    for (var i = 0; i < CT_OPTIONS.length; i++) {
+      if (t(CT_OPTIONS[i]) === nm) {
+        var jk = CT_JOBMAP[CT_OPTIONS[i]];
+        if (jk && JOBS[jk] && jobType !== jk) {
+          jobType = jk;
+          safeSetItem(K_JOB, jobType);
+          var jd = jobDef();
+          if (addDraft) addDraft.unit = jd.defUnit;
+          if (addExpDraft) addExpDraft.cat = jd.cats[0];
+          if (exEdit && jd.cats.indexOf(exEdit.cat) < 0) exEdit.cat = jd.cats[0];
+        }
+        break;
+      }
+    }
+    return nm;
+  }
+  function paintJobTypeSheet() {
+    var host = $('#jtOpts');
+    if (!host) return;
+    host.textContent = '';
+    var cur = companyTypeSaved();
+    var curLbl = companyTypeLabel();
+    CT_OPTIONS.forEach(function (k) {
+      var nm = t(k);
+      var on = jobPick ? jobPick === nm : (cur ? cur === nm : curLbl === nm);
+      var b = h('button', { type: 'button', class: 'jobtype-opt' + (on ? ' is-on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'data-ct': nm },
+        h('span', null, nm), h('span', { class: 'dist-opt-chk', 'aria-hidden': 'true' }, on ? '✓' : ''));
+      b.addEventListener('click', function () {
+        jobPick = nm;
+        var ci = $('#jtCustom'); if (ci) ci.value = '';
+        paintJobTypeSheet();
+      });
+      host.appendChild(b);
+    });
+  }
+  function openJobTypeSheet() {
+    var cur = companyTypeSaved();
+    var isPreset = CT_OPTIONS.some(function (k) { return t(k) === cur; });
+    jobPick = cur ? (isPreset ? cur : '') : companyTypeLabel();
+    var ci = $('#jtCustom');
+    if (ci) ci.value = (cur && !isPreset) ? cur : '';
+    paintJobTypeSheet();
+    openSheet($('#sheetJobType'));
+  }
+  function closeJobTypeSheet() { jobPick = ''; var sh = $('#sheetJobType'); if (sh && !sh.hidden) closeSheet(sh); }
+  function saveJobTypeSheet() {
+    var ci = $('#jtCustom');
+    var typed = ci ? String(ci.value || '').replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+    var val = typed || (jobPick && jobPick !== '__custom__' ? jobPick : '');
+    if (!val) { toast(t('jobTypeEmpty')); return; }
+    var nm = applyCompanyType(val);
+    closeJobTypeSheet();
+    render();
+    toast(t('jobTypeSaved', { v: nm }));
   }
   function incDistNameKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
   function incDistZero(n) { var a = [], i; for (i = 0; i < n; i++) a.push(0); return a; }
@@ -11181,13 +11517,14 @@
       if (incSet.manual[k]) { incSet.manual[k] = false; try { localStorage.removeItem(K_INCSET + 'man:' + k); } catch (e) {} }
     });
   }
-  /* 모드 적용 — 모든 수금 행을 그 방식으로 즉시 다시 나눠 저장 (확인 없이) */
+  /* 모드 적용 — 모든 수금 행을 그 방식으로 즉시 다시 나눠 저장 (확인 없이)
+     2027-01-02: 회사통합이면 사람 열이 없으므로 저장된 사람별 칸 값은 지우지 않고 그대로 보존한다 */
   function incSetApplyDist(mode) {
     if (INC_DIST_ORDER.indexOf(mode) < 0) return 0;
     /* 2027-01-02: 사원수 1명(또는 0명)이면 분배구조는 회사통합으로 자동 고정 */
     if (typeof drivers !== 'undefined' && drivers.length <= 1) mode = 'company';
-    if (!incSet.cols.length) incSetEnsureSeed();
     safeSetItem(K_INCDIST, mode);
+    if (mode === 'company') { incSetClearManual(); return 0; }
     var paid = incSetPaidRows();
     var plan = incDistPlan(mode, paid, incSet.cols);
     paid.forEach(function (w) { incSetWriteRowVals(w, plan[w.id]); });
@@ -11196,8 +11533,8 @@
   }
   /* 모드가 정해진 뒤 새로 생긴 수금 행(분배액 칸이 모두 비어 있음)은 그 모드로 자동으로 채운다 */
   function incSetAutoFillDist(paid) {
-    var mode = incDistSaved();
-    if (!mode || !incSet.cols.length) return;
+    var mode = effDistMode();
+    if (mode === 'company' || !incSet.cols.length) return;
     var cols = incSet.cols;
     var missing = (paid || []).filter(function (w) {
       for (var i = 0; i < cols.length; i++) {
@@ -11231,7 +11568,7 @@
     if (!host) return;
     host.setAttribute('aria-label', t('incDistTitle'));
     host.textContent = '';
-    var cur = incDistCur();
+    var cur = effDistMode();
     var singleLock = staffDistSingle();
     INC_DIST_ORDER.forEach(function (m) {
       var on = cur === m;
@@ -11264,17 +11601,16 @@
     if (!host.classList.contains('incset-host')) host.className = 'incset-host';
     incSetEnsureSeed();
     var paid = incSetPaidRows();
-    var cols = incSet.cols;
+    /* 2027-01-02: 분배구조·사원수 연동 — 사람 열은 S.drivers 명단 그대로(회사통합이면 사람 열 없음) · 수동 열 추가·삭제 단추 없음 */
+    var distModeNow = effDistMode();
+    var cols = distModeNow === 'company' ? [] : incSet.cols;
     incSetAutoFillDist(paid);
     var ncol = 6 + cols.length;
-    var colKeys = incSetColKeys();
+    var colKeys = ['amt'].concat(cols.map(function (c) { return c.id; }));
 
-    /* ① 위쪽 막대 — 안내 + [＋ 열 추가] */
+    /* ① 위쪽 막대 — 안내만 ([＋ 열 추가] 단추 없음 — 사람 열은 사원 명단이 결정한다) */
     var bar = h('div', { class: 'incset-bar' });
-    bar.appendChild(h('p', { class: 'incset-bar-hint' }, t('incSetBarHint')));
-    var bAddCol = h('button', { type: 'button', class: 'btn sm incset-addcol', id: 'incSetAddColBtn' }, '＋ ' + t('incSetColAdd'));
-    bAddCol.addEventListener('click', function () { incSetAddColInline(); });
-    bar.appendChild(bAddCol);
+    bar.appendChild(h('p', { class: 'incset-bar-hint' }, t(distModeNow === 'company' ? 'staffColsCompanyHint' : 'staffColsAutoHint')));
     host.appendChild(bar);
 
     /* ② 분배액 열 제목은 표 머리글 칸에서 바로 입력한다 ([＋ 열 추가] → 새 열 제목이 곧바로 입력 모드) */
@@ -11302,32 +11638,10 @@
     hr1.appendChild(h('th', { rowspan: '2', scope: 'col' }, t('incSetColNote')));
     thead.appendChild(hr1);
     if (cols.length) {
+      /* 2027-01-02: 사람 열 제목 = 사원 이름 그대로 (수정·삭제 단추 없음 — 홈 [사원수 N명]에서 이름을 바꾸면 여기도 바로 바뀐다) */
       var hr2 = h('tr', { class: 'incset-h2' });
       cols.forEach(function (c) {
-        if (incSetColEditId === c.id) {
-          /* 2027-01-02: 열 제목 칸 자체가 입력 모드 — 이름 치고 Enter(또는 바깥 누름)로 확정, Esc 취소 */
-          var cin = h('input', { type: 'text', class: 'incset-col-in', value: c.name || '', maxlength: '14', autocomplete: 'off', enterkeyhint: 'done', 'data-col': c.id, 'aria-label': t('incSetColEditAria') + ' · ' + c.name });
-          var finCol = function () {
-            if (cin.getAttribute('data-done') === '1') return;
-            cin.setAttribute('data-done', '1');
-            incSetCommitColInline(cin.value, true);
-          };
-          cin.addEventListener('keydown', function (ev) {
-            if (ev.key === 'Enter') { ev.preventDefault(); finCol(); }
-            else if (ev.key === 'Escape') { ev.preventDefault(); cin.setAttribute('data-done', '1'); incSetColEditId = null; renderCollect(); }
-          });
-          cin.addEventListener('blur', function () { finCol(); });
-          hr2.appendChild(h('th', { scope: 'col', class: 'incset-col-edit' }, cin));
-          return;
-        }
-        var wcell = h('div', { class: 'incset-colth' });
-        var btn = h('button', { type: 'button', class: 'incset-colbtn', 'data-col': c.id, 'aria-label': t('incSetColEditAria') + ' · ' + c.name, title: c.name }, c.name || '—');
-        btn.addEventListener('click', function () { incSetEdit = null; incSetColEditId = c.id; renderCollect(); incSetFocusColInput(); });
-        wcell.appendChild(btn);
-        var del = h('button', { type: 'button', class: 'incset-colx', 'data-delcol': c.id, 'aria-label': t('incSetColDeleteAria') + ' · ' + c.name, title: t('incSetColDel') }, '×');
-        del.addEventListener('click', function (ev) { ev.stopPropagation(); incSetDelCol(c.id); });
-        wcell.appendChild(del);
-        hr2.appendChild(h('th', { scope: 'col' }, wcell));
+        hr2.appendChild(h('th', { scope: 'col', class: 'incset-col-auto', title: c.name }, c.name || '—'));
       });
       thead.appendChild(hr2);
     }
@@ -11391,8 +11705,7 @@
        지출정산금액 참고값 = 지출내역 표 합계(지출 데이터 + 고정비) */
     var expAll = expSetGrandTotalAll();
     var trUnpaid = h('tr', { class: 'incset-sum incset-unpaidrow' });
-    var distModeNow = incDistCur();
-    if (distModeNow === 'company') trUnpaid.hidden = true;
+    if (distModeNow === 'company') trUnpaid.hidden = true;   /* 회사통합: 수금미입금액 행 숨김 · 정산금액 = 합계 */
     trUnpaid.appendChild(h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' }, t('incSetSumUnpaid')));
     trUnpaid.appendChild(incSetCalcTd('unpaid:amt'));
     cols.forEach(function (c) { trUnpaid.appendChild(incSetCalcTd('unpaid:' + c.id)); });
@@ -11431,8 +11744,8 @@
     wrap.appendChild(tbl);
     host.appendChild(wrap);
 
-    /* ⑩ 분배구조 안내 — 고른 방식이 있을 때 한 줄 (개인매출에서 매출 기록이 없어 균등분할한 행이 있으면 함께) */
-    var distSaved = incDistSaved();
+    /* ⑩ 분배구조 안내 — 지금 적용 중인 방식 한 줄 (개인매출에서 매출 기록이 없어 균등분할한 행이 있으면 함께) */
+    var distSaved = distModeNow;
     if (distSaved) {
       var dNote = distSaved === 'company' ? t('incDistNoteCompany') : distSaved === 'personal' ? t('incDistNotePersonal') : t('incDistNoteEqual');
       if (distSaved === 'personal') {
@@ -11445,7 +11758,7 @@
     }
 
     /* ⑩ 계산식·안내 — 고정비는 지출 탭 지출내역 표에서 (2027-01-02) */
-    host.appendChild(h('p', { class: 'incset-formula' }, t(incDistCur() === 'company' ? 'incSetFormulaCompany' : 'incSetFormula')));
+    host.appendChild(h('p', { class: 'incset-formula' }, t(distModeNow === 'company' ? 'incSetFormulaCompany' : 'incSetFormula')));
     host.appendChild(h('p', { class: 'incset-hint' }, t('incSetHint')));
 
     incSetPaintCalc();
@@ -11516,7 +11829,7 @@
     var pc = $('#incPaidCnt'); if (pc) pc.textContent = t('sumCnt', { n: paid.length });
     var distBtn = $('#incSetDistBtn');
     if (distBtn) {
-      var dmCur = incDistCur();
+      var dmCur = effDistMode();
       distBtn.textContent = t('incDistBtn', { mode: incDistLabel(dmCur) });
       distBtn.setAttribute('data-mode', dmCur);
     }
@@ -11812,13 +12125,13 @@
   var EXPSET_DEF_PEOPLE = ['김차현', '권철오', '김영건'];
   var EXPSET_PRESETS = ['관리비', '지입사관리비', '건강보험료', '종합소득세 (5월)'];
   var EXPSET_W = { date: 58, content: 112, amt: 90, person: 78, note: 106 };
-  var expSet = { cols: [], frows: [], cells: {}, notes: {}, heads: {}, seeded: false };
+  var expSet = { cols: [], allCols: [], frows: [], cells: {}, notes: {}, heads: {}, seeded: false };
   var expSetHeadEdit = null;   /* 머리글 제목 입력 중: 'date' | 'content' | 'amt' | 'note' | 사람 열 id */
   var expSetPanel = null;      /* 고정비 행 편집 패널: { type:'row-add'|'row-edit', id, name, delAsk } */
   var expSetRowDelAsk = null;  /* 지출 데이터 행 삭제 두 번 누르기 확인 중인 지출 id */
 
   function expSetLoad() {
-    expSet = { cols: [], frows: [], cells: {}, notes: {}, heads: {}, seeded: false };
+    expSet = { cols: [], allCols: [], frows: [], cells: {}, notes: {}, heads: {}, seeded: false };
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (!k || k.indexOf(K_EXPSET) !== 0) continue;
@@ -11826,7 +12139,7 @@
       var raw = localStorage.getItem(k);
       if (rest === 'seeded') { expSet.seeded = true; continue; }
       if (rest.indexOf('col:') === 0) {
-        try { var c = JSON.parse(raw); if (c && c.id) expSet.cols.push({ id: String(c.id), name: String(c.name == null ? '' : c.name), order: num(c.order) }); } catch (e) {}
+        try { var c = JSON.parse(raw); if (c && c.id) expSet.allCols.push({ id: String(c.id), name: String(c.name == null ? '' : c.name), order: num(c.order), did: c.did ? String(c.did) : '' }); } catch (e) {}
       } else if (rest.indexOf('frow:') === 0) {
         try { var r = JSON.parse(raw); if (r && r.id) expSet.frows.push({ id: String(r.id), label: String(r.label == null ? '' : r.label), order: num(r.order) }); } catch (e) {}
       } else if (rest.indexOf('cell:') === 0) expSet.cells[rest.slice(5)] = raw == null ? '' : String(raw);
@@ -11878,6 +12191,7 @@
             var ord = expSet.cols.reduce(function (m, c) { return Math.max(m, num(c.order)); }, 0) + 1;
             hit = { id: uid('ec'), name: nm, order: ord };
             expSet.cols.push(hit);
+            if (expSet.allCols) expSet.allCols.push(hit);
             safeSetItem(K_EXPSET + 'col:' + hit.id, JSON.stringify(hit));
           }
           if (hit) pcid = colMap[ic.id] = hit.id;
@@ -11899,16 +12213,10 @@
     incSet.rows = [];
     return cnt;
   }
-  /* 처음 한 번만 기본값 — 사람 열 김차현·권철오·김영건 · 고정비 4줄 (수입에 남아 있던 고정비는 값까지 이전) */
+  /* 2027-01-02: 사람 열 = 사원 명단(S.drivers) 그대로 자동 · 고정비 4줄은 처음 한 번만 (수입에 남아 있던 고정비는 값까지 이전) */
   function expSetEnsureSeed() {
+    expSetSyncDrivers();
     if (expSet.seeded) return;
-    if (!expSet.cols.length) {
-      EXPSET_DEF_PEOPLE.forEach(function (nm, i) {
-        var c = { id: uid('ec'), name: nm, order: i + 1 };
-        expSet.cols.push(c);
-        safeSetItem(K_EXPSET + 'col:' + c.id, JSON.stringify(c));
-      });
-    }
     if (!expSet.frows.length) {
       var moved = expSetMigrateIncSetRows();
       if (!moved) {
@@ -12212,29 +12520,27 @@
     if (!host.classList.contains('expset-host')) host.className = 'expset-host';
     var sorted = sortDateList(S.exps, sortState.expense);
     paintExpSetSum();
-    var cols = expSet.cols;
     var frows = expSet.frows;
-    var ncol = 4 + cols.length + 1;   /* 월일·내용·금액 + 사람 열 + 비고 */
 
     /* 2027-01-02: 분배구조(회사통합·개인매출·균등분할) 연동 — 지출내역도 fieldLedger:incDistMode 를 따른다
        · 회사통합: 분배 없이 총합계만 (합계 줄만 · 사람 열 합계 없음)
        · 개인매출: 각자 본인이 쓴 금액 그대로 합계만 (합계 줄만 · 사람 열별 실제 쓴 금액 합계)
        · 균등분할: 합계 / 균등분할 / 정산금액(= 합계 − 균등분할) 3줄 모두
        어떤 모드에서도 지출 데이터·사람 열 입력값은 지우지 않는다 */
-    var distMode = incDistCur();
+    var distMode = effDistMode();
     var distEqual = distMode === 'equal';
+    /* 2027-01-02: 사람 열 = S.drivers 명단 그대로 · 회사통합이면 사람 열 없음 (수동 열 추가·삭제 단추 없음 · 사람별 입력값은 보존) */
+    var cols = distMode === 'company' ? [] : expSet.cols;
+    var ncol = 4 + cols.length + 1;   /* 월일·내용·금액 + 사람 열 + 비고 */
     var badgeRow = h('div', { class: 'incdist-badge-row' });
     var badgeBtn = h('button', { type: 'button', class: 'incdist-modebadge', id: 'expSetDistBadge', 'data-mode': distMode, 'aria-haspopup': 'dialog', 'aria-label': t('incDistBadgeAria') }, t('incDistBtn', { mode: incDistLabel(distMode) }));
     badgeBtn.addEventListener('click', function () { incDistGotoSheet(); });
     badgeRow.appendChild(badgeBtn);
     host.appendChild(badgeRow);
 
-    /* ① 표 위 막대 — 안내 + [＋ 열 추가] */
+    /* ① 표 위 막대 — 안내만 ([＋ 열 추가] 단추 없음 — 사람 열은 사원 명단이 결정한다) */
     var bar = h('div', { class: 'incset-bar expset-bar' });
-    bar.appendChild(h('p', { class: 'incset-bar-hint' }, t('expSetBarHint')));
-    var bAddCol = h('button', { type: 'button', class: 'btn sm incset-addcol', id: 'expSetAddColBtn' }, '＋ ' + t('expSetColAdd'));
-    bAddCol.addEventListener('click', function () { expSetAddColInline(); });
-    bar.appendChild(bAddCol);
+    bar.appendChild(h('p', { class: 'incset-bar-hint' }, t(distMode === 'company' ? 'staffColsCompanyHint' : 'staffColsAutoHint')));
     host.appendChild(bar);
 
     /* ② 표 — 가로 스크롤 · 청우/삼보 네이비 머리글 */
@@ -12272,23 +12578,15 @@
         hb.addEventListener('click', function () { expSetHeadEdit = slot; expSetPanel = null; renderExpList(); expSetFocusHeadInput(); });
         return h('th', { scope: 'col' }, hb);
       }
-      var c = expSet.cols.filter(function (x) { return x.id === slot; })[0];
-      if (!c) return h('th');
-      var wcell = h('div', { class: 'expset-colth' });
-      var btn = h('button', { type: 'button', class: 'expset-headbtn', 'data-head': c.id, 'aria-label': t('expSetColEditAria') + ' · ' + c.name, title: c.name }, c.name || '—');
-      btn.addEventListener('click', function () { expSetHeadEdit = c.id; expSetPanel = null; renderExpList(); expSetFocusHeadInput(); });
-      wcell.appendChild(btn);
-      var del = h('button', { type: 'button', class: 'expset-colx', 'data-delcol': c.id, 'aria-label': t('expSetColDeleteAria') + ' · ' + c.name, title: t('expSetColDeleteAria') }, '×');
-      del.addEventListener('click', function (ev) { ev.stopPropagation(); expSetDelCol(c.id); });
-      wcell.appendChild(del);
-      return h('th', { scope: 'col' }, wcell);
+      return h('th');
     }
     var thead = h('thead');
     var hr = h('tr');
     hr.appendChild(headCell('date'));
     hr.appendChild(headCell('content'));
     hr.appendChild(headCell('amt'));
-    cols.forEach(function (c) { hr.appendChild(headCell(c.id)); });
+    /* 2027-01-02: 사람 열 제목 = 사원 이름 그대로 (홈 [사원수 N명]에서 이름을 바꾸면 여기도 바로 바뀐다 · 수정·삭제 단추 없음) */
+    cols.forEach(function (c) { hr.appendChild(h('th', { scope: 'col', class: 'expset-col-auto', title: c.name }, c.name || '—')); });
     hr.appendChild(headCell('note'));
     thead.appendChild(hr);
     tbl.appendChild(thead);
@@ -13648,7 +13946,7 @@
     return Object.keys(wmap).sort().reverse().map(function (k) {
       var m = wmap[k];
       var c = Object.keys(m.ids).length;
-      var metaK = kind === 'driver' ? (incDistCur() === 'company' ? 'salesMonthMetaDriverAll' : 'salesMonthMetaDriver') : 'salesMonthMetaClient';
+      var metaK = kind === 'driver' ? (effDistMode() === 'company' ? 'salesMonthMetaDriverAll' : 'salesMonthMetaDriver') : 'salesMonthMetaClient';
       return { ym: k, meta: t(metaK, { c: c, n: m.n, v: money(m.total) }), n: m.n, total: m.total, c: c };
     });
   }
@@ -13751,7 +14049,7 @@
       { l: repHead(kind, 2), num: true }, { l: repHead(kind, 3), num: true }
     ];
     /* 2027-01-02: PDF 도 화면과 같은 분배구조를 따른다 — 회사통합: 합계 1줄만 · 균등분할: 수금액 잔액 비율 분배 · 개인매출: 본인 작업 그대로 */
-    var dmP = incDistCur();
+    var dmP = effDistMode();
     var pRows = kind === 'driver'
       ? (dmP === 'company' ? [] : (dmP === 'equal' ? driverSalesRowsEqual(ym) : driverSalesRows(ym)))
       : clientSalesRows(ym);
@@ -13782,7 +14080,7 @@
     var kind = salesSheetKind;
     $('#salesSheetTitle').textContent = t(sheetTitleKey(kind));
     /* 2027-01-02: 개인별매출표 상단 분배구조 배지 — 지금 적용 중인 모드 + 한 줄 안내 */
-    var dmSheet = incDistCur();
+    var dmSheet = effDistMode();
     var sBadge = $('#salesDistBadge');
     if (sBadge) {
       var bShow = kind === 'driver';
@@ -14665,7 +14963,8 @@
      ============================================================ */
   function applyJobChrome() {
     var jd = jobDef();
-    var badge = $('#jobBadge'); if (badge) badge.textContent = t(jd.badge);
+    /* 2027-01-02: 상단 업종 배지도 홈 [업종] 단추와 같은 값(companyType)을 보여 준다 */
+    var badge = $('#jobBadge'); if (badge) badge.textContent = companyTypeLabel();
     var h1 = $('#appTitle'); if (h1) h1.textContent = t(jd.title);
     var js = $('#jobSel');
     if (js) {
@@ -14683,6 +14982,9 @@
     if (!JOBS[next]) next = 'equip';
     jobType = next;
     safeSetItem(K_JOB, jobType);
+    /* 2027-01-02: 설정의 업종 선택도 홈 [업종] 단추 · 상단 업종 배지와 같은 값(companyType)으로 맞춘다 */
+    var ct = next === 'equip' ? t('ctEquip') : next === 'cargo' ? t('ctCargo') : next === 'general' ? t('ctFree') : t(JOBS[next].name);
+    safeSetItem(K_CTYPE, ct);
     var jd = jobDef();
     if (addDraft) addDraft.unit = jd.defUnit;
     if (addExpDraft) addExpDraft.cat = jd.cats[0];
@@ -14817,15 +15119,25 @@
     $('#tile-library').addEventListener('click', function () { showView('library'); });
     $('#tile-support').addEventListener('click', function () { showView('support'); });
     $('#tile-settings').addEventListener('click', function () { showView('settings'); });
-    /* 2027-01-02: 홈 상단 [사원수  n명] 단추 — 기사·사원 관리(설정 → 기사 · 거래처)로 바로 이동 */
-    document.getElementById('homeStaffBtn').addEventListener('click', function () {
-      showView('settings');
-      setTimeout(function () {
-        var dEl = document.getElementById('setDrivers');
-        var card = dEl && dEl.closest ? dEl.closest('.card') : null;
-        if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} } }
-      }, 60);
-    });
+    /* 2027-01-02: 홈 상단 [사원수  n명] 단추 — 그 자리에서 사원수 · 이름 입력 시트를 연다 (최대 5명) */
+    document.getElementById('homeStaffBtn').addEventListener('click', function () { openStaffSheet(); });
+    $('#sheetStaff').addEventListener('click', function (ev) { if (ev.target === this) closeStaffSheet(); });
+    $('#stfClose').addEventListener('click', closeStaffSheet);
+    $('#stfCancel').addEventListener('click', closeStaffSheet);
+    $('#stfSave').addEventListener('click', saveStaffSheet);
+    $('#stfMinus').addEventListener('click', staffCountMinus);
+    $('#stfPlus').addEventListener('click', staffCountPlus);
+    $('#sheetStaffMax').addEventListener('click', function (ev) { if (ev.target === this) closeStaffMaxSheet(); });
+    $('#stfMaxClose').addEventListener('click', closeStaffMaxSheet);
+    $('#stfMaxOk').addEventListener('click', closeStaffMaxSheet);   /* 확인 — 5명 유지 (사원수 시트로 돌아감) */
+    $('#stfMaxInfo').addEventListener('click', function () { var el = $('#stfMaxCompany'); if (el) el.hidden = false; });
+    /* 2027-01-02: 홈 [업종: ○○] 단추 — 업종 선택 시트 (기본 7가지 + 직접 입력) */
+    document.getElementById('homeJobBtn').addEventListener('click', openJobTypeSheet);
+    $('#sheetJobType').addEventListener('click', function (ev) { if (ev.target === this) closeJobTypeSheet(); });
+    $('#jtClose').addEventListener('click', closeJobTypeSheet);
+    $('#jtCancel').addEventListener('click', closeJobTypeSheet);
+    $('#jtSave').addEventListener('click', saveJobTypeSheet);
+    $('#jtCustom').addEventListener('input', function () { jobPick = '__custom__'; paintJobTypeSheet(); });
     /* 2027-01-02: 홈 [회사통합 | 개인별 | 균등분할] — 누르면 fieldLedger:incDistMode 에 즉시 저장하고
        수입 · 지출내역 · 개인별매출표 3곳을 모두 그 방식으로 다시 나눈다 */
     Array.prototype.forEach.call(document.querySelectorAll('#homeDist .pyr-dist-btn'), function (bDist) {
@@ -15065,6 +15377,9 @@
         if (!$('#sheetDriver').hidden) { closeDriverSheet(); return; }
         if (!$('#sheetPeriod').hidden) { closePeriodSheet(); return; }
         if (!$('#sheetDist').hidden) { closeDistSheet(); return; }
+        if (!$('#sheetStaffMax').hidden) { closeStaffMaxSheet(); return; }
+        if (!$('#sheetStaff').hidden) { closeStaffSheet(); return; }
+        if (!$('#sheetJobType').hidden) { closeJobTypeSheet(); return; }
         if (!$('#sheetSub').hidden) closeSheet($('#sheetSub'));
       }
     });

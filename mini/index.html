@@ -263,6 +263,7 @@
   .dist-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .dist-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 58px; padding: 0 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-align: left; }
   .dist-opt:active { transform: scale(.98); }
+  .dist-opt.is-locked { opacity: .45; }
   .dist-opt.is-on { border-color: #1E3A5F; background: #EEF3FA; color: #13304D; }
   @media (prefers-color-scheme: dark) { .dist-opt.is-on { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } }
   .dist-opt-chk { flex: none; font-size: 19px; font-weight: 900; color: #1E3A5F; }
@@ -1072,6 +1073,19 @@
   .pyr-crown { margin: 0; font-size: 14px; font-weight: 800; color: #F3E9FF; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .pyr-crown .crown-ico { font-size: 15px; margin-right: 2px; }
   .pyr-crown .pyr-month { color: #F3D48A; }
+  /* 2027-01-02: 홈 상단 제목(회사구조 · 월) 옆 [사원수  3명] 단추 — 누르면 기사·사원 관리(설정)로 이동 */
+  .pyr-staff { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 6px; padding: 0 18px; border-radius: 999px; border: 1px solid rgb(232 192 106 / .65); background: rgb(255 255 255 / .08); color: #F3D48A; font-family: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .pyr-staff:active { transform: scale(.96); background: rgb(255 255 255 / .16); }
+  .pyr-staff .pyr-staff-l { font-size: 13.5px; font-weight: 700; color: #E8D9FF; }
+  .pyr-staff b { font-size: 16px; font-weight: 900; color: #F3D48A; }
+  /* 2027-01-02: 홈 [회사통합 | 개인별 | 균등분할] — 회사 운영 방식(분배구조) 3택1, 선택은 골드로 강조 */
+  .pyr-dist { display: flex; align-items: stretch; justify-content: center; gap: 5px; width: 100%; max-width: 318px; margin-top: 8px; padding: 4px; border-radius: 14px; background: rgb(8 3 26 / .30); border: 1px solid rgb(232 192 106 / .30); box-sizing: border-box; }
+  .pyr-dist-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: transparent; color: #D9CBFF; font-family: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform 120ms ease-out, background-color 120ms ease-out; }
+  .pyr-dist-btn span { pointer-events: none; }
+  .pyr-dist-btn:active { transform: scale(.97); }
+  .pyr-dist-btn.on { background: linear-gradient(180deg, #F3D48A 0%, #D9A441 100%); color: #2A1B05; box-shadow: 0 2px 6px rgb(0 0 0 / .28); }
+  .pyr-top .pyr-sub { margin-top: 6px; font-size: 13.5px; white-space: nowrap; }
+  @media (max-width: 360px) { .pyr-crown { font-size: 13px; } .pyr-top .pyr-sub { font-size: 12.5px; } .pyr-dist-btn { font-size: 13px; } }
   .pyr-arrow {
     flex: none; width: 44px; height: 44px; border-radius: 50%;
     display: inline-grid; place-items: center;
@@ -1531,6 +1545,18 @@
   .sup-cats .chip b { font-size: 15px; font-weight: 800; }
   .sup-cats .chip.on { background: var(--key); color: var(--on-key); border-color: var(--key); }
   .sup-cats .chip-add { border: 1.5px dashed var(--faint); background: transparent; }
+  /* 2027-01-02: 지원서류 목록 단추 편집 — [편집] 토글·인라인 이름 입력·× 삭제 */
+  .sup-chip { position: relative; display: inline-flex; align-items: stretch; max-width: 100%; min-width: 0; }
+  .sup-cats .sup-chip .chip { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .sup-cats .sup-chip .chip-del { flex: none; min-width: 44px; min-height: 52px; margin: 0; padding: 0; border: 1.5px solid var(--danger-text); border-left: 0; border-radius: 0 14px 14px 0; background: var(--card); color: var(--danger-text); font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; font-family: inherit; }
+  .sup-cats .sup-chip .chip-del:active { transform: scale(.96); background: var(--fill); }
+  .sup-cats .sup-chip-in { min-height: 52px; width: 196px; max-width: 100%; padding: 0 14px; border: 2px solid var(--key); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 800; }
+  .sup-cats .sup-chip-in:focus { outline: none; box-shadow: 0 0 0 3px rgb(37 99 235 / .22); }
+  .sup-cats .chip-toggle { border: 1.5px solid var(--key); background: transparent; }
+  .sup-cats .chip-toggle b { color: var(--key); }
+  .sup-cats .chip-toggle.on { background: var(--key); border-color: var(--key); }
+  .sup-cats .chip-toggle.on b { color: var(--on-key); }
+  .sup-edit-hint { margin: 2px 2px 0; font-size: 13px; font-weight: 600; color: var(--quiet); word-break: keep-all; }
   .scan-mode { display: flex; width: 100%; margin-bottom: 4px; }
   .scan-mode button { flex: 1; min-height: 46px; font-size: 15px; font-weight: 800; }
   .dec-cb { vertical-align: middle; }
@@ -1966,10 +1992,15 @@
       <section class="pyr-top" aria-label="이번 달 합계">
         <div class="pyr-head">
           <button type="button" class="pyr-arrow" id="homePrev" data-i18n-al="prevMonth" aria-label="이전 달"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
-          <p class="pyr-crown"><span class="crown-ico" aria-hidden="true">👑</span><span data-i18n="homeBoss">대표 총괄</span> · <span class="pyr-month" id="homeMonth" aria-live="polite">2026년 12월</span></p>
+          <p class="pyr-crown"><span data-i18n="homeBoss">회사구조</span> · <span class="pyr-month" id="homeMonth" aria-live="polite">2026년 12월</span></p>
           <button type="button" class="pyr-arrow" id="homeNext" data-i18n-al="nextMonth" aria-label="다음 달"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
         </div>
-        <p class="pyr-total"><span id="homeTotal">0</span><span class="pyr-won" data-i18n="unit">원</span></p>
+        <button type="button" class="pyr-staff" id="homeStaffBtn" aria-label="기사·사원 관리 열기"><span class="pyr-staff-l" data-i18n="homeStaffL">사원수</span> <b id="homeStaffN">1명</b></button>
+        <div class="pyr-dist" id="homeDist" role="radiogroup" data-i18n-al="homeDistAria" aria-label="회사 운영 방식(분배구조)">
+          <button type="button" class="pyr-dist-btn" role="radio" data-dist="company" aria-checked="false"><span data-i18n="homeDistCompany">회사통합</span></button>
+          <button type="button" class="pyr-dist-btn" role="radio" data-dist="personal" aria-checked="false"><span data-i18n="homeDistPersonal">개인별</span></button>
+          <button type="button" class="pyr-dist-btn" role="radio" data-dist="equal" aria-checked="false"><span data-i18n="homeDistEqual">균등분할</span></button>
+        </div>
         <p class="pyr-sub" id="homeSub"></p>
       </section>
 
@@ -3195,7 +3226,7 @@
   var I18N = {
     ko: {
       badge: '건설장비', appTitle: '우리회사현황판 미니', langLabel: '언어', unit: '원', jobLabel: '업종',
-      homeTag: '매출·수금·지출, 한눈에', homeBoss: '대표 총괄', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원', backHome: '현황판', setTitle: '설정',
+      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '기사·사원 관리 열기 — 사원수 {n}명', homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원', backHome: '현황판', setTitle: '설정',
       tileWorkVal: '{n}건 · 매출 {v}', tileUnpaidVal: '미수 {v}', tileExpenseVal: '지출 {v}', tileStmtVal: '보관 {n}건 · PDF/문자',
       tileWorkCap: '한 줄 입력 · 매출 확인', tileCollectCap: '거래처별 미수 · 입금 체크', tileExpenseCap: '주유 · 수리 · 식대 기록', tileStmtCap: 'PDF · 문자 이미지 공유',
       tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 5종 · 기사/거래처 추가 · 4개국어 · 7일 무료 후 월 3만 원',
@@ -3204,7 +3235,7 @@
       jbEquip: '건설장비', jbCargo: '용달·화물', jbFix: '설비·수리', jbClean: '현장·시공', jbGeneral: '사업장부',
       jtEquip: '우리회사현황판 미니', jtCargo: '우리회사현황판 미니', jtFix: '우리회사현황판 미니', jtClean: '우리회사현황판 미니', jtGeneral: '우리회사현황판 미니',
       prevMonth: '이전 달', nextMonth: '다음 달', monthAll: '전체', mAll: '전체 기간', mShortAll: '전체',
-      heroLabel: '{m} · 총 매출 (VAT 별도)', heroVat: 'VAT 포함 {v} · 작업 {n}건', heroPaid: '수금 {v}', heroUnpaid: '미수 {v}',
+      heroLabel: '{m} · 총 매출 (VAT 별도)', heroVat: 'VAT 포함 {v} · 작업 {n}건', heroPaid: '수금 {v}', heroUnpaid: '미수 {v}', homeSales: '매출 {v}', homeCost: '비용 {v}',
       statExp: '지출', statNet: '순수익 (매출 − 지출)',
       topSub: '{d} · 거래처 {c}곳 · 작업 {n}건',
       wd0: '일', wd1: '월', wd2: '화', wd3: '수', wd4: '목', wd5: '금', wd6: '토',
@@ -3315,6 +3346,8 @@
       scanCatWork: '작업확인서', scanCatExpense: '지출영수증', scanCatCollect: '수금·입금증', scanCatDoc: '기타 지원서류',
       scanSubBizSup: '사업자등록증(공급자)', scanSubBizCli: '사업자등록증(거래처)', scanSubVehicle: '차량등록증', scanSubBank: '통장사본', scanSubLicense: '면허증', scanSubInsurance: '보험증', scanSubSafetyAll: '안전교육이수증', scanSubEtc: '각종 서류',
       scanSubAdd: '＋ 항목 추가', scanSubAddPh: '새 항목 이름', scanSubAddBtn: '추가',
+      docSubEditToggle: '✏️ 편집', docSubEditDone: '✓ 완료', docSubEditHint: '단추를 누르면 이름을 고치고, ×를 누르면 지워요', docSubNamePh: '항목 이름', docSubNameAria: '새 항목 이름',
+      docSubEditAria: '{name} 이름 고치기', docSubDelAria: '{name} 삭제', docSubAddedToast: '‘{name}’ 항목을 추가했어요', docSubRenamedToast: '‘{name}’(으)로 이름을 바꿨어요', docSubDelToast: '‘{name}’ 단추를 삭제했어요', docSubDupToast: '같은 이름의 항목이 이미 있어요',
       scanBtnCam: '📷 카메라 촬영 / 스캔', scanBtnGallery: '🖼️ 갤러리에서 가져오기 (사진·PDF)',
       scanNote: '사진·PDF는 고르는 즉시 기기에 보관하고, 사진은 AI가 곧바로 판독해 표·장부(사업성과·수입·지출·거래명세서·지원서류)에 채워요. 틀린 글자는 ✏️ 수정으로 고치세요.',
       scanListTitle: '스캔·증빙 정리 표',
@@ -3418,6 +3451,7 @@
       incSetHint: '← 좌우로 밀면 모든 열이 보여요 · 거래처는 자동 표시 · 월분·수금자·분배액·비고는 눌러서 바로 입력해요',
       incDistTitle: '분배구조', incDistBtn: '분배구조: {mode}', incDistCompany: '회사통합', incDistPersonal: '개인매출', incDistEqual: '균등분할',
       incDistHint: '방식을 고르면 수금 금액이 이 방식으로 바로 다시 나뉘어 저장돼요.',
+      incDistSingleLocked: '사원수가 1명일 땐 회사통합으로 적용돼요. 기사·사원을 2명 이상으로 늘리면 개인별·균등분할을 고를 수 있어요.', incDistSingleHint: '사원수 1명 — 회사통합으로 자동 적용돼요. 기사·사원이 2명 이상이면 개인별·균등분할을 고를 수 있어요.',
       incDistManualNote: '직접 고친 칸 {n}개가 있어요 — 방식을 고르면 새 방식으로 다시 나눠요.',
       incDistApplied: '분배구조 · {mode} — 수입·지출내역·개인별매출표에 함께 적용했어요',
       incDistNoteCompany: '회사통합 · 수금액을 개인별로 나누지 않고 회사 합계로 집계해요',
@@ -3445,7 +3479,7 @@
     },
     en: {
       badge: 'EQUIP', appTitle: 'My Company Board Mini', langLabel: 'Language', unit: 'KRW', jobLabel: 'Trade',
-      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Owner', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 7 days free, then ₩1,000/day', backHome: 'Board', setTitle: 'Settings',
+      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open driver · staff settings — {n} people', homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 7 days free, then ₩1,000/day', backHome: 'Board', setTitle: 'Settings',
       tileWorkVal: '{n} jobs · {v}', tileUnpaidVal: 'Unpaid {v}', tileExpenseVal: 'Spent {v}', tileStmtVal: 'Saved {n} · PDF/text',
       tileWorkCap: 'One-line entry · check sales', tileCollectCap: 'Unpaid by client · mark paid', tileExpenseCap: 'Fuel · repair · meals', tileStmtCap: 'Share PDF · text image',
       tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '5 trades · add drivers/clients · 4 languages · 7 days free, then ₩30,000/mo',
@@ -3454,7 +3488,7 @@
       jbEquip: 'EQUIP', jbCargo: 'FREIGHT', jbFix: 'REPAIR', jbClean: 'SITE WORK', jbGeneral: 'LEDGER',
       jtEquip: 'My Company Board Mini', jtCargo: 'My Company Board Mini', jtFix: 'My Company Board Mini', jtClean: 'My Company Board Mini', jtGeneral: 'My Company Board Mini',
       prevMonth: 'Previous month', nextMonth: 'Next month', monthAll: 'All', mAll: 'All time', mShortAll: 'All',
-      heroLabel: '{m} · Total Sales (excl. VAT)', heroVat: 'Incl. VAT {v} · {n} jobs', heroPaid: 'Collected {v}', heroUnpaid: 'Unpaid {v}',
+      heroLabel: '{m} · Total Sales (excl. VAT)', heroVat: 'Incl. VAT {v} · {n} jobs', heroPaid: 'Collected {v}', heroUnpaid: 'Unpaid {v}', homeSales: 'Sales {v}', homeCost: 'Cost {v}',
       statExp: 'Expenses', statNet: 'Net Profit (Sales − Expenses)',
       topSub: '{d} · {c} clients · {n} jobs',
       wd0: 'Sun', wd1: 'Mon', wd2: 'Tue', wd3: 'Wed', wd4: 'Thu', wd5: 'Fri', wd6: 'Sat',
@@ -3565,6 +3599,8 @@
       scanCatWork: 'Work sheet', scanCatExpense: 'Expense receipt', scanCatCollect: 'Payment slip', scanCatDoc: 'Other documents',
       scanSubBizSup: 'Business license (supplier)', scanSubBizCli: 'Business license (client)', scanSubVehicle: 'Vehicle registration', scanSubBank: 'Bankbook copy', scanSubLicense: 'Driver\'s license', scanSubInsurance: 'Insurance', scanSubSafetyAll: 'Safety training cert.', scanSubEtc: 'Other papers',
       scanSubAdd: '＋ Add item', scanSubAddPh: 'New item name', scanSubAddBtn: 'Add',
+      docSubEditToggle: '✏️ Edit', docSubEditDone: '✓ Done', docSubEditHint: 'Tap a button to rename it, tap × to delete', docSubNamePh: 'Item name', docSubNameAria: 'New item name',
+      docSubEditAria: 'Rename {name}', docSubDelAria: 'Delete {name}', docSubAddedToast: 'Added “{name}”', docSubRenamedToast: 'Renamed to “{name}”', docSubDelToast: 'Deleted “{name}”', docSubDupToast: 'An item with that name already exists',
       scanBtnCam: '📷 Take photo / scan', scanBtnGallery: '🖼️ Pick from gallery (photo · PDF)',
       scanNote: 'Photos and PDFs are saved right away; photos are read by AI and filled into the tables and ledger. Fix any misread text with ✏️ Edit.',
       scanListTitle: 'Scans · documents table',
@@ -3665,6 +3701,7 @@
       incSetHint: '← Swipe sideways for all columns · Tap Month, Collector, Share or Note to edit it right here.',
       incDistTitle: 'Distribution', incDistBtn: 'Split: {mode}', incDistCompany: 'Company total', incDistPersonal: 'By sales', incDistEqual: 'Equal split',
       incDistHint: 'Pick a way to divide each collected amount right away.',
+      incDistSingleLocked: 'With 1 staff member, the company total is applied. Add a second driver to choose Personal or Equal.', incDistSingleHint: '1 staff — company total is applied automatically. With 2 or more, you can pick Personal or Equal.',
       incDistManualNote: '{n} cells edited by hand — picking a way recalculates them.',
       incDistApplied: 'Distribution · {mode} — applied to income, expenses and sales by worker',
       incDistNoteCompany: 'Company total · collected amounts are kept as one company total, not split per person',
@@ -3692,7 +3729,7 @@
     },
     zh: {
       badge: '工程机械', appTitle: '我们公司看板 迷你版', langLabel: '语言', unit: '韩元', jobLabel: '行业',
-      homeTag: '销售·收款·支出，一目了然', homeBoss: '老板·总管', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 7天免费后每天1,000韩元', backHome: '看板', setTitle: '设置',
+      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开司机·员工管理 — 员工数 {n}名', homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 7天免费后每天1,000韩元', backHome: '看板', setTitle: '设置',
       tileWorkVal: '{n}件 · 销售额 {v}', tileUnpaidVal: '未收 {v}', tileExpenseVal: '支出 {v}', tileStmtVal: '已存 {n}件 · PDF/短信',
       tileWorkCap: '一行输入 · 查看销售', tileCollectCap: '按客户未收 · 入账勾选', tileExpenseCap: '加油 · 维修 · 餐费', tileStmtCap: '分享PDF · 短信图片',
       tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '5种行业 · 添加司机/客户 · 4种语言 · 7天免费后每月3万韩元',
@@ -3701,7 +3738,7 @@
       jbEquip: '工程机械', jbCargo: '货运', jbFix: '设备维修', jbClean: '现场施工', jbGeneral: '营业账簿',
       jtEquip: '我们公司看板 迷你版', jtCargo: '我们公司看板 迷你版', jtFix: '我们公司看板 迷你版', jtClean: '我们公司看板 迷你版', jtGeneral: '我们公司看板 迷你版',
       prevMonth: '上个月', nextMonth: '下个月', monthAll: '全部', mAll: '全部期间', mShortAll: '全部',
-      heroLabel: '{m} · 总销售额（不含VAT）', heroVat: '含VAT {v} · 作业 {n}件', heroPaid: '已收 {v}', heroUnpaid: '未收 {v}',
+      heroLabel: '{m} · 总销售额（不含VAT）', heroVat: '含VAT {v} · 作业 {n}件', heroPaid: '已收 {v}', heroUnpaid: '未收 {v}', homeSales: '销售 {v}', homeCost: '费用 {v}',
       statExp: '支出', statNet: '净利润（销售 − 支出）',
       topSub: '{d} · 客户 {c}家 · 作业 {n}件',
       wd0: '周日', wd1: '周一', wd2: '周二', wd3: '周三', wd4: '周四', wd5: '周五', wd6: '周六',
@@ -3812,6 +3849,8 @@
       scanCatWork: '工作确认单', scanCatExpense: '支出收据', scanCatCollect: '收款·入账凭证', scanCatDoc: '其他资料',
       scanSubBizSup: '营业执照(供应商)', scanSubBizCli: '营业执照(客户)', scanSubVehicle: '车辆登记证', scanSubBank: '银行存折复印件', scanSubLicense: '驾驶证', scanSubInsurance: '保险凭证', scanSubSafetyAll: '安全培训证明', scanSubEtc: '各类文件',
       scanSubAdd: '＋ 添加项目', scanSubAddPh: '新项目名称', scanSubAddBtn: '添加',
+      docSubEditToggle: '✏️ 编辑', docSubEditDone: '✓ 完成', docSubEditHint: '点击项目可修改名称，点击 × 可删除', docSubNamePh: '项目名称', docSubNameAria: '新项目名称',
+      docSubEditAria: '修改{name}名称', docSubDelAria: '删除{name}', docSubAddedToast: '已添加“{name}”项目', docSubRenamedToast: '已改名为“{name}”', docSubDelToast: '已删除“{name}”按钮', docSubDupToast: '已有同名项目',
       scanBtnCam: '📷 相机拍摄 / 扫描', scanBtnGallery: '🖼️ 从相册选择 (照片·PDF)',
       scanNote: '照片·PDF 选好即存到本机；照片由 AI 立即识别并填入表格和账簿。读错的字请用 ✏️ 修改。',
       scanListTitle: '扫描·凭证整理表',
@@ -3912,6 +3951,7 @@
       incSetHint: '← 左右滑动可看全部列 · 月份·收款人·分配额·备注点一下即可修改',
       incDistTitle: '分配结构', incDistBtn: '分配结构: {mode}', incDistCompany: '公司合计', incDistPersonal: '个人业绩', incDistEqual: '平均分配',
       incDistHint: '选择方式后，收款金额会立即按该方式重新分配并保存。',
+      incDistSingleLocked: '员工数为1名时自动适用公司合计。增加到2名以上后可选择个人或平均分配。', incDistSingleHint: '员工数1名 — 自动适用公司合计。员工数2名以上时可选择个人·平均分配。',
       incDistManualNote: '有 {n} 个手动修改的格子 — 重新选择方式将按新方式重新分配。',
       incDistApplied: '分配结构 · {mode} — 已同时应用到收入、支出明细与个人业绩表',
       incDistNoteCompany: '公司合计 · 收款不按个人拆分，汇总为公司合计',
@@ -3939,7 +3979,7 @@
     },
     ja: {
       badge: '建設機械', appTitle: 'わが社ダッシュボード ミニ', langLabel: '言語', unit: 'ウォン', jobLabel: '業種',
-      homeTag: '売上・入金・支出をひと目で', homeBoss: '代表・統括', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・7日無料後 1日1,000ウォン', backHome: 'ボード', setTitle: '設定',
+      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: 'ドライバー・社員管理を開く — 社員数 {n}名', homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・7日無料後 1日1,000ウォン', backHome: 'ボード', setTitle: '設定',
       tileWorkVal: '{n}件・売上 {v}', tileUnpaidVal: '未収 {v}', tileExpenseVal: '経費 {v}', tileStmtVal: '保存 {n}件・PDF/文字',
       tileWorkCap: '一行入力・売上確認', tileCollectCap: '取引先別の未収・入金チェック', tileExpenseCap: '燃料・修理・食事代', tileStmtCap: 'PDF・文字用画像を共有',
       tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種5種・ドライバー/取引先追加・4言語・7日無料後 月3万ウォン',
@@ -3948,7 +3988,7 @@
       jbEquip: '建設機械', jbCargo: '運送', jbFix: '設備修理', jbClean: '現場施工', jbGeneral: '事業帳簿',
       jtEquip: 'わが社ダッシュボード ミニ', jtCargo: 'わが社ダッシュボード ミニ', jtFix: 'わが社ダッシュボード ミニ', jtClean: 'わが社ダッシュボード ミニ', jtGeneral: 'わが社ダッシュボード ミニ',
       prevMonth: '前の月', nextMonth: '次の月', monthAll: 'すべて', mAll: '全期間', mShortAll: 'すべて',
-      heroLabel: '{m}・総売上（税別）', heroVat: '税込 {v}・作業 {n}件', heroPaid: '入金 {v}', heroUnpaid: '未収 {v}',
+      heroLabel: '{m}・総売上（税別）', heroVat: '税込 {v}・作業 {n}件', heroPaid: '入金 {v}', heroUnpaid: '未収 {v}', homeSales: '売上 {v}', homeCost: '費用 {v}',
       statExp: '支出', statNet: '純利益（売上 − 支出）',
       topSub: '{d}・取引先 {c}社・作業 {n}件',
       wd0: '日', wd1: '月', wd2: '火', wd3: '水', wd4: '木', wd5: '金', wd6: '土',
@@ -4059,6 +4099,8 @@
       scanCatWork: '作業確認書', scanCatExpense: '支出レシート', scanCatCollect: '入金・受取証', scanCatDoc: 'その他の書類',
       scanSubBizSup: '事業者登録証(供給者)', scanSubBizCli: '事業者登録証(取引先)', scanSubVehicle: '車両登録証', scanSubBank: '通帳コピー', scanSubLicense: '免許証', scanSubInsurance: '保険証', scanSubSafetyAll: '安全教育培训修了証', scanSubEtc: '各種書類',
       scanSubAdd: '＋ 項目を追加', scanSubAddPh: '新しい項目名', scanSubAddBtn: '追加',
+      docSubEditToggle: '✏️ 編集', docSubEditDone: '✓ 完了', docSubEditHint: 'ボタンを押すと名前を直せ、×で削除できます', docSubNamePh: '項目名', docSubNameAria: '新しい項目名',
+      docSubEditAria: '{name}の名前を直す', docSubDelAria: '{name}を削除', docSubAddedToast: '「{name}」項目を追加しました', docSubRenamedToast: '「{name}」に名前を変えました', docSubDelToast: '「{name}」ボタンを削除しました', docSubDupToast: '同じ名前の項目がすでにあります',
       scanBtnCam: '📷 カメラ撮影 / スキャン', scanBtnGallery: '🖼️ ギャラリーから選択 (写真・PDF)',
       scanNote: '写真・PDFは選んですぐ端末に保存し、写真はAIが自動で読み取って表・帳簿に記入します。読み違いは ✏️ 修正で直せます。',
       scanListTitle: 'スキャン・証憑整理表',
@@ -4159,6 +4201,7 @@
       incSetHint: '← 左右にスワイプで全列表示 · 月分·入金担当·配分額·備考は押してその場で修正',
       incDistTitle: '配分構造', incDistBtn: '配分構造: {mode}', incDistCompany: '会社合算', incDistPersonal: '個人売上', incDistEqual: '均等割り',
       incDistHint: '方式を選ぶと入金金額がすぐにその方式で配分し直され保存されます。',
+      incDistSingleLocked: '社員数1名のときは会社合算が適用されます。2名以上にすると個人別・均等割りを選べます。', incDistSingleHint: '社員数1名 — 会社合算が自動適用されます。2名以上なら個人別・均等割りを選べます。',
       incDistManualNote: '手で直したセルが {n} 個あります — 方式を選ぶと新しく配分し直します。',
       incDistApplied: '配分構造 · {mode} — 収入・支出内訳・個人別売上表にまとめて適用しました',
       incDistNoteCompany: '会社合算 · 入金を個人別に分けず会社合計として集計します',
@@ -4295,6 +4338,11 @@
   var docColEditing = false;
   var scans = [];
   var customSubs = [];
+  /* 2027-01-02: 지원서류 목록 단추(추가·이름 수정·삭제) — 순서 있는 목록 { k: 키, name: 표시 이름(기본 항목은 ''=언어별 기본 이름) } */
+  var docSubs = [];
+  var docSubsEditMode = false;   /* 지원서류 목록 단추 편집 모드 */
+  var docSubEditing = null;      /* 인라인 이름 입력 중인 항목: { k, isNew, value } */
+  var docSubFocusPending = false;
   var stmtNotes = {};            /* 2027-01-01c: 거래명세서 비고 칸 — 편집자가 눌러 직접 적은 글 (작업 id 별) */
   var profile = { biz: '', ceo: '', reg: '', bizType: '', bizItem: '', addr: '', tel: '', bank: '' };
 
@@ -4358,6 +4406,7 @@
   var DOC_SUB_KEYS = ['bizsup', 'bizcli', 'vehicle', 'insurance', 'license', 'safety', 'bank', 'etc'];
   var DOC_SUB_LABEL = { bizsup: 'scanSubBizSup', bizcli: 'scanSubBizCli', vehicle: 'scanSubVehicle', insurance: 'scanSubInsurance', bank: 'scanSubBank', license: 'scanSubLicense', safety: 'scanSubSafetyAll', etc: 'scanSubEtc' };
   var K_SCANSUBS = PFX + 'scanSubs';
+  var K_DOCSUBS = PFX + 'docSubs';   /* 2027-01-02: 지원서류 목록 단추 목록(추가·이름 수정·삭제) */
   var K_DOCCOLS = PFX + 'docCols';   /* 2027-01-01: 지원서류 종류별 사용자 정의 열 제목 { sub: [제목,...] } */
   /* 2027-01-01: 단일 창구(Single Source of Truth) 스냅샷 · 스캔 화면 모드 */
   var S = {};
@@ -4685,9 +4734,11 @@
 
   function loadAll() {
     clients = []; works = []; exps = []; drivers = []; savedStmts = []; scans = []; customSubs = []; payRounds = []; collections = []; docColumns = {}; stmtNotes = {};
+    docSubs = []; docSubEditing = null; docSubsEditMode = false; docSubFocusPending = false;
     profile = { biz: '', ceo: '', reg: '', bizType: '', bizItem: '', addr: '', tel: '', bank: '' };
     var savedLang = null;
     var savedJob = null;
+    var savedDocSubs = null;
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (!k || k.indexOf(PFX) !== 0) continue;
@@ -4725,10 +4776,15 @@
           ? v.filter(function (x) { return typeof x === 'string' && x.trim(); })
           : [];
       }
+      else if (k === K_DOCSUBS) {
+        /* 2027-01-02: 지원서류 목록 단추 — { k, name } 배열. 없으면(처음) 아래에서 기본 단추로 만든다 */
+        savedDocSubs = Object.prototype.toString.call(v) === '[object Array]' ? v : null;
+      }
       else if (k === K_PROFILE) {
         PROFILE_FIELDS.forEach(function (f) { profile[f] = typeof v[f] === 'string' ? v[f] : ''; });
       }
     }
+    docSubs = normalizeDocSubs(savedDocSubs, customSubs);
     incSetLoad();
     expSetLoad();
     expSetEnsureSeed();   /* 2027-01-02: 지출내역 사람 열·고정비 기본값(수입 고정비 값 이전 포함) — 처음 한 번만 */
@@ -5079,6 +5135,9 @@
      스캔·증빙 보관 (즉시 저장 · 인라인 수정 · 장부 연결 · 메모 · PDF 인쇄)
      ============================================================ */
   function docSubLabel(sub) {
+    /* 2027-01-02: 목록 단추에서 이름을 바꿨으면 바뀐 이름으로 — 지운 단추의 문서도 원래 이름으로 남는다 */
+    var eS = sub ? docSubEntry(sub) : null;
+    if (eS) return docSubText(eS);
     if (DOC_SUB_LABEL[sub]) return t(DOC_SUB_LABEL[sub]);
     return sub || t('scanSubEtc');
   }
@@ -5254,6 +5313,55 @@
     return safeSetItem(kScan(sc.id), JSON.stringify(sc));
   }
   function writeCustomSubs() { safeSetItem(K_SCANSUBS, JSON.stringify(customSubs)); }
+
+  /* 2027-01-02: 지원서류 목록 단추 — 추가·이름 수정·삭제.
+     - 기본 단추는 DOC_SUB_KEYS 키(bizsup·bizcli·…)를 그대로 써서 이미 저장된 사업자정보(문서 sub)와 연결을 유지한다.
+     - 이름만 바꾸면 name 에 새 이름을 저장(문서 데이터는 그대로), 지우면 docSubs 에서 빼기만 한다(문서 데이터 유지).
+     - localStorage fieldLedger:docSubs 에 { k, name } 배열로 저장한다. */
+  function normalizeDocSubs(saved, customs) {
+    if (Object.prototype.toString.call(saved) === '[object Array]') {
+      var out = [];
+      saved.forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        var k = typeof x.k === 'string' ? x.k.trim() : '';
+        if (!k) return;
+        if (out.some(function (o) { return o.k === k; })) return;
+        out.push({ k: k, name: typeof x.name === 'string' ? x.name.trim().slice(0, 24) : '' });
+      });
+      return out;
+    }
+    /* 처음 한 번: 기본 단추 8개 + 예전 사용자 추가 항목(customSubs) 이어 붙이기 */
+    var init = DOC_SUB_KEYS.map(function (k) { return { k: k, name: '' }; });
+    (customs || []).forEach(function (nm) {
+      var sName = String(nm || '').trim().slice(0, 24);
+      if (!sName) return;
+      if (init.some(function (o) { return o.k === sName || docSubText(o) === sName; })) return;
+      init.push({ k: sName, name: sName });
+    });
+    return init;
+  }
+  function writeDocSubs() { return safeSetItem(K_DOCSUBS, JSON.stringify(docSubs)); }
+  function docSubKeyNew() {
+    var k;
+    do { k = 'cs' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); } while (docSubEntry(k));
+    return k;
+  }
+  function docSubEntry(k) {
+    for (var i = 0; i < docSubs.length; i++) if (docSubs[i].k === k) return docSubs[i];
+    return null;
+  }
+  function docSubText(entry) {
+    if (!entry) return '';
+    if (entry.name) return entry.name;
+    if (DOC_SUB_LABEL[entry.k]) return t(DOC_SUB_LABEL[entry.k]);
+    return entry.k;
+  }
+  function docSubKeyOfText(txt) {
+    for (var i = 0; i < docSubs.length; i++) if (docSubText(docSubs[i]) === txt) return docSubs[i].k;
+    return '';
+  }
+  function isDocSubKey(k) { return !!docSubEntry(k); }
+  function docSubFirstKey() { return docSubs.length ? docSubs[0].k : 'etc'; }
 
   function ddayDiff(ymd) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd || ''))) return null;
@@ -6272,43 +6380,170 @@
     if (scanCat === 'doc') renderScanSubs();
     paintMemoDetect();
   }
+  /* 2027-01-02: 지원서류 목록 단추(상단 #supSubs) — 추가(+ 항목 추가 → 단추 안 인라인 입력)·
+     이름 수정(편집 모드에서 단추 누르기 → 인라인 입력)·삭제(편집 모드 ×) 모두 가능.
+     스캔 화면(#scanSubs)은 같은 목록을 읽기 전용으로 보여 주기만 한다. */
   function paintSubChips(host, redraw, pickNew) {
     if (!host) return;
     host.textContent = '';
-    var row = h('div', { class: 'chip-row' + (pickNew ? ' sup-cats' : ''), role: 'group', 'aria-label': t('scanCatDoc') });
-    function addChip(key, label) {
-      var on = scanSub === key;
-      var b = h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', 'data-sub': key }, h('b', null, label));
-      b.addEventListener('click', function () {
-        scanSub = key; scanSubAdding = false;
-        if (pickNew) addNewDoc(key); else redraw();
-      });
-      row.appendChild(b);
+    var editable = !!pickNew;
+    var editing = editable && docSubsEditMode;
+    var row = h('div', { class: 'chip-row' + (editable ? ' sup-cats' : '') + (editing ? ' is-editing' : ''), role: 'group', 'aria-label': t('scanCatDoc') });
+
+    function startNewChip() {
+      docSubEditing = { k: docSubKeyNew(), isNew: true, value: '' };
+      docSubFocusPending = true;
+      redraw();
     }
-    DOC_SUB_KEYS.forEach(function (k) { addChip(k, t(DOC_SUB_LABEL[k])); });
-    customSubs.forEach(function (nm) { addChip(nm, nm); });
+    function startRename(key, label) {
+      docSubEditing = { k: key, isNew: false, value: label };
+      docSubFocusPending = true;
+      redraw();
+    }
+    function deleteDocSub(key, label) {
+      docSubs = docSubs.filter(function (x) { return x.k !== key; });
+      if (docSubEditing && docSubEditing.k === key) docSubEditing = null;
+      if (scanSub === key) scanSub = docSubFirstKey();
+      writeDocSubs();
+      toast(t('docSubDelToast', { name: label }));
+      redraw();
+    }
+    function commitEdit(inp, key, isNew) {
+      var cur = docSubEditing;
+      if (!cur || cur.k !== key) return;
+      var nm = String(inp.value || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+      var dupKey = nm ? docSubKeyOfText(nm) : '';
+      if (dupKey && dupKey !== key) {
+        toast(t('docSubDupToast'));
+        if (isNew) { docSubEditing = { k: key, isNew: true, value: nm }; docSubFocusPending = true; }
+        else docSubEditing = null;
+        redraw();
+        return;
+      }
+      if (!nm) {
+        /* 빈 이름: 새 단추는 그냥 취소, 기존 단추는 원래 이름 그대로 */
+        docSubEditing = null;
+        redraw();
+        return;
+      }
+      if (isNew) {
+        docSubs.push({ k: key, name: nm });
+        scanSub = key;
+        writeDocSubs();
+        docSubEditing = null;
+        toast(t('docSubAddedToast', { name: nm }));
+        redraw();
+        return;
+      }
+      var eS = docSubEntry(key);
+      if (eS) {
+        var defLbl = DOC_SUB_LABEL[key] ? t(DOC_SUB_LABEL[key]) : key;
+        eS.name = (nm === defLbl && DOC_SUB_LABEL[key]) ? '' : nm;
+        writeDocSubs();
+        docSubEditing = null;
+        toast(t('docSubRenamedToast', { name: nm }));
+      } else {
+        docSubEditing = null;
+      }
+      redraw();
+    }
+    function buildInputChip(key, isNew, value) {
+      var inp = h('input', { type: 'text', class: 'sup-chip-in', placeholder: t('docSubNamePh'), maxlength: '24', 'aria-label': t('docSubNameAria'), autocomplete: 'off', enterkeyhint: 'done' });
+      inp.value = value;
+      var finished = false;
+      var finish = function () {
+        if (finished) return;
+        finished = true;
+        commitEdit(inp, key, isNew);
+      };
+      inp.addEventListener('input', function () { if (docSubEditing && docSubEditing.k === key) docSubEditing.value = inp.value; });
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); finish(); }
+        else if (ev.key === 'Escape') { ev.preventDefault(); finished = true; docSubEditing = null; docSubFocusPending = false; redraw(); }
+      });
+      inp.addEventListener('blur', function () { finish(); });
+      return inp;
+    }
+    function addEntryChip(entry) {
+      var key = entry.k, label = docSubText(entry);
+      var on = scanSub === key;
+      if (docSubEditing && docSubEditing.k === key) {
+        row.appendChild(h('span', { class: 'sup-chip sup-chip-editing' }, buildInputChip(key, false, docSubEditing.value != null ? docSubEditing.value : label)));
+        return;
+      }
+      var b = h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', 'data-sub': key }, h('b', null, label));
+      if (editing) {
+        b.setAttribute('aria-label', t('docSubEditAria', { name: label }));
+        b.addEventListener('click', function () { startRename(key, label); });
+        var del = h('button', { type: 'button', class: 'chip-del', 'aria-label': t('docSubDelAria', { name: label }) }, '×');
+        del.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); deleteDocSub(key, label); });
+        row.appendChild(h('span', { class: 'sup-chip' }, b, del));
+      } else {
+        b.addEventListener('click', function () {
+          scanSub = key; scanSubAdding = false;
+          if (editable) addNewDoc(key); else redraw();
+        });
+        row.appendChild(b);
+      }
+    }
+
+    docSubs.forEach(addEntryChip);
+    if (editable && docSubEditing && docSubEditing.isNew) {
+      var nv = docSubEditing.value != null ? docSubEditing.value : '';
+      row.appendChild(h('span', { class: 'sup-chip sup-chip-editing' }, buildInputChip(docSubEditing.k, true, nv)));
+    }
     var addB = h('button', { type: 'button', class: 'chip chip-add scan-sub-add-btn' }, h('b', null, t('scanSubAdd')));
-    addB.addEventListener('click', function () { scanSubAdding = true; redraw(); });
+    if (editable) {
+      addB.addEventListener('click', startNewChip);
+    } else {
+      addB.addEventListener('click', function () { scanSubAdding = true; redraw(); });
+    }
     row.appendChild(addB);
+    if (editable) {
+      var tog = h('button', { type: 'button', class: 'chip chip-toggle sup-sub-edit-btn' + (editing ? ' on' : ''), 'aria-pressed': editing ? 'true' : 'false' }, h('b', null, editing ? t('docSubEditDone') : t('docSubEditToggle')));
+      tog.addEventListener('click', function () {
+        docSubsEditMode = !docSubsEditMode;
+        docSubEditing = null; docSubFocusPending = false;
+        redraw();
+      });
+      row.appendChild(tog);
+    }
     host.appendChild(row);
-    if (scanSubAdding) {
-      var inp = h('input', { type: 'text', class: 'input', placeholder: t('scanSubAddPh'), maxlength: '24', 'aria-label': t('scanSubAddPh') });
-      var ok = h('button', { type: 'button', class: 'btn key sm' }, t('scanSubAddBtn'));
-      var no = h('button', { type: 'button', class: 'btn sm' }, t('btnCancel'));
-      var doAdd = function () {
-        var nm = inp.value.trim();
-        if (!nm) { try { inp.focus(); } catch (e) {} return; }
-        if (DOC_SUB_KEYS.indexOf(nm) < 0 && customSubs.indexOf(nm) < 0) customSubs.push(nm);
-        writeCustomSubs();
-        scanSub = nm;
+    if (editing) host.appendChild(h('p', { class: 'sup-edit-hint' }, t('docSubEditHint')));
+    if (!editable && scanSubAdding) {
+      /* 스캔 화면의 ＋ 항목 추가(기존 방식 그대로) — 지원서류 상단은 단추 안에서 바로 입력한다 */
+      var inpA = h('input', { type: 'text', class: 'input', placeholder: t('scanSubAddPh'), maxlength: '24', 'aria-label': t('scanSubAddPh') });
+      var okA = h('button', { type: 'button', class: 'btn key sm' }, t('scanSubAddBtn'));
+      var noA = h('button', { type: 'button', class: 'btn sm' }, t('btnCancel'));
+      var doAddA = function () {
+        var nmA = inpA.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+        if (!nmA) { try { inpA.focus(); } catch (e) {} return; }
+        if (docSubKeyOfText(nmA)) { toast(t('docSubDupToast')); try { inpA.focus(); } catch (e2) {} return; }
+        var nk = docSubKeyNew();
+        docSubs.push({ k: nk, name: nmA });
+        writeDocSubs();
+        scanSub = nk;
         scanSubAdding = false;
         redraw();
       };
-      ok.addEventListener('click', doAdd);
-      no.addEventListener('click', function () { scanSubAdding = false; redraw(); });
-      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doAdd(); } });
-      host.appendChild(h('div', { class: 'scan-sub-add' }, inp, ok, no));
-      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 0);
+      okA.addEventListener('click', doAddA);
+      noA.addEventListener('click', function () { scanSubAdding = false; redraw(); });
+      inpA.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); doAddA(); }
+        else if (ev.key === 'Escape') { ev.preventDefault(); scanSubAdding = false; redraw(); }
+      });
+      host.appendChild(h('div', { class: 'scan-sub-add' }, inpA, okA, noA));
+      setTimeout(function () { try { inpA.focus(); } catch (e) {} }, 0);
+    }
+    if (editable && docSubEditing && docSubFocusPending) {
+      docSubFocusPending = false;
+      setTimeout(function () {
+        var iEl = host.querySelector('input.sup-chip-in');
+        if (!iEl) return;
+        try { iEl.focus({ preventScroll: true }); } catch (eF) { try { iEl.focus(); } catch (eF2) {} }
+        try { iEl.select(); } catch (eS2) {}
+        try { iEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (eI) {}
+      }, 0);
     }
   }
   function renderScanSubs() { paintSubChips($('#scanSubs'), renderScanSubs); }
@@ -7714,14 +7949,20 @@
   function renderHero() {
     var total = S.total, paid = S.paid, unpaid = S.unpaid, expTotal = S.expTotal, net = S.net;
 
-    $('#homeTotal').textContent = fmt(total);
-    $('#homeSub').textContent = t('heroPaid', { v: money(paid) }) + ' · ' + t('heroUnpaid', { v: money(unpaid) }) + ' · ' + t('homeNet', { v: money(net) });
+    /* 2027-01-02: 홈 상단 맨 아래 요약 줄 — 매출 · 비용 · 순수익 (해당 월 실시간) */
+    $('#homeSub').textContent = t('homeSales', { v: money(total) }) + ' · ' + t('homeCost', { v: money(expTotal) }) + ' · ' + t('homeNet', { v: money(net) });
     $('#tileReportVal').textContent = t('tileReportVal', { v: money(net) });
     $('#tileSalesVal').textContent = t('tileSalesVal', { n: S.workCount, v: money(total) });
     $('#tileIncomeVal').textContent = t('tileUnpaidVal', { v: money(unpaid) });
     $('#tileExpenseVal').textContent = t('tileExpenseVal', { v: money(expTotal) });
     $('#tileLibraryVal').textContent = t('tileLibraryVal', { n: S.counts.saved + S.counts.scans });
     $('#tileSupportVal').textContent = t('tileSupportVal', { n: S.counts.docs });
+    /* 2027-01-02: 홈 상단 [사원수  n명] — 등록된 기사/사원 수 */
+    var stN = $('#homeStaffN');
+    if (stN) stN.textContent = t('homeStaffN', { n: drivers.length });
+    var stB = $('#homeStaffBtn');
+    if (stB) stB.setAttribute('aria-label', t('homeStaffAria', { n: drivers.length }));
+    syncStaffDist();
   }
 
   function renderMonthBar() {
@@ -10695,6 +10936,38 @@
   function incDistLabel(m) {
     return m === 'company' ? t('incDistCompany') : m === 'personal' ? t('incDistPersonal') : t('incDistEqual');
   }
+  /* 2027-01-02: 사원수에 따라 회사 운영 방식(분배구조)이 정해진다 —
+     사원수 1명(또는 0명)이면 3단추 줄을 숨기고 내부 모드를 '회사통합'(company)으로 자동 적용,
+     사원수 2명 이상이면 3단추를 보여 주고 자유롭게 고른다. */
+  function staffDistSingle() { return drivers.length <= 1; }
+  function paintHomeDist() {
+    var host = document.getElementById('homeDist');
+    if (!host) return;
+    var single = staffDistSingle();
+    host.hidden = single;
+    var cur = single ? 'company' : incDistCur();
+    Array.prototype.forEach.call(host.querySelectorAll('.pyr-dist-btn'), function (b) {
+      var on = b.getAttribute('data-dist') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.removeAttribute('aria-disabled');
+    });
+  }
+  function syncStaffDist() {
+    var single = staffDistSingle();
+    var changed = false;
+    if (single && incDistSaved() !== 'company') {
+      incSetApplyDist('company');
+      changed = true;
+    }
+    paintHomeDist();
+    if (changed) {
+      /* 수입 · 지출내역 · 개인별매출표도 자동 회사통합으로 다시 그린다 */
+      try { renderCollect(); } catch (eC) {}
+      try { renderExpList(); } catch (eE) {}
+      try { renderSalesSheet(); } catch (eS) {}
+    }
+  }
   function incDistNameKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
   function incDistZero(n) { var a = [], i; for (i = 0; i < n; i++) a.push(0); return a; }
   function incDistSum(arr) { var s = 0, i; for (i = 0; i < arr.length; i++) s += Math.round(num(arr[i])); return s; }
@@ -10911,6 +11184,8 @@
   /* 모드 적용 — 모든 수금 행을 그 방식으로 즉시 다시 나눠 저장 (확인 없이) */
   function incSetApplyDist(mode) {
     if (INC_DIST_ORDER.indexOf(mode) < 0) return 0;
+    /* 2027-01-02: 사원수 1명(또는 0명)이면 분배구조는 회사통합으로 자동 고정 */
+    if (typeof drivers !== 'undefined' && drivers.length <= 1) mode = 'company';
     if (!incSet.cols.length) incSetEnsureSeed();
     safeSetItem(K_INCDIST, mode);
     var paid = incSetPaidRows();
@@ -10957,26 +11232,31 @@
     host.setAttribute('aria-label', t('incDistTitle'));
     host.textContent = '';
     var cur = incDistCur();
+    var singleLock = staffDistSingle();
     INC_DIST_ORDER.forEach(function (m) {
       var on = cur === m;
-      var b = h('button', { type: 'button', class: 'dist-opt' + (on ? ' is-on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'data-dist': m },
+      var locked = singleLock && m !== 'company';
+      var b = h('button', { type: 'button', class: 'dist-opt' + (on ? ' is-on' : '') + (locked ? ' is-locked' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'aria-disabled': locked ? 'true' : 'false', 'data-dist': m },
         h('span', { class: 'dist-opt-t' }, incDistLabel(m)),
         h('span', { class: 'dist-opt-chk', 'aria-hidden': 'true' }, on ? '✓' : ''));
       b.addEventListener('click', function () {
         incSetApplyDist(m);
+        var appliedNow = incDistCur();
         closeDistSheet();
         renderCollect();
         /* 2027-01-02: 분배구조를 바꾸면 수입 · 지출내역 · 개인별매출표 3곳 모두 즉시 다시 그린다 */
         try { renderExpList(); } catch (eE) {}
         try { renderSalesSheet(); } catch (eS) {}
-        toast(t('incDistApplied', { mode: incDistLabel(m) }));
+        paintHomeDist();
+        if (appliedNow !== m) toast(t('incDistSingleLocked'));
+        else toast(t('incDistApplied', { mode: incDistLabel(appliedNow) }));
       });
       host.appendChild(b);
     });
     var hint = $('#distHint');
     if (hint) {
       var mc = incSetManualCount();
-      hint.textContent = mc > 0 ? t('incDistManualNote', { n: mc }) : t('incDistHint');
+      hint.textContent = singleLock ? t('incDistSingleHint') : (mc > 0 ? t('incDistManualNote', { n: mc }) : t('incDistHint'));
     }
   }
   function renderIncomeSettlement(host) {
@@ -14234,7 +14514,7 @@
     var cat = menu === 'support' ? 'doc' : menu;   /* 'work' | 'collect' | 'expense' | 'doc' */
     scanCat = cat;
     if (cat === 'doc') {
-      if (!scanSub || (DOC_SUB_KEYS.indexOf(scanSub) < 0 && customSubs.indexOf(scanSub) < 0)) scanSub = 'bizcli';
+      if (!scanSub || !isDocSubKey(scanSub)) scanSub = docSubFirstKey();
     } else {
       lastScanCat = cat;
     }
@@ -14274,8 +14554,8 @@
   }
   function addNewDoc(subKey, prefillBizName) {
     scanCat = 'doc';
-    if (subKey && (DOC_SUB_KEYS.indexOf(subKey) >= 0 || customSubs.indexOf(subKey) >= 0)) scanSub = subKey;
-    if (!scanSub || (DOC_SUB_KEYS.indexOf(scanSub) < 0 && customSubs.indexOf(scanSub) < 0)) scanSub = 'bizcli';
+    if (subKey && isDocSubKey(subKey)) scanSub = subKey;
+    if (!scanSub || !isDocSubKey(scanSub)) scanSub = docSubFirstKey();
     /* 2027-01-01i: 이미 빈 대기 행이 있으면 새 빈 행을 또 만들지 않고 그 행을 연다(빈 행 1개만 유지) */
     var waitD = findWaitingDocDraft(true);
     if (waitD) {
@@ -14537,6 +14817,29 @@
     $('#tile-library').addEventListener('click', function () { showView('library'); });
     $('#tile-support').addEventListener('click', function () { showView('support'); });
     $('#tile-settings').addEventListener('click', function () { showView('settings'); });
+    /* 2027-01-02: 홈 상단 [사원수  n명] 단추 — 기사·사원 관리(설정 → 기사 · 거래처)로 바로 이동 */
+    document.getElementById('homeStaffBtn').addEventListener('click', function () {
+      showView('settings');
+      setTimeout(function () {
+        var dEl = document.getElementById('setDrivers');
+        var card = dEl && dEl.closest ? dEl.closest('.card') : null;
+        if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} } }
+      }, 60);
+    });
+    /* 2027-01-02: 홈 [회사통합 | 개인별 | 균등분할] — 누르면 fieldLedger:incDistMode 에 즉시 저장하고
+       수입 · 지출내역 · 개인별매출표 3곳을 모두 그 방식으로 다시 나눈다 */
+    Array.prototype.forEach.call(document.querySelectorAll('#homeDist .pyr-dist-btn'), function (bDist) {
+      bDist.addEventListener('click', function () {
+        var m = bDist.getAttribute('data-dist');
+        if (INC_DIST_ORDER.indexOf(m) < 0) return;
+        incSetApplyDist(m);
+        paintHomeDist();
+        try { renderCollect(); } catch (eC) {}
+        try { renderExpList(); } catch (eE) {}
+        try { renderSalesSheet(); } catch (eS) {}
+        toast(t('incDistApplied', { mode: incDistLabel(m) }));
+      });
+    });
     $('#backBtn').addEventListener('click', function () { if (!navBack()) showView('home'); });
     /* 2027-01-02: 데이터 초기화(포맷) — 1단계 경고 → 2단계 '초기화' 확인 */
     $('#resetOpenBtn').addEventListener('click', openResetSheet);

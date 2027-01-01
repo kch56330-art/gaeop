@@ -1579,6 +1579,55 @@
   .cli-btn { border: 0; background: transparent; padding: 0; min-height: 44px; cursor: pointer; color: var(--text); font-weight: 700; }
   .tbl-photo-btn { border: 0; background: var(--fill); border-radius: 8px; min-width: 40px; min-height: 40px; font-size: 17px; margin-left: 4px; }
   .sm-inv { font-size: 13px; min-height: 36px; padding: 0 9px; }
+  /* 2027-01-02: 지원서류 → 🗂️ 스캔문서 보관함 단추 · 단추별 전용 정리표(명함·차량등록증·보험증·면허증·안전교육이수증·각종 서류) */
+  .sup-vault-btn { width: 100%; min-height: 50px; margin-top: 8px; font-size: 15.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); }
+  .sup-vault-btn:active { transform: scale(.98); background: var(--fill); }
+  .doc-tbl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; min-width: 0; }
+  .doc-tbl-bar .btn { min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+  .doc-tbl-bar .doc-tbl-save { margin-left: auto; background: var(--key); color: var(--on-key); border: 1.5px solid var(--key); }
+  .doc-tbl-bar .doc-tbl-save.is-dirty { box-shadow: 0 0 0 2px rgb(37 99 235 / .3); }
+  .doc-tbl-wrap { margin-top: 8px; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--tbl-line); border-radius: 12px; background: var(--card); }
+  .doc-tbl-wrap[hidden] { display: none; }
+  table.doc-tbl { border-collapse: collapse; min-width: 0; }
+  table.doc-tbl th, table.doc-tbl td { padding: 4px; border: 1px solid var(--tbl-line); text-align: left; vertical-align: middle; font-size: 15px; white-space: nowrap; }
+  table.doc-tbl thead th { background: var(--tbl-head); font-weight: 800; color: var(--text); border-bottom: 2px solid var(--tbl-head-line); padding: 0; }
+  .doc-tbl-th { display: flex; align-items: center; min-width: 118px; }
+  .doc-tbl-th-btn { flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .doc-tbl-th-btn:active { background: var(--fill); }
+  .doc-tbl-th-del { flex: none; min-width: 40px; min-height: 44px; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--tbl-line); background: transparent; color: var(--danger-text); font-family: inherit; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .doc-tbl-th-del:active { background: var(--fill); }
+  .doc-tbl-th-in { width: 132px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 0; background: var(--card); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; box-shadow: inset 0 0 0 2px var(--key); }
+  .doc-tbl-th-in:focus { outline: none; }
+  th.doc-tbl-act-th, td.doc-tbl-act { width: 52px; min-width: 52px; max-width: 52px; padding: 4px 2px; text-align: center; }
+  .doc-tbl-rowdel { min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--danger-text); font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .doc-tbl-rowdel:active { background: var(--fill); }
+  table.doc-tbl td.doc-tbl-td { padding: 0; }
+  .doc-tbl-in { display: block; width: 100%; min-width: 118px; min-height: 46px; padding: 0 8px; border: 0; border-radius: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600; }
+  .doc-tbl-in:focus { outline: none; background: var(--card); box-shadow: inset 0 0 0 2px var(--key); }
+  /* 2027-01-02: 지원서류 → 🗂️ 스캔문서 보관함 sheet (검색 · 종류 필터 · 문자/메일/공유) */
+  .vault-sheet { min-height: 72vh; }
+  .vault-search { width: 100%; min-height: 46px; font-size: 15px; }
+  .vault-filters .chip { min-height: 44px; padding: 6px 12px; align-items: center; }
+  .vault-filters .chip b { font-size: 13.5px; font-weight: 800; }
+  .vault-count { margin: 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .vault-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .vault-item { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--tbl-line); border-radius: 14px; background: var(--card); min-width: 0; }
+  .vault-item-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .vault-thumb { flex: none; width: 54px; height: 54px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--fill); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .vault-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vault-thumb.pdf { background: #fde8e8; color: #b42318; }
+  .vault-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .vault-badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .vault-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .vault-badge.sub { background: var(--c1-bg); color: var(--c1-ink); }
+  .vault-name { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+  .vault-meta { margin: 0; font-size: 13px; font-weight: 600; color: var(--quiet); overflow-wrap: anywhere; }
+  .vault-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .vault-btns .btn { min-height: 46px; padding: 0 6px; font-size: 14px; font-weight: 800; background: var(--card); }
+  .vault-btns .vault-share { background: var(--key); color: var(--on-key); border: 0; }
+  .vault-empty { margin: 0; padding: 22px 12px; text-align: center; font-size: 14px; font-weight: 700; color: var(--quiet); line-height: 1.5; word-break: keep-all; }
+  .vault-status { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+  .vault-status[hidden] { display: none; }
   /* 2027-01-01: 지원서류 종류 메뉴 — 큼직한 버튼(누르면 그 종류가 태그된 새 행이 인라인 입력모드로 열린다) */
   .sup-cats { gap: 8px; }
   .sup-cats .chip { min-height: 52px; padding: 0 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--tbl-line); align-items: center; }
@@ -2473,8 +2522,25 @@
           <button type="button" class="btn key act-scan" id="supportActScan">📷 <span data-i18n="actScan">스캔</span></button>
           <button type="button" class="btn act-add" id="supportActAdd">＋ <span data-i18n="actAdd">추가</span></button>
         </div>
+        <!-- 2027-01-02: 🗂️ 스캔문서 보관함 — 보관된 모든 스캔 문서(사진·PDF)를 찾아 문자·메일·공유로 보낸다 -->
+        <button type="button" class="btn sup-vault-btn" id="supportVaultBtn">🗂️ <span data-i18n="vaultBtn">스캔문서 보관함</span></button>
         <div class="tab-pdf-row"><button type="button" class="btn sm pdf-btn" id="supportPdfBtn" data-i18n="btnPdfSave">📄 PDF 저장·인쇄</button></div>
         <div class="scan-subs" id="supSubs"></div>
+        <!-- 2027-01-02: 단추별 전용 정리표 — 명함·차량등록증·보험증·면허증·안전교육이수증·각종 서류·사용자 추가 단추 -->
+        <section class="card" id="docTblCard" hidden aria-label="서류별 정리표">
+          <div class="dr-head">
+            <h2 class="card-title"><span id="docTblTitle"></span> <span class="title-small" id="docTblCount"></span></h2>
+          </div>
+          <p class="card-sub" data-i18n="docTblHint">칸을 누르면 바로 적을 수 있어요 · 열 제목을 누르면 이름을 고치고 ×로 지워요 · 다 적으면 [💾 저장]을 누르세요</p>
+          <div class="doc-tbl-bar" id="docTblBar"></div>
+          <div class="doc-tbl-wrap" id="docTblWrap">
+            <table class="doc-tbl" id="docTbl" aria-label="서류별 정리표">
+              <thead><tr id="docTblHead"></tr></thead>
+              <tbody id="docTblBody"></tbody>
+            </table>
+          </div>
+          <p class="sup-empty" id="docTblEmpty" hidden></p>
+        </section>
         <section class="card" id="supCard" aria-label="지원서류 정리표">
           <div class="dr-head">
             <h2 class="card-title"><span data-i18n="supTableTitle">📁 사업자정보</span> <span class="title-small" id="supCount"></span></h2>
@@ -2716,6 +2782,24 @@
     <div class="sheet-actions">
       <button type="button" class="btn" id="pdCancel" data-i18n="btnCancel">취소</button>
       <button type="button" class="btn key" id="pdSave" data-i18n="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2027-01-02: 지원서류 → 🗂️ 스캔문서 보관함 sheet — 보관된 모든 스캔 문서(사진·PDF) 최신순 · 검색 · 종류 필터 · 문자/메일/공유 ===== -->
+<div class="backdrop" id="sheetVault" hidden>
+  <div class="sheet vault-sheet" role="dialog" aria-modal="true" aria-labelledby="vaultTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="vaultTitle">🗂️ <span data-i18n="vaultTitle">스캔문서 보관함</span></h2>
+      <button type="button" class="icon-btn" id="vaultClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <input type="search" class="input vault-search" id="vaultSearch" data-i18n-ph="vaultSearchPh" placeholder="이름·종류·거래처·내용 검색" maxlength="40" autocomplete="off" enterkeyhint="search" aria-label="검색">
+    <div class="chip-row vault-filters" id="vaultFilters" role="group" aria-label="문서 종류"></div>
+    <p class="vault-count" id="vaultCount"></p>
+    <p class="vault-status" id="vaultStatus" hidden></p>
+    <div class="vault-list" id="vaultList"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="vaultDone" data-i18n="btnClose">닫기</button>
     </div>
   </div>
 </div>
@@ -3654,7 +3738,19 @@
       expSetHint: '← 좌우로 밀면 모든 열이 보여요 · 열 제목은 눌러서 바로 고치기 · 고정비 이름은 눌러서 수정 · 사람 열·비고·내용·금액은 바로 입력해요',
       expSetEmpty: '지출 내역이 없어요', expSetEmptySub: '위 "지출 한 줄 입력"으로 적으면 여기에 바로 쌓여요',
       expSetRowEdit: '지출 수정', expSetRowDel: '지출 행 삭제', expSetRowDelAsk: '한 번 더 누르면 이 지출을 지워요', expSetRowDelAskShort: '확인',
-      lockRowBadge: '마감'
+      lockRowBadge: '마감',
+      scanSubNamecard: '명함', docTblSuffix: '정리표',
+      docTblHint: '칸을 누르면 바로 적을 수 있어요 · 열 제목을 누르면 이름을 고치고 ×로 지워요 · 다 적으면 [💾 저장]을 누르세요',
+      docTblEmpty: '아직 적은 내용이 없어요 — [＋ 행 추가]를 눌러 첫 줄을 적어 보세요', docTblColPh: '열 제목', docTblColEditAria: '열 제목 고치기', docTblColDelAria: '열 삭제',
+      docTblColRenamed: '열 제목을 ‘{name}’(으)로 바꿨어요', docTblColDeleted: '열을 삭제했어요', docTblDupColToast: '같은 이름의 열이 이미 있어요', docTblLastCol: '열은 하나 이상 있어야 해요',
+      docTblRowDelAria: '행 삭제', docTblSaved: '정리표를 저장했어요',
+      vaultBtn: '스캔문서 보관함', vaultTitle: '스캔문서 보관함', vaultSearchPh: '이름·종류·거래처·내용 검색', vaultCount: '{n}건 / 전체 {total}건',
+      vaultEmpty: '보관된 스캔 문서가 없어요 — 지원서류에서 📷 스캔으로 사진·PDF를 보관해 보세요', vaultEmptyFilter: '검색 결과가 없어요 — 검색어나 종류를 바꿔 보세요',
+      vaultPhoto: '사진', vaultSms: '문자', vaultMail: '메일', vaultShare: '공유', vaultShareText: '[{name}] {date} 문서 보내드립니다.',
+      vaultSharedToast: '공유 시트를 열었어요', vaultSmsSharedToast: '문자로 보낼 공유 시트를 열었어요', vaultMailSharedToast: '메일로 보낼 공유 시트를 열었어요',
+      vaultFallbackShared: '파일을 내려받고 안내 문구를 복사했어요 — 문자·메일에 붙여넣어 보내세요', vaultFallbackText: '안내 문구를 복사했어요 — 문자·메일에 붙여넣어 보내세요',
+      vaultSmsFallback: '문자 앱을 열고 문구를 복사했어요 — 파일은 [공유]로 첨부하세요', vaultSmsFallbackNoCopy: '문자 앱을 열었어요 — 파일은 [공유]로 첨부하세요',
+      vaultMailFallback: '메일 앱을 열고 문구를 복사했어요 — 파일은 [공유]로 첨부하세요', vaultMailFallbackNoCopy: '메일 앱을 열었어요 — 파일은 [공유]로 첨부하세요'
     },
     en: {
       badge: 'EQUIP', appTitle: 'My Company Board Mini', langLabel: 'Language', unit: 'KRW', jobLabel: 'Trade',
@@ -3911,7 +4007,19 @@
       expSetHint: '← Swipe sideways for all columns · Tap a column title to rename it · Tap a fixed-cost name to edit · People, note, item and amount can be typed right in.',
       expSetEmpty: 'No expenses yet', expSetEmptySub: 'Add one in "Add an expense" above and it shows here right away',
       expSetRowEdit: 'Edit expense', expSetRowDel: 'Delete expense row', expSetRowDelAsk: 'Tap again to delete this expense', expSetRowDelAskShort: 'Confirm',
-      lockRowBadge: 'Locked'
+      lockRowBadge: 'Locked',
+      scanSubNamecard: 'Business card', docTblSuffix: 'table',
+      docTblHint: 'Tap a cell to type · Tap a column title to rename it, × to delete it · Tap [💾 Save] when done',
+      docTblEmpty: 'Nothing here yet — tap [＋ Add row] to write the first row', docTblColPh: 'Column title', docTblColEditAria: 'Edit column title', docTblColDelAria: 'Delete column',
+      docTblColRenamed: 'Column renamed to ‘{name}’', docTblColDeleted: 'Column deleted', docTblDupColToast: 'A column with that name already exists', docTblLastCol: 'Keep at least one column',
+      docTblRowDelAria: 'Delete row', docTblSaved: 'Table saved',
+      vaultBtn: 'Scan document vault', vaultTitle: 'Scan document vault', vaultSearchPh: 'Search name, type, client, content', vaultCount: '{n} / {total}',
+      vaultEmpty: 'No scanned documents yet — save photos or PDFs with 📷 Scan in Support documents', vaultEmptyFilter: 'No results — try another search or type',
+      vaultPhoto: 'Photo', vaultSms: 'SMS', vaultMail: 'Mail', vaultShare: 'Share', vaultShareText: '[{name}] {date} document attached.',
+      vaultSharedToast: 'Share sheet opened', vaultSmsSharedToast: 'Share sheet opened to send by SMS', vaultMailSharedToast: 'Share sheet opened to send by mail',
+      vaultFallbackShared: 'File downloaded and text copied — paste it into SMS or mail', vaultFallbackText: 'Text copied — paste it into SMS or mail',
+      vaultSmsFallback: 'SMS app opened and text copied — attach the file with [Share]', vaultSmsFallbackNoCopy: 'SMS app opened — attach the file with [Share]',
+      vaultMailFallback: 'Mail app opened and text copied — attach the file with [Share]', vaultMailFallbackNoCopy: 'Mail app opened — attach the file with [Share]'
     },
     zh: {
       badge: '工程机械', appTitle: '我们公司看板 迷你版', langLabel: '语言', unit: '韩元', jobLabel: '行业',
@@ -4168,7 +4276,19 @@
       expSetHint: '← 左右滑动可看全部列 · 点列标题即可修改 · 点固定费用名称可修改 · 人员列·备注·内容·金额可直接输入',
       expSetEmpty: '暂无支出明细', expSetEmptySub: '在上方“支出”一行输入后，会立即显示在这里',
       expSetRowEdit: '修改支出', expSetRowDel: '删除支出行', expSetRowDelAsk: '再按一次删除该支出', expSetRowDelAskShort: '确认',
-      lockRowBadge: '已锁定'
+      lockRowBadge: '已锁定',
+      scanSubNamecard: '名片', docTblSuffix: '整理表',
+      docTblHint: '点击格子即可直接填写 · 点击列标题可改名，× 删除该列 · 填完按 [💾 保存]',
+      docTblEmpty: '还没有内容 — 按 [＋ 添加行] 填写第一行', docTblColPh: '列标题', docTblColEditAria: '修改列标题', docTblColDelAria: '删除列',
+      docTblColRenamed: '列标题已改为‘{name}’', docTblColDeleted: '已删除该列', docTblDupColToast: '已有同名的列', docTblLastCol: '至少保留一列',
+      docTblRowDelAria: '删除行', docTblSaved: '已保存整理表',
+      vaultBtn: '扫描文件保管箱', vaultTitle: '扫描文件保管箱', vaultSearchPh: '搜索名称·种类·客户·内容', vaultCount: '{n}件 / 共 {total}件',
+      vaultEmpty: '暂无保存的扫描文件 — 在资料文件里用 📷 扫描保存照片·PDF', vaultEmptyFilter: '没有结果 — 换个搜索词或种类',
+      vaultPhoto: '照片', vaultSms: '短信', vaultMail: '邮件', vaultShare: '分享', vaultShareText: '[{name}] {date} 文件发送给您。',
+      vaultSharedToast: '已打开分享窗口', vaultSmsSharedToast: '已打开短信分享窗口', vaultMailSharedToast: '已打开邮件分享窗口',
+      vaultFallbackShared: '已下载文件并复制说明文字 — 请粘贴到短信·邮件', vaultFallbackText: '已复制说明文字 — 请粘贴到短信·邮件',
+      vaultSmsFallback: '已打开短信并复制文字 — 请用 [分享] 附加文件', vaultSmsFallbackNoCopy: '已打开短信 — 请用 [分享] 附加文件',
+      vaultMailFallback: '已打开邮件并复制文字 — 请用 [分享] 附加文件', vaultMailFallbackNoCopy: '已打开邮件 — 请用 [分享] 附加文件'
     },
     ja: {
       badge: '建設機械', appTitle: 'わが社ダッシュボード ミニ', langLabel: '言語', unit: 'ウォン', jobLabel: '業種',
@@ -4425,7 +4545,19 @@
       expSetHint: '← 左右にスワイプで全列表示 · 列タイトルは押してその場で修正 · 固定費名は押して修正 · 担当列·備考·内容·金額はそのまま入力',
       expSetEmpty: '支出の内訳がありません', expSetEmptySub: '上の「支出を一行入力」で入力するとすぐここに並びます',
       expSetRowEdit: '支出を編集', expSetRowDel: '支出行を削除', expSetRowDelAsk: 'もう一度押すとこの支出を削除します', expSetRowDelAskShort: '確認',
-      lockRowBadge: 'ロック'
+      lockRowBadge: 'ロック',
+      scanSubNamecard: '名刺', docTblSuffix: '整理表',
+      docTblHint: 'マスを押すとそのまま入力できます · 列タイトルを押すと名前を直し、×で削除 · 入力後は [💾 保存]',
+      docTblEmpty: 'まだ内容がありません — [＋ 行追加] を押して1行目を書いてみましょう', docTblColPh: '列タイトル', docTblColEditAria: '列タイトルを直す', docTblColDelAria: '列を削除',
+      docTblColRenamed: '列タイトルを‘{name}’に変えました', docTblColDeleted: '列を削除しました', docTblDupColToast: '同じ名前の列がすでにあります', docTblLastCol: '列は1つ以上必要です',
+      docTblRowDelAria: '行を削除', docTblSaved: '整理表を保存しました',
+      vaultBtn: 'スキャン文書保管庫', vaultTitle: 'スキャン文書保管庫', vaultSearchPh: '名前·種類·取引先·内容を検索', vaultCount: '{n}件 / 全 {total}件',
+      vaultEmpty: '保管されたスキャン文書がありません — 支援書類で 📷 スキャンして写真·PDFを保管しましょう', vaultEmptyFilter: '検索結果がありません — 検索語や種類を変えてみましょう',
+      vaultPhoto: '写真', vaultSms: 'SMS', vaultMail: 'メール', vaultShare: '共有', vaultShareText: '[{name}] {date} の文書をお送りします。',
+      vaultSharedToast: '共有シートを開きました', vaultSmsSharedToast: 'SMSで送る共有シートを開きました', vaultMailSharedToast: 'メールで送る共有シートを開きました',
+      vaultFallbackShared: 'ファイルをダウンロードし案内文をコピーしました — SMS·メールに貼り付けてください', vaultFallbackText: '案内文をコピーしました — SMS·メールに貼り付けてください',
+      vaultSmsFallback: 'SMSアプリを開き文をコピーしました — ファイルは [共有] で添付してください', vaultSmsFallbackNoCopy: 'SMSアプリを開きました — ファイルは [共有] で添付してください',
+      vaultMailFallback: 'メールアプリを開き文をコピーしました — ファイルは [共有] で添付してください', vaultMailFallbackNoCopy: 'メールアプリを開きました — ファイルは [共有] で添付してください'
     }
   };
   var LANG_KEY = 'fieldLedger:lang';
@@ -4536,6 +4668,14 @@
   var collections = [];          /* 2027-01-01: 미수금 [수금완]/[부분] 수금 기록 — 수입 → 수금내역 1건씩 */
   var docColumns = {};           /* 2027-01-01: 지원서류 종류별 사용자 정의 열 제목 */
   var docColEditing = false;
+  /* 2027-01-02: 단추별 전용 정리표 — fieldLedger:docTables:<docKey> = { cols: [제목...], rows: [{ id, cells: [...] }] } */
+  var docTables = {};
+  var docTblColEdit = null;      /* 열 제목 인라인 입력 중 { idx, isNew, value } */
+  var docTblFocusRow = '';       /* [＋ 행 추가] 직후 첫 칸에 커서를 켤 행 id */
+  var docTblDirty = {};          /* 저장 안 한 편집 표시 { docKey: true } */
+  var docTblShownKey = '';       /* 지금 화면에 그려진 전용 정리표 단추 키 — 단추를 바꾸면 표 가로 스크롤을 맨 왼쪽으로 되돌린다 */
+  var vaultQuery = '';           /* 🗂️ 스캔문서 보관함 검색어 */
+  var vaultCat = 'all';          /* 🗂️ 스캔문서 보관함 종류 필터 */
   var scans = [];
   var customSubs = [];
   /* 2027-01-02: 지원서류 목록 단추(추가·이름 수정·삭제) — 순서 있는 목록 { k: 키, name: 표시 이름(기본 항목은 ''=언어별 기본 이름) } */
@@ -4603,11 +4743,13 @@
   var scanDelId = null;
   var scanSubAdding = false;
   var memoKindSel = 'expense';
-  var DOC_SUB_KEYS = ['bizsup', 'bizcli', 'vehicle', 'insurance', 'license', 'safety', 'bank', 'etc'];
-  var DOC_SUB_LABEL = { bizsup: 'scanSubBizSup', bizcli: 'scanSubBizCli', vehicle: 'scanSubVehicle', insurance: 'scanSubInsurance', bank: 'scanSubBank', license: 'scanSubLicense', safety: 'scanSubSafetyAll', etc: 'scanSubEtc' };
+  var DOC_SUB_KEYS = ['bizsup', 'bizcli', 'vehicle', 'insurance', 'license', 'safety', 'bank', 'etc', 'namecard'];   /* 2027-01-02: 명함 단추 추가 */
+  var DOC_SUB_LABEL = { bizsup: 'scanSubBizSup', bizcli: 'scanSubBizCli', vehicle: 'scanSubVehicle', insurance: 'scanSubInsurance', bank: 'scanSubBank', license: 'scanSubLicense', safety: 'scanSubSafetyAll', etc: 'scanSubEtc', namecard: 'scanSubNamecard' };
   var K_SCANSUBS = PFX + 'scanSubs';
   var K_DOCSUBS = PFX + 'docSubs';   /* 2027-01-02: 지원서류 목록 단추 목록(추가·이름 수정·삭제) */
   var K_DOCCOLS = PFX + 'docCols';   /* 2027-01-01: 지원서류 종류별 사용자 정의 열 제목 { sub: [제목,...] } */
+  var K_DOCSUBS_MIG = PFX + 'docSubsNamecard';   /* 2027-01-02: 기존 목록에 '명함' 1회 추가 완료 표시 — 사용자가 지우면 다시 안 살림 */
+  var K_DOCTBL = PFX + 'docTables:';            /* 2027-01-02: 단추별 전용 정리표 fieldLedger:docTables:<docKey> */
   /* 2027-01-01: 단일 창구(Single Source of Truth) 스냅샷 · 스캔 화면 모드 */
   var S = {};
   var reportTab = 'sales';        /* 사업성과 보고서 탭: 'sales' | 'collect' | 'expense' | 'unpaid' */
@@ -4934,6 +5076,7 @@
 
   function loadAll() {
     clients = []; works = []; exps = []; drivers = []; savedStmts = []; scans = []; customSubs = []; payRounds = []; collections = []; docColumns = {}; stmtNotes = {};
+    docTables = {}; docTblColEdit = null; docTblFocusRow = ''; docTblDirty = {};
     docSubs = []; docSubEditing = null; docSubsEditMode = false; docSubFocusPending = false;
     profile = { biz: '', ceo: '', reg: '', bizType: '', bizItem: '', addr: '', tel: '', bank: '' };
     var savedLang = null;
@@ -4966,6 +5109,23 @@
           });
         }
       }
+      else if (k.indexOf(K_DOCTBL) === 0) {
+        /* 2027-01-02: 단추별 전용 정리표 — fieldLedger:docTables:<docKey> */
+        var dtk = k.slice(K_DOCTBL.length);
+        if (dtk && v && Object.prototype.toString.call(v.cols) === '[object Array]') {
+          var dcols = v.cols.filter(function (x) { return typeof x === 'string'; }).map(function (x) { return String(x).trim().slice(0, 24); });
+          if (dcols.length) {
+            var drows = [];
+            (Object.prototype.toString.call(v.rows) === '[object Array]' ? v.rows : []).forEach(function (r0) {
+              if (!r0 || typeof r0 !== 'object') return;
+              var cells = [];
+              for (var ci = 0; ci < dcols.length; ci++) cells.push(Object.prototype.toString.call(r0.cells) === '[object Array]' && r0.cells[ci] != null ? String(r0.cells[ci]) : '');
+              drows.push({ id: typeof r0.id === 'string' && r0.id ? r0.id : uid('dt'), cells: cells });
+            });
+            docTables[dtk] = { cols: dcols, rows: drows };
+          }
+        }
+      }
       else if (k.indexOf(PFX + 'stmtNote:') === 0) {
         /* 2027-01-01c: 거래명세서 비고 칸에 편집자가 직접 적은 글 — 작업 id 별 키(fieldLedger:stmtNote:<작업id>) */
         var noteV = (v && typeof v === 'object') ? v.note : null;
@@ -4985,6 +5145,7 @@
       }
     }
     docSubs = normalizeDocSubs(savedDocSubs, customSubs);
+    ensureNamecardSub(!!savedDocSubs);   /* 2027-01-02: 기존 편집 목록에 '명함' 단추 1회 추가(지우면 다시 안 살림) */
     drivers.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     incSetLoad();
     incSetSyncDrivers();   /* 2027-01-02: 수입표 사람 열 = 사원 명단(S.drivers) 자동 동기화 */
@@ -5564,6 +5725,18 @@
   }
   function isDocSubKey(k) { return !!docSubEntry(k); }
   function docSubFirstKey() { return docSubs.length ? docSubs[0].k : 'etc'; }
+  /* 2027-01-02: 명함 단추 1회 마이그레이션 — 예전 사용자 편집 목록(fieldLedger:docSubs)에 '명함'이 없으면 끝에 추가하고,
+     한 번 추가한 표시(fieldLedger:docSubsNamecard)를 남겨 사용자가 나중에 지워도 다시 살려 내지 않는다 */
+  function ensureNamecardSub(savedWasList) {
+    var flag = '';
+    try { flag = localStorage.getItem(K_DOCSUBS_MIG) || ''; } catch (e0) { flag = ''; }
+    if (flag === '1') return;
+    if (savedWasList && !docSubEntry('namecard')) {
+      docSubs.push({ k: 'namecard', name: '' });
+      writeDocSubs();
+    }
+    try { localStorage.setItem(K_DOCSUBS_MIG, '1'); } catch (e1) {}
+  }
 
   function ddayDiff(ymd) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd || ''))) return null;
@@ -6653,7 +6826,7 @@
       if (scanSub === key) scanSub = docSubFirstKey();
       writeDocSubs();
       toast(t('docSubDelToast', { name: label }));
-      redraw();
+      if (editable) { docTblColEdit = null; docTblFocusRow = ''; docTblShownKey = ''; render(); } else redraw();   /* 2027-01-02: 고른 단추가 지워졌으면 그 단추 전용 정리표 → 사업자정보 표로 되돌린다 */
     }
     function commitEdit(inp, key, isNew) {
       var cur = docSubEditing;
@@ -6679,7 +6852,8 @@
         writeDocSubs();
         docSubEditing = null;
         toast(t('docSubAddedToast', { name: nm }));
-        redraw();
+        /* 2027-01-02: 새로 추가한 단추는 곧바로 그 단추 전용 정리표를 연다(지원서류 화면) */
+        if (editable) { docTblColEdit = null; docTblFocusRow = ''; docTblShownKey = ''; render(); } else redraw();
         return;
       }
       var eS = docSubEntry(key);
@@ -6727,8 +6901,14 @@
         row.appendChild(h('span', { class: 'sup-chip' }, b, del));
       } else {
         b.addEventListener('click', function () {
+          if (editable && !docTblIsBiz(key)) docTblBlurActive();
           scanSub = key; scanSubAdding = false;
-          if (editable) addNewDoc(key); else redraw();
+          if (editable) {
+            /* 2027-01-02: 사업자등록증(공급자·거래처)·통장사본은 기존 📁 사업자정보 표 그대로(누르면 새 행),
+               명함·차량등록증·보험증·면허증·안전교육이수증·각종 서류·사용자 추가 단추는 그 단추 전용 정리표를 보여 준다 */
+            if (docTblIsBiz(key)) addNewDoc(key);
+            else { docTblColEdit = null; docTblFocusRow = ''; render(); }
+          } else redraw();
         });
         row.appendChild(b);
       }
@@ -6795,6 +6975,466 @@
   }
   function renderScanSubs() { paintSubChips($('#scanSubs'), renderScanSubs); }
   function paintSupSubs() { paintSubChips($('#supSubs'), paintSupSubs, true); }
+
+  /* ============================================================
+     2027-01-02: 지원서류 — 단추별 전용 정리표
+     · 사업자등록증(공급자)·사업자등록증(거래처)·통장사본 → 기존 📁 사업자정보 표 그대로 보존(DOC_BIZ_KEYS)
+     · 명함·차량등록증·보험증·면허증·안전교육이수증·각종 서류·사용자 추가 단추 → 그 단추만의 열 구성으로 정리표
+     · [＋ 행 추가] · [＋ 열 추가] · 열 제목 눌러 인라인 이름 수정 · 열별 × 삭제 · 칸 인라인 편집 + [💾 저장]
+     · 저장: fieldLedger:docTables:<docKey> = { cols: [제목...], rows: [{ id, cells: [...] }] }
+     ============================================================ */
+  var DOC_BIZ_KEYS = ['bizsup', 'bizcli', 'bank'];
+  var DOC_TBL_DEFS = {
+    namecard: { icon: '📇', cols: ['이름', '직함', '회사', '전화번호', '이메일', '비고'] },
+    vehicle: { icon: '🚗', cols: ['차량번호', '차종', '연식', '검사일', '보험마감일', '비고'] },
+    insurance: { icon: '🛡️', cols: ['차량번호', '보험사', '증권번호', '보험마감일', '비고'] },
+    license: { icon: '🪪', cols: ['성명', '면허종류', '면허번호', '갱신일', '비고'] },
+    safety: { icon: '⛑️', cols: ['성명', '교육명', '이수일', '만료일', '비고'] },
+    etc: { icon: '📄', cols: ['문서명', '날짜', '내용', '비고'] }
+  };
+  var DOC_TBL_DEFAULT = { icon: '📄', cols: ['문서명', '날짜', '내용', '비고'] };
+  function docTblIsBiz(k) { return DOC_BIZ_KEYS.indexOf(k) >= 0; }
+  function docTblDef(k) { return DOC_TBL_DEFS[k] || DOC_TBL_DEFAULT; }
+  function docTblOf(k) {
+    if (!docTables[k]) docTables[k] = { cols: docTblDef(k).cols.slice(), rows: [] };
+    return docTables[k];
+  }
+  function writeDocTable(k) {
+    var tb = docTables[k];
+    if (!tb) return true;
+    var clean = { cols: tb.cols.slice(), rows: tb.rows.map(function (r) { return { id: r.id, cells: r.cells.slice() }; }) };
+    return safeSetItem(K_DOCTBL + k, JSON.stringify(clean));
+  }
+  function docTblLabel(k) {
+    var eS = docSubEntry(k);
+    return eS ? docSubText(eS) : (DOC_SUB_LABEL[k] ? t(DOC_SUB_LABEL[k]) : k);
+  }
+  function docTblTitle(k) { return docTblDef(k).icon + ' ' + docTblLabel(k) + ' ' + t('docTblSuffix'); }
+  function docTblBlurActive() {
+    try {
+      var a = document.activeElement;
+      if (a && a.classList && (a.classList.contains('doc-tbl-in') || a.classList.contains('doc-tbl-th-in'))) a.blur();
+    } catch (e) {}
+  }
+  function docTblAddRow(k) {
+    var tb = docTblOf(k);
+    var row = { id: uid('dt'), cells: tb.cols.map(function () { return ''; }) };
+    tb.rows.push(row);
+    docTblDirty[k] = true;
+    docTblColEdit = null;
+    docTblFocusRow = row.id;
+    renderDocTable();
+  }
+  function docTblSave(k, silent) {
+    var tb = docTblOf(k);
+    /* 값이 하나도 없는 빈 행은 저장하지 않는다 */
+    tb.rows = tb.rows.filter(function (r) {
+      var cs = r.cells || [];
+      for (var i = 0; i < cs.length; i++) if (String(cs[i] == null ? '' : cs[i]).trim() !== '') return true;
+      return false;
+    });
+    tb.cols = tb.cols.map(function (c, i) {
+      var nm = String(c == null ? '' : c).trim().slice(0, 24);
+      return nm || ('열' + (i + 1));
+    });
+    if (!writeDocTable(k)) { toast(t('errScanSave')); return false; }
+    delete docTblDirty[k];
+    renderDocTable();
+    if (!silent) toast(t('docTblSaved'));
+    return true;
+  }
+  function docTblRenameCol(k, idx, nm, isNew) {
+    var tb = docTblOf(k);
+    nm = String(nm == null ? '' : nm).trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!nm) {
+      if (isNew && idx === tb.cols.length - 1) {
+        /* 새로 추가한 빈 열 — 이름을 안 넣으면 추가 취소 */
+        tb.cols.splice(idx, 1);
+        tb.rows.forEach(function (r) { r.cells.splice(idx, 1); });
+      }
+      docTblColEdit = null;
+      renderDocTable();
+      return;
+    }
+    if (tb.cols.some(function (c, i) { return i !== idx && String(c || '').trim() === nm; })) {
+      toast(t('docTblDupColToast'));
+      docTblColEdit = { idx: idx, isNew: !!isNew, value: nm };
+      renderDocTable();
+      return;
+    }
+    tb.cols[idx] = nm;
+    docTblColEdit = null;
+    writeDocTable(k);
+    delete docTblDirty[k];
+    renderDocTable();
+    toast(isNew ? t('supColAdded', { name: nm }) : t('docTblColRenamed', { name: nm }));
+  }
+  function docTblAddCol(k) {
+    var tb = docTblOf(k);
+    tb.cols.push('');
+    tb.rows.forEach(function (r) { r.cells.push(''); });
+    docTblColEdit = { idx: tb.cols.length - 1, isNew: true, value: '' };
+    renderDocTable();
+  }
+  function docTblDelCol(k, idx) {
+    var tb = docTblOf(k);
+    if (tb.cols.length <= 1) { toast(t('docTblLastCol')); return; }
+    tb.cols.splice(idx, 1);
+    tb.rows.forEach(function (r) { r.cells.splice(idx, 1); });
+    docTblColEdit = null;
+    writeDocTable(k);
+    delete docTblDirty[k];
+    renderDocTable();
+    toast(t('docTblColDeleted'));
+  }
+  function docTblDelRow(k, rid) {
+    var tb = docTblOf(k);
+    tb.rows = tb.rows.filter(function (r) { return r.id !== rid; });
+    writeDocTable(k);
+    delete docTblDirty[k];
+    renderDocTable();
+    toast(t('toastDeleted'));
+  }
+  function renderDocTable() {
+    var bizCard = $('#supCard'), card = $('#docTblCard');
+    if (!card || !bizCard) return;
+    var k = scanSub;
+    if (!k || !isDocSubKey(k)) k = docSubFirstKey();
+    var biz = docTblIsBiz(k);
+    var switched = docTblShownKey !== k;
+    docTblShownKey = k;
+    bizCard.hidden = !biz;
+    card.hidden = biz;
+    if (biz) return;
+    var tb = docTblOf(k);
+    var titleEl = $('#docTblTitle'), cntEl = $('#docTblCount');
+    if (titleEl) titleEl.textContent = docTblTitle(k);
+    if (cntEl) cntEl.textContent = t('sumCnt', { n: tb.rows.length });
+    var bar = $('#docTblBar');
+    if (bar) {
+      bar.textContent = '';
+      var bRow = h('button', { type: 'button', class: 'btn sm doc-tbl-add-row', id: 'docTblRowAddBtn' }, '＋ ' + t('supRowAddBtn'));
+      bRow.addEventListener('click', function () { docTblBlurActive(); docTblAddRow(k); });
+      var bCol = h('button', { type: 'button', class: 'btn sm doc-tbl-add-col', id: 'docTblColAddBtn' }, '＋ ' + t('supColAddBtn'));
+      bCol.addEventListener('click', function () { docTblBlurActive(); docTblColEdit = null; docTblAddCol(k); });
+      var bSave = h('button', { type: 'button', class: 'btn sm doc-tbl-save' + (docTblDirty[k] ? ' is-dirty' : ''), id: 'docTblSaveBtn' }, '💾 ' + t('btnSave'));
+      bSave.addEventListener('click', function () { docTblBlurActive(); docTblSave(k); });
+      bar.append(bRow, bCol, bSave);
+    }
+    var head = $('#docTblHead'), body = $('#docTblBody');
+    var wrap = $('#docTblWrap'), empty = $('#docTblEmpty');
+    if (!head || !body) return;
+    head.textContent = '';
+    body.textContent = '';
+    tb.cols.forEach(function (nm, idx) {
+      var th = h('th');
+      var editing = docTblColEdit && docTblColEdit.idx === idx;
+      if (editing) {
+        var thIn = h('input', { type: 'text', class: 'doc-tbl-th-in', maxlength: '24', 'aria-label': t('docTblColEditAria'), placeholder: t('docTblColPh'), autocomplete: 'off', enterkeyhint: 'done' });
+        thIn.value = docTblColEdit.value != null ? docTblColEdit.value : nm;
+        var done = false;
+        var finish = function (cancel) {
+          if (done) return;
+          done = true;
+          if (cancel) { docTblColEdit = null; renderDocTable(); return; }
+          docTblRenameCol(k, idx, thIn.value, !!(docTblColEdit && docTblColEdit.isNew));
+        };
+        thIn.addEventListener('input', function () { if (docTblColEdit && docTblColEdit.idx === idx) docTblColEdit.value = thIn.value; });
+        thIn.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); finish(false); }
+          else if (ev.key === 'Escape') { ev.preventDefault(); finish(true); }
+        });
+        thIn.addEventListener('blur', function () { finish(false); });
+        th.appendChild(thIn);
+      } else {
+        var box = h('div', { class: 'doc-tbl-th' });
+        var thBtn = h('button', { type: 'button', class: 'doc-tbl-th-btn', 'aria-label': nm + ' ' + t('docTblColEditAria') }, nm);
+        thBtn.addEventListener('click', function () { docTblBlurActive(); docTblColEdit = { idx: idx, isNew: false, value: nm }; renderDocTable(); });
+        box.appendChild(thBtn);
+        var thDel = h('button', { type: 'button', class: 'doc-tbl-th-del', 'aria-label': nm + ' ' + t('docTblColDelAria') }, '×');
+        thDel.addEventListener('click', function (ev) { ev.stopPropagation(); docTblBlurActive(); docTblDelCol(k, idx); });
+        box.appendChild(thDel);
+        th.appendChild(box);
+      }
+      head.appendChild(th);
+    });
+    head.appendChild(h('th', { class: 'doc-tbl-act-th' }, ''));
+    tb.rows.forEach(function (row) {
+      var tr = h('tr', { 'data-rid': row.id });
+      tb.cols.forEach(function (nm, ci) {
+        var td = h('td', { class: 'doc-tbl-td' });
+        var inC = h('input', { type: 'text', class: 'doc-tbl-in', 'aria-label': nm, maxlength: '80', autocomplete: 'off', enterkeyhint: 'done' });
+        inC.value = row.cells[ci] == null ? '' : row.cells[ci];
+        inC.addEventListener('input', function () {
+          row.cells[ci] = inC.value;
+          docTblDirty[k] = true;
+          var sb = $('#docTblSaveBtn'); if (sb) sb.classList.add('is-dirty');
+        });
+        td.appendChild(inC);
+        tr.appendChild(td);
+      });
+      var tdA = h('td', { class: 'doc-tbl-act' });
+      var bDel = h('button', { type: 'button', class: 'doc-tbl-rowdel', 'aria-label': t('docTblRowDelAria') }, '🗑️');
+      bDel.addEventListener('click', function () { docTblBlurActive(); docTblDelRow(k, row.id); });
+      tdA.appendChild(bDel);
+      tr.appendChild(tdA);
+      body.appendChild(tr);
+    });
+    if (wrap) { wrap.hidden = false; if (switched) { try { wrap.scrollLeft = 0; } catch (eW0) {} } }
+    if (empty) { empty.hidden = tb.rows.length > 0; empty.textContent = t('docTblEmpty'); }
+    if (docTblColEdit) {
+      var fIn = head.querySelector('input.doc-tbl-th-in');
+      if (fIn) setTimeout(function () {
+        try { fIn.focus({ preventScroll: true }); try { fIn.select(); } catch (eS) {} } catch (e) {}
+        if (docTblColEdit && docTblColEdit.isNew && wrap) { try { wrap.scrollLeft = wrap.scrollWidth; } catch (e2) {} }
+      }, 20);
+    } else if (docTblFocusRow) {
+      var rid0 = docTblFocusRow; docTblFocusRow = '';
+      var fr = body.querySelector('tr[data-rid="' + rid0 + '"]');
+      if (fr) {
+        var fin = fr.querySelector('input.doc-tbl-in');
+        if (fin) setTimeout(function () { try { fin.focus({ preventScroll: true }); } catch (e) {} }, 20);
+        scrollToNode(fr);
+      }
+    }
+  }
+
+  /* ============================================================
+     2027-01-02: 지원서류 → 🗂️ 스캔문서 보관함
+     · 보관된 모든 스캔 문서(사진·PDF)를 최신순으로 — 검색(이름·종류·거래처·내용) + 종류 필터
+     · 문서마다 [문자] · [메일] · [공유] — 모바일 navigator.share 파일 첨부 우선,
+       미지원 환경은 문자·메일 링크 / 파일 다운로드 + 문구 복사 폴백
+     ============================================================ */
+  function vaultHasFile(sc) {
+    if (!sc) return false;
+    if (sc.kind === 'pdf' || sc.kind === 'image') return true;
+    return !!(sc.data && String(sc.data).indexOf('data:') === 0);
+  }
+  function vaultIsPdf(sc) { return !!sc && (sc.kind === 'pdf' || /^data:application\/pdf/i.test(String(sc.data || ''))); }
+  function vaultItems() {
+    return (scans || []).filter(vaultHasFile).slice().sort(function (a, b) {
+      var d = scanDateDesc(a, b);
+      return d || ((b.at || 0) - (a.at || 0));
+    });
+  }
+  function vaultNameOf(sc) {
+    if (!sc) return '';
+    var nm = sc.cat === 'doc' ? (supBizName(sc) || String(sc.title || '').trim()) : String(sc.title || '').trim();
+    if (!nm) nm = String(sc.fileName || '').trim();
+    if (!nm) nm = scanCatLabel(sc) || t('scanCatDoc');
+    return nm;
+  }
+  function vaultCatLabel(sc) {
+    if (!sc) return '';
+    if (sc.cat === 'doc') return t('fileSupport');
+    if (sc.cat === 'work') return t('scanCatWork');
+    if (sc.cat === 'expense') return t('scanCatExpense');
+    if (sc.cat === 'collect') return t('scanCatCollect');
+    return t('scanCatDoc');
+  }
+  function vaultHaystack(sc) {
+    var out = [vaultNameOf(sc), vaultCatLabel(sc), String(sc.title || ''), String(sc.fileName || ''), String(sc.memo || ''), String(sc.note || '')];
+    if (sc.cat === 'doc') {
+      out.push(docSubLabel(sc.sub));
+      out.push(String(sc.bizName || ''), String(sc.bizNo || ''), String(sc.ceo || ''), String(sc.item || ''), String(sc.addr || ''));
+      var ex = sc.extra || {};
+      for (var k in ex) if (Object.prototype.hasOwnProperty.call(ex, k)) out.push(String(ex[k] == null ? '' : ex[k]));
+      if (sc.linkClient) { var lc = clientOf(sc.linkClient); if (lc) out.push(lc.name); }
+    }
+    if (sc.client) { var c = clientOf(sc.client); if (c) out.push(c.name); }
+    if (sc.clientName) out.push(String(sc.clientName));
+    if (sc.driver) { var d = driverOf(sc.driver); if (d) out.push(d.name); }
+    return out.join(' ').toLowerCase();
+  }
+  function vaultFiltered() {
+    var q = String(vaultQuery || '').trim().toLowerCase();
+    return vaultItems().filter(function (sc) {
+      if (vaultCat !== 'all' && sc.cat !== vaultCat) return false;
+      if (!q) return true;
+      return vaultHaystack(sc).indexOf(q) >= 0;
+    });
+  }
+  function vaultFileName(sc) {
+    var nm = String(sc.fileName || '').trim();
+    if (!nm) nm = (vaultNameOf(sc) || '문서').replace(/[\\/:*?"<>|]/g, '_').slice(0, 40) + '_' + (sc.date || todayYMD());
+    if (vaultIsPdf(sc)) { if (!/\.pdf$/i.test(nm)) nm += '.pdf'; }
+    else if (!/\.[a-z0-9]{3,4}$/i.test(nm)) nm += '.jpg';
+    return nm;
+  }
+  function vaultDataUrlToBlob(dataUrl) {
+    try {
+      var parts = String(dataUrl || '').split(',');
+      var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+      var bin = atob(parts[1] || '');
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e0) { return null; }
+  }
+  function vaultFileOf(sc) {
+    try {
+      var data = sc && sc.data ? String(sc.data) : '';
+      if (!data || data.indexOf('data:') !== 0) return null;
+      var blob = vaultDataUrlToBlob(data);
+      if (!blob) return null;
+      var type = vaultIsPdf(sc) ? 'application/pdf' : 'image/jpeg';
+      if (blob.type !== type) blob = new Blob([blob], { type: type });
+      return new File([blob], vaultFileName(sc), { type: type });
+    } catch (e) { return null; }
+  }
+  function vaultShareText(sc) {
+    return t('vaultShareText', { name: vaultNameOf(sc), date: dotDate(sc.date) });
+  }
+  function vaultStatusMsg(msg) {
+    var el = $('#vaultStatus');
+    if (el) { el.textContent = msg || ''; el.hidden = !msg; }
+    if (msg) toast(msg);
+  }
+  function vaultCopyText(text) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = String(text == null ? '' : text);
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e1) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e2) { ok = false; }
+    return ok;
+  }
+  function vaultOpenUri(href) {
+    try {
+      var a = document.createElement('a');
+      a.href = href;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { a.remove(); } catch (e) {} }, 400);
+      return true;
+    } catch (e3) { return false; }
+  }
+  function vaultFallbackShare(sc, file, text) {
+    if (file) downloadBlob(file, vaultFileName(sc));
+    vaultCopyText(text);
+    vaultStatusMsg(t(file ? 'vaultFallbackShared' : 'vaultFallbackText'));
+  }
+  function vaultUriFallback(sc, mode, text) {
+    var href = mode === 'sms'
+      ? ('sms:?body=' + encodeURIComponent(text))
+      : ('mailto:?subject=' + encodeURIComponent(vaultNameOf(sc)) + '&body=' + encodeURIComponent(text));
+    vaultOpenUri(href);
+    var copied = vaultCopyText(text);
+    vaultStatusMsg(t(mode === 'sms' ? (copied ? 'vaultSmsFallback' : 'vaultSmsFallbackNoCopy') : (copied ? 'vaultMailFallback' : 'vaultMailFallbackNoCopy')));
+  }
+  function vaultSend(sc, mode) {
+    if (!sc) return;
+    var file = vaultFileOf(sc);
+    var text = vaultShareText(sc);
+    var title = vaultNameOf(sc);
+    var canFileShare = false;
+    if (file && navigator.share && navigator.canShare) { try { canFileShare = !!navigator.canShare({ files: [file] }); } catch (e4) { canFileShare = false; } }
+    if (mode === 'share') {
+      if (canFileShare) {
+        try {
+          navigator.share({ files: [file], title: title, text: text }).then(function () {
+            vaultStatusMsg(t('vaultSharedToast'));
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            vaultFallbackShare(sc, file, text);
+          });
+          return;
+        } catch (e5) {}
+      }
+      vaultFallbackShare(sc, file, text);
+      return;
+    }
+    /* 문자 · 메일 — 모바일에서 파일 공유가 되면 실제 파일을 첨부해 공유 시트를 연다 */
+    if (canFileShare) {
+      try {
+        navigator.share({ files: [file], title: title, text: text }).then(function () {
+          vaultStatusMsg(t(mode === 'sms' ? 'vaultSmsSharedToast' : 'vaultMailSharedToast'));
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          vaultUriFallback(sc, mode, text);
+        });
+        return;
+      } catch (e6) {}
+    }
+    vaultUriFallback(sc, mode, text);
+  }
+  function buildVaultItem(sc) {
+    var item = h('article', { class: 'vault-item', 'data-id': sc.id, 'data-cat': sc.cat });
+    var top = h('div', { class: 'vault-item-top' });
+    var isPdf = vaultIsPdf(sc);
+    var thumb = h('button', { type: 'button', class: 'vault-thumb' + (isPdf ? ' pdf' : ''), 'aria-label': vaultNameOf(sc) + ' ' + t('savedOpen') });
+    if (isPdf) thumb.textContent = 'PDF';
+    else if (sc.data) thumb.appendChild(h('img', { src: sc.data, alt: vaultNameOf(sc) }));
+    else thumb.textContent = '🖼️';
+    thumb.addEventListener('click', function () { openScanModal(sc); });
+    top.appendChild(thumb);
+    var info = h('div', { class: 'vault-info' });
+    var badges = h('div', { class: 'vault-badges' });
+    badges.appendChild(h('span', { class: 'vault-badge' }, isPdf ? '📄 PDF' : ('🖼️ ' + t('vaultPhoto'))));
+    badges.appendChild(h('span', { class: 'vault-badge' }, vaultCatLabel(sc)));
+    if (sc.cat === 'doc') badges.appendChild(h('span', { class: 'vault-badge sub' }, docSubLabel(sc.sub)));
+    info.appendChild(badges);
+    info.appendChild(h('p', { class: 'vault-name' }, vaultNameOf(sc)));
+    var meta = [dotDate(sc.date)];
+    if (sc.fileName) meta.push(String(sc.fileName));
+    if ((sc.memo || '').trim()) meta.push(String(sc.memo).trim().slice(0, 60));
+    info.appendChild(h('p', { class: 'vault-meta' }, meta.join(' · ')));
+    top.appendChild(info);
+    item.appendChild(top);
+    var btns = h('div', { class: 'vault-btns' });
+    var bSms = h('button', { type: 'button', class: 'btn sm vault-sms' }, '💬 ' + t('vaultSms'));
+    bSms.addEventListener('click', function () { vaultSend(sc, 'sms'); });
+    var bMail = h('button', { type: 'button', class: 'btn sm vault-mail' }, '✉️ ' + t('vaultMail'));
+    bMail.addEventListener('click', function () { vaultSend(sc, 'mail'); });
+    var bShare = h('button', { type: 'button', class: 'btn sm vault-share' }, '📤 ' + t('vaultShare'));
+    bShare.addEventListener('click', function () { vaultSend(sc, 'share'); });
+    btns.append(bSms, bMail, bShare);
+    item.appendChild(btns);
+    return item;
+  }
+  function renderVault() {
+    var host = $('#vaultList'), cnt = $('#vaultCount'), fl = $('#vaultFilters');
+    if (!host) return;
+    if (fl) {
+      fl.textContent = '';
+      [['all', 'scanFAll'], ['doc', 'fileSupport'], ['work', 'scanCatWork'], ['expense', 'scanCatExpense'], ['collect', 'scanCatCollect']].forEach(function (p) {
+        var on = vaultCat === p[0];
+        var b = h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', 'data-vcat': p[0] }, h('b', null, t(p[1])));
+        b.addEventListener('click', function () { vaultCat = p[0]; renderVault(); });
+        fl.appendChild(b);
+      });
+    }
+    var all = vaultItems();
+    var list = vaultFiltered();
+    if (cnt) cnt.textContent = t('vaultCount', { n: list.length, total: all.length });
+    host.textContent = '';
+    if (!list.length) {
+      host.appendChild(h('p', { class: 'vault-empty' }, all.length ? t('vaultEmptyFilter') : t('vaultEmpty')));
+      return;
+    }
+    list.forEach(function (sc) { host.appendChild(buildVaultItem(sc)); });
+  }
+  function openVault() {
+    var sh = $('#sheetVault');
+    if (!sh) return;
+    vaultQuery = ''; vaultCat = 'all';
+    var si = $('#vaultSearch'); if (si) si.value = '';
+    var st = $('#vaultStatus'); if (st) { st.hidden = true; st.textContent = ''; }
+    renderVault();
+    openSheet(sh);
+  }
+  function closeVault() {
+    var sh = $('#sheetVault');
+    if (sh && !sh.hidden) closeSheet(sh);
+  }
 
   function renderScanFilter() {
     var host = $('#scanFilter');
@@ -7343,6 +7983,7 @@
     renderScanFilter();
     renderScanSup();
     paintSupSubs();
+    renderDocTable();   /* 2027-01-02: 단추별 전용 정리표 ↔ 기존 📁 사업자정보 표 전환 */
     host.textContent = '';
     var shown = S.scans.filter(function (s) { return s.cat !== 'doc' && (scanFilter === 'all' || s.cat === scanFilter); });
     if (sortState.scan === 'old') shown = shown.slice().sort(function (a, b) { return -scanDateDesc(a, b); });
@@ -15543,7 +16184,11 @@
     $('#expenseActScan').addEventListener('click', function () { startGuideScan('expense'); });
     $('#expenseActAdd').addEventListener('click', function () { focusAddForm('#expAddHost'); });
     $('#supportActScan').addEventListener('click', function () { scanCat = 'doc'; renderScan(); startGuideScan('support'); });
-    $('#supportActAdd').addEventListener('click', addNewDoc);
+    $('#supportActAdd').addEventListener('click', function () {
+      /* 2027-01-02: 단추별 전용 정리표에서는 [＋ 추가] = 그 정리표에 새 행 추가 */
+      if (!docTblIsBiz(scanSub)) { docTblAddRow(scanSub || docSubFirstKey()); return; }
+      addNewDoc();
+    });
     /* 2027-01-01: 인라인 수정칸을 누르면 그 칸이 오른쪽 고정 [관리] 열에 가리지 않게 정렬 */
     document.addEventListener('focusin', function (ev) {
       var el = ev.target;
@@ -15552,6 +16197,12 @@
       setTimeout(function () { alignEditingCell(el); }, 0);
     });
     $('#supportPdfBtn').addEventListener('click', printSupportPdf);
+    /* 2027-01-02: 지원서류 → 🗂️ 스캔문서 보관함 */
+    $('#supportVaultBtn').addEventListener('click', openVault);
+    $('#vaultClose').addEventListener('click', closeVault);
+    $('#vaultDone').addEventListener('click', closeVault);
+    $('#sheetVault').addEventListener('click', function (ev) { if (ev.target === this) closeVault(); });
+    $('#vaultSearch').addEventListener('input', function () { vaultQuery = this.value || ''; renderVault(); });
     $$('#libraryMode button').forEach(function (b) {
       b.addEventListener('click', function () { setLibraryMode(b.getAttribute('data-m')); });
     });
@@ -15741,6 +16392,7 @@
         if (!$('#sheetClient').hidden) { closeClientSheet(); return; }
         if (!$('#sheetDriver').hidden) { closeDriverSheet(); return; }
         if (!$('#sheetPeriod').hidden) { closePeriodSheet(); return; }
+        if (!$('#sheetVault').hidden) { closeVault(); return; }
         if (!$('#sheetBizCert').hidden) { closeBizCertSheet(); return; }
         if (!$('#sheetDist').hidden) { closeDistSheet(); return; }
         if (!$('#sheetStaffMax').hidden) { closeStaffMaxSheet(); return; }
@@ -15956,7 +16608,10 @@
       incDist: function () { return { cur: incDistCur(), saved: incDistSaved(), manual: incSetManualCount() }; },
       driverSalesRows: driverSalesRows, driverSalesRowsEqual: driverSalesRowsEqual, driverSalesAlloc: driverSalesAlloc,
       cellSplits: function () { return csLoad(); },
-      cellSplitMode: function () { return csModeTbl; }
+      cellSplitMode: function () { return csModeTbl; },
+      docTables: function () { return docTables; },
+      vaultItems: vaultItems,
+      vaultState: function () { return { q: vaultQuery, cat: vaultCat }; }
     };
 
     if (shouldLock()) showLock(false);

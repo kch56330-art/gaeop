@@ -676,25 +676,11 @@
   .saved-btns .btn { flex: 1; min-height: 44px; font-size: 13px; padding: 0 8px; background: var(--card); }
   .saved-btns .btn.ghost-danger { background: transparent; color: var(--danger-text); }
 
-  .stmt-col-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .stmt-col-add-wrap { display: flex; flex: 1 1 100%; gap: 6px; align-items: center; min-width: 0; }
-  .stmt-col-add-input { flex: 1 1 0; min-width: 0; }
-  .stmt-col-hint { margin: 0; flex: 1 1 100%; font-size: 12px; color: var(--quiet); }
-  /* 2027-01-01e: 매출 정리표 = 열 제목·열 추가·열 순서의 유일한 편집처 (거래명세서는 읽기 전용) */
-  .stmt-col-bar .stmt-col-add-btn { min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); white-space: nowrap; }
-  .sales-col-bar { margin: 6px 0 2px; }
-  .sales-col-bar .sales-col-order-btn { min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--tbl-line); color: var(--text); white-space: nowrap; }
-  .sales-col-bar .sales-col-order-btn[aria-expanded="true"] { background: var(--key); color: var(--on-key); border-color: var(--key); }
-  .sales-col-order { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--tbl-line); border-radius: 12px; background: var(--card); }
-  .sales-col-order[hidden] { display: none; }
-  .sales-ord-row { display: flex; align-items: center; gap: 6px; min-height: 44px; }
-  .sales-ord-name { flex: 1 1 auto; min-width: 0; font-size: 14.5px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sales-ord-row .btn { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 800; background: var(--card); border: 1px solid var(--tbl-line); color: var(--text); }
-  .sales-ord-row .btn[disabled] { opacity: .32; }
-  .sales-ord-row .btn.sales-ord-del { color: var(--danger-text); }
-  /* 2027-01-01f: 열 순서 패널 아래 [✓ 저장·닫기] — 누르면 패널이 접히고 [＋ 열 추가]·[⇄ 열 순서] 기본 상태로 돌아온다 */
-  .sales-ord-foot { display: flex; justify-content: flex-end; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--tbl-line); }
-  .sales-ord-foot .btn { min-height: 44px; padding: 0 16px; font-size: 13.5px; font-weight: 800; }
+  /* 2027-01-01g: 매출 정리표 = 열 제목·열 추가의 유일한 편집처 (거래명세서는 읽기 전용)
+     표 위 오른쪽에 [＋ 열 추가] 버튼 하나 — 누르면 맨 오른쪽에 새 열이 생기고 그 제목에 바로 입력 커서가 켜진다 */
+  .sales-col-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 2px; }
+  .sales-col-bar .stmt-col-hint { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 12px; line-height: 1.45; color: var(--quiet); }
+  .sales-col-bar .stmt-col-add-btn { flex: none; margin-left: auto; min-height: 44px; padding: 0 14px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); white-space: nowrap; }
   #salesList table.ledger-tbl thead th, #salesList table.ledger-tbl th.num { text-align: center; }
   .col-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: nowrap; }
   .col-th-edit:hover, .col-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
@@ -1839,16 +1825,9 @@
           <h2 class="list-title" data-i18n="tblTitleSales">매출 정리표</h2>
           <span class="list-sum" id="salesListSum"></span>
         </div>
-        <div class="stmt-col-bar sales-col-bar" id="salesColBar">
-          <button type="button" class="btn sm stmt-col-add-btn" id="salesColAddBtn">＋ 열 추가</button>
-          <button type="button" class="btn sm sales-col-order-btn" id="salesColOrderBtn" aria-expanded="false">⇄ 열 순서</button>
-          <div class="stmt-col-add-wrap" id="salesColAddWrap" hidden>
-            <input type="text" class="input stmt-col-add-input" id="salesColAddInput" maxlength="12" placeholder="예: 차량, 작업자, 비고" autocomplete="off">
-            <button type="button" class="btn sm key" id="salesColAddSave">저장</button>
-            <button type="button" class="btn sm" id="salesColAddCancel">취소</button>
-          </div>
+        <div class="sales-col-bar" id="salesColBar">
           <p class="stmt-col-hint" id="salesColHint">열 제목을 누르면 이름을 바꿀 수 있어요 · 추가한 열은 × 로 지워요 · 여기서 바꾼 열이 거래명세서에 그대로 들어가요</p>
-          <div class="sales-col-order" id="salesColOrder" hidden></div>
+          <button type="button" class="btn sm stmt-col-add-btn" id="salesColAddBtn">＋ 열 추가</button>
         </div>
         <div id="salesList" class="wk-list wide-cols"></div>
         <section class="card">
@@ -4121,6 +4100,17 @@
   }
 
   /* 2026-12-31: 예전 시드 이전(migrate) 로직 제거 — 빈 앱으로 시작하므로 기본 기사 1명만 보장한다 */
+  /* 2027-01-01h: 예전 스캔(작업확인서)이 수량 1을 '건'으로 저장해 둔 행 — 업종 기본 단위(시간)로 되돌린다 (수금증·직접 입력은 그대로) */
+  function migrateScanUnits() {
+    var defU = jobDef().defUnit || '시간';
+    if (defU === '건') return;
+    works.forEach(function (w) {
+      if (!w || w.unit !== '건' || num(w.qty) !== 1) return;
+      if (!w.scan || !isDocEquipLabel(w.equip)) return;
+      w.unit = defU;
+      try { writeWork(w); } catch (e) {}
+    });
+  }
   function migrateDrivers() {
     ensureDefaultDriver();
     drivers.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
@@ -4473,6 +4463,16 @@
       if (exps[i].id === id) { localStorage.removeItem(kExp(id)); dropImg('ex:' + id); exps.splice(i, 1); return; }
     }
   }
+  /* 2027-01-01h: 스캔으로 만든 매출의 수량·단위 — 작업확인서의 시간(hours)을 읽었고 금액이 나누어떨어지면 그 수량 그대로,
+     아니면 수량 1 + 업종 기본 단위(시간). 시간 단위를 '1건'으로 바꿔 넣던 것을 없앤다(수금·입금증만 '건') */
+  function scanWorkQty(sc, amount) {
+    var amt0 = Math.round(num(amount));
+    if (!sc || sc.cat === 'collect') return { qty: 1, unit: '건', unitPrice: amt0 };
+    var unit0 = jobDef().defUnit || '시간';
+    var q = num(sc.hours);
+    if (q > 0 && amt0 > 0 && amt0 % q === 0) return { qty: q, unit: unit0, unitPrice: Math.round(amt0 / q) };
+    return { qty: 1, unit: unit0, unitPrice: amt0 };
+  }
   /* 스캔 증빙 ↔ 장부 항목(작업성과/지출·경비/수금·미수) 즉시 연결 */
   function syncScanLedger(sc) {
     if (!scanIsLinkedKind(sc)) return;
@@ -4516,6 +4516,7 @@
       return;
     }
     var status = sc.cat === 'collect' ? 'paid' : 'unpaid';
+    var sq = scanWorkQty(sc, amount);   /* 2027-01-01h: 시간 단위를 '건'으로 바꿔 넣지 않는다 */
     var w = null;
     var oldClientId = '';
     if (hasLinked) w = works.filter(function (x) { return x.id === sc.ledger; })[0] || null;
@@ -4530,7 +4531,7 @@
         id: uid('wk'), date: dateStr, client: client.id,
         driver: sc.driver && driverOf(sc.driver) ? sc.driver : (drivers[0] ? drivers[0].id : ''),
         equip: t(sc.cat === 'collect' ? 'scanCatCollect' : 'scanCatWork'),
-        qty: 1, unit: '건', unitPrice: amount,
+        qty: sq.qty, unit: sq.unit, unitPrice: sq.unitPrice,
         memo: '', status: status, photo: '', scan: sc.id, order: nextWorkOrder()
       };
       works.push(w);
@@ -4540,9 +4541,9 @@
     }
     w.date = dateStr;
     w.client = client.id;
-    w.qty = 1;
-    w.unit = '건';
-    w.unitPrice = amount;
+    w.qty = sq.qty;
+    w.unit = sq.unit;
+    w.unitPrice = sq.unitPrice;
     w.status = status;
     w.equip = t(sc.cat === 'collect' ? 'scanCatCollect' : 'scanCatWork');
     w.memo = (sc.memo || '').trim();
@@ -5459,10 +5460,12 @@
     if (!isCollect && qty > 1) memoParts.push(qty + '시간');
     if (r.memo && String(r.memo).trim()) memoParts.push(String(r.memo).trim());
     var memo = memoParts.join(' · ');
-    var useQty = (!isCollect && qty > 1 && amount > 0 && amount % qty === 0);
+    /* 2027-01-01h: 수량을 적었으면 그 수량·업종 기본 단위(시간) 그대로 — 수량 1(1시간)을 '1건'으로 바꿔 저장하지 않는다. 수금증만 '건' */
+    var defU = jobDef().defUnit || '시간';
+    var useQty = (!isCollect && qty > 0 && amount > 0 && amount % qty === 0);
     var w = {
       id: uid('wk'), date: dateOk, client: client.id, driver: driverId,
-      equip: label, qty: useQty ? qty : 1, unit: useQty ? (jobDef().defUnit || '시간') : '건',
+      equip: label, qty: useQty ? qty : 1, unit: isCollect ? '건' : defU,
       unitPrice: useQty ? Math.round(amount / qty) : amount,
       memo: memo, status: isCollect ? 'paid' : 'unpaid', invoice: 'before',
       photo: '', scan: sc.id, order: nextWorkOrder()
@@ -7601,6 +7604,7 @@
     if (!locked && inlineEdit && inlineEdit.type === 'sales' && inlineEdit.id === w.id) return buildSalesEditRow(w, inlineEdit.draft);
     var it = workItem(w);
     var c = clientOf(w.client);
+    var hasUnitCol = salesCols().some(function (cc) { return salesColRole(cc) === 'spec'; });   /* 2027-01-01h */
     var tr = h('tr', { 'data-id': w.id, class: 'lrow' + (locked ? ' is-locked' : '') });
     salesCols().forEach(function (col) {
       var role = salesColRole(col);
@@ -7622,7 +7626,7 @@
         tr.appendChild(itd); return;
       }
       if (role === 'spec') { tr.appendChild(h('td', { class: 'td-unit' }, unitLabel(it.unit))); return; }
-      if (role === 'qty') { tr.appendChild(h('td', { class: 'num' }, it.qtyText)); return; }
+      if (role === 'qty') { tr.appendChild(h('td', { class: 'num' }, stmtQtyText(it, { colLabel: col.label, hasUnitCol: hasUnitCol }))); return; }
       if (role === 'price') { tr.appendChild(h('td', { class: 'num' }, fmt(it.price))); return; }
       if (role === 'supply') { tr.appendChild(h('td', { class: 'num td-amt' }, fmt(it.amount))); return; }
       if (role === 'tax') { tr.appendChild(h('td', { class: 'num' }, fmt(it.tax))); return; }
@@ -7971,27 +7975,6 @@
     if (/^\d{2,4}$/.test(s)) return '차 ' + s;
     return s;
   }
-  function renderSalesColOrder() {
-    var host = $('#salesColOrder');
-    if (!host || host.hidden) return;
-    host.textContent = '';
-    var cols = stmtCols();
-    cols.forEach(function (c, i) {
-      var row = h('div', { class: 'sales-ord-row' });
-      row.appendChild(h('span', { class: 'sales-ord-name' }, (i + 1) + '. ' + c.label));
-      var up = h('button', { type: 'button', class: 'btn sm sales-ord-up', 'data-col': c.key, 'aria-label': c.label + ' 위로' }, '↑');
-      if (i === 0) up.disabled = true;
-      var dn = h('button', { type: 'button', class: 'btn sm sales-ord-down', 'data-col': c.key, 'aria-label': c.label + ' 아래로' }, '↓');
-      if (i === cols.length - 1) dn.disabled = true;
-      row.appendChild(up); row.appendChild(dn);
-      if (c.extra) row.appendChild(h('button', { type: 'button', class: 'btn sm sales-ord-del', 'data-del': c.id, 'aria-label': c.label + ' 열 삭제' }, '×'));
-      host.appendChild(row);
-    });
-    /* 2027-01-01f: 열 순서를 다 정한 뒤 누르는 [✓ 저장·닫기] — 순서는 ↑/↓ 누를 때마다 이미 저장된다 */
-    var foot = h('div', { class: 'sales-ord-foot' });
-    foot.appendChild(h('button', { type: 'button', class: 'btn sm key sales-ord-done' }, '✓ 저장·닫기'));
-    host.appendChild(foot);
-  }
   /* ---------- 매출 정리표: 거래명세서와 같은 열 + ✏️수정 + 🗑️삭제 · 날짜 최신순 ---------- */
   function renderSalesList() {
     var host = $('#salesList');
@@ -8000,13 +7983,6 @@
     var sorted = sortDateList(S.works, sortState.sales);
     var sumParts = [monthShort(monthSel), t('sumCnt', { n: sorted.length }), money(S.total)];
     $('#salesListSum').textContent = sumParts.join(' · ');
-    renderSalesColOrder();
-    if (!sorted.length) {
-      host.appendChild(h('div', { class: 'card' },
-        h('p', { class: 'empty-title' }, t('workEmptyTitle')),
-        h('p', { class: 'empty-sub' }, t('workEmptySub'))));
-      return;
-    }
     var cols = salesCols();
     var wrap = h('div', { class: 'tbl-wrap', role: 'region', 'aria-label': t('tblTitleSales'), tabindex: '0' });
     var tbl = h('table', { class: 'ledger-tbl sales-tbl', 'aria-label': t('tblTitleSales') });
@@ -8026,7 +8002,15 @@
     });
     tbl.appendChild(tbody);
     wrap.appendChild(tbl);
-    host.appendChild(h('div', { class: 'tbl-block' }, h('p', { class: 'tbl-hint' }, t('tblSwipeHint')), wrap));
+    if (sorted.length) {
+      host.appendChild(h('div', { class: 'tbl-block' }, h('p', { class: 'tbl-hint' }, t('tblSwipeHint')), wrap));
+    } else {
+      /* 2027-01-01g: 매출이 아직 없어도 열 머리글은 보여 준다 — [＋ 열 추가]로 만든 새 열 제목에 바로 커서가 켜지도록 */
+      host.appendChild(h('div', { class: 'card' },
+        h('p', { class: 'empty-title' }, t('workEmptyTitle')),
+        h('p', { class: 'empty-sub' }, t('workEmptySub'))));
+      host.appendChild(wrap);
+    }
     alignSalesScroll(wrap);
   }
   /* 2027-01-01e: 고정 [관리] 열 왼쪽 경계에 데이터 열의 끝을 딱 맞춘다 —
@@ -9135,6 +9119,19 @@
     stmtHeadsPersist();
     return { ok: true, id: id };
   }
+  /* 2027-01-01g: [＋ 열 추가] — 별도 입력칸 없이 표 맨 오른쪽(관리 열 바로 왼쪽)에 새 열을 바로 만들고, 그 제목 칸에서 바로 이름을 적게 한다 */
+  function stmtAddNewCol() {
+    var st = stmtHeadsLoad();
+    var used = {};
+    stmtCols().forEach(function (c) { used[stmtHeadNorm(c.label)] = true; });
+    var label = '새 열', n = 1;
+    while (used[stmtHeadNorm(label)]) { n++; label = '새 열 ' + n; }
+    var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10);
+    st.extra.push({ id: id, label: label });
+    st.order.push('x:' + id);
+    stmtHeadsPersist();
+    return 'x:' + id;
+  }
   function stmtDelExtraCol(id) {
     var st = stmtHeadsLoad();
     st.extra = st.extra.filter(function (x) { return x.id !== id; });
@@ -9149,16 +9146,6 @@
         try { writeWork(w0); } catch (e) {}
       }
     }
-  }
-  /* 2027-01-01e: 열 순서 바꾸기 — order 배열에서 이웃한 열과 자리를 맞바꾼다 (기본 열·추가 열 모두) */
-  function stmtMoveCol(key, delta) {
-    var st = stmtHeadsLoad();
-    var i = st.order.indexOf(key);
-    var j = i + (delta < 0 ? -1 : 1);
-    if (i < 0 || j < 0 || j >= st.order.length) return false;
-    var tmp = st.order[i]; st.order[i] = st.order[j]; st.order[j] = tmp;
-    stmtHeadsPersist();
-    return true;
   }
   /* 2027-01-01: 개인별매출표 · 거래처별매출표 머리글 — 눌러서 직접 수정, localStorage에 영구 저장 (화면·PDF 공통) */
   var K_REP_HEADS = PFX + 'repHeads';
@@ -9337,6 +9324,17 @@
     return '₩ ' + fmt(m.total);
   }
 
+  /* 2027-01-01h: 수량 칸에 적을 글자 — 단위(단위) 열이 따로 있거나 열 제목이 '시간'처럼 그 단위 이름을 담고 있으면 숫자만(1, 2, 4).
+     단위 열 없이 제목이 '수량'일 때만 숫자+단위(1시간)로 보여 준다. 어떤 경우에도 '건'으로 바꿔 적지 않는다 */
+  function stmtQtyText(it, opts) {
+    var nTxt = String(it && it.qtyText != null ? it.qtyText : (it && it.qty != null ? it.qty : ''));
+    var u = unitLabel(it && it.unit);
+    if (!u) return nTxt;
+    if (opts && opts.hasUnitCol) return nTxt;
+    var label = String((opts && opts.colLabel) || '');
+    if (label && label.indexOf(u) >= 0) return nTxt;
+    return nTxt + u;
+  }
   function stmtCellHtml(role, it, opts) {
     if (role === 'date') return '<td class="pr-date">' + esc(it.dateText) + '</td>';
     if (role === 'item') {
@@ -9347,7 +9345,7 @@
     }
     /* 2027-01-01: 단위 칸은 순수 단위만 — 차량번호(차 5910)는 차량 열이 있으면 그곳, 없으면 비고 열에 붙인다 */
     if (role === 'spec') return '<td class="pr-unit">' + esc(unitLabel(it.unit)) + '</td>';
-    if (role === 'qty') return '<td class="pr-qty">' + esc(it.qtyText) + '</td>';
+    if (role === 'qty') return '<td class="pr-qty">' + esc(stmtQtyText(it, opts)) + '</td>';
     if (role === 'price') return '<td class="num">' + fmt(it.price) + '</td>';
     if (role === 'supply') return '<td class="num">' + fmt(it.amount) + '</td>';
     if (role === 'tax') return '<td class="num">' + fmt(it.tax) + '</td>';
@@ -9449,6 +9447,7 @@
     var cols = stmtCols();
     var rolesByCol = stmtColRoleMap();
     var ncol = cols.length;
+    var hasUnitCol = cols.some(function (cc) { return rolesByCol[cc.key] === 'spec'; });   /* 2027-01-01h: 단위 열이 있을 때만 수량 칸은 숫자만 */
     /* 2027-01-01c: 차량번호는 차량 전용 열(차량·차번호)을 추가했을 때만 그 열에 표시 — 비고 칸에는 자동으로 넣지 않는다 */
     function thCell(c) {
       var lab = c.label;
@@ -9480,7 +9479,7 @@
       return '<tr' + (ix % 2 ? ' class="pr-alt"' : '') + '>' + cols.map(function (c) {
         var role0 = rolesByCol[c.key] || '';
         if (!role0) return stmtExtraCellHtml(it, c.id);
-        return stmtCellHtml(role0, it, { editable: editable, locked: !!opts.locked });
+        return stmtCellHtml(role0, it, { editable: editable, locked: !!opts.locked, colLabel: c.label, hasUnitCol: hasUnitCol });
       }).join('') + '</tr>';
     }).join('');
     var blanks = '';
@@ -9559,7 +9558,7 @@
     inp.addEventListener('blur', function () { commit(true); });
   }
   /* 2027-01-01e: 매출 정리표(유일한 편집처) 머리글 눌러 이름 바꾸기 — 거래명세서는 읽기 전용이라 여기서만 이름을 바꾼다 */
-  function startColHeadEdit(btn) {
+  function startColHeadEdit(btn, opts) {
     var col = btn.getAttribute('data-col'); if (!col) return;
     var th = btn.parentNode; if (!th || th.querySelector('.col-th-input')) return;
     var inp = h('input', { type: 'text', class: 'col-th-input', maxlength: '12', 'aria-label': '열 제목 수정', value: stmtHead(col) });
@@ -9572,6 +9571,14 @@
       var changed = false;
       if (save) {
         var before = stmtHead(col);
+        var typed = String(inp.value || '').replace(/\s+/g, ' ').trim();
+        /* 2027-01-01g: [＋ 열 추가]로 방금 만든 열을 빈 값으로 두고 나가면 그 열을 지워 정리한다 */
+        if (!typed && opts && opts.fresh && col.indexOf('x:') === 0) {
+          stmtDelExtraCol(col.slice(2));
+          render();
+          toast(t('toastDeleted'));
+          return;
+        }
         stmtHeadSave(col, inp.value);
         changed = stmtHead(col) !== before;
       }
@@ -10368,6 +10375,7 @@
 
         var colsDef = stmtCols();
         var rolesByCol = stmtColRoleMap();
+        var hasUnitColP = colsDef.some(function (cc) { return rolesByCol[cc.key] === 'spec'; });   /* 2027-01-01h */
         var ROLE_W = { date: 56, item: 290, spec: 90, qty: 60, price: 110, supply: 120, tax: 86, vehicle: 96, note: 150, driver: 96 };
         var cols = colsDef.map(function (c) { var r0 = rolesByCol[c.key]; return r0 === 'item' ? 290 : (ROLE_W[r0] || 84); });
         var fixedSum = 0;
@@ -10521,7 +10529,7 @@
               ctx.font = f(14.5, 600); ctx.fillStyle = INK; ctx.textAlign = 'center';
               ctx.fillText(fitCanvasText(ctx, unitLabel(it.unit), rw - 8), rx + rw / 2, y + 26);
             }
-            else if (rrole === 'qty') { ctx.font = f(14.5, 700); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(it.qtyText, rx + rw / 2, y + 26); }
+            else if (rrole === 'qty') { ctx.font = f(14.5, 700); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(fitCanvasText(ctx, stmtQtyText(it, { colLabel: colsDef[ri].label, hasUnitCol: hasUnitColP }), rw - 8), rx + rw / 2, y + 26); }
             else if (rrole === 'price') { ctx.font = f(14.5, 700); ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(fitCanvasText(ctx, fmt(it.price), rw - 12), rx + rw - 8, y + 26); }
             else if (rrole === 'supply') { ctx.font = f(14.5, 700); ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(fitCanvasText(ctx, fmt(it.amount), rw - 12), rx + rw - 8, y + 26); }
             else if (rrole === 'tax') { ctx.font = f(14.5, 700); ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(fitCanvasText(ctx, fmt(it.tax), rw - 12), rx + rw - 8, y + 26); }
@@ -10994,6 +11002,7 @@
     loadAll();
     purgeLegacySamples();
     migrateDrivers();
+    migrateScanUnits();
     scanReview = loadScanReview();
     initAddDraft();
     initExpDraft();
@@ -11270,51 +11279,20 @@
         startRepHeadEdit(btn);
       });
     })();
-    /* 2027-01-01e: 매출 정리표 열 막대 — [＋ 열 추가] · [⇄ 열 순서] · th 클릭 제목 수정 · 추가 열 × 삭제 */
+    /* 2027-01-01g: 매출 정리표 열 막대 — [＋ 열 추가] 버튼 하나 · 모든 열 제목은 눌러서 그 자리에서 이름 수정 · 추가한 열은 × 삭제 */
     (function () {
-      var addBtn = $('#salesColAddBtn'), wrap = $('#salesColAddWrap'), inp = $('#salesColAddInput');
-      if (!addBtn || !wrap || !inp) return;
-      var ordBtn = $('#salesColOrderBtn'), ordHost = $('#salesColOrder');
-      /* 2027-01-01f: 열 순서 패널 접기 — 패널을 닫고 [⇄ 열 순서] 버튼도 기본 색(aria-expanded=false)으로 되돌린다 */
-      function closeOrder() {
-        if (ordHost) ordHost.hidden = true;
-        if (ordBtn) ordBtn.setAttribute('aria-expanded', 'false');
-      }
-      function closeAdd() { wrap.hidden = true; addBtn.hidden = false; }
-      function saveAdd() {
-        var v0 = inp.value.replace(/\s+/g, ' ').trim();
-        var r = stmtAddExtraCol(inp.value);
-        if (!r.ok) { toast(r.err); try { inp.focus(); } catch (e) {} return; }
-        closeAdd();
-        closeOrder();   /* 2027-01-01f: 열을 추가해 저장하면 열 순서 패널도 접고 [＋ 열 추가] 기본 상태로 */
-        render();
-        toast('열 추가 · ' + v0 + ' — 거래명세서에도 그대로 들어가요');
-      }
-      addBtn.addEventListener('click', function () { closeOrder(); wrap.hidden = false; addBtn.hidden = true; inp.value = ''; try { inp.focus(); } catch (e) {} });
-      $('#salesColAddCancel').addEventListener('click', closeAdd);
-      $('#salesColAddSave').addEventListener('click', saveAdd);
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveAdd(); } });
-      if (ordBtn && ordHost) {
-        ordBtn.addEventListener('click', function () {
-          var open = ordHost.hidden;
-          if (open) closeAdd();   /* 2027-01-01f: 열 순서를 열면 열 추가 입력칸은 접어 [＋ 열 추가] 버튼만 보이게 */
-          ordHost.hidden = !open;
-          ordBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          if (open) renderSalesColOrder();
-        });
-        ordHost.addEventListener('click', function (ev) {
-          var tEl = ev.target;
-          var done = (tEl && tEl.closest) ? tEl.closest('.sales-ord-done') : null;
-          if (done) { ev.preventDefault(); closeOrder(); toast('열 순서 저장 — 거래명세서에도 그대로 들어가요'); return; }
-          var up = (tEl && tEl.closest) ? tEl.closest('.sales-ord-up') : null;
-          if (up) { if (stmtMoveCol(up.getAttribute('data-col'), -1)) render(); return; }
-          var dn = (tEl && tEl.closest) ? tEl.closest('.sales-ord-down') : null;
-          if (dn) { if (stmtMoveCol(dn.getAttribute('data-col'), 1)) render(); return; }
-          var dl = (tEl && tEl.closest) ? tEl.closest('.sales-ord-del') : null;
-          if (dl) { ev.preventDefault(); stmtDelExtraCol(dl.getAttribute('data-del') || ''); render(); toast(t('toastDeleted')); }
-        });
-      }
+      var addBtn = $('#salesColAddBtn');
       var listHost = $('#salesList');
+      if (addBtn) addBtn.addEventListener('click', function () {
+        var key = stmtAddNewCol();
+        if (!key) return;
+        render();
+        /* 새 열은 표 맨 오른쪽(관리 열 바로 왼쪽)에 생긴다 — 화면 밖이면 표를 끝까지 밀어 보여 주고 그 제목에 바로 커서를 켠다 */
+        var wrapEl = document.querySelector('#salesList .tbl-wrap');
+        if (wrapEl) wrapEl.scrollLeft = wrapEl.scrollWidth;
+        var thBtn = document.querySelector('#salesList thead .col-th-edit[data-col="' + key + '"]');
+        if (thBtn) startColHeadEdit(thBtn, { fresh: true });
+      });
       if (listHost) listHost.addEventListener('click', function (ev) {
         var tEl = ev.target;
         var ed = (tEl && tEl.closest) ? tEl.closest('.col-th-edit') : null;

@@ -2046,7 +2046,9 @@
             <p class="form-err" id="stmtErr" hidden></p>
           </div>
         </section>
-        <section class="card">
+        <!-- 2027-01-01: 차현님 지시("여기에 사업자표기가 필요없음") — 거래명세서 화면에서 '내 사업자 정보' 입력 카드 숨김.
+             입력칸(#prof*)은 S.profile 저장값·명세서 공급자 바 자동 채움(stmtSupplierFor)이 그대로 쓰므로 DOM 은 남기고 hidden 만 준다. -->
+        <section class="card" hidden>
           <h2 class="card-title"><span data-i18n="profTitle">내 사업자 정보</span> <span class="title-small" data-i18n="profSub">명세서 공급자 칸에 들어가요</span></h2>
           <div class="prof-grid">
             <label class="fld"><span class="fld-l" data-i18n="pfBiz">상호</span><input class="input" id="profBiz" data-i18n-ph="phBiz" placeholder="예: ○○기업" maxlength="30"></label>

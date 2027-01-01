@@ -7966,9 +7966,9 @@
   }
   function salesColRole(c) {
     if (!c) return '';
-    if (c.key === K_SALES_CLIENT_COL) return 'client';
-    var roles = stmtColRoleMap();
-    return roles[c.key] || (c.extra ? '' : c.key);
+    /* 2027-01-01i: 고정 키가 아니라 지금 표시 중인 제목(역할) 우선 — [거래처] 슬롯 제목을 '월일'로 바꾸면 날짜 데이터가,
+       [월/일] 슬롯 제목을 '거래처'로 바꾸면 거래처 배지가 그 열에 온다 */
+    return stmtColRoleOf(c);
   }
   function salesExtraCols() {
     return stmtCols().filter(function (c) { return c.extra && !salesColRole(c); });
@@ -9005,12 +9005,13 @@
      스캔(OCR) 데이터가 제목에 맞는 칸으로 들어가게 한다. */
   var K_STMT_HEADS = PFX + 'stmtHeads';
   var STMT_BASE_COLS = ['date', 'item', 'spec', 'qty', 'price', 'supply', 'tax'];
-  var STMT_ROLES = ['date', 'item', 'spec', 'qty', 'price', 'supply', 'tax', 'vehicle', 'note', 'driver'];
+  var STMT_ROLES = ['date', 'client', 'item', 'spec', 'qty', 'price', 'supply', 'tax', 'vehicle', 'note', 'driver'];
   var STMT_HEAD_I18N = { date: 'thDate', item: 'thItem', spec: 'thSpecShort', qty: 'thQty', price: 'thPrice', supply: 'thSupply', tax: 'thTax' };
   var SALES_HEAD_I18N = { client: 'tblClient' };   /* 2027-01-01e: 매출 정리표에만 있는 맨 앞 열(거래처)의 기본 제목 */
   var STMT_HEAD_ALIAS = {
-    date: ['월/일', '날짜', '일자', '일시', 'date'],
-    item: ['품목', '상품', '제품', '작업', '작업내용', '내용', '내역', '항목', '품명', 'item', 'work', 'product', 'description'],
+    date: ['월일', '월/일', '날짜', '일자', '일시', 'date'],
+    client: ['거래처', '거래처명', '상호', '업체', '회사명', '회사', '고객', '고객사', 'client', 'customer', 'company', 'vendor'],
+    item: ['품목', '상품', '제품', '작업', '작업내용', '내용', '내역', '적요', '항목', '품명', 'item', 'work', 'product', 'description'],
     spec: ['규격', '단위', '규격/단위', '사이즈', '톤', '기종', 'spec', 'unit', 'size'],
     qty: ['수량', '시간', '작업시간', '실시간', '갯수', '개수', '시수', 'qty', 'quantity', 'hours', 'time'],
     price: ['단가', '요금', '시급', '판매가', 'price', 'rate'],
@@ -9100,6 +9101,12 @@
     if (!out.length) STMT_BASE_COLS.forEach(function (c) { out.push({ key: c, label: stmtHead(c), extra: false }); });
     return out;
   }
+  /* 2027-01-01i: 거래명세서의 열 = 매출 정리표와 같은 열 구성에서 '거래처' 역할 열만 뺀다(명세서 맨 위 'OO 귀중'이 거래처).
+     [거래처] 슬롯 제목을 '월일'로 바꿔 두면 그 열이 날짜 역할로 거래명세서에도 그대로 들어오고,
+     제목을 '거래처'로 바꾼 [월/일] 슬롯은 거래처 역할이라 명세서에서는 빠진다 */
+  function stmtDocCols() {
+    return salesCols().filter(function (c) { return stmtColRoleOf(c) !== 'client'; });
+  }
   function stmtHeadNorm(s) { return String(s || '').toLowerCase().replace(/[\s\/·._\-()\[\]]+/g, ''); }
   function stmtHeadRole(label, fallback) {
     var n = stmtHeadNorm(label);
@@ -9115,14 +9122,21 @@
     }
     return fallback || '';
   }
+  /* 2027-01-01i: 열의 데이터 역할 — 고정 슬롯(key)보다 지금 표시 중인 제목(label)이 표준 역할 동의어와 명확히 맞으면
+     그 제목의 역할을 우선한다. (예: [거래처] 슬롯 제목 '월일' → 날짜 열, [월/일] 슬롯 제목 '거래처' → 거래처 열) */
+  function stmtColRoleOf(c) {
+    if (!c) return '';
+    var key = String(c.key || '');
+    return stmtHeadRole(c.label, (key === K_SALES_CLIENT_COL) ? 'client' : (c.extra ? '' : key));
+  }
   function stmtColRoleMap() {
     var out = {};
-    stmtCols().forEach(function (c) { out[c.key] = stmtHeadRole(c.label, c.extra ? '' : c.key); });
+    salesCols().forEach(function (c) { out[c.key] = stmtColRoleOf(c); });
     return out;
   }
   function stmtHeadForRole(role) {
-    var cols = stmtCols();
-    for (var i = 0; i < cols.length; i++) if (stmtHeadRole(cols[i].label, cols[i].extra ? '' : cols[i].key) === role) return cols[i].label;
+    var cols = salesCols();
+    for (var i = 0; i < cols.length; i++) if (stmtColRoleOf(cols[i]) === role) return cols[i].label;
     return t(STMT_HEAD_I18N[role] || 'thItem');
   }
   function stmtAddExtraCol(label) {
@@ -9462,7 +9476,7 @@
       '</div>' + supRows.join('') + '</div>';
 
     /* 2027-01-01: 사용자가 바꾼 열 제목 + 추가한 열까지 표 머리글·본문에 반영 (제목 키워드로 역할 매칭) */
-    var cols = stmtCols();
+    var cols = stmtDocCols();   /* 2027-01-01i: 매출 정리표와 같은 제목·역할 매핑(거래처 역할 열만 제외) */
     var rolesByCol = stmtColRoleMap();
     var ncol = cols.length;
     var hasUnitCol = cols.some(function (cc) { return rolesByCol[cc.key] === 'spec'; });   /* 2027-01-01h: 단위 열이 있을 때만 수량 칸은 숫자만 */
@@ -10391,7 +10405,7 @@
         if (sup.bank) contactParts.push(t('prAccount') + ' ' + sup.bank);
         if (contactParts.length) supLines.push(contactParts.join(' | '));
 
-        var colsDef = stmtCols();
+        var colsDef = stmtDocCols();   /* 2027-01-01i: 미리보기·A4와 같은 열·역할 매핑 */
         var rolesByCol = stmtColRoleMap();
         var hasUnitColP = colsDef.some(function (cc) { return rolesByCol[cc.key] === 'spec'; });   /* 2027-01-01h */
         var ROLE_W = { date: 56, item: 290, spec: 90, qty: 60, price: 110, supply: 120, tax: 86, vehicle: 96, note: 150, driver: 96 };
@@ -10879,14 +10893,15 @@
       var row = document.querySelector('#supBody tr.is-editing');
       var inp = null;
       if (prefillBizName) {
-        /* 스캔 확인에서 넘어온 경우: 상호(거래처명) 칸이 폭 넓은 표의 안쪽에 있으므로 그 칸으로 가로 스크롤 */
-        var ins = document.querySelectorAll('#supBody tr.is-editing input');
-        if (ins && ins[1]) inp = ins[1];
+        /* 2027-01-01i: 스캔 확인 [거래처등록]에서 넘어오면 커서는 사업자등록번호가 아니라 상호(거래처명) 칸으로 —
+           상호 칸이 폭 넓은 표의 안쪽에 있으므로 그 칸으로 가로 스크롤하고, 미리 채워진 이름을 선택해 둔다 */
+        inp = document.querySelector('#supBody tr.is-editing input[aria-label="상호(거래처명)"]') || document.querySelector('#supBody tr.is-editing input.cell-in');
       } else {
         /* ＋ 추가: 첫 칸(구분)부터 순서대로 — 구분 선택칸에 초점 */
         inp = document.querySelector('#supBody tr.is-editing select.cell-in, #supBody tr.is-editing input.cell-in');
       }
       if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+      if (inp && prefillBizName) { try { inp.select(); } catch (eSel) {} }
       scrollToNode(row);
       var wrapS = document.querySelector('#supWrap');
       if (wrapS) wrapS.scrollLeft = 0;

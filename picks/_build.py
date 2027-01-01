@@ -2,8 +2,11 @@
 # -*- coding: utf-8 -*-
 """꿀템 추천 상품 모음 페이지 빌더 → gaeop-repo/picks/"""
 import html
+import json
 import os
+import re
 import shutil
+from datetime import datetime, timezone, timedelta
 from PIL import Image
 
 ROOT = "/workspace"
@@ -1401,7 +1404,36 @@ ALI = [
      "https://s.click.aliexpress.com/e/_c4clEuKp", "work/shorts-20261219-afternoon/ali-x8-fan.png"),
 ]
 
-CATS = ["전체", "정리·수납", "주방·욕실", "인테리어", "겨울·방한", "차량·생활", "뷰티·건강", "먹거리", "디지털·가전"]
+# 카테고리 필터 칩 순서 (기존 데이터 기준 — 데이터에만 있는 카테고리는 뒤에 자동으로 붙는다)
+PREF_CATS = ["주방·욕실", "정리·수납", "겨울·방한", "차량·생활", "뷰티·건강", "인테리어", "디지털·가전", "먹거리", "생활"]
+KIND_RANK = {"cu": 0, "ali": 1, "ssmw": 2}   # 같은 날짜 안에서는 쿠팡 → 알리 → 세상만물 순
+KIND_LABEL = {"cu": "쿠팡", "ali": "알리", "ssmw": "세상만물"}
+
+# 🧽 전용 모음 탭(태그) — 카테고리와 별개로 한 번에 모아 보는 묶음.
+# 새 상품을 여기에 넣는 법: ① 슬러그를 slugs 에 한 줄 추가  또는  ② 상품명에 match 낱말(행주·수세미·키친타월…)이 들어가면 자동으로 붙는다.
+TAGS = {
+    "hangju": {
+        "label": "🧽 행주 모음",
+        "text": "행주 모음",
+        "slugs": [
+            "scourer",                        # 스카치브라이트 제로 스크래치 스펀지 수세미 8개입
+            "spongedry",                     # 헤인느 올스텐 자동 물빠짐 수세미 거치대
+            "ali-microfiber-cleaning-cloths", # 극세사 청소 타월 25x25cm
+            "ali-stainless-washbasin-hook",   # 스테인리스 세면대 대야·행주 걸이
+            "ali-kitchen-glove-holder",       # 주방 고무장갑·행주 걸이 홀더
+            "ssmw-021",                       # 극세사 안경닦이 클리너 200매
+        ],
+        "match": ["행주", "수세미", "키친타월", "키친 타월", "청소포", "극세사 타월", "극세사타월", "극세사 청소", "극세사청소", "극세사 행주", "극세사행주"],
+    },
+}
+
+
+def tags_of(p):
+    """상품 하나에 붙는 태그 목록 (슬러그 지정 또는 상품명 낱말 매칭)."""
+    name = p[1]
+    return [k for k, t in TAGS.items() if (p[0] in t["slugs"]) or any(w in name for w in t["match"])]
+NUM_PATH = os.path.join(ROOT, "work/eomeona-picks/picks_numbers.json")
+TODAY = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
 
 
 def won(n):
@@ -1416,7 +1448,48 @@ def save_jpg(src, slug, size=500):
     return os.path.getsize(dest)
 
 
-def card(p, kind):
+def all_items():
+    items = []
+    for kind, arr in (("cu", CU), ("ali", ALI), ("ssmw", SSMW)):
+        for i, p in enumerate(arr):
+            items.append({"kind": kind, "p": p, "slug": p[0], "i": i})
+    return items
+
+
+def number_items(seed_dates=None):
+    """상품 번호는 한 번 붙으면 바뀌지 않는다(picks_numbers.json).
+    처음 만드는 상품은 날짜순(오래된 것 → 최신)으로 다음 번호를 받으므로, 최신 상품이 가장 큰 번호 = 맨 위."""
+    items = all_items()
+    db = None
+    for path in (NUM_PATH, os.path.join(OUT, "_numbers.json")):
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                db = json.load(f)
+            break
+    db = db or {"next": 1, "items": {}}
+    known = db.get("items") or {}
+    seed_dates = seed_dates or {}
+    for it in items:
+        info = known.get(it["slug"]) or {}
+        it["date"] = info.get("date") or seed_dates.get(it["slug"]) or TODAY
+        it["no"] = info.get("no")
+    new = [it for it in items if not it.get("no")]
+    new.sort(key=lambda it: (it["date"], KIND_RANK[it["kind"]], -it["i"]))
+    nxt = db.get("next") or (max([it["no"] for it in items if it.get("no")] or [0]) + 1)
+    for it in new:
+        it["no"] = nxt
+        nxt += 1
+    db["next"] = nxt
+    merged = dict(known)
+    for it in items:
+        merged[it["slug"]] = {"no": it["no"], "date": it["date"]}
+    db["items"] = merged
+    with open(NUM_PATH, "w", encoding="utf-8") as f:
+        json.dump(db, f, ensure_ascii=False, indent=0, sort_keys=True)
+    return items
+
+
+def card(p, kind, no, tags=None):
     naver = None
     if kind in ("cu", "ali"):
         slug, name, cat, disc, price, orig, badge, ship, link, _img = p
@@ -1427,88 +1500,102 @@ def card(p, kind):
         disc = orig = badge = ship = None
     e_name = html.escape(name)
     e_cat = html.escape(cat)
-    store = "알리에서 보기" if kind == "ali" else "쿠팡에서 보기"
-    # 세상만물(SSMW) 중 네이버 스마트스토어 URL이 있는 상품은 썸네일도 네이버로 연결
+    store = KIND_LABEL.get(kind, "쿠팡")
+    # 세상만물(SSMW) 중 네이버 스마트스토어 URL이 있는 상품은 썸네일도 네이버로 연결 (기존 동작 그대로)
     thumb_link = naver if (kind == "ssmw" and naver) else link
-    thumb_store = "네이버에서 보기" if (kind == "ssmw" and naver) else store
     parts = []
-    e_search = html.escape((name + " " + cat).lower())
-    parts.append(f'<article class="card" data-cat="{e_cat}" data-kind="{kind}" data-search="{e_search}" id="{slug}">')
-    parts.append(f'  <a class="thumb" href="{html.escape(thumb_link)}" rel="sponsored" aria-label="{e_name} {thumb_store}">')
-    parts.append(f'    <img src="img/{slug}.jpg" alt="{e_name}" width="500" height="500" loading="lazy" decoding="async">')
-    if kind in ("cu", "ali") and disc:
-        parts.append(f'    <span class="badge disc">{disc}%<small> 할인</small></span>')
-    elif badge:
-        parts.append(f'    <span class="badge disc low">{html.escape(badge)}</span>')
-    if kind == "ssmw":
-        parts.append('    <span class="badge own">세상만물 직접 판매</span>')
-    if ship and kind in ("cu", "ali"):
-        cls = "ship rocket" if ship == "로켓배송" else "ship"
-        icon = "🚀 " if ship == "로켓배송" else ""
-        parts.append(f'    <span class="badge {cls}">{icon}{html.escape(ship)}</span>')
-    parts.append('  </a>')
-    parts.append('  <div class="body">')
-    parts.append(f'    <p class="cat">{e_cat}</p>')
-    parts.append(f'    <h3 class="name">{e_name}</h3>')
+    tags = tags or []
+    tag_text = " ".join(TAGS[t]["text"] for t in tags)   # 예: "행주 모음"
+    e_search = html.escape((name + " " + cat + (" " + tag_text if tag_text else "")).lower())
+    parts.append(f'  <article class="card" id="{slug}" data-no="{no}" data-cat="{e_cat}" data-kind="{kind}" data-tags="{" ".join(tags)}" data-search="{e_search}">')
+    parts.append(f'    <a class="thumb" href="{html.escape(thumb_link)}" rel="sponsored" aria-label="{e_name} {store}에서 보기">')
+    parts.append(f'      <img src="img/{slug}.jpg" alt="{e_name}" width="168" height="168" loading="lazy" decoding="async">')
+    parts.append('    </a>')
+    parts.append('    <div class="body">')
+    meta = [f'<span class="no">#{no}</span>', f'<span class="cat">{e_cat}</span>', f'<span class="kind {kind}">{store}</span>']
+    if ship == "로켓배송":
+        meta.append('<span class="kind rocket">🚀로켓</span>')
+    parts.append('      <div class="meta">' + "".join(meta) + '</div>')
+    parts.append(f'      <h3 class="name" title="{e_name}">{e_name}</h3>')
     if kind in ("cu", "ali"):
+        ph = ""
         if disc:
-            parts.append(f'    <p class="price"><span class="pct">{disc}%</span><strong>{won(price)}</strong><span class="won">원</span></p>')
-        else:
-            parts.append(f'    <p class="price"><strong>{won(price)}</strong><span class="won">원</span></p>')
-        if orig:
-            parts.append(f'    <p class="orig">정가 <s>{won(orig)}원</s></p>')
-        else:
-            parts.append('    <p class="orig">&nbsp;</p>')
-        parts.append(f'    <a class="btn" href="{html.escape(link)}" rel="sponsored">{store} <span aria-hidden="true">→</span></a>')
+            ph += f'<span class="pct">{disc}%</span>'
+        ph += f'<strong>{won(price)}</strong><span class="won">원</span>'
+        if orig and len(won(price)) <= 6 and len(won(orig)) <= 6:
+            ph += f'<s class="orig">{won(orig)}원</s>'
     else:
-        parts.append(f'    <p class="price"><strong>{won(price)}</strong><span class="won">원</span></p>')
-        parts.append('    <p class="orig">무료배송</p>')
-        if naver:
-            parts.append('    <div class="btns">')
-            if link:
-                parts.append(f'      <a class="btn" href="{html.escape(link)}" rel="sponsored">쿠팡에서 보기 <span aria-hidden="true">→</span></a>')
-            parts.append(f'      <a class="btn naver" href="{html.escape(naver)}" rel="sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>')
-            parts.append('    </div>')
-        else:
-            parts.append(f'    <a class="btn" href="{html.escape(link)}" rel="sponsored">{store} <span aria-hidden="true">→</span></a>')
-    parts.append('  </div>')
-    parts.append('</article>')
+        ph = f'<strong>{won(price)}</strong><span class="won">원</span>'
+    foot = [f'<p class="price">{ph}</p>']
+    if kind == "ssmw" and naver and link:
+        foot.append(f'<a class="nbtn" href="{html.escape(naver)}" rel="sponsored" aria-label="{e_name} 네이버에서 보기">N</a>')
+    btn_href = link if link else naver
+    foot.append(f'<a class="btn" href="{html.escape(btn_href)}" rel="sponsored">상품 보러가기 <span class="ar" aria-hidden="true">→</span></a>')
+    parts.append('      <div class="foot">' + "".join(foot) + '</div>')
+    parts.append('    </div>')
+    parts.append('  </article>')
     return "\n".join(parts)
 
 
 def main():
-    total = 0
-    for p in CU:
-        total += save_jpg(p[9], p[0])
-    for p in ALI:
-        total += save_jpg(p[9], p[0])
-    for p in SSMW:
-        total += save_jpg(p[5], p[0], 600)
-    print("images total KB", total // 1024, "count", len(os.listdir(IMG)))
+    items = number_items(seed_dates=SEED_DATES)
+    # 이미지: 없는 것만 새로 만든다(이미 있는 대표이미지는 그대로 보존)
+    made = 0
+    for kind, arr, size in (("cu", CU, 500), ("ali", ALI, 500), ("ssmw", SSMW, 600)):
+        for p in arr:
+            if os.path.exists(os.path.join(IMG, p[0] + ".jpg")):
+                continue
+            save_jpg(p[5] if kind == "ssmw" else p[9], p[0], size)
+            made += 1
+    print("images new:", made, "count", len(os.listdir(IMG)))
 
-    cu_cards = "\n".join(card(p, "cu") for p in CU)
-    ali_cards = "\n".join(card(p, "ali") for p in ALI)
-    ssmw_cards = "\n".join(card(p, "ssmw") for p in SSMW)
+    items.sort(key=lambda it: -it["no"])   # 최신 번호가 맨 위 (내림차순)
+    cards_html = "\n".join(card(it["p"], it["kind"], it["no"], tags_of(it["p"])) for it in items)
+    total = len(items)
+
+    cat_count = {}
+    tag_count = {k: 0 for k in TAGS}
+    for it in items:
+        c = it["p"][2]
+        cat_count[c] = cat_count.get(c, 0) + 1
+        for k in tags_of(it["p"]):
+            tag_count[k] += 1
+    cats = [c for c in PREF_CATS if c in cat_count] + [c for c in cat_count if c not in PREF_CATS]
+    tag_chips = "".join(
+        f'<button type="button" class="chip chip-tag" data-tag="{k}">{html.escape(t["label"])} <span class="cc">{tag_count[k]}</span></button>'
+        for k, t in TAGS.items() if tag_count[k]
+    )
     chips = (
-        '<button type="button" class="chip on" data-cat="전체">전체</button>'
-        '<button type="button" class="chip chip-own" data-kind="ssmw">🛒 세상만물</button>'
+        f'<button type="button" class="chip on" data-cat="전체">전체 <span class="cc">{total}</span></button>'
+        + tag_chips
+        + f'<button type="button" class="chip chip-own" data-kind="ssmw">🛒 세상만물 <span class="cc">{len(SSMW)}</span></button>'
         + "".join(
-            f'<button type="button" class="chip" data-cat="{html.escape(c)}">{html.escape(c)}</button>'
-            for c in CATS if c != "전체"
+            f'<button type="button" class="chip" data-cat="{html.escape(c)}">{html.escape(c)} <span class="cc">{cat_count[c]}</span></button>'
+            for c in cats
         )
     )
 
-    page = TEMPLATE.replace("{{CHIPS}}", chips).replace("{{CU_CARDS}}", cu_cards).replace("{{ALI_CARDS}}", ali_cards).replace("{{SSMW_CARDS}}", ssmw_cards).replace("{{CU_COUNT}}", str(len(CU))).replace("{{ALI_COUNT}}", str(len(ALI))).replace("{{SSMW_COUNT}}", str(len(SSMW)))
+    page = TEMPLATE.replace("{{CHIPS}}", chips).replace("{{CARDS}}", cards_html).replace("{{TOTAL}}", str(total))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     # 📥 세상만물 소싱 후보 올리기 페이지 (관리부 8019 잠금 → 드라이브 소싱후보 폴더로 전송)
     with open(os.path.join(OUT, "sourcing.html"), "w", encoding="utf-8") as f:
         f.write(SOURCING_TEMPLATE)
-    # copy builder for the record
-    shutil.copy(os.path.abspath(__file__), os.path.join(OUT, "_build.py"))
+    # copy builder + 번호표 for the record
+    src_build = os.path.abspath(__file__)
+    dst_build = os.path.join(OUT, "_build.py")
+    if not (os.path.exists(dst_build) and os.path.samefile(src_build, dst_build)):
+        shutil.copy(src_build, dst_build)
+    if os.path.exists(NUM_PATH):
+        shutil.copy(NUM_PATH, os.path.join(OUT, "_numbers.json"))
     # OG 미리보기 이미지(노란 별 가방 아이콘) 복사
-    shutil.copy(os.path.join(ROOT, "work/eomeona-picks/og-starbag.jpg"), os.path.join(IMG, "og-starbag.jpg"))
-    print("wrote", os.path.join(OUT, "index.html"), len(page), "chars")
+    og_src = os.path.join(ROOT, "work/eomeona-picks/og-starbag.jpg")
+    if os.path.exists(og_src):
+        shutil.copy(og_src, os.path.join(IMG, "og-starbag.jpg"))
+    print("wrote", os.path.join(OUT, "index.html"), len(page), "chars", total, "items")
+
+
+SEED_DATES = {"acvsoda": "2026-12-21", "ahc": "2026-12-19", "aimiri-dress": "2026-12-20", "ali-baseus": "2026-12-19", "ali-baseus-mc2": "2026-12-20", "ali-doco-dryer": "2026-12-21", "ali-easylife-shelf": "2026-12-22", "ali-fan-dust-brush": "2026-12-26", "ali-hagibis-cable": "2026-12-21", "ali-hagibis-magcable": "2026-12-23", "ali-handmassager": "2026-12-20", "ali-hanging-cup-drying-rack": "2026-12-29", "ali-heatforce-hotpack": "2026-12-22", "ali-ilmh-harness-cloth-tape": "2026-12-26", "ali-ilmh-leg-shortening-clip": "2026-12-25", "ali-kitchen-glove-holder": "2026-12-27", "ali-lmetjma-grater": "2026-12-22", "ali-magnetic-curtain-clips": "2026-12-28", "ali-microfiber-cleaning-cloths": "2026-12-27", "ali-miniheater": "2026-12-20", "ali-monster-double-sided-tape": "2026-12-25", "ali-mornwell-water-flosser-d52": "2026-12-25", "ali-motion-sensor-led-light": "2026-12-27", "ali-relaxerly-eyemask": "2026-12-21", "ali-reusable-carpet-antislip-pads": "2026-12-28", "ali-scale-storage-rack": "2026-12-26", "ali-self-squeeze-desktop-mop": "2026-12-24", "ali-silicone-shampoo-brush": "2026-12-24", "ali-stainless-chopstick-holder": "2026-12-29", "ali-stainless-drain-basket-hanging": "2026-12-28", "ali-stainless-washbasin-hook": "2026-12-29", "ali-tetricar-wiper": "2026-12-21", "ali-toilet-tablet": "2026-12-23", "ali-toocki-cable": "2026-12-22", "ali-traceless-elastic-belt": "2026-12-26", "ali-u-shaped-slipper-rack": "2026-12-28", "ali-ugreen": "2026-12-20", "ali-ugreen-dual-hdmi-hub": "2026-12-25", "ali-ugreen-wireless-mouse-bt5": "2026-12-27", "ali-vention-10000-powerbank": "2026-12-24", "ali-wanmei-comb": "2026-12-23", "ali-wheeled-laundry-storage-cart": "2026-12-29", "ali-wrist-guard": "2026-12-23", "ali-x8": "2026-12-19", "ali-y03-gps-hud": "2026-12-24", "aroundview-360-4pcs": "2026-12-24", "artilume-u1": "2026-12-23", "atojet": "2026-12-22", "aurzen-zip-tri-fold-projector": "2026-12-30", "backbrace": "2026-12-19", "band": "2026-12-19", "barleytea": "2026-12-23", "benetton-kids-gloves": "2026-12-23", "blackyak-p-cg-long-padding": "2026-12-26", "brown-premium-yellow-wipes-72-10": "2026-12-27", "camera-detector-door-alarm": "2026-12-30", "cartrash": "2026-12-21", "cetaphil": "2026-12-21", "changan-combi-blind": "2026-12-25", "christmasballoon": "2026-12-19", "chungseong-hotpack-160-30": "2026-12-26", "closetbox": "2026-12-21", "coke": "2026-12-19", "commet-titanium-frying-pan-28": "2026-12-28", "cornerrack": "2026-12-21", "cosmeticturn": "2026-12-21", "crinstick": "2026-12-20", "cushion": "2026-12-19", "debobbler": "2026-12-22", "deexis-length-finisher-squeegee": "2026-12-27", "dentibon-giorno-toothbrush-16": "2026-12-28", "doble-antibacterial-cutting-board-salmon": "2026-12-29", "dodain-soundbooth-60": "2026-12-25", "draftfilm": "2026-12-21", "drainkit": "2026-12-21", "duet-karaoke-mic": "2026-12-24", "duracell-aaa-20": "2026-12-26", "earmuff": "2026-12-21", "electricblanket": "2026-12-19", "enegon-aaa-usbc": "2026-12-24", "febreze": "2026-12-19", "fineart-padding": "2026-12-20", "footfile": "2026-12-21", "footwarmer": "2026-12-19", "freelabel-cordless-vacuum-airgun-ls3000": "2026-12-29", "fridgebox": "2026-12-21", "frostcover": "2026-12-21", "gatkimchi": "2026-12-19", "georgia-latte-coffee-470-24": "2026-12-28", "ginger": "2026-12-19", "gloves": "2026-12-19", "gmktec-nucbox-k12-r7h255-16-512gb": "2026-12-30", "gobo-logo-light-waterproof": "2026-12-24", "gomtang": "2026-12-19", "grayhair": "2026-12-19", "haenuihome-ricebox-320-5": "2026-12-26", "hairsentic-seamless-hair-ties-500": "2026-12-29", "handcream": "2026-12-19", "hanpyeong-nonslip-hanger-30": "2026-12-27", "haraz-argan-oil-hair-serum-100": "2026-12-27", "heatunderwear": "2026-12-21", "hera-homme-blue-essence-2set": "2026-12-29", "highmoon": "2026-12-22", "homeplanet-ptc-tower-heater": "2026-12-25", "homluxbox": "2026-12-20", "hotinsole": "2026-12-21", "hotpack": "2026-12-21", "humidifier": "2026-12-20", "idiyeo-coffee-mix-goldblend-100": "2026-12-29", "illiyoon": "2026-12-21", "innovalance-insole": "2026-12-23", "jecker-oil-pump": "2026-12-25", "kimyoungjoo-winter-golf-pants-mp31": "2026-12-29", "kirue-folding-box-4t": "2026-12-25", "kitchenmat": "2026-12-21", "kkotnara-sunsu-signature-3ply-27m-30": "2026-12-28", "kneebrace": "2026-12-21", "knifesharpener": "2026-12-19", "knit": "2026-12-19", "laifen-t1-pro-shaver": "2026-12-25", "laserergloves": "2026-12-23", "laserre-winter-fleece-balaclava": "2026-12-28", "laundry": "2026-12-19", "lifecombine-mens-belt-1plus1": "2026-12-28", "lintroller": "2026-12-21", "locknlock": "2026-12-21", "lunchbox": "2026-12-19", "lunchgim": "2026-12-22", "magsafe": "2026-12-21", "marienmay-eye-cream-set": "2026-12-26", "mask": "2026-12-22", "maskra": "2026-12-19", "merge-first-pen-eyeliner-coffee-bean-2": "2026-12-29", "mindknit": "2026-12-19", "minisforum-g1-pro-minipc": "2026-12-25", "minix-dishwasher-pro": "2026-12-24", "moadun-sleep-mask": "2026-12-26", "mobidian-drive7-carpaly": "2026-12-25", "moodtech-heater": "2026-12-23", "mothershome-memoryfoam-bathmat": "2026-12-28", "multtabbox": "2026-12-21", "neckwarmer": "2026-12-19", "newcare": "2026-12-19", "nitrilegloves": "2026-12-19", "normalife-dryingrack": "2026-12-24", "onmade-socks": "2026-12-23", "paran-cansimmer": "2026-12-24", "persil-discs": "2026-12-23", "petbath": "2026-12-20", "peunklin-drain-cleaner-1-5l": "2026-12-28", "pgytech-createmate": "2026-12-24", "pigeon-dryer-sheet-yellow-mimosa-120": "2026-12-28", "piji-moraxella-laundry-detergent": "2026-12-26", "pillow": "2026-12-19", "pinkfact": "2026-12-22", "potclip": "2026-12-21", "privacyfilm": "2026-12-19", "quiltpad": "2026-12-22", "razor": "2026-12-19", "remong-allergy-care-blanket-set": "2026-12-29", "rookiegloves": "2026-12-20", "rorobel-spray": "2026-12-23", "sanitizer": "2026-12-19", "scourer": "2026-12-23", "senka": "2026-12-23", "sesameoil": "2026-12-20", "shinil-quartz-heater-seh-sy800cp": "2026-12-26", "shopcart": "2026-12-21", "showerfilter": "2026-12-21", "siliconetape": "2026-12-22", "siluna-x8": "2026-12-23", "sinkshelf": "2026-12-19", "slidebox": "2026-12-22", "slimdrawer": "2026-12-21", "slippers": "2026-12-21", "so-spray-gun": "2026-12-24", "softener": "2026-12-19", "soymilk": "2026-12-19", "spongedry": "2026-12-21", "spoon": "2026-12-19", "ssmw-01": "2026-12-19", "ssmw-014": "2026-12-20", "ssmw-015": "2026-12-20", "ssmw-016": "2026-12-20", "ssmw-017": "2026-12-21", "ssmw-018": "2026-12-22", "ssmw-019": "2026-12-22", "ssmw-02": "2026-12-19", "ssmw-020": "2026-12-22", "ssmw-021": "2026-12-22", "ssmw-022": "2026-12-23", "ssmw-024": "2026-12-23", "ssmw-025": "2026-12-23", "ssmw-026": "2026-12-23", "ssmw-027": "2026-12-23", "ssmw-028": "2026-12-23", "ssmw-029": "2026-12-23", "ssmw-03": "2026-12-19", "ssmw-030": "2026-12-23", "ssmw-031": "2026-12-23", "ssmw-032": "2026-12-24", "ssmw-033": "2026-12-24", "ssmw-034": "2026-12-24", "ssmw-035": "2026-12-25", "ssmw-036": "2026-12-25", "ssmw-037": "2026-12-25", "ssmw-038": "2026-12-26", "ssmw-039": "2026-12-26", "ssmw-04": "2026-12-19", "ssmw-040": "2026-12-26", "ssmw-041": "2026-12-27", "ssmw-042": "2026-12-27", "ssmw-043": "2026-12-27", "ssmw-044": "2026-12-28", "ssmw-045": "2026-12-28", "ssmw-046": "2026-12-28", "ssmw-047": "2026-12-28", "ssmw-048": "2026-12-28", "ssmw-049": "2026-12-28", "ssmw-05": "2026-12-19", "ssmw-050": "2026-12-28", "ssmw-051": "2026-12-28", "ssmw-052": "2026-12-28", "ssmw-053": "2026-12-28", "ssmw-054": "2026-12-28", "ssmw-055": "2026-12-28", "ssmw-056": "2026-12-28", "ssmw-057": "2026-12-28", "ssmw-058": "2026-12-28", "ssmw-059": "2026-12-28", "ssmw-06": "2026-12-19", "ssmw-060": "2026-12-28", "ssmw-061": "2026-12-28", "ssmw-062": "2026-12-28", "ssmw-063": "2026-12-28", "ssmw-064": "2026-12-28", "ssmw-065": "2026-12-28", "ssmw-066": "2026-12-28", "ssmw-067": "2026-12-28", "ssmw-068": "2026-12-28", "ssmw-069": "2026-12-28", "ssmw-07": "2026-12-19", "ssmw-070": "2026-12-28", "ssmw-071": "2026-12-28", "ssmw-072": "2026-12-28", "ssmw-073": "2026-12-28", "ssmw-074": "2026-12-28", "ssmw-075": "2026-12-28", "ssmw-076": "2026-12-28", "ssmw-077": "2026-12-28", "ssmw-078": "2026-12-28", "ssmw-079": "2026-12-28", "ssmw-08": "2026-12-19", "ssmw-080": "2026-12-28", "ssmw-081": "2026-12-28", "ssmw-082": "2026-12-28", "ssmw-083": "2026-12-28", "ssmw-084": "2026-12-28", "ssmw-085": "2026-12-28", "ssmw-086": "2026-12-28", "ssmw-087": "2026-12-28", "ssmw-088": "2026-12-28", "ssmw-089": "2026-12-28", "ssmw-09": "2026-12-19", "ssmw-090": "2026-12-28", "ssmw-091": "2026-12-28", "ssmw-092": "2026-12-28", "ssmw-093": "2026-12-28", "ssmw-094": "2026-12-28", "ssmw-095": "2026-12-28", "ssmw-096": "2026-12-28", "ssmw-097": "2026-12-28", "ssmw-098": "2026-12-28", "ssmw-099": "2026-12-28", "ssmw-10": "2026-12-19", "ssmw-100": "2026-12-28", "ssmw-101": "2026-12-28", "ssmw-102": "2026-12-28", "ssmw-103": "2026-12-28", "ssmw-104": "2026-12-28", "ssmw-105": "2026-12-28", "ssmw-106": "2026-12-28", "ssmw-107": "2026-12-28", "ssmw-108": "2026-12-28", "ssmw-109": "2026-12-28", "ssmw-11": "2026-12-19", "ssmw-110": "2026-12-28", "ssmw-111": "2026-12-28", "ssmw-112": "2026-12-28", "ssmw-113": "2026-12-28", "ssmw-114": "2026-12-28", "ssmw-115": "2026-12-28", "ssmw-116": "2026-12-28", "ssmw-117": "2026-12-28", "ssmw-118": "2026-12-28", "ssmw-119": "2026-12-28", "ssmw-120": "2026-12-28", "ssmw-121": "2026-12-28", "ssmw-122": "2026-12-28", "ssmw-123": "2026-12-28", "ssmw-124": "2026-12-28", "ssmw-125": "2026-12-28", "ssmw-126": "2026-12-28", "ssmw-127": "2026-12-28", "ssmw-128": "2026-12-28", "ssmw-129": "2026-12-28", "ssmw-130": "2026-12-28", "ssmw-131": "2026-12-28", "ssmw-132": "2026-12-28", "ssmw-133": "2026-12-28", "ssmw-134": "2026-12-28", "ssmw-135": "2026-12-28", "ssmw-136": "2026-12-28", "ssmw-137": "2026-12-28", "ssmw-138": "2026-12-28", "ssmw-139": "2026-12-28", "ssmw-140": "2026-12-28", "ssmw-141": "2026-12-28", "ssmw-142": "2026-12-28", "ssmw-143": "2026-12-28", "ssmw-144": "2026-12-28", "ssmw-145": "2026-12-28", "ssmw-146": "2026-12-28", "ssmw-147": "2026-12-28", "ssmw-148": "2026-12-28", "ssmw-149": "2026-12-28", "ssmw-150": "2026-12-28", "ssmw-151": "2026-12-28", "ssmw-152": "2026-12-28", "ssmw-153": "2026-12-28", "ssmw-154": "2026-12-28", "ssmw-155": "2026-12-28", "ssmw-156": "2026-12-28", "ssmw-157": "2026-12-28", "ssmw-158": "2026-12-28", "ssmw-159": "2026-12-28", "ssmw-160": "2026-12-28", "ssmw-161": "2026-12-28", "ssmw-162": "2026-12-28", "ssmw-163": "2026-12-28", "ssmw-164": "2026-12-28", "ssmw-165": "2026-12-28", "ssmw-166": "2026-12-28", "ssmw-167": "2026-12-28", "ssmw-168": "2026-12-28", "ssmw-169": "2026-12-28", "ssmw-170": "2026-12-28", "ssmw-171": "2026-12-28", "ssmw-172": "2026-12-28", "ssmw-173": "2026-12-28", "ssmw-174": "2026-12-28", "ssmw-175": "2026-12-28", "ssmw-176": "2026-12-28", "ssmw-177": "2026-12-28", "ssmw-178": "2026-12-28", "ssmw-179": "2026-12-28", "ssmw-180": "2026-12-28", "ssmw-181": "2026-12-28", "ssmw-182": "2026-12-28", "ssmw-183": "2026-12-28", "ssmw-184": "2026-12-28", "ssmw-185": "2026-12-28", "ssmw-186": "2026-12-28", "ssmw-187": "2026-12-28", "ssmw-188": "2026-12-28", "ssmw-189": "2026-12-28", "ssmw-190": "2026-12-28", "ssmw-191": "2026-12-28", "ssmw-192": "2026-12-28", "ssmw-193": "2026-12-28", "ssmw-194": "2026-12-28", "ssmw-195": "2026-12-28", "ssmw-196": "2026-12-28", "ssmw-197": "2026-12-28", "ssmw-198": "2026-12-28", "ssmw-199": "2026-12-28", "ssmw-200": "2026-12-28", "ssmw-201": "2026-12-28", "ssmw-202": "2026-12-28", "ssmw-203": "2026-12-28", "ssmw-204": "2026-12-28", "ssmw-205": "2026-12-28", "ssmw-206": "2026-12-28", "ssmw-207": "2026-12-28", "ssmw-208": "2026-12-28", "ssmw-209": "2026-12-28", "ssmw-210": "2026-12-28", "ssmw-211": "2026-12-28", "ssmw-212": "2026-12-28", "ssmw-213": "2026-12-28", "ssmw-214": "2026-12-28", "ssmw-215": "2026-12-28", "ssmw-216": "2026-12-28", "ssmw-217": "2026-12-28", "ssmw-218": "2026-12-28", "ssmw-219": "2026-12-28", "ssmw-220": "2026-12-28", "ssmw-221": "2026-12-28", "ssmw-222": "2026-12-28", "ssmw-223": "2026-12-28", "ssmw-224": "2026-12-28", "ssmw-225": "2026-12-28", "ssmw-226": "2026-12-28", "ssmw-227": "2026-12-28", "ssmw-228": "2026-12-28", "ssmw-229": "2026-12-28", "ssmw-230": "2026-12-28", "ssmw-231": "2026-12-28", "ssmw-232": "2026-12-28", "ssmw-233": "2026-12-28", "ssmw-234": "2026-12-28", "ssmw-235": "2026-12-28", "ssmw-236": "2026-12-28", "ssmw-237": "2026-12-28", "ssmw-238": "2026-12-28", "ssmw-239": "2026-12-28", "ssmw-240": "2026-12-28", "ssmw-241": "2026-12-28", "ssmw-242": "2026-12-28", "ssmw-243": "2026-12-28", "ssmw-244": "2026-12-28", "sujebi": "2026-12-21", "sway-dishwasher-capsule-lemon-55": "2026-12-26", "tamsa-star-paper-cup-185-1000": "2026-12-29", "tangerine": "2026-12-19", "thousta-leg-massager": "2026-12-24", "titanwork-winter-mask": "2026-12-25", "toesliving-steel-storage-rack-black-a": "2026-12-29", "toreta-ion-drink-500-24": "2026-12-28", "travelbag": "2026-12-22", "trunkbox": "2026-12-21", "tsubaki": "2026-12-20", "unicore-cream": "2026-12-20", "vacupack": "2026-12-21", "vacuum": "2026-12-19", "velvetblanket": "2026-12-21", "vinylbag": "2026-12-23", "washtub": "2026-12-21", "waterprooftape": "2026-12-19", "wilco-stand": "2026-12-21", "windvinyl": "2026-12-19", "wintercap": "2026-12-21", "wireless-electric-knife-sharpener": "2026-12-26", "workpants": "2026-12-19", "xiaomi-redmi-watch6": "2026-12-25", "xmasball": "2026-12-21", "zitis-double-travel-neck-pillow": "2026-12-27"}
 
 
 TEMPLATE = r'''<!DOCTYPE html>
@@ -1516,151 +1603,161 @@ TEMPLATE = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🛒 꿀템 추천 상품 모음 | 쿠팡 꿀템·세상만물</title>
-<meta name="description" content="꿀템(@chahyun_pick26)이 직접 골라 소개하는 가성비 생활 꿀템 모음. 쿠팡 파트너스 추천 상품과 세상만물 직접 판매 상품을 한눈에 보세요.">
-<meta name="theme-color" content="#e8452c">
+<title>차현픽 · 매일 생활꿀템 모음 | 쿠팡 꿀템·세상만물</title>
+<meta name="description" content="차현픽이 매일 골라 소개하는 가성비 생활꿀템 모음. 번호(1~{{TOTAL}})나 상품명으로 바로 찾아보고 쿠팡 파트너스 추천 상품·세상만물 직접 판매 상품을 한눈에 보세요.">
+<meta name="theme-color" content="#faf3e6">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="꿀템 추천 상품 모음">
-<meta property="og:title" content="🛒 꿀템 추천 상품 모음 | 쿠팡 꿀템·세상만물">
-<meta property="og:description" content="매일 아침·저녁, 직접 써 보거나 입소문 난 가성비 생활 꿀템만 골라 담았어요. 쿠팡·알리 추천 상품과 세상만물 직접 판매 상품까지 한눈에 보세요.">
+<meta property="og:site_name" content="차현픽 · 매일 생활꿀템 모음">
+<meta property="og:title" content="차현픽 · 매일 생활꿀템 모음 | 쿠팡 꿀템·세상만물">
+<meta property="og:description" content="매일 아침·저녁, 직접 써 보거나 입소문 난 가성비 생활 꿀템만 번호순으로 골라 담았어요. 번호나 상품명으로 바로 찾아보세요.">
 <meta property="og:url" content="https://kch56330-art.github.io/gaeop/picks/">
 <meta property="og:image" content="https://kch56330-art.github.io/gaeop/picks/img/og-starbag.jpg">
 <meta property="og:image:width" content="900">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="꿀템 추천 상품 모음 - 노란 별 가방 아이콘">
+<meta property="og:image:alt" content="차현픽 - 노란 별 가방 아이콘">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🛒 꿀템 추천 상품 모음 | 쿠팡 꿀템·세상만물">
-<meta name="twitter:description" content="매일 아침·저녁, 직접 써 보거나 입소문 난 가성비 생활 꿀템만 골라 담았어요.">
+<meta name="twitter:title" content="차현픽 · 매일 생활꿀템 모음 | 쿠팡 꿀템·세상만물">
+<meta name="twitter:description" content="매일 아침·저녁, 가성비 생활 꿀템만 골라 담았어요. 번호·상품명으로 바로 검색!">
 <meta name="twitter:image" content="https://kch56330-art.github.io/gaeop/picks/img/og-starbag.jpg">
 <link rel="canonical" href="https://kch56330-art.github.io/gaeop/picks/">
 <style>
 :root{
-  --accent:#e8452c; --accent-d:#c7341d; --ink:#16181d; --sub:#6b7280;
-  --line:#e6e8ee; --bg:#f3f5f8; --card:#ffffff; --rocket:#1d6ff2; --gold:#ffd43b;
+  --accent:#e8452c; --accent-d:#c7341d; --ink:#17181c; --sub:#7a7f8a;
+  --line:#efe4cf; --cream:#faf3e6; --card:#ffffff; --rocket:#1d6ff2; --gold:#b8860b; --green:#03c75a;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
 html,body{margin:0; padding:0}
 body{
-  background:var(--bg); color:var(--ink); line-height:1.45;
+  background:var(--cream); color:var(--ink); line-height:1.45;
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
   word-break:keep-all; -webkit-text-size-adjust:100%;
 }
 a{color:inherit; text-decoration:none}
 img{display:block; max-width:100%}
-.wrap{max-width:1120px; margin:0 auto; padding:0 12px}
+.page{max-width:560px; margin:0 auto; background:var(--cream); min-height:100vh; position:relative; padding-bottom:24px}
+@media(min-width:640px){body{background:#efe4cc} .page{box-shadow:0 0 40px rgba(90,60,10,.10)}}
+.wrap{padding:0 12px}
 
-/* 헤더 */
-.hero{background:linear-gradient(155deg,#ff6a3d 0%,#e8452c 55%,#c7341d 100%); color:#fff; padding:26px 0 22px}
-.hero h1{margin:0; font-size:26px; font-weight:900; letter-spacing:-.5px; display:flex; align-items:center; gap:8px}
-.hero p{margin:8px 0 0; font-size:14.5px; opacity:.95; line-height:1.55}
-.hero .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
-.hero .links a{display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
-  color:#fff; font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px}
-.hero .links a:active{background:rgba(255,255,255,.3)}
-.notice{margin:14px 0 0; background:rgba(0,0,0,.16); border-radius:10px; padding:9px 12px; font-size:12.5px; line-height:1.5}
+/* 상단 프로필 (인포크 스타일) */
+.profile{text-align:center; padding:0 16px 4px; background:linear-gradient(180deg,#fff1cf 0%,#fdeac2 52%,var(--cream) 100%)}
+.profile .cover{height:62px; margin:0 -16px; border-radius:0 0 28px 28px;
+  background:linear-gradient(135deg,#ffc24d 0%,#ff9233 55%,#f4653a 100%)}
+.profile .avatar{width:86px; height:86px; border-radius:50%; margin:-45px auto 0; border:4px solid #fff; background:#fff;
+  object-fit:cover; box-shadow:0 6px 18px rgba(150,90,0,.20)}
+.pname{margin:8px 0 0; font-size:24px; font-weight:900; letter-spacing:-.6px}
+.ptag{margin:2px 0 0; font-size:15px; font-weight:800; color:#6b5326; letter-spacing:-.3px}
+.pdesc{margin:6px 0 0; font-size:12.5px; color:#927c57; line-height:1.5}
+.plinks{display:flex; justify-content:center; gap:7px; margin-top:10px; flex-wrap:wrap}
+.plinks a{display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid #f2e2c0; border-radius:999px;
+  font-size:12.5px; font-weight:800; padding:7px 12px; color:#4d3d1c; box-shadow:0 1px 2px rgba(120,80,0,.07)}
+.plinks a:active{background:#fff8e8}
+.fc-top{margin:12px 0 0; font-size:11px; color:#8c7550; line-height:1.5; background:#fff8e6; border:1px solid #f1e1bd;
+  border-radius:12px; padding:8px 10px; text-align:left}
 
-/* 필터(검색 + 카테고리 칩) */
-.filters{position:sticky; top:0; z-index:20; background:rgba(243,245,248,.95); backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 0 0}
+/* 상단 고정 검색창 + 카테고리 칩 */
+.sticky{position:sticky; top:0; z-index:30; background:rgba(250,243,230,.94); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px); padding:10px 0 6px; box-shadow:0 8px 16px -12px rgba(120,90,20,.45)}
 .searchrow{position:relative; display:flex; align-items:center}
-.searchrow input{width:100%; border:1px solid var(--line); background:#fff; color:var(--ink); font-family:inherit;
-  font-size:15px; padding:11px 40px 11px 38px; border-radius:12px; outline:none}
-.searchrow input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,69,44,.12)}
-.searchrow .ico{position:absolute; left:12px; font-size:15px; pointer-events:none}
-.searchrow .clr{position:absolute; right:6px; border:0; background:transparent; color:var(--sub); font-size:16px;
-  padding:8px 10px; cursor:pointer; display:none}
+.searchrow input{width:100%; border:1px solid #f0e0bf; background:#fff; color:var(--ink); font-family:inherit;
+  font-size:15.5px; font-weight:700; padding:13px 44px 13px 42px; border-radius:999px; outline:none;
+  box-shadow:0 2px 10px rgba(120,90,20,.08)}
+.searchrow input::placeholder{color:#b3a488; font-weight:600}
+.searchrow input::-webkit-search-cancel-button{display:none}
+.searchrow input:focus{border-color:#f0a83a; box-shadow:0 0 0 3px rgba(240,168,58,.24)}
+.searchrow .ico{position:absolute; left:15px; font-size:15px; pointer-events:none}
+.searchrow .clr{position:absolute; right:6px; border:0; background:transparent; color:var(--sub); font-size:15px;
+  padding:9px 11px; cursor:pointer; display:none; border-radius:999px}
 .searchrow .clr.show{display:block}
-.chips{display:flex; gap:8px; overflow-x:auto; padding:9px 0 9px; scrollbar-width:none}
+.chips{display:flex; gap:7px; overflow-x:auto; padding:9px 12px 3px; margin:0 -12px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#39404d; font-size:14px; font-weight:700;
-  padding:8px 14px; border-radius:999px; cursor:pointer; font-family:inherit}
-.chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
-.chip-own.on{background:#b8860b; border-color:#b8860b; color:#fff}
-.cta-search{display:flex; align-items:center; justify-content:center; gap:6px; margin:14px 0 0; padding:16px 14px;
-  background:linear-gradient(135deg,#1d6ff2 0%,#1558c7 100%); color:#fff; font-size:17px; font-weight:900; letter-spacing:-.3px;
-  border-radius:14px; box-shadow:0 3px 0 #0f3f94; text-align:center; line-height:1.35}
-.cta-search:active{transform:translateY(1px); box-shadow:0 2px 0 #0f3f94}
-.cta-search small{display:block; font-size:12px; font-weight:700; opacity:.92; margin-top:2px}
-/* 하단 CTA */
-.cta-foot{margin:26px 0 0; padding:22px 16px 20px; background:#fff; border:1px solid var(--line); border-radius:16px; text-align:center;
-  box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.06)}
-.cta-foot .cta-title{margin:0; font-size:19px; font-weight:900; letter-spacing:-.4px}
-.cta-foot .cta-desc{margin:6px 0 0; font-size:13.5px; color:var(--sub); line-height:1.5}
-.cta-foot .cta-search{margin:14px auto 0; max-width:440px}
-.resultline{margin:12px 0 0; font-size:13px; color:var(--sub); font-weight:700; display:none}
+.chip{flex:0 0 auto; border:1px solid #eddfc0; background:#fff; color:#4b4231; font-size:13.5px; font-weight:800;
+  padding:8px 12px; border-radius:999px; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:4px}
+.chip .cc{font-size:11px; font-weight:800; color:#b0a288}
+.chip.on{background:#2b2415; border-color:#2b2415; color:#fff}
+.chip.on .cc{color:#e6d7b8}
+.chip-own.on{background:var(--gold); border-color:var(--gold); color:#fff}
+.chip-own.on .cc{color:#fff3c4}
+.chip-tag{border-color:#bfe3c8; background:#f3fbf5; color:#14622f}
+.chip-tag.on{background:#15803d; border-color:#15803d; color:#fff}
+.chip-tag.on .cc{color:#d6f5de}
+.resultline{display:none; margin:12px 2px 0; font-size:13px; color:#7a5b17; font-weight:800}
 .resultline.show{display:block}
-.empty{display:none; text-align:center; padding:56px 12px; color:var(--sub); font-size:15px; font-weight:700; line-height:1.7}
+.empty{display:none; text-align:center; padding:46px 12px; color:#8a7a5c; font-size:15px; font-weight:800; line-height:1.7}
 .empty.show{display:block}
+.empty a{display:inline-block; margin-top:10px; background:var(--accent); color:#fff; font-size:14px; font-weight:900;
+  padding:11px 16px; border-radius:999px; box-shadow:0 2px 0 var(--accent-d)}
 
-/* 섹션 */
-section{padding:20px 0 4px}
-.sec-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 4px}
-.sec-head h2{margin:0; font-size:20px; font-weight:900; letter-spacing:-.4px}
-.sec-head .cnt{font-size:13px; color:var(--sub); font-weight:700}
-.sec-desc{margin:0 0 12px; font-size:13.5px; color:var(--sub); line-height:1.55}
-.sec-own .sec-head h2 .tag{display:inline-block; background:var(--gold); color:#3a2b00; font-size:12px; font-weight:900;
-  padding:3px 8px; border-radius:6px; vertical-align:middle; margin-right:6px}
+.listhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:14px 2px 8px;
+  font-size:12.5px; color:#8a7a5c; font-weight:800}
+.listhead b{color:#2b2415; font-size:14px}
+.listhead.off{display:none}
+.listhead .rh{font-weight:700; color:#a3936f}
 
-/* 상품 그리드 */
-.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}}
-.card{background:var(--card); border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
-  box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.06)}
+/* 번호 카드 리스트 */
+.list{display:flex; flex-direction:column; gap:9px}
+.card{display:flex; align-items:center; gap:11px; background:var(--card); border-radius:20px; padding:10px;
+  box-shadow:0 1px 2px rgba(120,90,20,.06), 0 8px 18px -12px rgba(120,90,20,.28)}
 .card.hide{display:none}
-.thumb{position:relative; display:block; aspect-ratio:1/1; background:#fff; overflow:hidden}
+.thumb{position:relative; flex:0 0 auto; width:84px; height:84px; border-radius:16px; overflow:hidden; background:#f6efe0; display:block}
 .thumb img{width:100%; height:100%; object-fit:cover}
-.badge{position:absolute; font-weight:900; letter-spacing:-.3px; white-space:nowrap}
-.badge.disc{top:8px; left:8px; background:var(--accent); color:#fff; font-size:20px; line-height:1;
-  padding:6px 9px 6px 10px; border-radius:10px; box-shadow:0 2px 6px rgba(200,40,20,.35)}
-.badge.disc small{font-size:11.5px; font-weight:800; margin-left:1px}
-.badge.disc.low{font-size:14px; padding:7px 10px}
-.badge.ship{bottom:8px; left:8px; background:#111827; color:#fff; font-size:11.5px; padding:4px 8px; border-radius:999px}
-.badge.ship.rocket{background:var(--rocket)}
-.badge.own{top:8px; left:8px; background:var(--gold); color:#3a2b00; font-size:11.5px; padding:5px 8px; border-radius:8px}
-
-.body{display:flex; flex-direction:column; flex:1; padding:10px 10px 12px; gap:2px}
-.cat{margin:0; font-size:11px; font-weight:800; color:var(--accent); letter-spacing:-.1px}
-.name{margin:0; font-size:14px; font-weight:700; line-height:1.38; letter-spacing:-.2px;
-  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:2.76em}
-.price{margin:6px 0 0; display:flex; align-items:baseline; gap:3px; flex-wrap:wrap}
-.price .pct{color:var(--accent); font-weight:900; font-size:16px; margin-right:2px}
-.price strong{font-size:21px; font-weight:900; letter-spacing:-.6px}
-.price .won{font-size:14px; font-weight:800}
-.orig{margin:0 0 8px; font-size:12px; color:var(--sub); min-height:1.2em}
-.orig s{text-decoration-thickness:1px}
-.btn{margin-top:auto; display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
-  background:var(--accent); color:#fff; font-weight:900; font-size:15px; padding:12px 8px; border-radius:12px;
-  box-shadow:0 2px 0 var(--accent-d); letter-spacing:-.2px}
+.body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px}
+.meta{display:flex; align-items:center; gap:5px; min-width:0; overflow:hidden; height:19px}
+.no{flex:0 0 auto; font-size:14.5px; font-weight:900; color:var(--accent); letter-spacing:-.3px}
+.cat{flex:0 0 auto; font-size:11px; font-weight:800; color:#6b5a3a; background:#fbf1dc; border-radius:999px;
+  padding:2px 7px; white-space:nowrap; line-height:1.45}
+.kind{flex:0 0 auto; font-size:11px; font-weight:800; border-radius:999px; padding:2px 7px; white-space:nowrap; line-height:1.45}
+.kind.cu{background:#e8f1ff; color:#1a5fd0}
+.kind.ali{background:#ffe9e2; color:#b93a12}
+.kind.ssmw{background:#fff3c4; color:#7a5b00}
+.kind.rocket{background:#1d6ff2; color:#fff}
+.name{margin:0; font-size:15px; font-weight:800; line-height:1.32; letter-spacing:-.25px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.foot{display:flex; align-items:center; gap:6px; margin-top:2px; min-width:0}
+.price{flex:1 1 auto; min-width:0; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.price .pct{color:var(--accent); font-weight:900; font-size:12.5px; margin-right:2px}
+.price strong{font-size:15px; font-weight:900; letter-spacing:-.4px}
+.price .won{font-size:11.5px; font-weight:800}
+.price .orig{font-size:10.5px; color:#a9a08c; text-decoration:line-through; margin-left:3px; font-weight:600}
+.btn{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; background:var(--accent); color:#fff;
+  font-weight:900; font-size:12.5px; padding:9px 11px; border-radius:999px; box-shadow:0 2px 0 var(--accent-d);
+  letter-spacing:-.2px; white-space:nowrap}
+.btn .ar{font-size:11px}
 .btn:active{transform:translateY(1px); box-shadow:0 1px 0 var(--accent-d)}
-.btns{display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:auto -2px 0}
-.btns .btn{margin-top:0; min-width:0; min-height:45px; font-size:clamp(8.8px,2.42vw,10.5px); padding:11px 0; gap:0; letter-spacing:-.5px; white-space:nowrap; border-radius:10px}
-.btns .btn span{font-size:.85em; margin-left:1px}
-@media(max-width:340px){.btns .btn span{display:none}}
-@media(min-width:768px){.btns .btn{font-size:12px}}
-.btn.naver{background:#03c75a; box-shadow:0 2px 0 #029a46}
-.btn.naver:active{box-shadow:0 1px 0 #029a46}
+.nbtn{flex:0 0 auto; width:27px; height:27px; border-radius:9px; background:var(--green); color:#fff;
+  display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:13.5px; box-shadow:0 2px 0 #029a46}
+.nbtn:active{transform:translateY(1px); box-shadow:0 1px 0 #029a46}
+@media(max-width:380px){
+  .thumb{width:76px; height:76px}
+  .btn{font-size:11.5px; padding:8px 10px}
+  .price strong{font-size:14.5px}
+  .price .orig{display:none}
+}
 
-/* 🎯 영상 딥링크(?p=SSMW-xxx) — 그 상품을 맨 위 첫 카드로 크게 강조 */
-.deep-pin{display:none; padding:14px 0 2px}
+/* 영상 딥링크(?p=SSMW-xxx) — 그 상품을 맨 위 첫 카드로 크게 강조 */
+.deep-pin{display:none; padding:8px 0 2px}
 .deep-pin.show{display:block}
-.deep-pin .dp-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 0 10px; font-size:14.5px; font-weight:900; letter-spacing:-.3px}
-.deep-pin .dp-tag{background:var(--accent); color:#fff; font-size:11.5px; font-weight:900; padding:3px 8px; border-radius:999px}
-.deep-pin .grid{display:grid; grid-template-columns:minmax(0,1fr)}
-.deep-pin .card{width:100%; max-width:420px; margin:0 auto; border:3px solid var(--accent); box-shadow:0 10px 28px rgba(232,69,44,.26), 0 2px 6px rgba(16,24,40,.1)}
-.deep-pin .card .name{-webkit-line-clamp:4; font-size:16.5px; min-height:0}
-.deep-pin .card .price strong{font-size:26px}
-.deep-pin .card .btn{font-size:17px; padding:15px 8px; min-height:52px}
-.deep-pin .dp-arrow{text-align:center; font-size:13px; color:var(--accent); font-weight:900; margin:12px 0 0}
+.dp-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 0 9px; font-size:14px; font-weight:900; letter-spacing:-.3px}
+.dp-tag{background:var(--accent); color:#fff; font-size:11.5px; font-weight:900; padding:3px 8px; border-radius:999px}
+.deep-pin .card{border:3px solid var(--accent); padding:12px; box-shadow:0 12px 28px -10px rgba(232,69,44,.45)}
+.deep-pin .thumb{width:104px; height:104px}
+.deep-pin .name{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-size:16px}
+.dp-arrow{text-align:center; font-size:12.5px; color:var(--accent); font-weight:900; margin:12px 0 4px}
 
-/* 안내 */
-.note{margin:8px 0 0; font-size:12.5px; color:#4b5563; line-height:1.6; background:#fff; border:1px solid var(--line);
-  border-radius:12px; padding:12px 14px}
-footer{margin:26px 0 0; padding:22px 0 40px; background:#16181d; color:#c7ccd6; font-size:12.5px; line-height:1.65}
-footer strong{color:#fff}
-footer .disc{color:#fff; font-weight:700}
-footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
-.top-link{display:inline-block; margin-top:10px; font-size:12.5px; color:#ffb4a3}
+/* 하단 CTA · 안내 */
+.cta-foot{margin:22px 0 0; padding:20px 16px; background:#fff; border-radius:20px; text-align:center;
+  box-shadow:0 1px 2px rgba(120,90,20,.06), 0 8px 18px -12px rgba(120,90,20,.28)}
+.cta-foot .cta-title{margin:0; font-size:17px; font-weight:900; letter-spacing:-.4px}
+.cta-foot .cta-desc{margin:5px 0 12px; font-size:13px; color:var(--sub); line-height:1.5}
+.cta-search{display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:13px 18px;
+  background:linear-gradient(135deg,#1d6ff2 0%,#1558c7 100%); color:#fff; font-size:15.5px; font-weight:900;
+  border-radius:999px; box-shadow:0 3px 0 #0f3f94; letter-spacing:-.3px}
+.cta-search:active{transform:translateY(1px); box-shadow:0 2px 0 #0f3f94}
+footer{margin:22px 0 0; padding:18px 0 26px; border-top:1px solid #ecdfc4; color:#6f6248; font-size:12px; line-height:1.65}
+footer .disc{color:#2b2415; font-weight:800}
+footer strong{color:#2b2415}
+footer a{color:#b0492f; text-decoration:underline; text-underline-offset:2px}
+.top-link{display:inline-block; margin-top:10px; font-size:12.5px; color:#b0492f; font-weight:800}
 
 /* 🔐 관리자 · 소싱 후보 올리기 (손님 눈에 띄지 않는 작은 입구) */
 .admin-entry{margin:24px 0 0; text-align:center}
@@ -1716,25 +1813,28 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 @keyframes smToastPop{0%{transform:translate(-50%,-56%) scale(.72)} 60%{transform:translate(-50%,-50%) scale(1.06)} 100%{transform:translate(-50%,-50%) scale(1)}}
 </style>
 </head>
-<body id="top">
+<body>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>🛒 꿀템 추천 상품 모음</h1>
-    <p>매일 아침·저녁, 직접 써 보거나 입소문 난 <strong>가성비 생활 꿀템</strong>만 골라 담았어요.<br>마음에 드는 상품을 누르면 쿠팡에서 바로 확인할 수 있어요. 위쪽 <strong>검색창·카테고리 탭</strong>으로 빠르게 찾아보세요.</p>
-    <div class="links">
-      <a href="https://www.youtube.com/@chahyun_pick26" rel="noopener">▶ 유튜브 꿀템</a>
-      <a href="https://www.tiktok.com/@eomeona_pick" rel="noopener">♪ 틱톡 @eomeona_pick</a>
-    </div>
-    <p class="notice">가격·할인율·배송 조건은 <strong>2026년 12월 22일</strong> 기준이에요. 쿠팡 판매가가 바뀔 수 있으니 실제 가격은 상품 페이지에서 확인해 주세요.<br><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
+<div class="page" id="top">
+
+<header class="profile">
+  <div class="cover"></div>
+  <img class="avatar" src="img/og-starbag.jpg" alt="차현픽 - 노란 별 가방" width="86" height="86">
+  <h1 class="pname">차현픽</h1>
+  <p class="ptag">매일 생활꿀템 모음</p>
+  <p class="pdesc">매일 아침·저녁, 직접 써 보거나 입소문 난 가성비 생활꿀템만 골라 담았어요.<br>번호나 상품명으로 바로 찾아보세요.</p>
+  <div class="plinks">
+    <a href="https://www.youtube.com/@chahyun_pick26" rel="noopener"><span aria-hidden="true">▶</span> 유튜브 꿀템</a>
+    <a href="https://www.tiktok.com/@eomeona_pick" rel="noopener"><span aria-hidden="true">♪</span> 틱톡 @eomeona_pick</a>
   </div>
+  <p class="fc-top">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </header>
 
-<nav class="filters" aria-label="상품 검색과 카테고리">
+<nav class="sticky" aria-label="번호·상품명 검색과 카테고리">
   <div class="wrap">
     <div class="searchrow">
       <span class="ico" aria-hidden="true">🔍</span>
-      <input id="q" type="search" inputmode="search" placeholder="상품명·키워드 검색 (예: 수납, 방한, 주방)" aria-label="상품명 검색" autocomplete="off">
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="번호(예: 12) 또는 상품명 입력" aria-label="번호 또는 상품명 검색" autocomplete="off">
       <button type="button" class="clr" id="qclr" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="chips" id="chips" aria-label="카테고리">
@@ -1744,63 +1844,43 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 </nav>
 
 <main class="wrap">
-<p class="resultline" id="resultline" aria-live="polite"></p>
-
   <section class="deep-pin" id="deepPin" aria-label="영상에서 소개한 상품">
     <p class="dp-head"><span class="dp-tag">영상에서 소개한 상품</span> 아래 버튼을 누르면 바로 이동해요</p>
-    <div class="grid" id="deepGrid"></div>
+    <div class="list" id="deepGrid"></div>
     <p class="dp-arrow">▼ 아래는 다른 상품들</p>
   </section>
 
-  <section id="ssmw" class="sec-own">
-    <div class="sec-head"><h2><span class="tag">직접 판매</span>세상만물 스토어</h2><span class="cnt">{{SSMW_COUNT}}개</span></div>
-    <p class="sec-desc">꿀템이 운영하는 스토어 <strong>'세상만물'</strong>이 쿠팡·네이버 스마트스토어에서 직접 판매하는 상품이에요. 판매자배송·무료배송 상품입니다.</p>
-    <div class="grid">
-{{SSMW_CARDS}}
-    </div>
-    <p class="note">세상만물 스토어 상품은 쿠팡 윙·네이버 스마트스토어 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 직접 판매합니다. 배송·교환·반품은 각 상품 페이지의 안내를 따라 주세요.</p>
-    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored">
-      <span aria-hidden="true">🔍</span> 쿠팡 전체 상품 검색하기 <span aria-hidden="true">→</span>
-    </a>
-  </section>
+  <p class="resultline" id="resultline" aria-live="polite"></p>
 
-  <section id="cu">
-    <div class="sec-head"><h2>쿠팡 추천 상품</h2><span class="cnt">{{CU_COUNT}}개 · 최신순</span></div>
-    <p class="sec-desc">꿀템이 소개한 상품이에요. <strong>[쿠팡에서 보기]</strong>를 누르면 쿠팡 상품 페이지로 이동합니다.</p>
-    <div class="grid">
-{{CU_CARDS}}
-    </div>
-  </section>
+  <div class="listhead" id="listhead"><span>전체 <b>{{TOTAL}}</b>개</span><span class="rh">최신 번호가 위 · 번호 내림차순</span></div>
 
-  <section id="ali">
-    <div class="sec-head"><h2>알리익스프레스 추천 상품</h2><span class="cnt">{{ALI_COUNT}}개 · 최신순</span></div>
-    <p class="sec-desc">알리익스프레스에서 잘 팔리는 가성비 아이템이에요. <strong>[알리에서 보기]</strong>를 누르면 상품 페이지로 이동합니다.</p>
-    <div class="grid">
-{{ALI_CARDS}}
-    </div>
-  </section>
-  <div class="empty" id="empty">검색 결과가 없어요.<br>다른 키워드나 카테고리로 찾아보세요.</div>
+  <div class="list" id="list">
+{{CARDS}}
+  </div>
+
+  <div class="empty" id="empty">검색 결과가 없어요.<br>다른 번호나 키워드로 찾아보세요.<br><a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored"><span aria-hidden="true">🔍</span> 쿠팡에서 직접 찾아보기</a></div>
 
   <div class="cta-foot">
     <p class="cta-title">찾는 물건이 없나요?</p>
-    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored">
-      이곳 <span aria-hidden="true">→</span>
-    </a>
+    <p class="cta-desc">쿠팡에서 바로 찾아보세요.</p>
+    <a class="cta-search" href="https://link.coupang.com/a/jElbsh9mhw" rel="sponsored"><span aria-hidden="true">🔍</span> 쿠팡에서 찾아보기 <span aria-hidden="true">→</span></a>
   </div>
 
   <p class="admin-entry"><button type="button" class="admin-link" id="sourcingOpen">🔐 관리자 · 소싱 후보 올리기</button></p>
-
 </main>
 
 <footer>
   <div class="wrap">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p>가격·할인율·배송 정보는 작성 시점(2026.12.22) 기준이며, 쿠팡의 정책에 따라 예고 없이 달라질 수 있습니다. 상품에 대한 문의·교환·환불은 쿠팡 고객센터 또는 각 상품 페이지를 이용해 주세요.</p>
+    <p>가격·할인율·배송 정보는 작성 시점(2027.1.1) 기준이며, 쿠팡·알리익스프레스 정책에 따라 예고 없이 달라질 수 있습니다. 상품 문의·교환·환불은 각 상품 페이지 또는 판매처 고객센터를 이용해 주세요.</p>
+    <p>세상만물 스토어 상품은 판매자 <strong>세상만물</strong>(대표 김차현 · 219-16-02374)이 쿠팡·네이버 스마트스토어에서 직접 판매합니다.</p>
     <p>▶ 유튜브 <a href="https://www.youtube.com/@chahyun_pick26" rel="noopener">꿀템 (@chahyun_pick26)</a> · ♪ 틱톡 <a href="https://www.tiktok.com/@eomeona_pick" rel="noopener">@eomeona_pick</a></p>
-    <p>© 꿀템</p>
+    <p>© 차현픽</p>
     <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
   </div>
 </footer>
+
+</div>
 
 <!-- 🔐 관리자 · 소싱 후보 올리기 (8019 비번 확인 후 링크·사진·메모 전송) -->
 <div class="sm-backdrop" id="smModal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
@@ -1851,17 +1931,37 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
 </div>
 
 <script>
+/* 번호·키워드 즉시 검색 + 카테고리 필터 (2027-01-01 인포크 스타일 개편) */
 (function(){
+  var list = document.getElementById('list');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var chips = document.querySelectorAll('.chip');
-  var cards = document.querySelectorAll('.card');
-  var secs = document.querySelectorAll('main section');
   var q = document.getElementById('q');
   var qclr = document.getElementById('qclr');
   var empty = document.getElementById('empty');
   var rline = document.getElementById('resultline');
-  var state = {cat: '전체', kind: '', q: ''};
+  var state = {cat: '전체', kind: '', tag: '', q: ''};
   var total = cards.length;
   var pinned = null;
+
+  /* 카드마다 번호(no)와 검색용 문자열(hay)을 미리 계산 — 번호 없는 카드가 새로 들어와도 자동으로 번호를 붙인다 */
+  var maxNo = 0;
+  for (var i=0;i<cards.length;i++){ var n0 = parseInt(cards[i].getAttribute('data-no') || '0', 10) || 0; if (n0 > maxNo) maxNo = n0; }
+  for (var i=0;i<cards.length;i++){
+    var el = cards[i];
+    var n = parseInt(el.getAttribute('data-no') || '0', 10) || 0;
+    if (!n){
+      n = ++maxNo;
+      el.setAttribute('data-no', String(n));
+      var noEl = el.querySelector('.no');
+      if (noEl) noEl.textContent = '#' + n;
+      else { var nb = el.querySelector('.body') || el; var ns = document.createElement('span'); ns.className = 'no'; ns.textContent = '#' + n; nb.insertBefore(ns, nb.firstChild); }
+    }
+    el._no = String(n);
+    var nmEl = el.querySelector('.name');
+    el._hay = ((el.getAttribute('data-search') || '') + ' ' + (el.getAttribute('data-cat') || '') + ' ' + (nmEl ? nmEl.textContent : '')).toLowerCase().replace(/\s+/g, '');
+  }
+
   /* 🎯 영상 딥링크 ?p=SSMW-xxx → 그 상품을 맨 위 첫 카드로 크게 강조 (2026-12-29) */
   (function(){
     var raw = '';
@@ -1870,6 +1970,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
       var m = (location.hash || '').match(/#(?:p=)?([A-Za-z0-9_-]+)/i);
       if (m) raw = m[1];
     }
+    if (raw && (location.hash || '').toLowerCase().indexOf('sourcing') !== -1) return;
     var key = String(raw || '').trim().replace(/^#/, '').toLowerCase();
     if (!key) return;
     var target = null;
@@ -1886,45 +1987,66 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
     pinSec.classList.add('show');
     pinned = target;
     var nm = target.querySelector('.name');
-    if (nm) document.title = nm.textContent.trim().slice(0, 40) + ' | 꿀템 추천 상품 모음';
+    if (nm) document.title = nm.textContent.trim().slice(0, 40) + ' | 차현픽 · 매일 생활꿀템 모음';
   })();
+
   function apply(){
-    var kw = state.q.trim().toLowerCase();
+    var raw = (state.q || '').trim().toLowerCase();
+    var numQ = raw.replace(/^#/, '').replace(/번$/, '').replace(/\s+/g, '');
+    var numeric = raw.length > 0 && /^[0-9]+$/.test(numQ);
+    var toks = raw.replace(/\s+/g, ' ').split(' ').filter(Boolean);
+    var exact = false;
+    if (numeric) {
+      for (var e=0;e<cards.length;e++){ if (cards[e]._no === numQ) { exact = true; break; } }
+    }
     var shown = 0;
     for (var i=0;i<cards.length;i++){
       var el = cards[i];
       var okCat = (state.cat === '전체') || (el.getAttribute('data-cat') === state.cat);
       var okKind = !state.kind || (el.getAttribute('data-kind') === state.kind);
-      var okQ = !kw || (el.getAttribute('data-search') || '').indexOf(kw) !== -1;
-      var show = (pinned === el) || (okCat && okKind && okQ);
+      var okTag = !state.tag || (' ' + (el.getAttribute('data-tags') || '') + ' ').indexOf(' ' + state.tag + ' ') !== -1;
+      var okQ = true;
+      if (raw){
+        if (numeric){ okQ = exact ? (el._no === numQ) : (el._no.indexOf(numQ) === 0); }
+        else { for (var t=0;t<toks.length;t++){ if (el._hay.indexOf(toks[t]) === -1) { okQ = false; break; } } }
+      }
+      var show = (pinned === el) || (okCat && okKind && okTag && okQ);
       el.classList.toggle('hide', !show);
       if (show) shown++;
     }
     for (var j=0;j<chips.length;j++){
       var c = chips[j];
-      var on = c.hasAttribute('data-kind') ? (state.kind === c.getAttribute('data-kind'))
-        : (!state.kind && c.getAttribute('data-cat') === state.cat);
+      var on = c.hasAttribute('data-tag') ? (state.tag === c.getAttribute('data-tag'))
+        : c.hasAttribute('data-kind') ? (state.kind === c.getAttribute('data-kind') && !state.tag)
+        : (!state.kind && !state.tag && c.getAttribute('data-cat') === state.cat);
       c.classList.toggle('on', on);
     }
-    for (var s=0;s<secs.length;s++){
-      if (secs[s].classList.contains('deep-pin')) continue;
-      secs[s].style.display = secs[s].querySelectorAll('.card:not(.hide)').length ? '' : 'none';
-    }
-    empty.classList.toggle('show', shown === 0);
-    var filtering = state.kind || state.cat !== '전체' || kw;
-    rline.classList.toggle('show', !!filtering);
-    if (filtering) rline.textContent = '조건에 맞는 상품 ' + shown + '개 (전체 ' + total + '개)';
+    empty.classList.toggle('show', shown === 0 && !pinned);
+    var filtering = !!state.kind || !!state.tag || state.cat !== '전체' || !!raw;
+    var lh = document.getElementById('listhead');
+    if (lh) lh.classList.toggle('off', filtering);
+    rline.classList.toggle('show', filtering);
+    if (filtering) rline.textContent = (numeric && exact ? '#' + numQ + '번 상품 · ' : '') + '조건에 맞는 상품 ' + shown + '개 (전체 ' + total + '개)';
     qclr.classList.toggle('show', q.value.length > 0);
   }
+
   for (var k=0;k<chips.length;k++){
     chips[k].addEventListener('click', function(){
-      if (this.hasAttribute('data-kind')) { state.kind = this.getAttribute('data-kind'); state.cat = '전체'; }
-      else { state.kind = ''; state.cat = this.getAttribute('data-cat'); }
+      if (this.hasAttribute('data-tag')) { state.tag = this.getAttribute('data-tag'); state.kind = ''; state.cat = '전체'; }
+      else if (this.hasAttribute('data-kind')) { state.tag = ''; state.kind = this.getAttribute('data-kind'); state.cat = '전체'; }
+      else { state.tag = ''; state.kind = ''; state.cat = this.getAttribute('data-cat'); }
       apply();
     });
   }
   if (q) q.addEventListener('input', function(){ state.q = this.value; apply(); });
   if (qclr) qclr.addEventListener('click', function(){ q.value = ''; state.q = ''; apply(); q.focus(); });
+
+  /* 공유 링크 ?q=12 로 바로 검색 */
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) { q.value = q0; state.q = q0; }
+  } catch (e) {}
+  apply();
 })();
 </script>
 <script>
@@ -2072,6 +2194,7 @@ footer a{color:#ffb4a3; text-decoration:underline; text-underline-offset:2px}
   window.addEventListener('hashchange', function(){ if ((location.hash || '').toLowerCase().indexOf('sourcing') !== -1) openSm(); });
 })();
 </script>
+
 </body>
 </html>
 '''

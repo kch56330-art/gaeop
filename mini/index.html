@@ -2091,7 +2091,9 @@
         <div class="share-hint" id="shareHint" hidden></div>
         <p class="note" data-i18n="stmtNote">인쇄 창에서 'PDF로 저장'을 고르면 PDF로 받을 수 있어요. '이미지 공유'는 PNG 이미지, '파일 보내기'는 정식 HTML 파일로 공유·저장해요.</p>
       </div>
-      <section class="card" aria-label="거래처별 저장 목록">
+      <!-- 2027-01-01: 차현님 지시("아래거래처 저장목록은 삭제") — 거래명세서 화면 맨 아래 '거래처별 저장 목록' 카드 숨김.
+           저장 데이터(savedStmts·localStorage)와 저장/열기/인쇄 로직은 그대로 보존하므로 DOM 은 남기고 hidden 만 준다. -->
+      <section class="card" aria-label="거래처별 저장 목록" hidden>
         <h2 class="card-title" data-i18n="savedTitle">거래처별 저장 목록</h2>
         <div class="sort-row"><button type="button" class="btn sm sort-btn" id="savedSortBtn">정리: 최신순 ↓</button></div>
         <div id="savedList" class="saved-list"></div>

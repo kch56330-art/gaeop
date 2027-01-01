@@ -1098,20 +1098,25 @@
   .rep-tbl-wrap { margin-top: 8px; }
   .sort-row { display: flex; justify-content: flex-end; margin: 0; }
   .sort-btn { min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 700; background: var(--card); white-space: nowrap; }
-  /* 2027-01-01: 인라인 셀 수정 — ✏️ 수정을 누르면 그 행의 칸들이 바로 입력칸으로 바뀐다 */
-  table.ledger-tbl td .cell-in, table.sup-tbl td .cell-in { min-height: 44px; width: 100%; min-width: 110px; padding: 0 8px; font-size: 15px; }
-  table.ledger-tbl td .cell-in[type="date"] { min-width: 136px; }
-  table.ledger-tbl td .cell-in[type="number"] { min-width: 84px; width: 104px; text-align: right; }
+  /* 2027-01-01: 인라인 셀 수정 — ✏️ 수정을 누르면 그 행의 칸들이 바로 입력칸으로 바뀐다
+     입력칸은 칸 폭에 꼭 맞춘 흰 바탕+테두리(최소 120px, 테두리 포함 폭), 골라 쓰는 칸은 ▼ 표시 */
+  table.ledger-tbl tr.is-editing td .cell-in, table.sup-tbl tr.is-editing td .cell-in { box-sizing: border-box; display: block; min-height: 46px; width: 100%; min-width: 120px; max-width: 100%; padding: 0 10px; font-size: 15px; background: var(--card); border: 1.5px solid var(--tbl-line); }
+  table.ledger-tbl tr.is-editing td .cell-in:focus, table.sup-tbl tr.is-editing td .cell-in:focus { border-color: var(--key); box-shadow: 0 0 0 2px var(--key); }
+  table.ledger-tbl tr.is-editing td select.cell-in, table.sup-tbl tr.is-editing td select.cell-in { padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7078' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 16px 16px; }
+  table.ledger-tbl tr.is-editing td .cell-in[type="date"] { min-width: 136px; }
+  table.ledger-tbl tr.is-editing td .cell-in[type="number"] { min-width: 96px; width: 100%; text-align: right; }
   table.ledger-tbl tr.is-editing td, table.sup-tbl tr.is-editing td { background: var(--ground); padding: 8px; }
-  .row-actions .btn.row-save { background: var(--key); color: var(--on-key); border-color: var(--key); }
   .inc-btns { display: flex; gap: 4px; align-items: center; }
   .inc-btns .btn { min-height: 44px; padding: 0 10px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
   .inc-btns .inc-collect-btn { background: var(--key); color: var(--on-key); border: 0; }
   .inc-btns .inc-partial-btn { background: var(--card); color: var(--text); border: 1.5px solid var(--key); }
   table.ledger-tbl tr.is-collecting td { background: var(--ground); padding: 8px; }
   /* 2027-01-01: 지원서류 종류별 사용자 정의 열 추가 */
-  .doc-col-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; min-width: 0; }
-  .doc-col-bar #docColChips { flex: 1; min-width: 0; margin: 0; gap: 6px; }
+  /* 2027-01-01: 지원서류 종류별 사용자 정의 열 추가 — 표 머리글 바깥(표 위 오른쪽)의 막대에서 제목을 입력·저장한다 */
+  .doc-col-bar { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 8px 2px 0; min-width: 0; }
+  .doc-col-bar:empty { display: none; }
+  .doc-col-bar .doc-col-in { flex: 1; min-width: 0; max-width: 260px; min-height: 46px; font-size: 15px; }
+  .doc-col-bar .btn { flex: none; min-height: 46px; padding: 0 12px; font-size: 13.5px; font-weight: 800; }
   .doc-col-chip { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 4px 0 12px; background: var(--fill); }
   .doc-col-chip b { font-size: 13.5px; font-weight: 800; }
   .doc-col-del { min-width: 36px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--danger-text); font-size: 16px; font-weight: 800; }
@@ -1176,14 +1181,22 @@
   table.ledger-tbl tr.edit-row td { padding: 10px 12px 14px; background: var(--ground); white-space: normal; }
   table.ledger-tbl tr.edit-row .entry-form { margin: 0; }
   .row-actions { display: flex; flex-direction: column; gap: 4px; }
-  .row-actions .btn.row-act { min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 800; background: var(--card); border: 1px solid var(--tbl-line); }
+  .row-actions .btn.row-act { min-height: 44px; min-width: 88px; padding: 0 10px; font-size: 14px; font-weight: 800; background: var(--card); border: 1px solid var(--tbl-line); }
   .row-actions .btn.row-del { color: var(--danger-text); }
   .row-actions .btn.row-del.danger { background: var(--danger-bg); color: var(--danger-on); border-color: var(--danger-bg); }
+  /* 2027-01-01: 인라인 [저장] 버튼 — 바로 위 .row-act 배경(var(--card))에 덮여 흰 글씨가 흰 바탕에 묻히던 버그 수정 */
+  .row-actions .btn.row-act.row-save { background: var(--key); color: var(--on-key); border: 1.5px solid var(--key); font-weight: 800; }
+  .row-actions .btn.row-act.row-cancel { background: var(--card); color: var(--text); border: 1px solid var(--tbl-line); }
   /* 2027-01-01: 관리(✏️수정·🗑️삭제) 열을 오른쪽에 고정 — 밀지 않아도 항상 보인다 */
   table.ledger-tbl th:last-child, table.ledger-tbl td.td-actions { position: sticky; right: 0; z-index: 2; background: var(--card); box-shadow: -6px 0 10px -6px rgb(15 23 42 / .22); }
   table.ledger-tbl thead th:last-child { background: var(--tbl-head); }
-  table.sup-tbl th:last-child, table.sup-tbl td.sup-act { position: sticky; right: 0; z-index: 2; background: var(--card); box-shadow: -6px 0 10px -6px rgb(15 23 42 / .22); }
+  table.sup-tbl th:last-child, table.sup-tbl td.sup-act { position: sticky; right: 0; z-index: 2; background: var(--card); box-shadow: -6px 0 10px -6px rgb(15 23 42 / .22); width: 120px; min-width: 120px; }
   table.sup-tbl thead th:last-child { background: var(--tbl-head); }
+  /* 2027-01-01: 표 가로 스크롤 — 열 경계에 맞춰 멈추고(맨 왼쪽에 빈 조각 열이 남지 않게), 고정 [관리] 열 폭만큼 오른쪽을 비워 둔다 */
+  .sup-wrap, .tbl-wrap { scroll-padding-right: 126px; }
+  .sup-wrap, .tbl-wrap { scroll-snap-type: x proximity; }
+  table.sup-tbl thead th:not(:last-child), table.sup-tbl tbody td:not(.sup-act) { scroll-snap-align: start; }
+  table.ledger-tbl thead th:not(:last-child), table.ledger-tbl tbody td:not(.td-actions) { scroll-snap-align: start; }
   .tbl-hint { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: var(--quiet); font-weight: 600; word-break: keep-all; }
   .cell-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .cb-s { font-size: 15px; }
@@ -1767,6 +1780,7 @@
           <p class="hint" data-i18n="supLinkHint">구분=공급자는 기사 목록, 공급받는자는 거래처 목록·단가에 저장 즉시 자동 연결돼요.</p>
           <p class="tbl-hint" data-i18n="tblSwipeHint">표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정</p>
           <div class="sort-row"><button type="button" class="btn sm sort-btn" id="supportSortBtn">정리: 최신순 ↓</button></div>
+          <div class="doc-col-bar" id="docColBar"></div>
           <div class="sup-wrap" id="supWrap">
             <table class="sup-tbl" aria-label="지원서류 정리표">
               <thead>
@@ -4916,11 +4930,13 @@
     var cnt = $('#supCount');
     if (cnt) cnt.textContent = t('sumCnt', { n: docs.length });
     body.textContent = '';
-    /* 헤더: 사업자등록증 9열 + 종류별 기본 열 + 사용자 정의 열 + [＋ 열 추가] + 관리 (날짜 열 없음) */
+    /* 헤더: 사업자등록증 10열 + 종류별 기본 열 + 사용자 정의 열 + 관리 (날짜 열 없음) — 본문 행과 열 수가 같아야 칸이 서로 어긋나지 않는다 */
     docsForCols = docs;
     var custCols = docCustomCols();
+    var exLabels = docExtraVals().filter(function (nm) { return custCols.indexOf(nm) < 0; });
     var thRow = document.querySelector('#supWrap thead tr');
-    if (thRow) docColHeadBuild(thRow, custCols);
+    if (thRow) docColHeadBuild(thRow, custCols, exLabels);
+    renderDocColBar();
     if (!docs.length) {
       if (wrap) wrap.hidden = true;
       if (empty) { empty.hidden = false; empty.textContent = t('supEmpty'); }
@@ -4928,7 +4944,6 @@
     }
     if (wrap) wrap.hidden = false;
     if (empty) empty.hidden = true;
-    var exLabels = docExtraVals().filter(function (nm) { return custCols.indexOf(nm) < 0; });
     docs.forEach(function (sc) {
       if (inlineEdit && inlineEdit.type === 'support' && inlineEdit.id === sc.id) {
         var dr = inlineEdit.draft;
@@ -6223,15 +6238,22 @@
     return out;
   }
   var docsForCols = [];
-  function docColHeadBuild(thRow, custCols) {
+  function docColHeadBuild(thRow, custCols, exCols) {
     thRow.textContent = '';
     DOC_BIZ_COLS.forEach(function (c) { thRow.appendChild(h('th', null, c[1])); });
+    (exCols || []).forEach(function (nm) { if (custCols.indexOf(nm) < 0) thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
     custCols.forEach(function (nm) { thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
-    /* 우측 끝 ＋ 열 추가: 누르면 그 자리에 제목 입력칸이 열리고 버튼이 [저장]으로 바뀐다. 저장하면 새 열 + 다시 [＋ 열 추가] 버튼 생성 */
-    var thAdd = h('th', { class: 'sup-add-th' });
+    thRow.appendChild(h('th', null, t('tblManage')));
+  }
+  /* 2027-01-01: ＋ 열 추가 막대 — 누르면 제목 입력칸 + [저장]이 열리고, 저장하면 새 열이 머리글과 행에 함께 생긴다 */
+  function renderDocColBar() {
+    var bar = $('#docColBar');
+    if (!bar) return;
+    bar.textContent = '';
     if (docColEditing) {
       var inp = h('input', { type: 'text', class: 'input doc-col-in', maxlength: '16', 'aria-label': t('supColAddPh'), 'data-i18n-ph': 'supColAddPh', placeholder: t('supColAddPh') });
       var sv = h('button', { type: 'button', class: 'btn sm key doc-col-save' }, t('btnSave'));
+      var cx = h('button', { type: 'button', class: 'btn sm doc-col-cancel' }, t('btnCancel'));
       sv.addEventListener('click', function () {
         var nm = (inp.value || '').trim();
         if (!nm) { try { inp.focus(); } catch (e) {} return; }
@@ -6241,16 +6263,15 @@
         docColEditing = false;
         syncAll(); toast(t('supColAdded', { name: nm }));
       });
+      cx.addEventListener('click', function () { docColEditing = false; renderScanSup(); });
       inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); sv.click(); } });
-      thAdd.append(inp, sv);
+      bar.append(inp, sv, cx);
       setTimeout(function () { try { inp.focus(); } catch (e) {} }, 0);
     } else {
       var badd = h('button', { type: 'button', class: 'btn sm doc-col-head-btn doc-col-add' }, '＋ ' + t('supColAddBtn'));
       badd.addEventListener('click', function () { docColEditing = true; renderScanSup(); });
-      thAdd.appendChild(badd);
+      bar.appendChild(badd);
     }
-    thRow.appendChild(thAdd);
-    thRow.appendChild(h('th', null, t('tblManage')));
   }
   function renderDocCols() {
     var chips = $('#docColChips');
@@ -6270,6 +6291,25 @@
     }
     var ed = $('#docColEditor');
     if (ed) ed.hidden = !docColEditing;
+  }
+  /* 2027-01-01: 인라인 수정칸이 오른쪽 고정 [관리] 열에 잘려 보이지 않게 — 그 열의 왼쪽 경계까지 남은 자리에 열 전체를 딱 맞춰 보여준다.
+     열이 자리보다 넓으면 입력칸만이라도 고정 열 왼쪽으로 보이게 민다. */
+  function alignEditingCell(el) {
+    if (!el || !el.closest) return;
+    var wrap = el.closest('.sup-wrap, .tbl-wrap');
+    var td = el.closest('td');
+    if (!wrap || !td) return;
+    var wr = wrap.getBoundingClientRect(), cr = td.getBoundingClientRect();
+    var act = td.parentNode ? td.parentNode.querySelector('td.sup-act') : null;
+    var padR = (act ? act.getBoundingClientRect().width : 0) + 12;
+    var free = wr.width - padR;
+    if (cr.width <= free) {
+      wrap.scrollLeft = Math.max(0, wrap.scrollLeft + (cr.left - wr.left) - 2);
+    } else {
+      var ir = el.getBoundingClientRect();
+      if (ir.right > wr.right - padR) wrap.scrollLeft += ir.right - (wr.right - padR) + 4;
+      else if (ir.left < wr.left + 2) wrap.scrollLeft -= (wr.left + 2) - ir.left;
+    }
   }
   function startInlineEdit(type, id) {
     var d = null;
@@ -6291,6 +6331,12 @@
     inlineEdit = { type: type, id: id, draft: d };
     wlEdit = null; exEdit = null; scanEditId = null; scanEdit = null; wlDelId = null; exDelId = null; scanDelId = null;
     syncAll();
+    /* 2027-01-01: 수정을 시작하면 표를 맨 왼쪽(첫 열)부터 보여준다 — 비스듬히 걸친 빈 조각 열 없이 첫 칸부터 채우게 */
+    setTimeout(function () {
+      var row = document.querySelector('tr.is-editing');
+      var wrap = row && row.closest ? row.closest('.sup-wrap, .tbl-wrap') : null;
+      if (wrap) wrap.scrollLeft = 0;
+    }, 0);
   }
   function cancelInlineEdit() {
     if (inlineEdit) {
@@ -8996,15 +9042,22 @@
     if (curView !== 'support') showView('support'); else render();
     toast(t(prefillBizName ? 'scanReviewPrefillToast' : 'toastSaved'));
     setTimeout(function () {
-      var inp = document.querySelector('#supBody tr.is-editing input');
-      /* 스캔 확인에서 넘어온 경우: 상호(거래처명) 칸이 폭 넓은 표의 안쪽에 있으므로 그 칸으로 가로 스크롤 */
+      var row = document.querySelector('#supBody tr.is-editing');
+      var inp = null;
       if (prefillBizName) {
+        /* 스캔 확인에서 넘어온 경우: 상호(거래처명) 칸이 폭 넓은 표의 안쪽에 있으므로 그 칸으로 가로 스크롤 */
         var ins = document.querySelectorAll('#supBody tr.is-editing input');
         if (ins && ins[1]) inp = ins[1];
+      } else {
+        /* ＋ 추가: 첫 칸(구분)부터 순서대로 — 구분 선택칸에 초점 */
+        inp = document.querySelector('#supBody tr.is-editing select.cell-in, #supBody tr.is-editing input.cell-in');
       }
       if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
-      scrollToNode(document.querySelector('#supBody tr.is-editing'));
-      if (prefillBizName && inp) { try { inp.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); } catch (e) {} }
+      scrollToNode(row);
+      var wrapS = document.querySelector('#supWrap');
+      if (wrapS) wrapS.scrollLeft = 0;
+      /* 고른 칸이 오른쪽 고정 [관리] 열에 가리지 않게 그 열을 왼쪽 경계에 딱 맞춰 보여준다 */
+      if (inp && prefillBizName) alignEditingCell(inp);
     }, 30);
   }
 
@@ -9192,6 +9245,13 @@
     $('#expenseActAdd').addEventListener('click', function () { focusAddForm('#expAddHost'); });
     $('#supportActScan').addEventListener('click', function () { scanCat = 'doc'; renderScan(); startGuideScan('support'); });
     $('#supportActAdd').addEventListener('click', addNewDoc);
+    /* 2027-01-01: 인라인 수정칸을 누르면 그 칸이 오른쪽 고정 [관리] 열에 가리지 않게 정렬 */
+    document.addEventListener('focusin', function (ev) {
+      var el = ev.target;
+      if (!el || !el.classList || !el.classList.contains('cell-in')) return;
+      if (!el.closest || !el.closest('tr.is-editing')) return;
+      setTimeout(function () { alignEditingCell(el); }, 0);
+    });
     $('#supportPdfBtn').addEventListener('click', printSupportPdf);
     $$('#libraryMode button').forEach(function (b) {
       b.addEventListener('click', function () { setLibraryMode(b.getAttribute('data-m')); });

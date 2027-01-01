@@ -692,6 +692,9 @@
   .sales-ord-row .btn { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 800; background: var(--card); border: 1px solid var(--tbl-line); color: var(--text); }
   .sales-ord-row .btn[disabled] { opacity: .32; }
   .sales-ord-row .btn.sales-ord-del { color: var(--danger-text); }
+  /* 2027-01-01f: 열 순서 패널 아래 [✓ 저장·닫기] — 누르면 패널이 접히고 [＋ 열 추가]·[⇄ 열 순서] 기본 상태로 돌아온다 */
+  .sales-ord-foot { display: flex; justify-content: flex-end; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--tbl-line); }
+  .sales-ord-foot .btn { min-height: 44px; padding: 0 16px; font-size: 13.5px; font-weight: 800; }
   #salesList table.ledger-tbl thead th, #salesList table.ledger-tbl th.num { text-align: center; }
   .col-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: nowrap; }
   .col-th-edit:hover, .col-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
@@ -754,6 +757,12 @@
   .pr-s-sup-r { font-size: 12.5px; font-weight: 700; color: var(--pr-quiet); white-space: nowrap; }
   .pr-s-sup-r b { margin-left: 6px; font-size: 13.5px; font-weight: 800; color: var(--pr-ink); }
   .pr-s-sup-line { margin-top: 5px; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--pr-ink); overflow-wrap: anywhere; }
+  /* 2027-01-01f: 전화번호 | 이메일 | 입금계좌 — 같은 줄에 나란히, 모자랄 때만 항목 단위로 줄바꿈 */
+  .pr-s-sup-contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; }
+  .pr-s-sup-contact .pr-sup-p { white-space: nowrap; }
+  /* 입금계좌는 한 덩어리로 — 옆에 안 들어가면 통째로 다음 줄로, 한 줄보다 길 때만 안에서 줄바꿈 */
+  .pr-s-sup-contact .pr-sup-bank { flex: 0 0 auto; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-weight: 700; }
+  .pr-s-sup-contact .pr-sup-sep { flex: none; color: var(--pr-quiet); opacity: .55; font-weight: 600; }
   .pr-s-totalbar { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; margin-top: 12px; padding: 13px 16px; background: var(--s-box); border: 1px solid var(--s-line); border-radius: 10px; }
   .pr-s-totalbar-l { font-size: 15.5px; font-weight: 800; color: var(--pr-ink); }
   .pr-s-totalbar-v { font-size: 26px; font-weight: 900; color: var(--pr-title, #13304D); white-space: nowrap; letter-spacing: -0.01em; }
@@ -826,6 +835,10 @@
     #printArea .pr-s-sup-r { font-size: 10.5px; font-weight: 700; color: #4A5A70; white-space: nowrap; }
     #printArea .pr-s-sup-r b { margin-left: 5px; font-size: 11px; font-weight: 800; color: #12233A; }
     #printArea .pr-s-sup-line { margin-top: 3px; font-size: 10.5px; line-height: 1.5; font-weight: 600; color: #12233A; }
+    #printArea .pr-s-sup-contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+    #printArea .pr-s-sup-contact .pr-sup-p { white-space: nowrap; }
+    #printArea .pr-s-sup-contact .pr-sup-bank { flex: 0 0 auto; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-weight: 700; }
+    #printArea .pr-s-sup-contact .pr-sup-sep { flex: none; color: #4A5A70; opacity: .55; }
     #printArea .pr-s-totalbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 9px; padding: 9px 12px; background: #F1F6FC !important; border: 1px solid #C9D4E2; border-radius: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; page-break-inside: avoid; }
     #printArea .pr-s-totalbar-l { font-size: 11.5px; font-weight: 800; color: #12233A; }
     #printArea .pr-s-totalbar-v { font-size: 19px; font-weight: 900; color: #13304D; white-space: nowrap; }
@@ -1435,6 +1448,7 @@
     .paper .pr-s-sup-r { font-size: 10px; }
     .paper .pr-s-sup-r b { font-size: 10.5px; margin-left: 4px; }
     .paper .pr-s-sup-line { font-size: 10.5px; line-height: 1.45; margin-top: 3px; }
+    .paper .pr-s-sup-contact { gap: 0 6px; }
     .paper .pr-s-totalbar { margin-top: 9px; padding: 9px 11px; border-radius: 8px; }
     .paper .pr-s-totalbar-l { font-size: 12px; }
     .paper .pr-s-totalbar-v { font-size: 19px; }
@@ -5994,6 +6008,19 @@
     d.email = String(sc.email || '').trim(); d.tel = String(sc.officeTel || sc.contactTel || '').trim();
   }
   /* 2027-01-01d 지원서류 PDF 판독: 공급자(우리 회사) 사업자등록증을 읽으면 거래명세서 공급자 칸(profile)의 빈 값을 자동으로 채운다 */
+  /* 2027-01-01f: 지원서류에 적은 입금계좌 — 통장사본의 은행명·계좌번호·예금주(또는 사용자가 만든 '계좌번호'·'입금계좌' 열)를 한 줄로 */
+  function bankFromDocExtra(sc) {
+    var ex = (sc && sc.extra) || {};
+    var bank = String(ex['은행명'] || '').trim(), acc = String(ex['계좌번호'] || '').trim(), own = String(ex['예금주'] || '').trim();
+    if (!acc) {
+      var keys = Object.keys(ex);
+      for (var i = 0; i < keys.length; i++) {
+        if (String(keys[i]).replace(/\s+/g, '').indexOf('계좌') >= 0) { acc = String(ex[keys[i]] || '').trim(); if (acc) break; }
+      }
+    }
+    if (!acc) return '';
+    return [bank, acc, own].filter(Boolean).join(' ');
+  }
   function syncDocFieldsToProfile(sc) {
     if (!sc || !profile) return false;
     var ch = false;
@@ -6003,6 +6030,11 @@
     });
     var tel = String(sc.officeTel || sc.contactTel || '').trim();
     if (tel && !String(profile.tel || '').trim()) { profile.tel = tel; ch = true; }
+    /* 입력한 계좌가 없을 때만 지원서류의 계좌로 채운다 — 내 사업자 정보에 직접 적은 입금계좌는 그대로 둔다 */
+    if (!String(profile.bank || '').trim()) {
+      var bk = bankFromDocExtra(sc);
+      if (bk) { profile.bank = bk; ch = true; }
+    }
     if (ch) { try { writeProfile(); } catch (e) {} }
     return ch;
   }
@@ -6078,6 +6110,8 @@
   function autoLinkSupportDoc(sc) {
     if (!sc || sc.cat !== 'doc') return '';
     var g = supGubunCode(sc);
+    /* 2027-01-01f: 통장사본에 적은 계좌도 거래명세서 입금계좌(전화번호 옆)로 자동 연결 */
+    if (sc.sub === 'bank') syncDocFieldsToProfile(sc);
     /* 구분이 바뀌면 반대쪽 연결 해제 */
     if (g !== 'cli' && sc.linkClient) { dropOwnedLink('client', sc.linkClient, sc.id); sc.linkClient = ''; }
     if (g !== 'sup' && sc.linkDriver) { dropOwnedLink('driver', sc.linkDriver, sc.id); sc.linkDriver = ''; }
@@ -7953,6 +7987,10 @@
       if (c.extra) row.appendChild(h('button', { type: 'button', class: 'btn sm sales-ord-del', 'data-del': c.id, 'aria-label': c.label + ' 열 삭제' }, '×'));
       host.appendChild(row);
     });
+    /* 2027-01-01f: 열 순서를 다 정한 뒤 누르는 [✓ 저장·닫기] — 순서는 ↑/↓ 누를 때마다 이미 저장된다 */
+    var foot = h('div', { class: 'sales-ord-foot' });
+    foot.appendChild(h('button', { type: 'button', class: 'btn sm key sales-ord-done' }, '✓ 저장·닫기'));
+    host.appendChild(foot);
   }
   /* ---------- 매출 정리표: 거래명세서와 같은 열 + ✏️수정 + 🗑️삭제 · 날짜 최신순 ---------- */
   function renderSalesList() {
@@ -9395,11 +9433,12 @@
     if (typeItem) repParts.push(typeItem);
     if (repParts.length) supRows.push('<div class="pr-s-sup-line">' + esc(repParts.join(' | ')) + '</div>');
     if (sup.addr) supRows.push('<div class="pr-s-sup-line">' + esc(sup.addr) + '</div>');
+    /* 2027-01-01f: 전화번호 오른쪽 같은 줄에 입금계좌 — 한 줄에 나란히 두고, 폭이 모자랄 때만(긴 이메일·좁은 화면) 자연스럽게 줄바꿈 */
     var contactParts = [];
-    if (sup.tel) contactParts.push(sup.tel);
-    if (sup.email) contactParts.push(sup.email);
-    if (contactParts.length) supRows.push('<div class="pr-s-sup-line">' + esc(contactParts.join(' | ')) + '</div>');
-    if (sup.bank) supRows.push('<div class="pr-s-sup-line">' + esc(t('prAccount')) + ' ' + esc(sup.bank) + '</div>');
+    if (sup.tel) contactParts.push('<span class="pr-sup-p">' + esc(sup.tel) + '</span>');
+    if (sup.email) contactParts.push('<span class="pr-sup-p">' + esc(sup.email) + '</span>');
+    if (sup.bank) contactParts.push('<span class="pr-sup-p pr-sup-bank">' + esc(t('prAccount')) + ' ' + esc(sup.bank) + '</span>');
+    if (contactParts.length) supRows.push('<div class="pr-s-sup-line pr-s-sup-contact">' + contactParts.join('<span class="pr-sup-sep">|</span>') + '</div>');
     var supBox = '<div class="pr-s-sup">' +
       '<div class="pr-s-sup-row">' +
         '<span class="pr-s-sup-l">' + esc(t('prSupplier')) + '<b>' + esc(sup.biz || '') + '</b></span>' +
@@ -10159,6 +10198,10 @@
     '.pr-s-sup-r{font-size:11px;font-weight:700;color:#4A5A70;white-space:nowrap}',
     '.pr-s-sup-r b{margin-left:6px;font-size:11.5px;font-weight:800;color:#12233A}',
     '.pr-s-sup-line{margin-top:4px;font-size:11px;line-height:1.5;font-weight:600;color:#12233A}',
+    '.pr-s-sup-contact{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}',
+    '.pr-s-sup-contact .pr-sup-p{white-space:nowrap}',
+    '.pr-s-sup-contact .pr-sup-bank{flex:0 0 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-weight:700}',
+    '.pr-s-sup-contact .pr-sup-sep{color:#4A5A70;opacity:.55}',
     '.pr-s-totalbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;background:#F1F6FC;border:1px solid #C9D4E2;border-radius:6px}',
     '.pr-s-totalbar-l{font-size:12.5px;font-weight:800;color:#12233A}',
     '.pr-s-totalbar-v{font-size:21px;font-weight:900;color:#13304D;white-space:nowrap}',
@@ -10205,7 +10248,7 @@
     '.pr-s-sumgrand{background:#1E3A5F!important;color:#FFFFFF;padding-top:9px;padding-bottom:9px;font-size:12.5px;font-weight:800}',
     '.pr-s-pagefoot{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:7px;border-top:1px solid #C9D4E2;font-size:10px;font-weight:600;color:#4A5A70}',
     '@media print{@page{size:A4 portrait;margin:12mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:9pt;color:#4A5A70}}body{padding:0;background:#fff}.pr-doc{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr-s-sup,.pr-s-totalbar,.pr-s-totalbar-v,.pr-s-sumgrand,.pr-table th,.pr-table tbody tr.pr-alt td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr-table{min-width:0!important;table-layout:fixed;width:100%}.pr-table col.pr-c-date{width:60px}.pr-table col.pr-c-spec{width:50px}.pr-table col.pr-c-qty{width:48px}.pr-table col.pr-c-price{width:80px}.pr-table col.pr-c-supply{width:90px}.pr-table col.pr-c-tax{width:70px}.pr-table col.pr-c-vehicle{width:68px}.pr-table col.pr-c-note{width:104px}.pr-table col.pr-c-driver{width:70px}.pr-table col.pr-c-extra{width:58px}.pr-table thead{display:table-header-group}.pr-table tr{break-inside:avoid;page-break-inside:avoid;page-break-after:auto}.pr-table th,.pr-table td{break-inside:avoid;page-break-inside:avoid}.pr-s-sup,.pr-s-totalbar,.pr-s-foot,.pr-s-pagefoot{break-inside:avoid;page-break-inside:avoid}}',
-    '@media (max-width:640px){.pr-doc{padding:20px 12px}.pr-s-title{font-size:24px}.pr-s-client{font-size:13px}.pr-s-month{font-size:13px}.pr-s-period{font-size:9.5px}.pr-s-sup{padding:8px 10px}.pr-s-sup-l b{font-size:14px}.pr-s-sup-line{font-size:9.5px}.pr-s-totalbar{padding:8px 10px}.pr-s-totalbar-l{font-size:10.5px}.pr-s-totalbar-v{font-size:17px}.pr-s-foot{flex-direction:column;gap:8px}.pr-s-foot-r{flex-basis:auto;width:100%}.pr-s-sumrow{font-size:10.5px}.pr-s-sumgrand{font-size:11.5px}.pr-table{min-width:var(--stmt-minw,0px)!important}.pr-table col.pr-c-date{width:46px}.pr-table col.pr-c-spec{width:44px}.pr-table col.pr-c-qty{width:44px}.pr-table col.pr-c-price{width:62px}.pr-table col.pr-c-supply{width:74px}.pr-table col.pr-c-tax{width:58px}.pr-table col.pr-c-vehicle{width:64px}.pr-table col.pr-c-note{width:116px}.pr-table col.pr-c-driver{width:68px}.pr-table col.pr-c-extra{width:56px}.pr-table th{padding:7px 3px;font-size:11px}.pr-table td{padding:6px 4px;font-size:11.5px}}'
+    '@media (max-width:640px){.pr-doc{padding:20px 12px}.pr-s-title{font-size:24px}.pr-s-client{font-size:13px}.pr-s-month{font-size:13px}.pr-s-period{font-size:9.5px}.pr-s-sup{padding:8px 10px}.pr-s-sup-l b{font-size:14px}.pr-s-sup-line{font-size:9.5px}.pr-s-sup-contact{gap:0 6px}.pr-s-totalbar{padding:8px 10px}.pr-s-totalbar-l{font-size:10.5px}.pr-s-totalbar-v{font-size:17px}.pr-s-foot{flex-direction:column;gap:8px}.pr-s-foot-r{flex-basis:auto;width:100%}.pr-s-sumrow{font-size:10.5px}.pr-s-sumgrand{font-size:11.5px}.pr-table{min-width:var(--stmt-minw,0px)!important}.pr-table col.pr-c-date{width:46px}.pr-table col.pr-c-spec{width:44px}.pr-table col.pr-c-qty{width:44px}.pr-table col.pr-c-price{width:62px}.pr-table col.pr-c-supply{width:74px}.pr-table col.pr-c-tax{width:58px}.pr-table col.pr-c-vehicle{width:64px}.pr-table col.pr-c-note{width:116px}.pr-table col.pr-c-driver{width:68px}.pr-table col.pr-c-extra{width:56px}.pr-table th{padding:7px 3px;font-size:11px}.pr-table td{padding:6px 4px;font-size:11.5px}}'
   ].join('\n');
 
   function safeFileName(s) { return String(s || '거래처').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 30); }
@@ -10316,11 +10359,12 @@
         if (typeItem) repParts.push(typeItem);
         if (repParts.length) supLines.push(repParts.join(' | '));
         if (sup.addr) supLines.push(String(sup.addr));
+        /* 2027-01-01f: 전화번호 오른쪽 같은 줄에 입금계좌 — 화면·인쇄와 같은 순서(전화 | 이메일 | 입금계좌) */
         var contactParts = [];
         if (sup.tel) contactParts.push(sup.tel);
         if (sup.email) contactParts.push(sup.email);
+        if (sup.bank) contactParts.push(t('prAccount') + ' ' + sup.bank);
         if (contactParts.length) supLines.push(contactParts.join(' | '));
-        if (sup.bank) supLines.push(t('prAccount') + ' ' + sup.bank);
 
         var colsDef = stmtCols();
         var rolesByCol = stmtColRoleMap();
@@ -11230,28 +11274,38 @@
     (function () {
       var addBtn = $('#salesColAddBtn'), wrap = $('#salesColAddWrap'), inp = $('#salesColAddInput');
       if (!addBtn || !wrap || !inp) return;
+      var ordBtn = $('#salesColOrderBtn'), ordHost = $('#salesColOrder');
+      /* 2027-01-01f: 열 순서 패널 접기 — 패널을 닫고 [⇄ 열 순서] 버튼도 기본 색(aria-expanded=false)으로 되돌린다 */
+      function closeOrder() {
+        if (ordHost) ordHost.hidden = true;
+        if (ordBtn) ordBtn.setAttribute('aria-expanded', 'false');
+      }
       function closeAdd() { wrap.hidden = true; addBtn.hidden = false; }
       function saveAdd() {
         var v0 = inp.value.replace(/\s+/g, ' ').trim();
         var r = stmtAddExtraCol(inp.value);
         if (!r.ok) { toast(r.err); try { inp.focus(); } catch (e) {} return; }
         closeAdd();
+        closeOrder();   /* 2027-01-01f: 열을 추가해 저장하면 열 순서 패널도 접고 [＋ 열 추가] 기본 상태로 */
         render();
         toast('열 추가 · ' + v0 + ' — 거래명세서에도 그대로 들어가요');
       }
-      addBtn.addEventListener('click', function () { wrap.hidden = false; addBtn.hidden = true; inp.value = ''; try { inp.focus(); } catch (e) {} });
+      addBtn.addEventListener('click', function () { closeOrder(); wrap.hidden = false; addBtn.hidden = true; inp.value = ''; try { inp.focus(); } catch (e) {} });
       $('#salesColAddCancel').addEventListener('click', closeAdd);
       $('#salesColAddSave').addEventListener('click', saveAdd);
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveAdd(); } });
-      var ordBtn = $('#salesColOrderBtn'), ordHost = $('#salesColOrder');
       if (ordBtn && ordHost) {
         ordBtn.addEventListener('click', function () {
-          ordHost.hidden = !ordHost.hidden;
-          ordBtn.setAttribute('aria-expanded', ordHost.hidden ? 'false' : 'true');
-          if (!ordHost.hidden) renderSalesColOrder();
+          var open = ordHost.hidden;
+          if (open) closeAdd();   /* 2027-01-01f: 열 순서를 열면 열 추가 입력칸은 접어 [＋ 열 추가] 버튼만 보이게 */
+          ordHost.hidden = !open;
+          ordBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) renderSalesColOrder();
         });
         ordHost.addEventListener('click', function (ev) {
           var tEl = ev.target;
+          var done = (tEl && tEl.closest) ? tEl.closest('.sales-ord-done') : null;
+          if (done) { ev.preventDefault(); closeOrder(); toast('열 순서 저장 — 거래명세서에도 그대로 들어가요'); return; }
           var up = (tEl && tEl.closest) ? tEl.closest('.sales-ord-up') : null;
           if (up) { if (stmtMoveCol(up.getAttribute('data-col'), -1)) render(); return; }
           var dn = (tEl && tEl.closest) ? tEl.closest('.sales-ord-down') : null;

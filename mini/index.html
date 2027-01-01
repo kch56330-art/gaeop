@@ -2665,7 +2665,7 @@
       scanNeedClient: '거래처명 필요', scanNeedAmount: '금액 필요', scanLinked: '장부 반영됨', scanLinkedCollect: '수금 반영됨', scanLinkedExpense: '지출 반영됨',
       ocrPending: '⏳ 자동 판독 중', ocrBadge: '⚡ 자동 판독', ocrDone: '⚡ 자동 판독 반영됨 (오타 시 수정)', ocrBadgeDemo: '🧪 체험 샘플 판독', ocrDoneDemo: '🧪 체험용 샘플 판독 반영됨 (사진과 다르면 ✏️ 수정)', ocrFail: '자동 판독 실패 — 직접 적어 주세요', ocrNoNet: '자동 판독 연결 안 됨 — 직접 적어 주세요',
       scanReviewTitle: '스캔 확인', scanReviewClient: '거래처명', scanReviewClientPh: '거래처명을 적어 주세요',
-      scanReviewItemPh: '예: 지게차 상하차', scanReviewMemoPh: '예: 체험용 샘플 판독 — 확인 후 고쳐 주세요',
+      scanReviewItemPh: '예: 지게차 상하차', scanReviewMemoPh: '예: 확인 후 고쳐 주세요',
       scanReviewRegisterBtn: '거래처등록', scanReviewNewNote: '미등록 거래처입니다. 먼저 거래처를 등록해 주세요.',
       scanReviewNeedClient: '거래처명을 먼저 적어 주세요.', scanReviewBlocked: '미등록 거래처입니다. [거래처등록]을 눌러 먼저 등록해 주세요.',
       scanReviewOpenToast: '스캔 확인 — 거래처명을 확인하고 저장하세요', scanReviewPrefillToast: '지원서류로 이동 — 거래처명이 채워졌어요. 등록·저장해 주세요',
@@ -3327,8 +3327,11 @@
   var APP_CONFIG = {
     TRIAL_DAYS: 7,
     DEMO_PIN: '0000',
-    OCR_MODE: 'demo',
-    OCR_STATIC: true   /* 정적 호스팅(GitHub Pages) 데모 — 백엔드 api/ocr 없이 화면 안 체험 샘플 판독으로 바로 채운다 */
+    OCR_MODE: 'server',
+    OCR_STATIC: false,   /* 2027-01-01: 실제 손글씨 OCR 만 쓴다 — 가짜 샘플 fallback 끔(실패하면 솔직하게 오류 표시) */
+    /* 에스피랩 전용 순수 OCR 웹앱(esplab-mini-ocr · Apps Script, 가업지게차 장부·드라이브·토큰과 100% 분리).
+       API 키는 Apps Script 스크립트 속성(API_KEY)에만 있고 이 화면·GitHub 어디에도 없다. */
+    OCR_LIVE_URL: 'https://script.google.com/macros/s/AKfycbz1Q1cDYWsWpgYknY8U8yhGB50xMnanaD_JvqMXMkdZfz7rnRtWe_5tlQDsNpg1yvOTlg/exec'
   };
   var TRIAL_DAYS = APP_CONFIG.TRIAL_DAYS;
   var TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
@@ -4514,30 +4517,57 @@
     var req = ocrRequestFor(sc);
     if (!req) return;
     sc.ocrState = 'pending';
+    sc.ocrErr = '';
     try { writeScan(sc); } catch (e0) {}
-    /* 정적 데모(GitHub Pages) — 백엔드 api/ocr 가 없으므로 화면 안 체험 샘플 판독을 즉시 반영한다(오류 메시지 없음) */
-    function applyStaticSample() {
-      var curS = scanById(sc.id);
-      if (!curS) return;
-      applyOcrToScan(curS, staticSampleOcr(req.category, req.hint), 180, 'demo-sample', true);
+    /* 판독 실패는 가짜 샘플로 넘기지 않고, 실패 사실과 이유를 그대로 보여 준다. */
+    function markOcrFail(err) {
+      var curF = scanById(sc.id);
+      if (!curF) return;
+      curF.ocrState = 'fail';
+      curF.ocrErr = String((err && err.message) || err || '');
+      try { writeScan(curF); } catch (e1) {}
+      try { render(); } catch (e2) {}
+      var isNet = (typeof navigator !== 'undefined' && navigator.onLine === false) || /Failed to fetch|NetworkError|Load failed|fetch/i.test(curF.ocrErr);
+      var msg = t(isNet ? 'ocrNoNet' : 'ocrFail');
+      if (!isNet && curF.ocrErr) msg += ' · ' + curF.ocrErr.slice(0, 70);
+      toast(msg);
     }
     if (APP_CONFIG.OCR_STATIC) {
-      setTimeout(applyStaticSample, 180);
+      /* 가짜 샘플 데모 — OCR_STATIC: true 일 때만 쓴다. 지금 설정은 false */
+      setTimeout(function () {
+        var curS = scanById(sc.id);
+        if (!curS) return;
+        applyOcrToScan(curS, staticSampleOcr(req.category, req.hint), 180, 'demo-sample', true);
+      }, 180);
       return;
     }
     ocrShrink(sc.data, function (imgUrl) {
-      fetch('api/ocr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category: req.category, hint: req.hint || '', mimeType: 'image/jpeg', image: imgUrl }) })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
+      var live = String(APP_CONFIG.OCR_LIVE_URL || '');
+      if (!live) { markOcrFail(new Error('OCR 서버 주소(OCR_LIVE_URL)가 없습니다')); return; }
+      var mm = /^data:([^;,]+)[;,]/.exec(String(imgUrl || ''));
+      var mime = (mm && mm[1]) || 'image/jpeg';
+      var b64 = String(imgUrl || '');
+      var pos = b64.indexOf('base64,');
+      if (pos !== -1) b64 = b64.slice(pos + 7);
+      /* 브라우저 CORS preflight 를 피하려고 Content-Type: text/plain 으로 POST (에스피랩 순수 OCR 웹앱) */
+      fetch(live, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ image_b64: b64, mime: mime, category: req.category, hint: req.hint || '' })
+      })
+        .then(function (r) { return r.text(); })
+        .then(function (txt) {
+          var res = null;
+          try { res = JSON.parse(txt); } catch (eP) { res = null; }
           var cur = scanById(sc.id);
           if (!cur) return;
-          if (!res || !res.ok || !res.ocr) throw new Error((res && res.error) || 'ocr failed');
-          applyOcrToScan(cur, res.ocr, res.ms, res.model, !!res.demo);
+          if (!res) throw new Error('OCR 응답 해석 실패: ' + String(txt || '').slice(0, 60));
+          if (!res.ok) throw new Error(res.error || 'ocr failed');
+          var data = res.data || res.ocr;
+          if (!data) throw new Error('판독 결과가 비어 있습니다');
+          applyOcrToScan(cur, data, res.ms, res.model, false);
         })
-        .catch(function (err) {
-          /* 백엔드가 없는 정적 호스팅 — 오류 메시지 없이 체험 샘플 판독으로 조용히 이어 간다 */
-          applyStaticSample();
-        });
+        .catch(function (err) { markOcrFail(err); });
     });
   }
 

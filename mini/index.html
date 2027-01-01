@@ -1970,6 +1970,30 @@
   .misu-grp-line.is-collecting > .misu-acts { grid-column: 2; grid-row: 2; border-left: 1px solid var(--misu-grid); justify-content: flex-end; flex-wrap: wrap; gap: 6px; padding: 4px 6px 8px; }
   .misu-grp-line.is-collecting > .misu-acts .btn { min-width: 68px; min-height: 46px; padding: 0 12px; font-size: 15px; font-weight: 800; }
 
+
+  /* 2027-01-02: 표 칸 나누기 — 안내 한 줄 + [칸 나누기] · 나뉜 칸(1px 실선 격자) 직접 입력 */
+  .cs-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .cs-hint { font-size: 12.5px; line-height: 1.35; color: var(--quiet); }
+  .cs-toggle { flex: 0 0 auto; }
+  .cs-toggle.on { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  table.cs-splitting td.cs-splittable { outline: 1px dashed var(--faint); outline-offset: -2px; cursor: pointer; }
+  table.cs-splitting td.cs-splittable.cs-has-split { outline-color: var(--key); }
+  table.cs-splitting td.cs-just-on { outline: 2px solid var(--key); outline-offset: -2px; }
+  td.cs-has-split { position: relative; padding: 0 !important; }
+  .cs-handle { display: none; position: absolute; top: -8px; right: -8px; z-index: 3; width: 22px; height: 22px; padding: 0; border: 1px solid var(--tbl-line); border-radius: 50%; background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+  table.cs-splitting td.cs-has-split .cs-handle { display: block; }
+  .cs-grid { display: grid; gap: 1px; width: 100%; height: 100%; min-height: 32px; background: var(--tbl-line); box-sizing: border-box; }
+  .cs-sub { display: block; width: 100%; min-width: 0; height: 100%; min-height: 31px; margin: 0; padding: 4px 3px; border: 0; border-radius: 0; background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: inherit; line-height: 1.25; text-align: inherit; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+  .cs-sub:focus { outline: 2px solid var(--key); outline-offset: -2px; background: var(--fill); }
+  .cs-pop { position: fixed; z-index: 150; width: 268px; max-width: calc(100vw - 16px); padding: 10px 12px 12px; border: 1px solid var(--tbl-line); border-radius: 16px; background: var(--card); color: var(--text); box-shadow: 0 12px 32px rgba(0, 0, 0, .24); box-sizing: border-box; }
+  .cs-pop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; }
+  .cs-pop-lbl { flex: 0 0 auto; font-size: 14px; font-weight: 800; color: var(--text); }
+  .cs-pop-btns { display: flex; flex: 1 1 auto; gap: 6px; }
+  .cs-num { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 1.5px solid var(--tbl-line); border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
+  .cs-num.on { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  .cs-pop-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--tbl-line); }
+  .cs-pop-cur { font-size: 12.5px; color: var(--quiet); font-weight: 700; }
+  .cs-just { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--tbl-line); border-radius: 10px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -7273,6 +7297,7 @@
         body.appendChild(h('tr', { class: 'edit-row' }, h('td', { colspan: '12' }, buildScanEditForm(sc, scanEdit))));
       }
     });
+    try { csDecorate('support'); } catch (eCs) {}
   }
   function openScanEdit(id) {
     var sc = scanById(id);
@@ -9857,6 +9882,7 @@
     fitSalesCols(wrap);
     alignSalesScroll(wrap);
     if (salesColwMode) paintSalesColwSel(tbl);
+    try { csDecorate('sales'); } catch (eCs) {}
   }
   /* 2027-01-01j: 매출 정리표 열 폭 직접 조절 — 열 슬롯(key)별 px 를 fieldLedger:salesColW 에 저장한다.
      2027-01-01k: 표 위 [열 간격] 을 누르면 조정 모드([−] [저장] [＋]) — 표에서 열을 눌러 고르고,
@@ -11988,6 +12014,7 @@
     host.appendChild(h('p', { class: 'incset-hint' }, t('incSetHint')));
 
     incSetPaintCalc();
+    try { csDecorate('income'); } catch (eCs) {}
   }
   function renderCollect() {
     var host0 = $('#clientList');
@@ -13013,6 +13040,7 @@
 
     if (expSetHeadEdit) expSetFocusHeadInput();
     expSetPaintCalc();
+    try { csDecorate('expense'); } catch (eCs) {}
   }
 
   function deleteExp(id) {
@@ -15926,7 +15954,9 @@
       remainOf: remainOf, gotOf: gotOf,
       misuGroups: function () { return misuClientModel(); },
       incDist: function () { return { cur: incDistCur(), saved: incDistSaved(), manual: incSetManualCount() }; },
-      driverSalesRows: driverSalesRows, driverSalesRowsEqual: driverSalesRowsEqual, driverSalesAlloc: driverSalesAlloc
+      driverSalesRows: driverSalesRows, driverSalesRowsEqual: driverSalesRowsEqual, driverSalesAlloc: driverSalesAlloc,
+      cellSplits: function () { return csLoad(); },
+      cellSplitMode: function () { return csModeTbl; }
     };
 
     if (shouldLock()) showLock(false);
@@ -15937,6 +15967,331 @@
       if (!document.hidden && shouldLock() && $('#lock').hidden) showLock(false);
     });
   }
+
+
+  /* ============================================================
+     2027-01-02: 표 칸 나누기 — 만들어진 표 위 안내 한 줄 + [칸 나누기]
+     · [칸 나누기] → 편집 모드(나눌 수 있는 칸 옅은 점선)
+     · 두 번째 칸부터 끝까지 누르면 행 나누기(1·2·3) · 열 나누기(1·2·3) · 그냥 입력
+     · 선택 즉시 그 셀 안에 1px 실선 격자 R×C 하위 칸 → 첫 하위 칸에 바로 커서(직접 입력)
+     · 나뉜 값은 fieldLedger:cellSplits 에만 저장하는 별도 레이어 —
+       원래 값·계산식·합계·정산금액은 1원도 건드리지 않는다 (비파괴 · 1×1 이면 분할 해제)
+     ============================================================ */
+  var K_CELL_SPLITS = PFX + 'cellSplits';
+  var CS_TABLES = {
+    sales: { host: '#salesList', tbl: 'table.sales-tbl', rows: 'tbody tr.lrow[data-id]' },
+    income: { host: '#clientList', tbl: 'table.incset-tbl', rows: 'tbody tr.incset-data[data-id]' },
+    expense: { host: '#expList', tbl: 'table.expset-tbl', rows: 'tbody tr.expset-data[data-id]' },
+    support: { host: '#supWrap', tbl: 'table.sup-tbl', rows: '#supBody tr[data-id]' }
+  };
+  var _csStore = null;
+  var csModeTbl = '';
+  var csPop = null;
+  var csJustCell = null;
+
+  function csKey(tblId, rowId, colKey) { return tblId + ':' + rowId + '|' + colKey; }
+  function csLoad() {
+    if (_csStore) return _csStore;
+    var out = {};
+    try {
+      var raw = JSON.parse(localStorage.getItem(K_CELL_SPLITS) || '{}');
+      if (raw && typeof raw === 'object') {
+        Object.keys(raw).forEach(function (k) {
+          var v = raw[k];
+          if (!v || typeof v !== 'object') return;
+          var r = Math.round(Number(v.r)), c = Math.round(Number(v.c));
+          if (!(r >= 1 && r <= 3 && c >= 1 && c <= 3) || (r === 1 && c === 1)) return;
+          var vals = [];
+          for (var i = 0; i < r * c; i++) vals.push(v.vals && v.vals[i] != null ? String(v.vals[i]) : '');
+          out[k] = { r: r, c: c, vals: vals };
+        });
+      }
+    } catch (e) { out = {}; }
+    _csStore = out;
+    return out;
+  }
+  function csPersist() { try { localStorage.setItem(K_CELL_SPLITS, JSON.stringify(_csStore || {})); } catch (e) {} }
+
+  function csUnpaint(td) {
+    if (!td) return;
+    if (td.classList.contains('cs-has-split') || td.__csKids) {
+      while (td.firstChild) td.removeChild(td.firstChild);
+      if (td.__csKids) { td.__csKids.forEach(function (n) { td.appendChild(n); }); td.__csKids = null; }
+      td.classList.remove('cs-has-split');
+    }
+  }
+  function csPaintSplit(td, key, r, c, vals) {
+    if (!td.__csKids) td.__csKids = Array.prototype.slice.call(td.childNodes);
+    while (td.firstChild) td.removeChild(td.firstChild);
+    td.classList.add('cs-has-split');
+    var g = h('div', { class: 'cs-grid', 'data-cs-key': key });
+    g.style.gridTemplateColumns = 'repeat(' + c + ', minmax(0, 1fr))';
+    g.style.gridTemplateRows = 'repeat(' + r + ', minmax(31px, 1fr))';
+    for (var idx = 0; idx < r * c; idx++) {
+      (function (idx) {
+        var inp = h('input', { type: 'text', class: 'cs-sub', autocomplete: 'off', enterkeyhint: 'done', 'data-cs-idx': String(idx), 'aria-label': '나뉜 칸 ' + (idx + 1) });
+        inp.value = vals[idx] == null ? '' : String(vals[idx]);
+        inp.addEventListener('input', function () { csSetVal(key, idx, inp.value); });
+        inp.addEventListener('change', function () { csSetVal(key, idx, inp.value); });
+        inp.addEventListener('blur', function () { csSetVal(key, idx, inp.value); });
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); try { inp.blur(); } catch (e) {} }
+        });
+        g.appendChild(inp);
+      })(idx);
+    }
+    td.appendChild(g);
+    td.appendChild(h('button', { type: 'button', class: 'cs-handle', 'aria-label': '나눈 칸 다시 나누기', title: '나눈 칸 설정' }, '⋯'));
+  }
+  function csSetVal(key, idx, val) {
+    var sp = csLoad()[key];
+    if (!sp) return;
+    sp.vals[idx] = String(val == null ? '' : val);
+    csPersist();
+  }
+  function csApplySplit(td, tblId, rowId, colKey, r, c) {
+    var key = csKey(tblId, rowId, colKey);
+    var store = csLoad();
+    var old = store[key] || { r: 1, c: 1, vals: [] };
+    r = Math.max(1, Math.min(3, r)); c = Math.max(1, Math.min(3, c));
+    if (r === 1 && c === 1) {
+      delete store[key]; csPersist();
+      csUnpaint(td);
+      return null;
+    }
+    var vals = [];
+    for (var i = 0; i < r * c; i++) vals.push('');
+    for (var oi = 0; oi < old.r; oi++) {
+      for (var oj = 0; oj < old.c; oj++) {
+        if (oi < r && oj < c) vals[oi * c + oj] = old.vals[oi * old.c + oj] || '';
+      }
+    }
+    store[key] = { r: r, c: c, vals: vals };
+    csPersist();
+    csPaintSplit(td, key, r, c, vals);
+    return store[key];
+  }
+  function csFocusFirst(td) {
+    setTimeout(function () {
+      if (!td || !td.querySelector) return;
+      var f = td.querySelector('.cs-grid .cs-sub');
+      if (f) { try { f.focus(); f.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+    }, 40);
+  }
+  function csClearJust() {
+    if (csJustCell) { try { csJustCell.classList.remove('cs-just-on'); } catch (e) {} }
+    csJustCell = null;
+  }
+  function csClosePop(focusFirst) {
+    if (!csPop) return;
+    var td0 = csPop.td, el0 = csPop.el;
+    csPop = null;
+    try { if (el0 && el0.parentNode) el0.parentNode.removeChild(el0); } catch (e) {}
+    if (focusFirst && td0 && td0.querySelector && td0.querySelector('.cs-grid')) csFocusFirst(td0);
+  }
+  function csPaintPop(el, cur) {
+    Array.prototype.forEach.call(el.querySelectorAll('.cs-num'), function (b) {
+      var dim = b.getAttribute('data-cs-dim'), n = Number(b.getAttribute('data-cs-n'));
+      var on = (dim === 'r' ? cur.r : cur.c) === n;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var lab = el.querySelector('.cs-pop-cur');
+    if (lab) lab.textContent = cur.r + ' × ' + cur.c + (cur.r === 1 && cur.c === 1 ? ' · 나누기 없음' : ' · 칸 ' + (cur.r * cur.c) + '개');
+  }
+  function csPlacePop(el, td) {
+    var r = td.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    el.style.left = '0px'; el.style.top = '0px';
+    var pr = el.getBoundingClientRect();
+    var left = Math.max(8, Math.min(vw - pr.width - 8, Math.round(r.left)));
+    var top = Math.round(r.bottom + 6);
+    if (top + pr.height > vh - 8) top = Math.max(8, Math.round(r.top - pr.height - 6));
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+  }
+  function csOpenPop(td, tblId) {
+    csClosePop(false);
+    csClearJust();
+    var rowId = td.getAttribute('data-cs-row'), colKey = td.getAttribute('data-cs-col');
+    if (!rowId || !colKey) return;
+    var key = csKey(tblId, rowId, colKey);
+    var sp = csLoad()[key];
+    var cur = { r: sp ? sp.r : 1, c: sp ? sp.c : 1 };
+    var el = h('div', { class: 'cs-pop', role: 'dialog', 'aria-label': '칸 나누기' });
+    function numRow(label, which) {
+      var row = h('div', { class: 'cs-pop-row' });
+      row.appendChild(h('span', { class: 'cs-pop-lbl' }, label));
+      var btns = h('div', { class: 'cs-pop-btns' });
+      [1, 2, 3].forEach(function (n) {
+        var b = h('button', { type: 'button', class: 'cs-num', 'data-cs-dim': which, 'data-cs-n': String(n), 'aria-label': label + ' ' + n }, String(n));
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (which === 'r') cur.r = n; else cur.c = n;
+          csApplySplit(td, tblId, rowId, colKey, cur.r, cur.c);
+          csPaintPop(el, cur);
+          if (cur.r > 1 && cur.c > 1) { csClosePop(false); csFocusFirst(td); }
+        });
+        btns.appendChild(b);
+      });
+      row.appendChild(btns);
+      return row;
+    }
+    el.appendChild(numRow('행 나누기', 'r'));
+    el.appendChild(numRow('열 나누기', 'c'));
+    var foot = h('div', { class: 'cs-pop-foot' });
+    foot.appendChild(h('span', { class: 'cs-pop-cur' }, ''));
+    var jb = h('button', { type: 'button', class: 'cs-just' }, '그냥 입력');
+    jb.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      csJustInput(td, tblId, rowId, colKey);
+    });
+    foot.appendChild(jb);
+    el.appendChild(foot);
+    document.body.appendChild(el);
+    csPop = { el: el, td: td, tbl: tblId, rowId: rowId, colKey: colKey, cur: cur };
+    csPaintPop(el, cur);
+    csPlacePop(el, td);
+  }
+  function csFocusEditRow(sel) {
+    setTimeout(function () {
+      var tr = document.querySelector(sel);
+      if (!tr) return;
+      var f = tr.querySelector('input:not([type=hidden]), select, textarea');
+      if (f) { try { f.focus(); f.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) {} }
+    }, 90);
+  }
+  function csJustInput(td, tblId, rowId, colKey) {
+    csClosePop(false);
+    var key = csKey(tblId, rowId, colKey);
+    if (csLoad()[key]) csApplySplit(td, tblId, rowId, colKey, 1, 1);
+    var inner = td.querySelector('input, textarea, select');
+    if (inner) {
+      csClearJust();
+      csJustCell = td; td.classList.add('cs-just-on');
+      setTimeout(function () { try { inner.focus(); if (inner.tagName === 'INPUT' && inner.select) { try { inner.select(); } catch (e) {} } } catch (e) {} }, 30);
+      return;
+    }
+    if (tblId === 'sales') { startInlineEdit('sales', rowId); csFocusEditRow('#salesList tr.is-editing'); return; }
+    if (tblId === 'support') { startInlineEdit('support', rowId); csFocusEditRow('#supBody tr.is-editing'); return; }
+    if (tblId === 'expense') { startInlineEdit('expense', rowId); csFocusEditRow('#expList tr.is-editing'); return; }
+    toast('이 칸은 자동으로 채워지는 칸이에요 — 칸 나누기로 메모를 적을 수 있어요');
+  }
+  function csEnsureBar(tblId, host, table) {
+    var wrap;
+    if (tblId === 'support') wrap = host;
+    else wrap = host.querySelector(tblId === 'sales' ? '.tbl-wrap' : tblId === 'income' ? '.incset-wrap' : '.expset-wrap');
+    if (!wrap) return;
+    var bar = document.getElementById('csBar-' + tblId);
+    if (!bar || !bar.parentNode) {
+      bar = h('div', { class: 'cs-bar', id: 'csBar-' + tblId });
+      bar.appendChild(h('span', { class: 'cs-hint' }, '행과 열을 세분해서 나눌 수 있어요'));
+      var btn = h('button', { type: 'button', class: 'btn sm cs-toggle', 'data-cs-tbl': tblId, 'aria-pressed': 'false', 'aria-label': '칸 나누기' }, '칸 나누기');
+      btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); csToggle(tblId); });
+      bar.appendChild(btn);
+      wrap.parentNode.insertBefore(bar, wrap);
+    } else if (bar.nextSibling !== wrap) {
+      wrap.parentNode.insertBefore(bar, wrap);
+    }
+    if (tblId === 'support') bar.hidden = !!host.hidden;
+    var on = csModeTbl === tblId;
+    var b2 = bar.querySelector('.cs-toggle');
+    if (b2) {
+      b2.textContent = on ? '완료' : '칸 나누기';
+      b2.classList.toggle('on', on);
+      b2.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b2.setAttribute('aria-label', on ? '칸 나누기 완료' : '칸 나누기');
+    }
+  }
+  function csRefreshMode() {
+    Object.keys(CS_TABLES).forEach(function (id) {
+      var cfg = CS_TABLES[id];
+      var host = $(cfg.host); if (!host) return;
+      var table = host.querySelector(cfg.tbl);
+      if (table) table.classList.toggle('cs-splitting', csModeTbl === id);
+      var bar = document.getElementById('csBar-' + id);
+      if (bar) {
+        var on = csModeTbl === id, b = bar.querySelector('.cs-toggle');
+        if (b) {
+          b.textContent = on ? '완료' : '칸 나누기';
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.setAttribute('aria-label', on ? '칸 나누기 완료' : '칸 나누기');
+        }
+      }
+    });
+  }
+  function csToggle(tblId) {
+    csClosePop(false); csClearJust();
+    csModeTbl = (csModeTbl === tblId) ? '' : tblId;
+    csRefreshMode();
+  }
+  function csDecorate(tblId) {
+    var cfg = CS_TABLES[tblId];
+    if (!cfg) return;
+    var host = $(cfg.host);
+    if (!host) return;
+    var table = host.querySelector(cfg.tbl);
+    if (!table) return;
+    if (csPop && csPop.tbl === tblId && !document.body.contains(csPop.td)) csClosePop(false);
+    var store = csLoad();
+    table.setAttribute('data-cs-tbl', tblId);
+    var rows = table.querySelectorAll(cfg.rows);
+    Array.prototype.forEach.call(rows, function (tr) {
+      if (tr.classList.contains('is-editing') || tr.classList.contains('is-locked')) return;
+      var rowId = tr.getAttribute('data-id');
+      if (!rowId) return;
+      var cells = tr.children;
+      for (var i = 1; i < cells.length; i++) {   /* 첫 칸(0열)은 그대로 입력 모드 — 나누지 않는다 */
+        var td = cells[i];
+        if (td.tagName !== 'TD') continue;
+        if (td.classList.contains('td-actions') || td.classList.contains('sup-act')) continue;
+        if (td.colSpan > 1) continue;
+        if (!td.classList.contains('cs-splittable')) td.classList.add('cs-splittable');
+        var colKey = 'c' + i;
+        td.setAttribute('data-cs-row', rowId);
+        td.setAttribute('data-cs-col', colKey);
+        var key = csKey(tblId, rowId, colKey);
+        var sp = store[key];
+        if (sp) csPaintSplit(td, key, sp.r, sp.c, sp.vals);
+        else if (td.classList.contains('cs-has-split')) csUnpaint(td);
+      }
+    });
+    if (!table.__csBound) {
+      table.__csBound = true;
+      var isMine = function (ev) {
+        if (csModeTbl !== tblId) return null;
+        if (!ev.target || !ev.target.closest) return null;
+        if (ev.target.closest('.cs-grid')) return null;
+        var td = ev.target.closest('td.cs-splittable');
+        if (!td || td.getAttribute('data-cs-row') == null) return null;
+        return td;
+      };
+      var guard = function (ev) {
+        var td = isMine(ev);
+        if (!td || td === csJustCell) return;
+        ev.preventDefault(); ev.stopPropagation();
+      };
+      table.addEventListener('pointerdown', guard, true);
+      table.addEventListener('mousedown', guard, true);
+      table.addEventListener('click', function (ev) {
+        var td = isMine(ev);
+        if (!td) return;
+        if (td === csJustCell) { csClearJust(); return; }
+        ev.preventDefault(); ev.stopPropagation();
+        csOpenPop(td, tblId);
+      }, true);
+    }
+    table.classList.toggle('cs-splitting', csModeTbl === tblId);
+    csEnsureBar(tblId, host, table);
+  }
+  document.addEventListener('pointerdown', function (ev) {
+    if (!csPop) return;
+    if (csPop.el.contains(ev.target)) return;
+    if (csPop.td.contains && csPop.td.contains(ev.target)) { csClosePop(false); return; }
+    csClosePop(true);
+  }, true);
+  window.addEventListener('scroll', function () { if (csPop) csClosePop(true); }, true);
+  window.addEventListener('resize', function () { if (csPop) csClosePop(false); });
 
   init();
 })();

@@ -1730,6 +1730,13 @@
   table.incset-tbl thead tr.incset-h2 th { padding: 0; background: var(--inc-navy-l); border-color: var(--inc-navy); }
   .incset-colbtn { display: block; width: 100%; min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 800; line-height: 1.15; white-space: normal; word-break: keep-all; }
   .incset-colbtn:active { background: rgb(255 255 255 / .2); }
+  .incset-colth { display: flex; align-items: stretch; width: 100%; min-width: 0; }
+  .incset-colth .incset-colbtn { flex: 1 1 auto; min-width: 0; width: auto; padding: 0 1px; }
+  .incset-colx { flex: 0 0 20px; width: 20px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font-size: 15px; font-weight: 900; line-height: 1; opacity: .85; }
+  .incset-colx:active { background: rgb(255 255 255 / .25); }
+  table.incset-tbl thead tr.incset-h2 th.incset-col-edit { padding: 0 1px; }
+  .incset-col-in { display: block; width: 100%; min-width: 0; height: 44px; padding: 0 2px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #1E3A5F; font-family: inherit; font-size: 13px; font-weight: 800; text-align: center; }
+  table.incset-tbl td.incset-c-client { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 2px; }
   table.incset-tbl td.incset-c-date { font-size: 12.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
   table.incset-tbl td.incset-c-amt { font-size: 14px; font-weight: 800; white-space: nowrap; }
   table.incset-tbl td.incset-c-dist { padding: 3px 2px; }
@@ -3283,20 +3290,20 @@
       toastStmtLocked: '발송 마감된 거래처·월 명세서는 저장·수정할 수 없어요',
       toastSavedLocked: '발송 마감된 명세서는 지울 수 없어요',
       toastWorkLocked: '발송 마감된 거래처·월 매출은 수정·삭제할 수 없어요',
-      incSetTitle: '수금·분배·정산표', incSetColDate: '수금일', incSetColYm: '월분', incSetColWho: '수금자', incSetColAmt: '금액', incSetColDist: '분배액', incSetColNote: '비고',
-      incSetBarHint: '분배액 열 이름을 누르면 이름 변경·삭제', incSetColAdd: '열 추가', incSetColAddTitle: '분배액 열 추가', incSetColEditTitle: '분배액 열 수정',
+      incSetTitle: '수금·분배·정산표', incSetColDate: '수금일', incSetColClient: '거래처', incSetColYm: '월분', incSetColWho: '수금자', incSetColAmt: '금액', incSetColDist: '분배액', incSetColNote: '비고',
+      incSetBarHint: '열 이름을 누르면 이름 변경 · × 누르면 삭제', incSetColAdd: '열 추가', incSetColAddTitle: '분배액 열 추가', incSetColEditTitle: '분배액 열 수정',
       incSetColPh: '이름 (예: 홍길동, 주유비)', incSetDefCol: '분배 {n}', incSetColEditAria: '분배액 열 고치기', incSetErrColName: '열 이름을 적어 주세요.',
       incSetColAdded: '열을 추가했어요: {name}', incSetColSaved: '열 이름을 바꿨어요: {name}', incSetColDeleted: '열을 삭제했어요: {name}',
       incSetRowAdd: '행 추가', incSetRowAddTitle: '고정비 행 추가 — 1탭 선택 또는 직접 입력', incSetRowPh: '직접 입력 (예: 장비대, 보험료)',
       incSetErrRowName: '항목 이름을 적어 주세요.', incSetRowAdded: '고정비 행을 추가했어요: {name}', incSetRowExists: '이미 있는 항목이에요: {name}',
       incSetRowEditTitle: '고정비 항목 수정', incSetRowEditAria: '고정비 항목 고치기', incSetRowSaved: '고정비 항목을 바꿨어요: {name}', incSetRowDeleted: '고정비 행을 삭제했어요: {name}',
       incSetFixed: '고정비', incSetSumTotal: '합계', incSetSumUnpaid: '수금미입금액', incSetSumSettle: '정산금액', incSetSumExpense: '지출정산금액', incSetSumFinal: '최종지급액', incSetBadge: '정산',
-      incSetYmPh: '월분', incSetWhoPh: '수금자', incSetNotePh: '비고 (거래처·내용)',
+      incSetYmPh: '월분', incSetWhoPh: '수금자', incSetNotePh: '메모', incSetColDeleteAria: '분배액 열 삭제', incSetColDel: '열 삭제',
       incSetUndo: '수금 되돌리기', incSetUndoAsk: '한 번 더 누르면 수금을 되돌려요', incSetUndoAskShort: '확인',
       incSetFillUnpaid: '미수금 {v} 넣기', incSetFillExpense: '지출 탭 {v} 넣기', incSetFilled: '넣었어요 · {v}',
       incSetEmpty: '수금 완료 내역이 없어요', incSetEmptySub: '매출 입금완료 또는 미수금 [수금완] → 여기에 쌓여요',
       incSetFormula: '계산식 · 정산금액 = 합계 − 수금미입금액 · 최종지급액 = 정산금액 − 지출정산금액 − 고정비 합계 · 합계는 수금 데이터 행만 (단위: 원)',
-      incSetHint: '← 좌우로 밀면 모든 열이 보여요 · 월분·수금자·분배액·비고·고정비 이름은 눌러서 바로 고쳐요',
+      incSetHint: '← 좌우로 밀면 모든 열이 보여요 · 거래처는 자동 표시 · 월분·수금자·분배액·비고·고정비 이름은 눌러서 바로 입력해요',
       lockRowBadge: '마감'
     },
     en: {
@@ -10020,10 +10027,11 @@
      ============================================================ */
   var K_INCSET = PFX + 'incSet:';
   var INCSET_PRESETS = ['관리비', '지입사관리비', '건강보험료', '종합소득세 (5월)'];
-  var INCSET_W = { date: 64, ym: 54, who: 70, amt: 84, dist: 66, note: 116 };
+  var INCSET_W = { date: 64, client: 76, ym: 54, who: 70, amt: 84, dist: 66, note: 112 };   /* 2027-01-02: 수금일 다음 '거래처' 열 */
   var incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, seeded: false };
   var incSetEdit = null;      /* 표 위/아래 편집 패널: { type:'col-add'|'col-edit'|'row-add'|'row-edit', id, name, delAsk } */
   var incSetUndoAsk = null;   /* 수금 되돌리기 두 번 누르기 확인 중인 수금 기록 id */
+  var incSetColEditId = null;   /* 2027-01-02: 표 머리글에서 제목을 입력 중인 분배액 열 id ([＋ 열 추가] → 바로 입력 모드) */
 
   function incSetLoad() {
     incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, seeded: false };
@@ -10113,14 +10121,8 @@
     var cname = c ? c.name : t('deletedClient');
     var ym = col ? String(col.ym || monthKeyOf(col.date)) : monthKeyOf(w.date);
     var who = col ? incSetWhoFromWorkIds(col.workIds) : (driverOf(w.driver) ? String(driverOf(w.driver).name || '') : '');
-    var note;
-    if (col) note = cname + ' · ' + String(col.item || '');
-    else {
-      var memo = String(w.memo || '').trim();
-      var eq = String(w.equip || '').trim();
-      note = cname + (memo ? ' · ' + memo : (eq && eq !== '작업확인서' ? ' · ' + eq : ''));
-    }
-    return { id: w.id, date: w.date, ym: ym, who: who, amt: amt(w), note: note, isCol: !!col };
+    /* 2027-01-02: 거래처는 '거래처' 열에 따로 보이고, 비고는 자동 문구 없이 기본 빈 칸 (누르면 바로 입력) */
+    return { id: w.id, date: w.date, clientName: cname, ym: ym, who: who, amt: amt(w), note: '', isCol: !!col };
   }
   function incSetColKeys() { return ['amt'].concat(incSet.cols.map(function (c) { return c.id; })); }
   function incSetColLabel(k) {
@@ -10347,7 +10349,42 @@
       toast(t('incSetRowSaved', { name: nm }));
     }
   }
+  /* 2027-01-02: [＋ 열 추가] → 새 하위 열을 바로 만들고 그 제목 칸이 곧바로 입력 모드(포커스 + 전체 선택)로 열린다.
+     이름 치고 Enter(또는 바깥 누름)면 확정 · Esc 면 기본 이름 그대로. */
+  function incSetAddColInline() {
+    var nm = t('incSetDefCol', { n: incSet.cols.length + 1 });
+    var ord = incSet.cols.reduce(function (m, c) { return Math.max(m, num(c.order)); }, 0) + 1;
+    var c = { id: uid('ic'), name: nm, order: ord };
+    incSet.cols.push(c);
+    safeSetItem(K_INCSET + 'col:' + c.id, JSON.stringify(c));
+    incSetEdit = null;
+    incSetColEditId = c.id;
+    renderCollect();
+    incSetScrollRight();
+    incSetFocusColInput();
+  }
+  function incSetFocusColInput() {
+    setTimeout(function () {
+      var i = document.querySelector('#clientList .incset-col-in');
+      if (!i) return;
+      try { i.focus(); i.select(); } catch (e) {}
+    }, 70);
+  }
+  function incSetCommitColInline(value, save) {
+    var id = incSetColEditId;
+    incSetColEditId = null;
+    if (!id) return;
+    var col = incSet.cols.filter(function (x) { return x.id === id; })[0];
+    var nm = String(value == null ? '' : value).trim();
+    if (col && save && nm && nm !== col.name) {
+      col.name = nm;
+      safeSetItem(K_INCSET + 'col:' + col.id, JSON.stringify(col));
+      toast(t('incSetColSaved', { name: nm }));
+    }
+    renderCollect();
+  }
   function incSetDelCol(id) {
+    if (incSetColEditId === id) incSetColEditId = null;
     var col = incSet.cols.filter(function (c) { return c.id === id; })[0];
     incSet.cols = incSet.cols.filter(function (c) { return c.id !== id; });
     try { localStorage.removeItem(K_INCSET + 'col:' + id); } catch (e) {}
@@ -10378,28 +10415,27 @@
     var paid = incSetPaidRows();
     var cols = incSet.cols;
     var frows = incSet.rows;
-    var ncol = 5 + cols.length;
+    var ncol = 6 + cols.length;
     var colKeys = incSetColKeys();
 
     /* ① 위쪽 막대 — 안내 + [＋ 열 추가] */
     var bar = h('div', { class: 'incset-bar' });
     bar.appendChild(h('p', { class: 'incset-bar-hint' }, t('incSetBarHint')));
     var bAddCol = h('button', { type: 'button', class: 'btn sm incset-addcol', id: 'incSetAddColBtn' }, '＋ ' + t('incSetColAdd'));
-    bAddCol.addEventListener('click', function () { incSetEdit = { type: 'col-add', name: '', delAsk: false }; renderCollect(); incSetFocusPanel(); });
+    bAddCol.addEventListener('click', function () { incSetAddColInline(); });
     bar.appendChild(bAddCol);
     host.appendChild(bar);
 
-    /* ② 분배액 열 추가·이름 수정 패널 (표 위) */
-    if (incSetEdit && (incSetEdit.type === 'col-add' || incSetEdit.type === 'col-edit')) host.appendChild(buildIncSetColPanel());
+    /* ② 분배액 열 제목은 표 머리글 칸에서 바로 입력한다 ([＋ 열 추가] → 새 열 제목이 곧바로 입력 모드) */
 
     /* ③ 표 — 가로 스크롤 · 청우/삼보 네이비 머리글 */
     var wrap = h('div', { class: 'incset-wrap', role: 'region', 'aria-label': t('incSetTitle'), tabindex: '0' });
     var tbl = h('table', { class: 'incset-tbl', 'aria-label': t('incSetTitle') });
-    var totalW = INCSET_W.date + INCSET_W.ym + INCSET_W.who + INCSET_W.amt + INCSET_W.note + INCSET_W.dist * cols.length;
+    var totalW = INCSET_W.date + INCSET_W.client + INCSET_W.ym + INCSET_W.who + INCSET_W.amt + INCSET_W.note + INCSET_W.dist * cols.length;
     tbl.style.width = totalW + 'px';
     tbl.style.minWidth = '100%';
     var cg = h('colgroup');
-    [INCSET_W.date, INCSET_W.ym, INCSET_W.who, INCSET_W.amt].forEach(function (w) { cg.appendChild(h('col', { style: 'width:' + w + 'px' })); });
+    [INCSET_W.date, INCSET_W.client, INCSET_W.ym, INCSET_W.who, INCSET_W.amt].forEach(function (w) { cg.appendChild(h('col', { style: 'width:' + w + 'px' })); });
     cols.forEach(function () { cg.appendChild(h('col', { style: 'width:' + INCSET_W.dist + 'px' })); });
     cg.appendChild(h('col', { style: 'width:' + INCSET_W.note + 'px' }));
     tbl.appendChild(cg);
@@ -10407,6 +10443,7 @@
     var thead = h('thead');
     var hr1 = h('tr');
     hr1.appendChild(h('th', { rowspan: '2', scope: 'col' }, t('incSetColDate')));
+    hr1.appendChild(h('th', { rowspan: '2', scope: 'col' }, t('incSetColClient')));
     hr1.appendChild(h('th', { rowspan: '2', scope: 'col' }, t('incSetColYm')));
     hr1.appendChild(h('th', { rowspan: '2', scope: 'col' }, t('incSetColWho')));
     hr1.appendChild(h('th', { rowspan: '2', scope: 'col' }, t('incSetColAmt')));
@@ -10416,9 +10453,30 @@
     if (cols.length) {
       var hr2 = h('tr', { class: 'incset-h2' });
       cols.forEach(function (c) {
+        if (incSetColEditId === c.id) {
+          /* 2027-01-02: 열 제목 칸 자체가 입력 모드 — 이름 치고 Enter(또는 바깥 누름)로 확정, Esc 취소 */
+          var cin = h('input', { type: 'text', class: 'incset-col-in', value: c.name || '', maxlength: '14', autocomplete: 'off', enterkeyhint: 'done', 'data-col': c.id, 'aria-label': t('incSetColEditAria') + ' · ' + c.name });
+          var finCol = function () {
+            if (cin.getAttribute('data-done') === '1') return;
+            cin.setAttribute('data-done', '1');
+            incSetCommitColInline(cin.value, true);
+          };
+          cin.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') { ev.preventDefault(); finCol(); }
+            else if (ev.key === 'Escape') { ev.preventDefault(); cin.setAttribute('data-done', '1'); incSetColEditId = null; renderCollect(); }
+          });
+          cin.addEventListener('blur', function () { finCol(); });
+          hr2.appendChild(h('th', { scope: 'col', class: 'incset-col-edit' }, cin));
+          return;
+        }
+        var wcell = h('div', { class: 'incset-colth' });
         var btn = h('button', { type: 'button', class: 'incset-colbtn', 'data-col': c.id, 'aria-label': t('incSetColEditAria') + ' · ' + c.name, title: c.name }, c.name || '—');
-        btn.addEventListener('click', function () { incSetEdit = { type: 'col-edit', id: c.id, name: c.name, delAsk: false }; renderCollect(); incSetFocusPanel(); });
-        hr2.appendChild(h('th', { scope: 'col' }, btn));
+        btn.addEventListener('click', function () { incSetEdit = null; incSetColEditId = c.id; renderCollect(); incSetFocusColInput(); });
+        wcell.appendChild(btn);
+        var del = h('button', { type: 'button', class: 'incset-colx', 'data-delcol': c.id, 'aria-label': t('incSetColDeleteAria') + ' · ' + c.name, title: t('incSetColDel') }, '×');
+        del.addEventListener('click', function (ev) { ev.stopPropagation(); incSetDelCol(c.id); });
+        wcell.appendChild(del);
+        hr2.appendChild(h('th', { scope: 'col' }, wcell));
       });
       thead.appendChild(hr2);
     }
@@ -10436,6 +10494,7 @@
       var m = incSetRowMeta(w);
       var tr = h('tr', { class: 'incset-data' + (m.isCol ? ' is-col' : ''), 'data-id': m.id });
       tr.appendChild(h('td', { class: 'incset-c-date' }, incSetShortDate(m.date)));
+      tr.appendChild(h('td', { class: 'incset-c-client' }, m.clientName));
       tr.appendChild(h('td', {}, incSetTextIn('ym', m.id, incSetYmText(m.ym), t('incSetColYm'), t('incSetYmPh'))));
       tr.appendChild(h('td', {}, incSetTextIn('who', m.id, m.who, t('incSetColWho'), t('incSetWhoPh'))));
       tr.appendChild(h('td', { class: 'incset-c-amt' }, fmt(m.amt)));
@@ -10464,7 +10523,7 @@
       if (ri === 0) tr.appendChild(h('td', { class: 'incset-fix-tag', rowspan: String(frows.length) }, t('incSetFixed')));
       var btn = h('button', { type: 'button', class: 'incset-fixbtn', 'data-rid': r.id, 'aria-label': t('incSetRowEditAria') + ' · ' + r.label }, r.label || '—', h('small', { 'aria-hidden': 'true' }, '✏️'));
       btn.addEventListener('click', function () { incSetEdit = { type: 'row-edit', id: r.id, name: r.label, delAsk: false }; renderCollect(); incSetFocusPanel(); });
-      tr.appendChild(h('td', { colspan: '2' }, btn));
+      tr.appendChild(h('td', { colspan: '3' }, btn));
       tr.appendChild(h('td', { class: 'incset-c-amt' }, incSetNumIn(r.id, 'amt', t('incSetFixed') + ' ' + r.label + ' ' + t('incSetColAmt'))));
       cols.forEach(function (c) { tr.appendChild(h('td', { class: 'incset-c-dist' }, incSetNumIn(r.id, c.id, t('incSetFixed') + ' ' + r.label + ' ' + c.name))); });
       tr.appendChild(h('td', {}));
@@ -10473,7 +10532,7 @@
 
     /* ⑥ 합계 — 수금 데이터 행만 (고정비 제외) */
     var trTotal = h('tr', { class: 'incset-sum' });
-    trTotal.appendChild(h('th', { colspan: '3', scope: 'row', class: 'incset-lbl' }, t('incSetSumTotal')));
+    trTotal.appendChild(h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' }, t('incSetSumTotal')));
     trTotal.appendChild(incSetCalcTd('total:amt'));
     cols.forEach(function (c) { trTotal.appendChild(incSetCalcTd('total:' + c.id)); });
     trTotal.appendChild(h('td', { class: 'incset-sum-note' }));
@@ -10482,7 +10541,7 @@
     /* ⑦ 수금미입금액 (입력 · 미수금 참고 1탭) */
     var expAll = sum(exps.map(function (e) { return num(e.amount); }));
     var trUnpaid = h('tr', { class: 'incset-sum' });
-    trUnpaid.appendChild(h('th', { colspan: '3', scope: 'row', class: 'incset-lbl' }, t('incSetSumUnpaid')));
+    trUnpaid.appendChild(h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' }, t('incSetSumUnpaid')));
     colKeys.forEach(function (k) { trUnpaid.appendChild(h('td', {}, incSetNumIn('unpaid', k, t('incSetSumUnpaid') + ' ' + incSetColLabel(k)))); });
     var tdUN = h('td', { class: 'incset-sum-note' });
     var sgU = incSetSuggest('unpaid', 'amt', num(S.allUnpaid), t('incSetFillUnpaid', { v: fmt(S.allUnpaid) }));
@@ -10492,7 +10551,7 @@
 
     /* ⑧ 정산금액 = 합계 − 수금미입금액 */
     var trSettle = h('tr', { class: 'incset-sum incset-mid' });
-    trSettle.appendChild(h('th', { colspan: '3', scope: 'row', class: 'incset-lbl' }, t('incSetSumSettle')));
+    trSettle.appendChild(h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' }, t('incSetSumSettle')));
     trSettle.appendChild(incSetCalcTd('settle:amt'));
     cols.forEach(function (c) { trSettle.appendChild(incSetCalcTd('settle:' + c.id)); });
     trSettle.appendChild(h('td', { class: 'incset-sum-note' }));
@@ -10500,7 +10559,7 @@
 
     /* ⑨ 지출정산금액 (입력 · 지출 탭 합계 참고 1탭) */
     var trExp = h('tr', { class: 'incset-sum' });
-    trExp.appendChild(h('th', { colspan: '3', scope: 'row', class: 'incset-lbl' }, t('incSetSumExpense')));
+    trExp.appendChild(h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' }, t('incSetSumExpense')));
     colKeys.forEach(function (k) { trExp.appendChild(h('td', {}, incSetNumIn('expense', k, t('incSetSumExpense') + ' ' + incSetColLabel(k)))); });
     var tdEN = h('td', { class: 'incset-sum-note' });
     var sgE = incSetSuggest('expense', 'amt', expAll, t('incSetFillExpense', { v: fmt(expAll) }));
@@ -10510,7 +10569,7 @@
 
     /* ⑩ 최종지급액 = 정산금액 − 지출정산금액 − 고정비 합계 (네이비 강조) */
     var trFinal = h('tr', { class: 'incset-sum incset-final' });
-    var thF = h('th', { colspan: '3', scope: 'row', class: 'incset-lbl' });
+    var thF = h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' });
     thF.append(h('span', { class: 'incset-badge' }, t('incSetBadge')), t('incSetSumFinal'));
     trFinal.appendChild(thF);
     trFinal.appendChild(incSetCalcTd('final:amt'));

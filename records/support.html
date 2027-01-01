@@ -122,6 +122,7 @@
   .head-btns a.refresh { text-decoration: none; display: inline-flex; align-items: center; }
   .refresh.scan { border-color: #0f2942; background: #0f2942; color: #fff; }
   .refresh.add { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+  .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
   .veh-sec { margin-top: 18px; }
   .veh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
   .veh-head h2 { margin: 0; font-size: 17px; font-weight: 900; color: var(--navy); letter-spacing: -0.01em; }
@@ -156,10 +157,10 @@
     <a class="back-home" href="./receipt.html?v=45">🧾 영수증</a>
     <a class="back-home" href="./memo.html?v=49">📝 메모</a>
     <a class="back-home" href="../dispatch/?v=58">📊 사업성과</a>
-    <a class="back-home" href="../sales/?v=6">🧾 매출</a>
+    <a class="back-home" href="../sales/?v=7">🧾 매출</a>
     <a class="back-home" href="../collection/?v=4&tab=income">💰 수입</a>
-    <a class="back-home" href="../expense/?v=3">💸 지출</a>
-    <a class="back-home on" href="./support.html?v=9">📁 지원서류</a>
+    <a class="back-home" href="../expense/?v=4">💸 지출</a>
+    <a class="back-home on" href="./support.html?v=10">📁 지원서류</a>
   </div>
   <div class="wrap">
     <div class="head">
@@ -168,9 +169,9 @@
         <p class="sub">드라이브 <b>지원서류</b> 폴더에 보관된 사업자등록증·차량등록증·면허증·교육이수증·계약서 등을 <b>세부내용 정리표</b>로 한눈에 봅니다. <b>칸을 누르면 복사돼요</b> — 홈택스 세금계산서·메일 보낼 때 바로 붙여넣으세요. 원본 PDF·사진은 드라이브에 그대로 있고, <b>✏️ 수정</b>으로 고친 값은 사월이가 거래회사_정보·전자세금계산서를 정리할 때 먼저 씁니다. 공급자 사업자등록증 3건(김차현·권철오·김영건)은 <b>이 사이트 안 PDF</b>로 바로 열고, 나머지는 원본 그대로 드라이브에서 엽니다. 위 <b>📷 스캔 · ＋ 추가</b>로 등록증·보험증·사업자등록증을 올리고, 아래 <b>🚜 보유차량 정리표</b>에서 차량별 검사일·보험일을 확인하세요.</p>
       </div>
       <div class="head-btns">
-        <span class="ver">v9</span>
+        <span class="ver">v10</span>
         <button type="button" class="refresh scan" id="scanSupportBtn" onclick="openSupportScan()" title="등록증·보험증·사업자등록증 등을 스캔해 올리기">📷 스캔</button>
-        <input type="file" id="supportCamInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="supportCamInput" accept="image/*" capture="environment" class="sr-file" aria-label="카메라로 촬영">
         <a class="refresh add" id="addSupportBtn" href="../?staff=1&quick=doc" title="지원서류 추가 (사진·PDF 업로드)">＋ 추가</a>
         <a class="refresh" href="./docs/support/supplier-all-20261231.pdf?v=202612311305" target="_blank" rel="noopener">📄 공급자 사업자등록증 모음 PDF</a>
         <button type="button" class="refresh" id="refreshBtn">🔄 새로고침</button>
@@ -227,7 +228,7 @@
   </div>
 
 <script src="../assets/live-sync.js"></script>
-<script src="../assets/cam-guide.js?v=202701010200"></script>
+<script src="../assets/cam-guide.js?v=20270101b"></script>
 <script>
 /* v48 (2026-12-29): '방금 올림 · 반영 대기'
    직원화면에서 저장(✅ 저장됨)한 작업확인서·영수증·메모를 15분 자동 정리(build2.py)를 기다리지 않고
@@ -1511,7 +1512,6 @@
       hint: '네모 안에 서류를 맞춰 주세요',
       kind: 'doc',
       fallbackInputId: 'supportCamInput',
-      autoFallback: true,
       onFile: function (file) {
         toJpegDataUrl(file, function (dataUrl) {
           if (!dataUrl) { location.href = '../?staff=1&quick=doc'; return; }

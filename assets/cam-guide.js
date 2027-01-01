@@ -1,16 +1,19 @@
-/* 가업지게차 공용 카메라 뷰파인더 — 네모 가이드선 (2027-01-01)
+/* 가업지게차 공용 카메라 뷰파인더 — 네모 가이드선 (2027-01-01 · 2027-01-01b 근본 수정)
    - 브라우저 기본 카메라 앱 대신 앱 안에서 getUserMedia 뷰파인더를 띄워
      A4 비율 네모 가이드선(흰 테두리 + 노랑 L자 모서리)을 보여 준다.
    - 촬영 → 가이드 안쪽(약간 여유 마진)만 고해상도 JPEG 로 잘라 미리보기 → [이 사진으로 스캔] 확인 시 onFile(file) 호출.
-   - 권한 거부 · 인앱 웹뷰 미지원(getUserMedia 없음/거부) 이면 기존 <input type="file" capture> 로 폴백!
+   - 권한 거부 · 인앱 웹뷰 미지원(getUserMedia 없음/거부) 이면 보조 화면을 띄운다.
+     2027-01-01b: 보조 화면의 [기본 카메라로 촬영] · [앨범에서 고르기] 는 JS inp.click() 이 아니라
+     <label> 안에 투명 <input type="file"> 을 겹쳐 손가락으로 직접 누르게 한다(웹뷰·iframe 에서도 100% 열림).
+     getUserMedia 실패 원인(err.name)을 한국어 1줄로 보여 주고, 비동기 자동 clickInput() 은 없앴다.
    - 카메라 종료(닫기 · 촬영 · 다시 찍기) 때 stream.getTracks().forEach(t => t.stop()) 로 반드시 해제.
    사용:
      CamGuide.open({
        title: '📋 작업확인서 스캔',
        hint: '네모 안에 서류를 맞춰 주세요',
-       fallbackInputId: 'camInput',      // 권한 거부 시 자동으로 여는 기존 카메라 <input>
-       galleryInputId: 'galInput',       // 아래 📁 앨범 버튼이 여는 <input> (없으면 fallback 사용)
-       onFile: function (file) { ... }   // 촬영 확인된 JPEG File
+       fallbackInputId: 'camInput',      // 이 페이지의 기존 카메라 <input> (accept·capture 설정을 이어 받는다)
+       galleryInputId: 'galInput',       // 이 페이지의 기존 갤러리 <input> (accept·multiple 설정을 이어 받는다)
+       onFile: function (file) { ... }   // 촬영 확인된 JPEG File, 또는 기본 카메라·앨범에서 고른 File
      });
 */
 (function () {
@@ -26,11 +29,18 @@
   var st = {
     built: false, open: false, stream: null, opts: null,
     orient: 'portrait', blob: null, previewUrl: '', fileName: '',
-    bound: [], previewMode: false, autoPicked: false
+    bound: [], previewMode: false, lastErr: ''
   };
 
   function el(id) { return document.getElementById(id); }
   function inDom() { var r = el('cgOverlay'); return !!(r && r.parentNode); }
+  function inFrame() {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  }
+  function isEmbedded() {
+    if (inFrame()) return true;
+    try { return /;\s*wv\)|WebView|KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || ''); } catch (e) { return false; }
+  }
 
   try {
     var so = sessionStorage.getItem(ORIENT_KEY);
@@ -61,17 +71,21 @@
     '.cg-fallback{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 20px;background:#0b1220;text-align:center;}',
     '.cg-fallback.show{display:flex;}',
     '.cg-fb-title{font-size:18px;font-weight:900;color:#fff;}',
+    '.cg-fb-why{display:none;max-width:320px;padding:8px 12px;border-radius:10px;background:rgba(255,193,7,.14);border:1px solid rgba(255,193,7,.55);color:#ffe08a;font-size:13.5px;font-weight:900;line-height:1.4;word-break:keep-all;}',
+    '.cg-fb-why.show{display:block;}',
     '.cg-fb-desc{font-size:14px;font-weight:700;color:#cbd5e1;line-height:1.5;word-break:keep-all;max-width:300px;}',
-    '.cg-fb-btn{width:100%;max-width:320px;min-height:54px;border:0;border-radius:14px;padding:12px;font-size:16px;font-weight:900;background:#ffc107;color:#111827;}',
+    '.cg-fb-btn{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;max-width:320px;min-height:54px;border:0;border-radius:14px;padding:12px;font-size:16px;font-weight:900;background:#ffc107;color:#111827;cursor:pointer;-webkit-tap-highlight-color:transparent;}',
+    '.cg-fb-btn:active{filter:brightness(.95);}',
     '.cg-fb-btn.alt{background:#1e293b;color:#fff;border:1.5px solid rgba(255,255,255,.3);}',
     '.cg-fb-btn.close{background:transparent;color:#cbd5e1;border:0;min-height:44px;font-size:14px;font-weight:800;}',
+    '.cg-file{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;pointer-events:auto;cursor:pointer;font-size:16px;z-index:2;-webkit-appearance:none;appearance:none;}',
     '.cg-preview{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:#0b1220;}',
     '.cg-preview.show{display:flex;}',
     '#cgPreviewImg{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:4px;}',
     '.cg-bottom{flex:0 0 auto;background:#050a14;padding:12px 14px calc(14px + env(safe-area-inset-bottom));}',
     '.cg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}',
     '.cg-row[hidden]{display:none;}',
-    '.cg-side{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:7px 6px;font-size:13px;font-weight:900;line-height:1.25;}',
+    '.cg-side{position:relative;overflow:hidden;flex:0 0 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:7px 6px;font-size:13px;font-weight:900;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;}',
     '.cg-side small{font-size:11px;font-weight:700;color:#cbd5e1;}',
     '.cg-side:active{background:rgba(255,255,255,.22);}',
     '.cg-shutter{flex:0 0 auto;width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;padding:0;}',
@@ -83,6 +97,7 @@
     '.cg-use:active,.cg-retake:active{transform:translateY(1px);}'
   ].join('');
 
+  /* 보조 화면 버튼 = <label> + 투명 <input type="file"> 겹침 (JS click 없이 손가락으로 직접 누름) */
   var HTML = [
     '<div class="cg-top">',
     '  <strong class="cg-title" id="cgTitle">📷 스캔</strong>',
@@ -97,16 +112,17 @@
     '  <div class="cg-msg" id="cgMsg"></div>',
     '  <div class="cg-fallback" id="cgFallback">',
     '    <div class="cg-fb-title">카메라를 바로 열 수 없어요</div>',
+    '    <div class="cg-fb-why" id="cgFbWhy" role="status"></div>',
     '    <div class="cg-fb-desc" id="cgFbDesc">아래 버튼을 누르면 기본 카메라나 앨범에서 사진을 골라 올릴 수 있어요.</div>',
-    '    <button type="button" class="cg-fb-btn" id="cgFbCam">📸 기본 카메라로 촬영</button>',
-    '    <button type="button" class="cg-fb-btn alt" id="cgFbGal">🖼️ 앨범에서 고르기</button>',
+    '    <label class="cg-fb-btn" id="cgFbCam">📸 기본 카메라로 촬영<input type="file" class="cg-file" id="cgFbCamInput" accept="image/*" capture="environment" aria-label="기본 카메라로 촬영"></label>',
+    '    <label class="cg-fb-btn alt" id="cgFbGal">🖼️ 앨범에서 고르기<input type="file" class="cg-file" id="cgFbGalInput" accept="image/*,application/pdf" aria-label="앨범에서 고르기"></label>',
     '    <button type="button" class="cg-fb-btn close" id="cgFbClose">✕ 닫기</button>',
     '  </div>',
     '  <div class="cg-preview" id="cgPreview"><img id="cgPreviewImg" alt="촬영한 사진 미리보기"></div>',
     '</div>',
     '<div class="cg-bottom" id="cgBottom">',
     '  <div class="cg-row" id="cgRowLive">',
-    '    <button type="button" class="cg-side" id="cgAlbum">📁 앨범<small>기본카메라</small></button>',
+    '    <label class="cg-side" id="cgAlbum">📁 앨범<small>기본카메라</small><input type="file" class="cg-file" id="cgAlbumInput" accept="image/*,application/pdf" aria-label="앨범에서 고르기"></label>',
     '    <button type="button" class="cg-shutter" id="cgShutter" aria-label="촬영"><span></span></button>',
     '    <button type="button" class="cg-side" id="cgClose" aria-label="닫기">✕<small>닫기</small></button>',
     '  </div>',
@@ -138,9 +154,11 @@
     el('cgShutter').addEventListener('click', capture);
     el('cgClose').addEventListener('click', function () { close(); });
     el('cgFbClose').addEventListener('click', function () { close(); });
-    el('cgAlbum').addEventListener('click', openGalleryOrFallback);
-    el('cgFbCam').addEventListener('click', function () { openFallbackInput('cam'); });
-    el('cgFbGal').addEventListener('click', function () { openFallbackInput('gal'); });
+    /* 파일 입력 3곳(보조 화면 카메라 · 보조 화면 앨범 · 라이브 앨범) — change 이벤트에서 바로 onFile */
+    ['cgFbCamInput', 'cgFbGalInput', 'cgAlbumInput'].forEach(function (id) {
+      var inp = el(id);
+      if (inp) inp.addEventListener('change', function () { onPicked(this); });
+    });
     el('cgRetake').addEventListener('click', retake);
     el('cgUse').addEventListener('click', usePhoto);
     el('cgOrient').addEventListener('click', toggleOrient);
@@ -217,6 +235,20 @@
     setMsg('');
   }
 
+  /* getUserMedia 실패 이름(err.name) → 한국어 한 줄 원인 */
+  function reasonText(name) {
+    var nm = name || '';
+    if (!nm || nm === 'TypeError' || nm === 'NotSupportedError') return '앱 내 브라우저가 실시간 카메라를 지원하지 않아요';
+    if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError') {
+      return (inFrame() || isEmbedded()) ? '앱 내 브라우저가 카메라 권한을 막고 있어요' : '카메라 권한이 꺼져 있어요. 브라우저 설정에서 카메라를 허용해 주세요';
+    }
+    if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError' || nm === 'OverconstrainedError') return '이 기기에 카메라가 없거나 열 수 없어요';
+    if (nm === 'NotReadableError' || nm === 'TrackStartError') return '다른 앱이 카메라를 사용 중이에요';
+    if (nm === 'SecurityError') return '보안 연결(HTTPS)이 아니라서 카메라를 열 수 없어요';
+    if (nm === 'AbortError') return '카메라를 여는 중에 멈췄어요';
+    return '카메라를 열지 못했어요 (' + nm + ')';
+  }
+
   function showFallbackUI() {
     var fb = el('cgFallback'); if (fb) fb.classList.add('show');
     var guide = el('cgGuide'), hint = el('cgHint'), vid = el('cgVideo');
@@ -224,42 +256,64 @@
     if (hint) hint.style.display = 'none';
     if (vid) vid.style.display = 'none';
     var bottom = el('cgBottom'); if (bottom) bottom.style.display = 'none';
-    var gal = el('cgFbGal');
-    if (gal) gal.style.display = st.opts && st.opts.galleryInputId && el(st.opts.galleryInputId) ? '' : 'none';
-    var cam = el('cgFbCam');
-    if (cam) cam.style.display = (st.opts && st.opts.fallbackInputId && el(st.opts.fallbackInputId)) ? '' : 'none';
+    var why = el('cgFbWhy');
+    if (why) {
+      var t = reasonText(st.lastErr);
+      why.textContent = t;
+      if (t) why.classList.add('show'); else why.classList.remove('show');
+    }
     var desc = el('cgFbDesc');
     if (desc) desc.textContent = (st.opts && st.opts.kind) === 'doc'
-      ? '아래 버튼으로 기본 카메라나 앨범에서 서류 사진을 골라 주세요.'
-      : '아래 버튼을 누르면 기본 카메라나 앨범에서 사진을 골라 올릴 수 있어요.';
+      ? '아래 버튼을 손가락으로 누르면 기본 카메라나 앨범에서 서류 사진을 고를 수 있어요.'
+      : '아래 버튼을 손가락으로 누르면 기본 카메라나 앨범에서 사진을 고를 수 있어요.';
   }
 
-  function clickInput(id) {
-    if (!id) return false;
-    var inp = el(id);
-    if (!inp) return false;
+  /* ── 페이지의 기존 <input> 설정(accept·capture·multiple)을 이어 받아 우리 입력에 맞춘다 ── */
+  function syncFileInputs() {
+    var o = st.opts || {};
+    var camPage = o.fallbackInputId ? el(o.fallbackInputId) : null;
+    var galPage = o.galleryInputId ? el(o.galleryInputId) : null;
+    var camIn = el('cgFbCamInput'), galIn = el('cgFbGalInput'), albIn = el('cgAlbumInput');
+    var camAccept = (camPage && camPage.getAttribute('accept')) || (galPage && galPage.getAttribute('accept')) || 'image/*';
+    var camCap = (camPage && camPage.getAttribute('capture')) || 'environment';
+    var galAccept = (galPage && galPage.getAttribute('accept')) || (camPage && camPage.getAttribute('accept')) || 'image/*,application/pdf';
+    var camMulti = !!(camPage && camPage.hasAttribute('multiple'));
+    var galMulti = !!(galPage && galPage.hasAttribute('multiple'));
+    if (camIn) {
+      camIn.setAttribute('accept', camAccept);
+      camIn.setAttribute('capture', camCap);
+      if (camMulti) camIn.setAttribute('multiple', ''); else camIn.removeAttribute('multiple');
+    }
+    [galIn, albIn].forEach(function (g) {
+      if (!g) return;
+      g.setAttribute('accept', galAccept);
+      g.removeAttribute('capture');
+      if (galMulti) g.setAttribute('multiple', ''); else g.removeAttribute('multiple');
+    });
+  }
+
+  /* ── 기본 카메라·앨범 input 에서 파일을 고른 순간: 오버레이 닫고 onFile(file) ── */
+  function onPicked(inp) {
+    var files = [];
+    try { files = Array.prototype.slice.call(inp.files || []); } catch (e) { files = (inp.files && inp.files[0]) ? [inp.files[0]] : []; }
     try { inp.value = ''; } catch (e) {}
-    try { inp.click(); return true; } catch (e) { return false; }
-  }
-
-  function openFallbackInput(which) {
-    var o = st.opts || {};
-    if (which === 'gal' && o.galleryInputId && el(o.galleryInputId)) { clickInput(o.galleryInputId); return; }
-    if (o.fallbackInputId && el(o.fallbackInputId)) { clickInput(o.fallbackInputId); return; }
-  }
-
-  function openGalleryOrFallback() {
-    var o = st.opts || {};
-    if (o.galleryInputId && el(o.galleryInputId)) { clickInput(o.galleryInputId); return; }
-    if (o.fallbackInputId && el(o.fallbackInputId)) { clickInput(o.fallbackInputId); }
+    if (!files.length) return;
+    var cb = st.opts && st.opts.onFile;
+    close();
+    if (typeof cb !== 'function') return;
+    for (var i = 0; i < files.length; i++) {
+      try { cb(files[i]); } catch (e) { setTimeout(function (err) { throw err; }, 0, e); }
+    }
   }
 
   /* ── 카메라 켜기 ── */
   function startCamera() {
     showLiveUI();
     layoutGuide();
+    st.lastErr = '';
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
-      cannotUseCamera();
+      st.lastErr = '';
+      cannotUseCamera('');
       return;
     }
     var md = navigator.mediaDevices;
@@ -272,8 +326,8 @@
     function attempt() {
       if (!st.open) return;
       var p;
-      try { p = md.getUserMedia(tries[i]); } catch (e) { p = null; }
-      if (!p || typeof p.then !== 'function') { cannotUseCamera(); return; }
+      try { p = md.getUserMedia(tries[i]); } catch (e) { st.lastErr = (e && e.name) || ''; cannotUseCamera(st.lastErr); return; }
+      if (!p || typeof p.then !== 'function') { st.lastErr = ''; cannotUseCamera(''); return; }
       p.then(function (stream) {
         if (!st.open) { stopStream(stream); return; }
         st.stream = stream;
@@ -285,27 +339,28 @@
         if (pp && typeof pp.catch === 'function') pp.catch(function () {});
         var sh = el('cgShutter'); if (sh) sh.disabled = false;
         layoutGuide();
-      }).catch(function () {
-        i += 1;
-        if (i < tries.length) attempt(); else cannotUseCamera();
+      }).catch(function (err) {
+        var nm = (err && err.name) || '';
+        st.lastErr = nm;
+        /* 설정이 안 맞을 때(OverconstrainedError·TypeError)만 더 느슨한 설정으로 한 번 더 시도.
+           권한 거부·장치 없음·사용 중은 다시 시도해도 같으므로 바로 보조 화면으로 */
+        if (nm === 'OverconstrainedError' || nm === 'ConstraintNotSatisfiedError' || nm === 'TypeError') {
+          i += 1;
+          if (i < tries.length) { attempt(); return; }
+        }
+        cannotUseCamera(nm);
       });
     }
     attempt();
   }
 
-  function cannotUseCamera() {
+  function cannotUseCamera(errName) {
     if (!st.open) return;
+    if (errName !== undefined && errName !== null) st.lastErr = errName;
     stopCamera();
     showFallbackUI();
-    /* 한 번에 바로 안 열리면(권한 거부 등) 기존 기본 카메라 input 을 자동으로 한 번 눌러 본다.
-       파일 선택창이 뜨면 고르는 순간 change 리스너가 오버레이를 닫는다. */
-    if (!st.autoPicked) {
-      st.autoPicked = true;
-      var o = st.opts || {};
-      if (o.autoFallback !== false) {
-        if (o.fallbackInputId && el(o.fallbackInputId)) clickInput(o.fallbackInputId);
-      }
-    }
+    /* 2027-01-01b: 여기서 하던 비동기 autoFallback clickInput() 은 user-gesture 차단을 일으켜 없앴다.
+       보조 화면 버튼은 <label>+투명 <input type=file> 이라 손가락으로 누르면 그대로 열린다. */
   }
 
   /* ── 촬영: 가이드 안쪽(+약간 여유)만 고해상도 JPEG 로 ── */
@@ -417,7 +472,6 @@
     if (st.previewUrl) { try { URL.revokeObjectURL(st.previewUrl); } catch (e) {} st.previewUrl = ''; }
     st.blob = null;
     var img = el('cgPreviewImg'); if (img) img.removeAttribute('src');
-    st.autoPicked = false;
     startCamera();
   }
 
@@ -439,39 +493,21 @@
   }
 
   /* ── 열기/닫기 ── */
-  function bindNativeInputs() {
-    unbindNativeInputs();
-    var o = st.opts || {};
-    ['fallbackInputId', 'galleryInputId'].forEach(function (key) {
-      var id = o[key];
-      if (!id) return;
-      var inp = el(id);
-      if (!inp) return;
-      var fn = function () { close(); };
-      inp.addEventListener('change', fn);
-      st.bound.push({ el: inp, fn: fn });
-    });
-  }
-  function unbindNativeInputs() {
-    st.bound.forEach(function (b) { try { b.el.removeEventListener('change', b.fn); } catch (e) {} });
-    st.bound = [];
-  }
-
   function open(opts) {
     opts = opts || {};
     ensureBuilt();
     if (st.open) close(true);
     st.opts = opts;
     st.open = true;
-    st.autoPicked = false;
     st.blob = null;
     st.previewMode = false;
+    st.lastErr = '';
     var t = el('cgTitle'); if (t) t.textContent = opts.title || '📷 스캔';
     var h = el('cgHint'); if (h) h.textContent = opts.hint || '네모 안에 서류를 맞춰 주세요';
     var ov = el('cgOverlay');
     ov.classList.add('cg-open');
     try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-    bindNativeInputs();
+    syncFileInputs();
     layoutGuide();
     startCamera();
     var o = el('cgOrient'); if (o) o.textContent = st.orient === 'landscape' ? '↕ 세로' : '↔ 가로';
@@ -481,7 +517,6 @@
     if (!st.open) return;
     st.open = false;
     stopCamera();
-    unbindNativeInputs();
     if (st.previewUrl) { try { URL.revokeObjectURL(st.previewUrl); } catch (e) {} st.previewUrl = ''; }
     st.blob = null;
     st.previewMode = false;
@@ -489,6 +524,7 @@
     var img = el('cgPreviewImg'); if (img) img.removeAttribute('src');
     var prev = el('cgPreview'); if (prev) prev.classList.remove('show');
     var fb = el('cgFallback'); if (fb) fb.classList.remove('show');
+    var why = el('cgFbWhy'); if (why) { why.classList.remove('show'); why.textContent = ''; }
     var bottom = el('cgBottom'); if (bottom) bottom.style.display = '';
     setMsg('');
     try { document.documentElement.style.overflow = ''; } catch (e) {}
@@ -499,6 +535,6 @@
     open: open,
     close: function () { close(); },
     isOpen: function () { return !!st.open; },
-    version: '2027-01-01'
+    version: '2027-01-01b'
   };
 })();

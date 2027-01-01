@@ -41,6 +41,7 @@
   .btn-scan.alt { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
   .btn-scan:active { transform: translateY(1px); }
   .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  label.btn-scan { -webkit-tap-highlight-color: transparent; }
   .scan-hint { margin: 8px 2px 0; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .scan-status { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 800; border-radius: 9px; padding: 8px 10px; line-height: 1.45; word-break: keep-all; }
   .scan-status.show { display: block; }
@@ -139,17 +140,17 @@
 </head>
 <body>
 <div class="topbar">
-  <div class="tb-l"><span class="tb-title">🧾 매출</span><span class="tb-ver" aria-label="화면 버전 6">v6</span></div>
+  <div class="tb-l"><span class="tb-title">🧾 매출</span><span class="tb-ver" aria-label="화면 버전 7">v7</span></div>
   <a class="tb-back" href="../index.html?staff=1">← 직원홈</a>
 </div>
 <div class="topnav">
   <a href="../index.html?staff=1">← 직원홈</a>
   <a href="../dispatch/?v=58">📊 사업성과</a>
-  <a class="on" href="./?v=6">🧾 매출</a>
+  <a class="on" href="./?v=7">🧾 매출</a>
   <a href="../collection/?v=4&tab=income">💰 수입</a>
-  <a href="../expense/?v=3">💸 지출</a>
+  <a href="../expense/?v=4">💸 지출</a>
   <a href="../dispatch/?v=58#lib">📂 자료실</a>
-  <a href="../records/support.html?v=9">📁 지원서류</a>
+  <a href="../records/support.html?v=10">📁 지원서류</a>
 </div>
 
 <div class="wrap">
@@ -167,7 +168,7 @@
       <p class="sub">작업확인서 사진·PDF를 올리면 1~2초 안에 자동 판독해 <b>일월 · 거래회사 · 내용 · 시간 · 금액 · 작업자 · 비고</b> 7칸으로 풀어 정리표에 바로 보여 줍니다. 틀린 칸은 <b>✏️ 수정</b>으로 고치세요.</p>
       <div class="scan-btns">
         <button type="button" class="btn-scan" onclick="pickScan('camInput')">📸 카메라로 촬영</button>
-        <button type="button" class="btn-scan alt" onclick="pickScan('galInput')">🖼️ 갤러리·PDF 선택</button>
+        <label class="btn-scan alt" for="galInput">🖼️ 갤러리·PDF 선택</label>
       </div>
       <input type="file" id="camInput" accept="image/*" capture="environment" class="sr-file" aria-label="카메라로 촬영">
       <input type="file" id="galInput" accept="image/*,application/pdf" multiple class="sr-file" aria-label="갤러리·PDF 선택">
@@ -283,7 +284,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/live-sync.js"></script>
-<script src="../assets/cam-guide.js?v=202701010200"></script>
+<script src="../assets/cam-guide.js?v=20270101b"></script>
 <script>
 /* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
    Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
@@ -1099,7 +1100,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
     }
   });
   function pickScanFile(id) {
-    /* 2027-01-01: 카메라로 촬영은 앱 안 뷰파인더(네모 가이드선)로 — 권한 거부·미지원이면 기존 camInput(기본 카메라)로 폴백 */
+    /* 2027-01-01b: 카메라로 촬영은 앱 안 뷰파인더(네모 가이드선)로 — 권한 거부·미지원이면 보조 화면의 <label>+<input type=file> 로 연다 */
     if (id === 'camInput' && window.CamGuide) {
       window.CamGuide.open({
         title: '📋 작업확인서 스캔',

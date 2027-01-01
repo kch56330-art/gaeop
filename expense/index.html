@@ -41,6 +41,8 @@
   .scan-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn-scan { display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--navy); color: #fff; border: 0; border-radius: 11px; padding: 13px 6px; font-size: 13px; font-weight: 900; cursor: pointer; text-align: center; }
   .btn-scan.alt { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  label.btn-scan { -webkit-tap-highlight-color: transparent; }
   .scan-status { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 800; border-radius: 9px; padding: 8px 10px; line-height: 1.45; word-break: keep-all; }
   .scan-status.show { display: block; }
   .scan-status.sending { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
@@ -117,17 +119,17 @@
 </head>
 <body>
 <div class="topbar">
-  <div class="tb-l"><span class="tb-title">💸 지출</span><span class="tb-ver" aria-label="화면 버전 3">v3</span></div>
+  <div class="tb-l"><span class="tb-title">💸 지출</span><span class="tb-ver" aria-label="화면 버전 4">v4</span></div>
   <a class="tb-back" href="../index.html?staff=1">← 직원홈</a>
 </div>
 <div class="topnav">
   <a href="../index.html?staff=1">← 직원홈</a>
   <a href="../dispatch/?v=58">📊 사업성과</a>
-  <a href="../sales/?v=6">🧾 매출</a>
+  <a href="../sales/?v=7">🧾 매출</a>
   <a href="../collection/?v=4&tab=income">💰 수입</a>
-  <a class="on" href="./?v=3">💸 지출</a>
+  <a class="on" href="./?v=4">💸 지출</a>
   <a href="../dispatch/?v=58#lib">📂 자료실</a>
-  <a href="../records/support.html?v=9">📁 지원서류</a>
+  <a href="../records/support.html?v=10">📁 지원서류</a>
 </div>
 
 <div class="wrap">
@@ -145,10 +147,10 @@
     <p class="sub">영수증·지출 증빙을 찍거나 PDF를 고르면 1~2초 안에 자동 판독해 <b>날짜 · 가맹점 · 내역 · 금액 · 비고</b>로 풀어 줍니다. 틀린 칸은 <b>✏️ 수정</b>으로 고치세요.</p>
     <div class="scan-btns">
       <button type="button" class="btn-scan" onclick="pickScan('camInput')">📸 카메라로 촬영</button>
-      <button type="button" class="btn-scan alt" onclick="pickScan('galInput')">🖼️ 갤러리·PDF 선택</button>
+      <label class="btn-scan alt" for="galInput">🖼️ 갤러리·PDF 선택</label>
     </div>
-    <input type="file" id="camInput" accept="image/*,application/pdf" capture="environment" hidden>
-    <input type="file" id="galInput" accept="image/*,application/pdf" multiple hidden>
+    <input type="file" id="camInput" accept="image/*,application/pdf" capture="environment" class="sr-file" aria-label="카메라로 촬영">
+    <input type="file" id="galInput" accept="image/*,application/pdf" multiple class="sr-file" aria-label="갤러리·PDF 선택">
     <div id="scanStatus" class="scan-status" role="status"></div>
   </div>
 
@@ -174,7 +176,7 @@
   <div class="quick-links">
     <a href="../?staff=1&quick=memo">📝 빠른 메모</a>
     <a href="../records/receipt.html?v=45">🧾 영수증 정리 화면</a>
-    <a href="../records/support.html?v=9">📁 지원서류 정리</a>
+    <a href="../records/support.html?v=10">📁 지원서류 정리</a>
     <a href="../dispatch/?v=58#lib">📂 자료실 PDF</a>
   </div>
 </div>
@@ -221,7 +223,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/live-sync.js"></script>
-<script src="../assets/cam-guide.js?v=202701010200"></script>
+<script src="../assets/cam-guide.js?v=20270101b"></script>
 <script>
 /* v48 (2026-12-31) 직원앱 매출·지출 허브 공용 —
    Apps Script JSONP · 최근 OCR(recent) 조회 · 사진/PDF 압축 업로드 · OCR ✏️ 수정(edit_marks) 저장 */
@@ -719,7 +721,7 @@ const META = {"built_at": "2026-12-31T19:37:30+09:00", "built_label": "2026-12-3
   });
   $('camInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
   $('galInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
-  /* 2027-01-01: 카메라로 촬영은 앱 안 뷰파인더(네모 가이드선)로 — 권한 거부·미지원이면 기존 camInput(기본 카메라)로 폴백 */
+  /* 2027-01-01b: 카메라로 촬영은 앱 안 뷰파인더(네모 가이드선)로 — 권한 거부·미지원이면 보조 화면의 <label>+<input type=file> 로 연다 */
   function pickScanFile(id) {
     if (id === 'camInput' && window.CamGuide) {
       window.CamGuide.open({

@@ -2710,7 +2710,7 @@ function editControlHtml(r) {
   const lk = lockDispatchRow(r);
   /* v58: 마감(🔒)된 건에는 ✏️ 매출표에서 수정 버튼을 띄우지 않는다 — 열린 건만 수정 링크 */
   if (lk) return '<span class="iedit-ctl"><span class="ilock-btn" title="' + esc(lk) + '">🔒 마감</span></span>';
-  return '<span class="iedit-ctl"><a class="iedit-btn" href="../sales/?v=6&tab=sheet" title="매출 수정은 매출 작업내용정리표 한 곳에서만 (단일 원본 LiveSync.submitEdit)">✏️ 매출표에서 수정</a></span>';
+  return '<span class="iedit-ctl"><a class="iedit-btn" href="../sales/?v=7&tab=sheet" title="매출 수정은 매출 작업내용정리표 한 곳에서만 (단일 원본 LiveSync.submitEdit)">✏️ 매출표에서 수정</a></span>';
 }
 
 function bindInlineEdits(area) {

@@ -1138,18 +1138,23 @@
   .misu-grp + .misu-grp { border-top: 2.5px solid var(--tbl-head-line); }
   .misu-grp-client { grid-column: 1; padding: 14px 2px 8px 10px; min-width: 0; max-width: 84px; }
   .misu-grp-client .cb { max-width: 82px; font-size: 13px; padding: 2px 7px 2px 6px; }
-  .misu-grp-line { grid-column: 2; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; column-gap: 4px; min-height: 60px; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--tbl-line); }
+  .misu-grp-line { grid-column: 2; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; column-gap: 5px; min-height: 60px; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--tbl-line); }
   .misu-grp-line:last-child { border-bottom: 0; }
-  .misu-m { display: flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+  .misu-m { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; white-space: nowrap; }
   .misu-month-txt { font-size: 15px; font-weight: 800; }
-  .misu-cnt { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
-  .misu-a { text-align: right; font-size: 15px; font-weight: 800; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .misu-cnt { font-size: 11px; font-weight: 700; color: var(--quiet); }
+  .misu-a { text-align: right; font-size: 15px; font-weight: 800; white-space: nowrap; min-width: 0; padding-left: 2px; overflow: hidden; text-overflow: ellipsis; }
   .misu-a-edit { display: flex; justify-content: flex-end; min-width: 0; }
   .misu-a-edit .inc-collect-in { width: 100%; min-width: 0; max-width: 104px; min-height: 44px; text-align: right; }
-  .misu-acts { display: flex; align-items: center; justify-content: flex-end; gap: 3px; }
-  .misu-acts .btn { min-height: 44px; padding: 0 7px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .misu-acts { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+  .misu-acts .btn { min-height: 44px; padding: 0 6px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
   .misu-acts .inc-collect-btn { background: var(--key); color: var(--on-key); border: 0; }
-  .misu-acts .inc-partial-btn { background: var(--card); color: var(--text); border: 1.5px solid var(--key); font-size: 11.5px; padding: 0 5px; }
+  .misu-acts .inc-partial-btn { background: var(--card); color: var(--text); border: 1px solid var(--key); font-size: 11px; padding: 0 4px; }
+  @media (max-width: 380px) {
+    .misu-a { font-size: 14px; }
+    .misu-grp-client { max-width: 80px; }
+    .misu-grp-client .cb { font-size: 12.5px; padding: 2px 6px 2px 5px; }
+  }
   .misu-acts .inc-partial-ok { background: var(--key); color: var(--on-key); border: 0; }
   .misu-acts .inc-partial-cancel { min-width: 44px; padding: 0 6px; background: var(--card); color: var(--danger-text); border: 1px solid var(--tbl-line); font-size: 16px; }
   .misu-head-row { background: var(--tbl-head); }

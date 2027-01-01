@@ -678,9 +678,21 @@
 
   /* 2027-01-01g: 매출 정리표 = 열 제목·열 추가의 유일한 편집처 (거래명세서는 읽기 전용)
      표 위 오른쪽에 [＋ 열 추가] 버튼 하나 — 누르면 맨 오른쪽에 새 열이 생기고 그 제목에 바로 입력 커서가 켜진다 */
-  .sales-col-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 2px; }
-  .sales-col-bar .stmt-col-hint { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 12px; line-height: 1.45; color: var(--quiet); }
-  .sales-col-bar .stmt-col-add-btn { flex: none; margin-left: auto; min-height: 44px; padding: 0 14px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); white-space: nowrap; }
+  /* 2027-01-01h: 매출 정리표 머리·요약 — 좁은 화면·큰 글씨에서도 오른쪽 밖으로 1px도 잘리지 않게 줄바꿈 허용 */
+  .sales-list-head { flex-wrap: wrap; row-gap: 2px; max-width: 100%; min-width: 0; }
+  .sales-list-head .list-title { min-width: 0; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+  .sales-list-head .list-sum { min-width: 0; max-width: 100%; margin-left: auto; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+  /* 2027-01-01h: 버튼 막대와 표를 한 덩어리로 — [＋ 열 추가]는 표 바로 위 오른쪽 끝에 딱 붙는다(사이에 카드·큰 여백 없음) */
+  .sales-tbl-host { display: flex; flex-direction: column; gap: 0; min-width: 0; max-width: 100%; }
+  .sales-col-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; max-width: 100%; min-width: 0; }
+  .sales-col-bar .stmt-col-add-btn { flex: 0 1 auto; margin-left: auto; max-width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 14px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); white-space: nowrap; }
+  .sales-col-hint { margin: 6px 2px 0; max-width: 100%; min-width: 0; font-size: 12px; line-height: 1.45; color: var(--quiet); word-break: keep-all; overflow-wrap: anywhere; }
+  #salesList .tbl-block { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
+  #salesList .tbl-wrap { margin-top: 4px; max-width: 100%; }
+  #salesList .tbl-hint { margin: 6px 2px 0; }
+  #salesList .sales-empty-note { margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: var(--fill); text-align: center; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  #salesList .sales-empty-title { display: block; font-size: 15px; font-weight: 800; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+  #salesList .sales-empty-sub { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
   #salesList table.ledger-tbl thead th, #salesList table.ledger-tbl th.num { text-align: center; }
   .col-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: nowrap; }
   .col-th-edit:hover, .col-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
@@ -1821,15 +1833,17 @@
           <button type="button" class="btn sort-btn" id="salesSortBtn">정리: 최신순 ↓</button>
         </div>
         <div id="scanReviewSales" class="scan-review-host"></div>
-        <div class="list-head">
+        <div class="list-head sales-list-head">
           <h2 class="list-title" data-i18n="tblTitleSales">매출 정리표</h2>
           <span class="list-sum" id="salesListSum"></span>
         </div>
-        <div class="sales-col-bar" id="salesColBar">
-          <p class="stmt-col-hint" id="salesColHint">열 제목을 누르면 이름을 바꿀 수 있어요 · 추가한 열은 × 로 지워요 · 여기서 바꾼 열이 거래명세서에 그대로 들어가요</p>
-          <button type="button" class="btn sm stmt-col-add-btn" id="salesColAddBtn">＋ 열 추가</button>
+        <div class="sales-tbl-host">
+          <div class="sales-col-bar" id="salesColBar">
+            <button type="button" class="btn sm stmt-col-add-btn" id="salesColAddBtn">＋ 열 추가</button>
+          </div>
+          <div id="salesList" class="wk-list wide-cols"></div>
+          <p class="stmt-col-hint sales-col-hint" id="salesColHint">열 제목을 누르면 이름을 바꿀 수 있어요 · 추가한 열은 × 로 지워요 · 여기서 바꾼 열이 거래명세서에 그대로 들어가요</p>
         </div>
-        <div id="salesList" class="wk-list wide-cols"></div>
         <section class="card">
           <h2 class="card-title" data-i18n="addTitle">매출 한 줄 입력</h2>
           <p class="card-sub" data-i18n="addSub">스캔 없이 메모처럼 적으면 사업성과·수입·거래명세서에 바로 반영돼요.</p>
@@ -7980,9 +7994,10 @@
     var host = $('#salesList');
     if (!host) return;
     host.textContent = '';
-    var sorted = sortDateList(S.works, sortState.sales);
-    var sumParts = [monthShort(monthSel), t('sumCnt', { n: sorted.length }), money(S.total)];
-    $('#salesListSum').textContent = sumParts.join(' · ');
+    /* 2027-01-01h: 매출 정리표는 월 필터 없이 전체 기간을 한 표에(최신순) — 보고 있는 달 때문에 건이 숨지 않는다 */
+    var sorted = sortDateList(works, sortState.sales);
+    var allTotal = sum(sorted.map(amt));
+    $('#salesListSum').textContent = t('sumAll') + ' ' + t('sumCnt', { n: sorted.length }) + ' · ' + money(allTotal);
     var cols = salesCols();
     var wrap = h('div', { class: 'tbl-wrap', role: 'region', 'aria-label': t('tblTitleSales'), tabindex: '0' });
     var tbl = h('table', { class: 'ledger-tbl sales-tbl', 'aria-label': t('tblTitleSales') });
@@ -8002,21 +8017,24 @@
     });
     tbl.appendChild(tbody);
     wrap.appendChild(tbl);
+    /* 2027-01-01h: 안내 줄은 표 아래로 — [＋ 열 추가] 버튼과 표 사이에는 아무것도 끼지 않는다.
+       0건이어도 열 머리글은 그대로 보여 주고(＋ 열 추가로 새 열 제목에 바로 커서), '아직 매출이 없어요'는 표 아래 한 줄 안내로 간결히 */
+    var block = h('div', { class: 'tbl-block' }, wrap);
     if (sorted.length) {
-      host.appendChild(h('div', { class: 'tbl-block' }, h('p', { class: 'tbl-hint' }, t('tblSwipeHint')), wrap));
+      block.appendChild(h('p', { class: 'tbl-hint' }, t('tblSwipeHint')));
     } else {
-      /* 2027-01-01g: 매출이 아직 없어도 열 머리글은 보여 준다 — [＋ 열 추가]로 만든 새 열 제목에 바로 커서가 켜지도록 */
-      host.appendChild(h('div', { class: 'card' },
-        h('p', { class: 'empty-title' }, t('workEmptyTitle')),
-        h('p', { class: 'empty-sub' }, t('workEmptySub'))));
-      host.appendChild(wrap);
+      block.appendChild(h('div', { class: 'sales-empty-note' },
+        h('b', { class: 'sales-empty-title' }, t('workEmptyTitle')),
+        h('span', { class: 'sales-empty-sub' }, t('workEmptySub'))));
     }
+    host.appendChild(block);
     alignSalesScroll(wrap);
   }
   /* 2027-01-01e: 고정 [관리] 열 왼쪽 경계에 데이터 열의 끝을 딱 맞춘다 —
      밀다 멈추거나 처음 열었을 때 옆 열 글자(직/김 조각)가 고정 열에 반쯤 걸쳐 보이지 않게. 320/360/390px 공통. */
   function alignSalesScroll(wrap) {
     if (!wrap) return;
+    if (!wrap.querySelector('tbody tr.lrow')) return;   /* 2027-01-01h: 매출이 없을 때는 맨 앞 열(거래처)부터 보여 준다 */
     try {
       var cw = wrap.clientWidth, sw = wrap.scrollWidth;
       if (!(cw > 0) || !(sw > cw + 1)) return;
@@ -10091,8 +10109,8 @@
     main.hidden = open;
     pane.hidden = !open;
     if (curView === 'sales') {
-      var mb = $('#detailMonthBar');
-      if (mb) mb.hidden = open;
+      var mb2 = $('#detailMonthBar');
+      if (mb2) mb2.hidden = true;
     }
     if (!open) return;
     var kind = salesSheetKind;
@@ -10735,7 +10753,7 @@
       var el = $('#tab-' + vName);
       if (el) el.hidden = vName !== name;
     });
-    $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support';
+    $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support' || name === 'sales';
     if (name === 'report') renderReport();
     if (name === 'sales') { renderWorkAdd(); renderSalesList(); renderSalesSheet(); setTimeout(function () { alignSalesScroll(document.querySelector('#salesList .tbl-wrap')); }, 80); }
     if (name === 'income') renderCollect();

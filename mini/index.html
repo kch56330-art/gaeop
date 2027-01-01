@@ -1750,6 +1750,9 @@
   .incset-note-in:focus { border-color: #1E3A5F; box-shadow: 0 0 0 2px rgb(30 58 95 / .3); }
   .incset-undo { align-self: flex-end; min-height: 34px; padding: 0 8px; border: 1px solid var(--tbl-line); border-radius: 999px; background: var(--card); color: var(--danger-text); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
   .incset-undo.is-ask { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--danger-on); }
+  .incset-note-acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+  .incset-rowdel { min-height: 34px; padding: 0 8px; border: 1px solid var(--tbl-line); border-radius: 999px; background: var(--card); color: var(--danger-text); font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .incset-rowdel.is-ask { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--danger-on); }
   table.incset-tbl tr.incset-fix td { background: var(--inc-tint); }
   table.incset-tbl tr.incset-fix td.incset-fix-tag { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: -0.03em; padding: 4px 1px; }
   table.incset-tbl tr.incset-fix td.incset-c-amt, table.incset-tbl tr.incset-fix td.incset-c-dist { padding: 3px 2px; }
@@ -3300,6 +3303,7 @@
       incSetFixed: '고정비', incSetSumTotal: '합계', incSetSumUnpaid: '수금미입금액', incSetSumSettle: '정산금액', incSetSumExpense: '지출정산금액', incSetSumFinal: '최종지급액', incSetBadge: '정산',
       incSetYmPh: '월분', incSetWhoPh: '수금자', incSetNotePh: '메모', incSetColDeleteAria: '분배액 열 삭제', incSetColDel: '열 삭제',
       incSetUndo: '수금 되돌리기', incSetUndoAsk: '한 번 더 누르면 수금을 되돌려요', incSetUndoAskShort: '확인',
+      incSetRowDel: '수금 행 삭제', incSetRowDelAsk: '한 번 더 누르면 이 수금을 지워요', incSetRowDelAskShort: '확인',
       incSetFillUnpaid: '미수금 {v} 넣기', incSetFillExpense: '지출 탭 {v} 넣기', incSetFilled: '넣었어요 · {v}',
       incSetEmpty: '수금 완료 내역이 없어요', incSetEmptySub: '매출 입금완료 또는 미수금 [수금완] → 여기에 쌓여요',
       incSetFormula: '계산식 · 정산금액 = 합계 − 수금미입금액 · 최종지급액 = 정산금액 − 지출정산금액 − 고정비 합계 · 합계는 수금 데이터 행만 (단위: 원)',
@@ -10032,6 +10036,7 @@
   var incSetEdit = null;      /* 표 위/아래 편집 패널: { type:'col-add'|'col-edit'|'row-add'|'row-edit', id, name, delAsk } */
   var incSetUndoAsk = null;   /* 수금 되돌리기 두 번 누르기 확인 중인 수금 기록 id */
   var incSetColEditId = null;   /* 2027-01-02: 표 머리글에서 제목을 입력 중인 분배액 열 id ([＋ 열 추가] → 바로 입력 모드) */
+  var incSetRowDelAsk = null;   /* 2027-01-02: 수금 데이터 행 삭제 두 번 누르기 확인 중인 행 id */
 
   function incSetLoad() {
     incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, seeded: false };
@@ -10383,6 +10388,18 @@
     }
     renderCollect();
   }
+  /* 2027-01-02: 수금 데이터 행 삭제 —
+     · col:* (미수금 [수금완]/[부분]) 기록이면 그 기록만 지우고 남은 수금으로 다시 계산 → 미수금 잔액이 정확히 원복 (매출 원본 1건·금액은 그대로)
+     · 입금완료로 표시된 매출 행이면 그 매출을 다시 미수로 되돌린다 (행·금액은 그대로) */
+  function incSetRemovePaidRow(w) {
+    if (!w) return;
+    if (w._col) { incSetUndoAsk = null; undoMisuCollection(w._col.id); return; }
+    var back = 0;
+    var target = works.filter(function (x) { return x.id === w.id; })[0];
+    if (target && isPaid(target)) { target.status = 'unpaid'; writeWork(target); back = amt(target); }
+    syncAll();
+    toast(t('toastColUndone', { v: money(back) }));
+  }
   function incSetDelCol(id) {
     if (incSetColEditId === id) incSetColEditId = null;
     var col = incSet.cols.filter(function (c) { return c.id === id; })[0];
@@ -10502,16 +10519,27 @@
       var tdN = h('td', { class: 'incset-c-note' });
       var nwrap = h('div', { class: 'incset-note-wrap' });
       nwrap.appendChild(incSetNoteIn(m.id, m.note));
+      var nacts = h('div', { class: 'incset-note-acts' });
       if (m.isCol) {
         var asking = incSetUndoAsk === m.id;
         var ub = h('button', { type: 'button', class: 'incset-undo' + (asking ? ' is-ask' : ''), 'data-id': m.id, 'aria-label': asking ? t('incSetUndoAsk') : t('incSetUndo') }, asking ? ('↩ ' + t('incSetUndoAskShort')) : '↩');
         ub.addEventListener('click', function (ev) {
           ev.stopPropagation();
           if (incSetUndoAsk === m.id) { incSetUndoAsk = null; undoMisuCollection(m.id); }
-          else { incSetUndoAsk = m.id; renderCollect(); }
+          else { incSetUndoAsk = m.id; incSetRowDelAsk = null; renderCollect(); }
         });
-        nwrap.appendChild(ub);
+        nacts.appendChild(ub);
       }
+      /* 2027-01-02: 잘못 입력한 수금 행 삭제 — 한 번 더 누르면 지워진다 (미수금 원복 · 매출 원본은 그대로) */
+      var delAsking = incSetRowDelAsk === m.id;
+      var rdb = h('button', { type: 'button', class: 'incset-rowdel' + (delAsking ? ' is-ask' : ''), 'data-id': m.id, 'aria-label': delAsking ? t('incSetRowDelAsk') : t('incSetRowDel'), title: t('incSetRowDel') }, delAsking ? ('🗑 ' + t('incSetRowDelAskShort')) : '🗑');
+      rdb.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (incSetRowDelAsk === m.id) { incSetRowDelAsk = null; incSetRemovePaidRow(w); }
+        else { incSetRowDelAsk = m.id; incSetUndoAsk = null; renderCollect(); }
+      });
+      nacts.appendChild(rdb);
+      nwrap.appendChild(nacts);
       tdN.appendChild(nwrap);
       tr.appendChild(tdN);
       tbody.appendChild(tr);

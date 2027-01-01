@@ -839,6 +839,24 @@
     #printArea .pr-s-sumrow b { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
     #printArea .pr-s-sumgrand { background: #1E3A5F !important; color: #FFFFFF; padding-top: 8px; padding-bottom: 8px; font-size: 11.5px; font-weight: 800; }
     #printArea .pr-s-pagefoot { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 6px; border-top: 1px solid #C9D4E2; font-size: 9.5px; font-weight: 600; color: #4A5A70; break-inside: avoid; page-break-inside: avoid; }
+    /* 2027-01-01d: 월별 사업성과·매출표 PDF(pdfDocOpen/pdfMeta/pdfGrand) 공용 머리글·띠 규칙 — 거래명세서 새 양식과 별개로 유지 */
+    #printArea .pr-head { text-align: center; }
+    #printArea .pr-title { margin: 0; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: .28em; color: #12233A; }
+    #printArea .pr-title-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: #4A5A70; }
+    #printArea .pr-subline { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding: 7px 10px; border-top: 2px solid #1E3A5F; border-bottom: 1px solid #1E3A5F; font-size: 13px; font-weight: 600; color: #4A5A70; }
+    #printArea .pr-subline b { color: #12233A; font-weight: 700; }
+    #printArea .pr-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    #printArea .pr-party { border: 1.5px solid #1E3A5F; border-radius: 6px; overflow: hidden; }
+    #printArea .pr-party-h { padding: 5px 10px; background: #E8EEF6; color: #1E3A5F; font-size: 12.5px; font-weight: 800; }
+    #printArea .pr-party-b { padding: 8px 10px 9px; display: flex; flex-direction: column; gap: 2px; }
+    #printArea .pr-pname { font-size: 15px; font-weight: 800; color: #12233A; margin-bottom: 2px; }
+    #printArea .pr-pline { display: flex; gap: 5px; font-size: 12px; line-height: 1.5; }
+    #printArea .pr-pl { flex: none; color: #4A5A70; font-weight: 600; }
+    #printArea .pr-pv { color: #12233A; font-weight: 600; overflow-wrap: anywhere; }
+    #printArea .pr-grand { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 6px; background: #1E3A5F; color: #FFFFFF; }
+    #printArea .pr-grand-l { font-size: 13px; font-weight: 700; }
+    #printArea .pr-grand-v { font-size: 16px; font-weight: 800; }
+    #printArea .pr-note { margin: 12px 0 0; font-size: 11.5px; line-height: 1.5; color: #4A5A70; }
     #printArea .pr-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
     #printArea .pr-tbl th, #printArea .pr-tbl td { border: 1px solid #C9D4E2; padding: 5px 6px; text-align: left; vertical-align: top; color: #12233A; font-weight: 600; }
     #printArea .pr-tbl thead th { background: #E8EEF6; border-color: #1E3A5F; font-weight: 700; font-size: 11.5px; white-space: nowrap; }

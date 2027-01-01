@@ -1271,6 +1271,14 @@
   .pdf-name { margin: 0; font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
   .pdf-note { margin: 0; font-size: 13px; line-height: 1.5; color: rgb(255 255 255 / .8); }
   .pdf-box a.btn { width: 100%; text-decoration: none; }
+  /* 2027-01-01: 수입 = 수금 완료 이력만 / 매출 → 미수금관리 = 미수금내역만 (화면 분리) */
+  #tab-income.inc-paid-only #incUnpaidCard { display: none !important; }
+  #tab-income.inc-unpaid-only #incPaidCard,
+  #tab-income.inc-unpaid-only #actBarCollect,
+  #tab-income.inc-unpaid-only #scanReviewIncome,
+  #tab-income.inc-unpaid-only .tab-pdf-row,
+  #tab-income.inc-unpaid-only .collect-head,
+  #tab-income.inc-unpaid-only #addClientBtn { display: none !important; }
   /* 미수금 중복 배지 · 오래된 미수 */
   .cc-head-l { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
   .dup-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-on); font-size: 13px; font-weight: 800; white-space: nowrap; }
@@ -3124,7 +3132,7 @@
       ocrStatusEmpty: '⚠ 상호를 못 읽었어요 — ✏️ 수정으로 직접 적어 주세요', ocrStatusWait: '⏳ 판독 전 — 🔄 다시 판독',
       ocrRetry: '다시 판독', ocrDocEmpty: '서류에서 상호를 읽지 못했어요 — ✏️ 수정으로 직접 적어 주세요',
       ocrPdfTooBig: 'PDF가 커서(1.2MB 초과) 자동 판독을 못 했어요 — 직접 적거나 사진으로 찍어 주세요', ocrPdfNoData: 'PDF 파일을 읽지 못했어요 — ✏️ 수정으로 직접 적어 주세요',
-      dupMonthsBadge: '{n}개월 중복', collectAllUnpaid: '전체 미수',
+      dupMonthsBadge: '{n}개월 중복', collectAllUnpaid: '전체 미수', incomePaidSum: '수금 {n}건 · {v}', incomePaidNone: '수금 완료 내역 없음',
       btnPdfSave: '📄 PDF 저장·인쇄',
       stmtPdfTitle: '거래처별 거래명세서 PDF', stmtPdfSub: '거래처 옆 📄 PDF를 누르면 그 거래처만의 A4 거래명세서를 바로 인쇄·PDF로 저장해요.',
       pdfBtnShort: '📄 PDF', fileWork: '사업성과', fileCollect: '수입', fileExpense: '지출', fileScan: '스캔증빙', fileScanAll: '전체',
@@ -3320,7 +3328,7 @@
       ocrStatusEmpty: '⚠ Could not read the company name — enter it with ✏️ Edit', ocrStatusWait: '⏳ Not read yet — 🔄 Retry',
       ocrRetry: 'Retry', ocrDocEmpty: 'Could not read the company name — please enter it with ✏️ Edit',
       ocrPdfTooBig: 'PDF too large to auto-read (over 1.2 MB) — type it in or scan it as a photo', ocrPdfNoData: 'Could not read this PDF — please enter it with ✏️ Edit',
-      dupMonthsBadge: '{n} months overdue', collectAllUnpaid: 'All unpaid',
+      dupMonthsBadge: '{n} months overdue', collectAllUnpaid: 'All unpaid', incomePaidSum: 'Collected {n} · {v}', incomePaidNone: 'No collections yet',
       btnPdfSave: '📄 Save / print PDF',
       stmtPdfTitle: 'Statement PDF per client', stmtPdfSub: 'Tap 📄 PDF beside a client to print or save that client’s A4 statement at once.',
       pdfBtnShort: '📄 PDF', fileWork: 'BusinessResults', fileCollect: 'Income', fileExpense: 'Expenses', fileScan: 'Scans', fileScanAll: 'All',
@@ -3526,7 +3534,7 @@
       ocrStatusEmpty: '⚠ 未能识别公司名 — 请用 ✏️ 修改直接填写', ocrStatusWait: '⏳ 尚未识别 — 🔄 重新识别',
       ocrRetry: '重新识别', ocrDocEmpty: '未能识别公司名 — 请用 ✏️ 修改直接填写',
       ocrPdfTooBig: 'PDF太大无法自动识别(超过1.2MB) — 请直接填写或用照片扫描', ocrPdfNoData: '无法读取该PDF — 请用 ✏️ 修改直接填写',
-      dupMonthsBadge: '{n}个月重复', collectAllUnpaid: '全部未收',
+      dupMonthsBadge: '{n}个月重复', collectAllUnpaid: '全部未收', incomePaidSum: '已收 {n}件 · {v}', incomePaidNone: '暂无收款记录',
       btnPdfSave: '📄 保存·打印 PDF',
       stmtPdfTitle: '按客户的交易明细单 PDF', stmtPdfSub: '点击客户旁的 📄 PDF，即可直接打印·保存该客户的 A4 交易明细单。',
       pdfBtnShort: '📄 PDF', fileWork: '经营成果', fileCollect: '收入', fileExpense: '支出', fileScan: '扫描凭证', fileScanAll: '全部',
@@ -3732,7 +3740,7 @@
       ocrStatusEmpty: '⚠ 会社名を読めませんでした — ✏️ 修正で直接入力してください', ocrStatusWait: '⏳ まだ読取前 — 🔄 再読取',
       ocrRetry: '再読取', ocrDocEmpty: '書類から会社名を読めませんでした — ✏️ 修正で直接入力してください',
       ocrPdfTooBig: 'PDFが大きいため自動読取できません(1.2MB超) — 直接入力するか写真で撮ってください', ocrPdfNoData: 'PDFを読めませんでした — ✏️ 修正で直接入力してください',
-      dupMonthsBadge: '{n}か月重複', collectAllUnpaid: '未収全体',
+      dupMonthsBadge: '{n}か月重複', collectAllUnpaid: '未収全体', incomePaidSum: '入金 {n}件・{v}', incomePaidNone: '入金履歴なし',
       btnPdfSave: '📄 PDF保存・印刷',
       stmtPdfTitle: '取引先別 取引明細書PDF', stmtPdfSub: '取引先の横の 📄 PDF を押すと、その取引先だけのA4取引明細書をすぐ印刷・PDF保存できます。',
       pdfBtnShort: '📄 PDF', fileWork: '事業成果', fileCollect: '収入', fileExpense: '支出', fileScan: 'スキャン証憑', fileScanAll: 'すべて',
@@ -9742,10 +9750,23 @@
   function renderCollect() {
     var host0 = $('#clientList');
     if (!host0) return;
+    /* 2027-01-01: 수입 = 수금 완료 이력만 · 매출 → 미수금관리 = 미수금내역만 (두 카드를 한 화면에 같이 보여 주지 않는다) */
+    var tabInc = $('#tab-income');
+    if (tabInc) {
+      tabInc.classList.toggle('inc-paid-only', incomeMode !== 'unpaid');
+      tabInc.classList.toggle('inc-unpaid-only', incomeMode === 'unpaid');
+    }
     var groups = misuDisplayModel();
+    var paid = sortDateList(S.paidRows, sortState.income);
+    var paidAmt = sum(paid.map(amt));
     var unpaidClients = 0, cnt = 0;
     groups.forEach(function (g) { if (g.total > 0) { unpaidClients += 1; cnt += g.count; } });
-    $('#collectSum').textContent = t('collectAllUnpaid') + ' · ' + (unpaidClients ? t('collectSumUnpaid', { n: unpaidClients, v: money(S.allUnpaid) }) : t('collectNoUnpaid'));
+    if (incomeMode === 'unpaid') {
+      $('#collectSum').textContent = t('collectAllUnpaid') + ' · ' + (unpaidClients ? t('collectSumUnpaid', { n: unpaidClients, v: money(S.allUnpaid) }) : t('collectNoUnpaid'));
+    } else {
+      /* 수입 화면 요약 줄 — 수금된 금액 합계·건수 기준 */
+      $('#collectSum').textContent = paid.length ? t('incomePaidSum', { n: paid.length, v: money(paidAmt) }) : t('incomePaidNone');
+    }
     var sub = $('#incUnpaidSub'); if (sub) sub.textContent = t('repUnpaidSub', { u: money(S.allUnpaid), c: unpaidClients, n: cnt });
     var uc = $('#incUnpaidCnt'); if (uc) uc.textContent = t('sumCnt', { n: cnt });
 
@@ -9790,7 +9811,6 @@
     /* 수금 완료 이력 — 인라인 ✏️ 수정 · 🗑️ 삭제로 바로 정정 */
     var host = host0;
     host.textContent = '';
-    var paid = sortDateList(S.paidRows, sortState.income);
     var pc = $('#incPaidCnt'); if (pc) pc.textContent = t('sumCnt', { n: paid.length });
     if (!paid.length) {
       host.appendChild(h('div', { class: 'card' }, h('p', { class: 'empty-title' }, t('incPaidEmptyTitle')), h('p', { class: 'empty-sub' }, t('incPaidEmptySub'))));
@@ -11892,9 +11912,15 @@
      사업성과 = 100% 읽기 전용 자동 집계 보고서 · 매출 = 입력·스캔·수정
      ============================================================ */
   var VIEW_NAMES = ['report', 'sales', 'income', 'expense', 'library', 'support', 'settings'];
+  /* 2027-01-01: 수입 화면 모드 — 'paid' = 홈 → 수입(수금 완료 이력만) · 'unpaid' = 매출 → 💰 미수금관리(미수금내역만) */
+  var incomeMode = 'paid';
   var VIEW_TITLE_KEYS = { report: 'tabReport', sales: 'tabSales', income: 'tabIncome', expense: 'tabExpense', library: 'tabLibrary', support: 'tabSupport', settings: 'setTitle' };
   function viewTitle(name) {
     return t(VIEW_TITLE_KEYS[name] || 'tabReport');
+  }
+  function viewTitleOf(name) {
+    if (name === 'income' && incomeMode === 'unpaid') return t('salesUnpaidTitle');
+    return viewTitle(name);
   }
   /* ============================================================
      2027-01-01b: 안드로이드 뒤로가기 — 화면 단계(현황판 홈 › 메뉴 › 2차 화면 · 모달/시트)를 히스토리에 쌓아 두고,
@@ -11933,8 +11959,10 @@
     try { if (e && typeof e.close === 'function') e.close(); } catch (err) {}
   });
   window.cbCamGuideClosed = function () { navCloseEntry('cam'); };
-  function showView(name) {
+  function showView(name, mode) {
     if (name !== 'home' && VIEW_NAMES.indexOf(name) < 0) name = 'home';
+    /* 수입으로 들어오는 모든 길은 기본 '수금 완료 이력만' · 매출 → 미수금관리 버튼만 mode 'unpaid' 로 부른다 */
+    incomeMode = (name === 'income' && mode === 'unpaid') ? 'unpaid' : 'paid';
     recalcAll();
     curView = name;
     /* 2027-01-01k: 매출 화면을 떠나면 [열 간격] 조정 모드도 닫는다(저장 안 한 임시 폭은 버림) */
@@ -11949,12 +11977,12 @@
       navSyncView('home');
       return;
     }
-    $('#detailTitle').textContent = viewTitle(name);
+    $('#detailTitle').textContent = viewTitleOf(name);
     VIEW_NAMES.forEach(function (vName) {
       var el = $('#tab-' + vName);
       if (el) el.hidden = vName !== name;
     });
-    $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support' || name === 'sales';
+    $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support' || name === 'sales' || (name === 'income' && incomeMode === 'unpaid');
     if (name === 'report') renderReport();
     if (name === 'sales') { renderWorkAdd(); renderSalesList(); renderSalesSheet(); setTimeout(function () { var wS = document.querySelector('#salesList .tbl-wrap'); fitSalesCols(wS); alignSalesScroll(wS); }, 80); }
     if (name === 'income') renderCollect();
@@ -12218,7 +12246,7 @@
     renderScan();
     renderScanReview();
     paintSortBtns();
-    if (curView !== 'home' && VIEW_NAMES.indexOf(curView) >= 0) $('#detailTitle').textContent = viewTitle(curView);
+    if (curView !== 'home' && VIEW_NAMES.indexOf(curView) >= 0) $('#detailTitle').textContent = viewTitleOf(curView);
   }
 
   function setLang(next) {
@@ -12292,7 +12320,7 @@
     $('#salesDriverBtn').addEventListener('click', function () { openSalesSheet('driver'); });
     $('#salesClientBtn').addEventListener('click', function () { openSalesSheet('client'); });
     /* 2027-01-01: 매출 3번째 버튼 = 미수금관리 — 수입 화면의 미수금내역으로 바로 이동, 뒤로가기 누르면 매출로 복귀 */
-    $('#salesUnpaidBtn').addEventListener('click', function () { showView('income'); navPush('view', function () { showView('sales'); }); });
+    $('#salesUnpaidBtn').addEventListener('click', function () { showView('income', 'unpaid'); navPush('view', function () { showView('sales'); }); });
     $('#salesSheetClose').addEventListener('click', closeSalesSheet);
     $('#salesSheetMonthBack').addEventListener('click', function () {
       if (navBack()) return;

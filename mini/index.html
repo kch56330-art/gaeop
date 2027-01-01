@@ -2693,6 +2693,8 @@
       supCopied: '복사됨', supCopyFail: '복사하지 못했어요 — 칸을 길게 눌러 복사해 주세요', supTapCopy: '누르면 복사',
       supLinkHint: '구분=공급자 → 기사 목록, 공급받는자 → 거래처 목록·단가에 저장 즉시 자동 연결! 칸을 누르면 복사돼요.',
       supAutoDriver: '저장되었습니다 · 기사 목록 자동 등록', supAutoClient: '저장되었습니다 · 거래처 목록 자동 등록',
+      supDocMergedCli: '기존 거래처 "{name}" 정보를 사업자등록증으로 자동 보완했어요', supDocNewCli: '새 거래처 "{name}"로 등록됐어요',
+      supDocMergedSup: '기존 공급자 "{name}" 정보를 사업자등록증으로 자동 보완했어요', supDocNewSup: '새 공급자 "{name}"로 등록됐어요',
       dupMonthsBadge: '{n}개월 중복', collectAllUnpaid: '전체 미수',
       btnPdfSave: '📄 PDF 저장·인쇄',
       stmtPdfTitle: '거래처별 거래명세서 PDF', stmtPdfSub: '거래처 옆 📄 PDF를 누르면 그 거래처만의 A4 거래명세서를 바로 인쇄·PDF로 저장해요.',
@@ -2874,6 +2876,8 @@
       supCopied: 'Copied', supCopyFail: 'Could not copy — long-press the cell to copy', supTapCopy: 'Tap to copy',
       supLinkHint: 'Fill in the side and company details to tap-copy them into tax invoices and emails.',
       supAutoDriver: 'Saved · also added to the driver list', supAutoClient: 'Saved · also added to the client list',
+      supDocMergedCli: 'Updated existing client "{name}" with the business license details', supDocNewCli: 'Registered as a new client: "{name}"',
+      supDocMergedSup: 'Updated existing supplier "{name}" with the business license details', supDocNewSup: 'Registered as a new supplier: "{name}"',
       dupMonthsBadge: '{n} months overdue', collectAllUnpaid: 'All unpaid',
       btnPdfSave: '📄 Save / print PDF',
       stmtPdfTitle: 'Statement PDF per client', stmtPdfSub: 'Tap 📄 PDF beside a client to print or save that client’s A4 statement at once.',
@@ -3065,6 +3069,8 @@
       supCopied: '已复制', supCopyFail: '复制失败 — 请长按单元格复制', supTapCopy: '点击复制',
       supLinkHint: '填写区分·公司信息后，可在表中点击单元格直接粘贴到开票或邮件。',
       supAutoDriver: '已保存 · 已自动注册到司机列表', supAutoClient: '已保存 · 已自动注册到客户列表',
+      supDocMergedCli: '已用营业执照自动补全了现有客户"{name}"的信息', supDocNewCli: '已注册为新客户"{name}"',
+      supDocMergedSup: '已用营业执照自动补全了现有供应商"{name}"的信息', supDocNewSup: '已注册为新供应商"{name}"',
       dupMonthsBadge: '{n}个月重复', collectAllUnpaid: '全部未收',
       btnPdfSave: '📄 保存·打印 PDF',
       stmtPdfTitle: '按客户的交易明细单 PDF', stmtPdfSub: '点击客户旁的 📄 PDF，即可直接打印·保存该客户的 A4 交易明细单。',
@@ -3256,6 +3262,8 @@
       supCopied: 'コピーしました', supCopyFail: 'コピーできません — セルを長押ししてコピーしてください', supTapCopy: '押すとコピー',
       supLinkHint: '区分・会社情報を入れておくと、表のセルを押して請求書やメールに直接貼り付けられます。',
       supAutoDriver: '保存しました · ドライバー一覧に自動登録', supAutoClient: '保存しました · 取引先一覧に自動登録',
+      supDocMergedCli: '既存の取引先「{name}」の情報を事業者登録証で自動補完しました', supDocNewCli: '新しい取引先「{name}」として登録されました',
+      supDocMergedSup: '既存の供給者「{name}」の情報を事業者登録証で自動補完しました', supDocNewSup: '新しい供給者「{name}」として登録されました',
       dupMonthsBadge: '{n}か月重複', collectAllUnpaid: '未収全体',
       btnPdfSave: '📄 PDF保存・印刷',
       stmtPdfTitle: '取引先別 取引明細書PDF', stmtPdfSub: '取引先の横の 📄 PDF を押すと、その取引先だけのA4取引明細書をすぐ印刷・PDF保存できます。',
@@ -4383,6 +4391,26 @@
     sc.ocrDemo = !!demo;
     sc.ocrMs = ms || 0;
     sc.ocrModel = model || '';
+    /* 2027-01-01: 사업자등록증 스캔(OCR)으로 읽은 상호가 이미 등록된 지원서류 행과 같으면
+       새 행을 중복으로 만들지 않고 그 기존 행을 찾아 비어 있거나 새로 읽힌 값을 자동으로 채워 저장한다 */
+    if (sc.cat === 'doc' && sc.bizName) {
+      var dupDoc = findExistingDocByBizName(sc.bizName, sc.id);
+      if (dupDoc) {
+        mergeDocOcrInto(dupDoc, sc);
+        autoLinkSupportDoc(dupDoc);
+        writeScan(dupDoc);
+        /* 방금 스캔으로 생긴 빈 새 행은 지워 중복 행이 남지 않게 한다 */
+        var dupIdx = scans.indexOf(sc);
+        if (dupIdx >= 0) scans.splice(dupIdx, 1);
+        try { localStorage.removeItem(kScan(sc.id)); } catch (eDup) {}
+        if (inlineEdit && inlineEdit.type === 'support' && inlineEdit.id === sc.id) inlineEdit = null;
+        if (scanEditId === sc.id) { scanEditId = null; scanEdit = null; }
+        if (scanDelId === sc.id) scanDelId = null;
+        render();
+        toast(t(supGubunCode(dupDoc) === 'sup' ? 'supDocMergedSup' : 'supDocMergedCli', { name: supBizName(dupDoc) }));
+        return;
+      }
+    }
     if (scanReview && scanReview.id === sc.id) {
       /* 매출·수입 스캔 확인 카드 경로 — [저장]을 누를 때까지 원장에 쓰지 않고 카드 값만 채운다 */
       applyOcrToReview(sc, o);
@@ -4414,6 +4442,10 @@
     }
     if (!movedYm) render();
     var ocrMsg = t(sc.ocrDemo ? 'ocrDoneDemo' : 'ocrDone');
+    if (sc.cat === 'doc' && sc.bizName && (supGubunCode(sc) === 'cli' || supGubunCode(sc) === 'sup')) {
+      /* 2027-01-01: 처음 보는 상호의 사업자등록증 — 새 거래처(공급자)로 등록됐음을 바로 알린다 */
+      ocrMsg = t(supGubunCode(sc) === 'sup' ? 'supDocNewSup' : 'supDocNewCli', { name: supBizName(sc) });
+    }
     if (movedYm) ocrMsg += ' · ' + t('savedMonthToast', { m: monthLabel(movedYm) });
     toast(ocrMsg);
   }
@@ -5306,6 +5338,41 @@
     if (sc.linkClient) { if (dropOwnedLink('client', sc.linkClient, sc.id)) out = 'client'; sc.linkClient = ''; }
     if (sc.linkDriver) { if (dropOwnedLink('driver', sc.linkDriver, sc.id)) out = out || 'driver'; sc.linkDriver = ''; }
     return out;
+  }
+  /* 2027-01-01: 상호 정규화 비교 열쇠 — 공백·(주)·주식회사·유한회사·특수문자를 지우고 소문자로 */
+  function normBizNameKey(s) {
+    return String(s || '').replace(/\s+/g, '').replace(/\(주\)|\(유\)|㈜|㈲|주식회사|유한회사|유한책임회사/g, '').replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, '').toLowerCase();
+  }
+  /* 2027-01-01: OCR로 읽은 사업자등록증 상호와 같은 상호의 기존 지원서류 행 찾기(정보가 더 많이 찬 행 우선) */
+  function findExistingDocByBizName(name, exceptId) {
+    var key = normBizNameKey(name);
+    if (!key) return null;
+    var hit = null, hitScore = -1;
+    scans.forEach(function (d) {
+      if (!d || d.id === exceptId || d.cat !== 'doc') return;
+      if (normBizNameKey(supBizName(d)) !== key) return;
+      var score = 0;
+      ['bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel'].forEach(function (k) { if (String(d[k] || '').trim()) score++; });
+      if (!hit || score > hitScore) { hit = d; hitScore = score; }
+    });
+    return hit;
+  }
+  /* 2027-01-01: 사업자등록증 OCR 값을 기존 행에 자동 보완 — 빈 칸과 새로 읽힌 사업자 정보를 채우고, 사진·판독 상태도 붙인다 */
+  function mergeDocOcrInto(existing, sc) {
+    if (!existing || !sc) return;
+    if (!supGubunCode(existing) && supGubunCode(sc)) existing.gubun = supGubunCode(sc);
+    ['bizName', 'bizNo', 'ceo', 'addr', 'bizType', 'item', 'email', 'contactTel', 'officeTel', 'memo'].forEach(function (k) {
+      var nv = String(sc[k] == null ? '' : sc[k]).trim();
+      if (!nv) return;
+      var ov = String(existing[k] == null ? '' : existing[k]).trim();
+      /* 이름·메모는 비어 있을 때만 채우고, 사업자 정보는 새로 읽힌 값으로 보완한다 */
+      if (!ov || (k !== 'bizName' && k !== 'memo' && ov !== nv)) existing[k] = nv;
+    });
+    if ((!existing.data || existing.kind === 'memo') && sc.data) {
+      existing.data = sc.data; existing.kind = sc.kind || 'image';
+      existing.fileName = sc.fileName || ''; existing.size = sc.size || 0;
+    }
+    existing.ocrState = 'ok'; existing.ocrDemo = !!sc.ocrDemo; existing.ocrMs = sc.ocrMs || 0; existing.ocrModel = sc.ocrModel || '';
   }
   function autoLinkSupportDoc(sc) {
     if (!sc || sc.cat !== 'doc') return '';
@@ -6473,7 +6540,11 @@
       if (!writeScan(sc)) { toast(t('errScanSave')); return; }
       inlineEdit = null; scanEditId = null; scanEdit = null;
       syncAll();
-      /* 미등록 거래처 때문에 지원서류로 넘어왔던 스캔이 있으면, 거래처 등록·저장 즉시 스캔 화면으로 자동 복귀 */
+      /* 2027-01-01: 스캔 확인에서 [거래처등록]으로 넘어온 경우 — 상호만 적어 저장해도 그 이름으로 거래처가 등록되므로
+         확인 카드의 거래처 이름을 저장된 상호로 맞춰 바로 복귀한다(다른 칸은 비어 있어도 막지 않는다) */
+      if (scanReview && scanReview.returnPending && supGubunCode(sc) === 'cli' && sc.bizName) {
+        scanReview.clientName = sc.bizName; saveScanReview(); paintScanReviewState();
+      }
       if (maybeReturnToScanReview()) return;
       toast(linked === 'driver' ? t('supAutoDriver') : (linked === 'client' ? t('supAutoClient') : t('toastSaved')));
     }

@@ -456,8 +456,9 @@
   .pr-table col.pr-c-date { width: 40px; }
   .pr-table col.pr-c-qty { width: 46px; }
   .pr-table col.pr-c-amt { width: 86px; }
-  .pr-table th { padding: 0 0 6px; text-align: left; font-size: 13px; font-weight: 600; color: var(--quiet); }
-  .pr-table th.num, .pr-table td.num { text-align: right; white-space: nowrap; }
+  .pr-table th { padding: 0 0 6px; text-align: center; font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .pr-table th.num { text-align: center; }
+  .pr-table td.num { text-align: right; white-space: nowrap; }
   .pr-table td { padding: 8px 0; vertical-align: top; font-size: 13.5px; font-weight: 600; color: var(--text); }
   .pr-table td.num { font-weight: 700; }
   .pr-table td:nth-child(2) { padding-left: 4px; padding-right: 4px; }
@@ -585,7 +586,7 @@
   /* ---------- print ---------- */
   #printArea { display: none; }
   @media print {
-    @page { size: A4; margin: 14mm; }
+    @page { size: A4 portrait; margin: 12mm; }
     html, body { background: #fff !important; }
     body > *:not(#printArea) { display: none !important; }
     #printArea { display: block !important; }
@@ -599,8 +600,10 @@
     #printArea .pr-table col.pr-c-qty { width: 66px; }
     #printArea .pr-table col.pr-c-amt { width: 104px; }
     #printArea .pr-table th, #printArea .pr-table td { border: 1px solid #888; padding: 6px 8px; text-align: left; vertical-align: top; color: #000; }
+    #printArea .pr-table th { text-align: center; }
     #printArea .pr-table thead th { border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; background: #f0f0f0; color: #000; }
-    #printArea .pr-table .num { text-align: right; white-space: nowrap; }
+    #printArea .pr-table th.num { text-align: center; }
+    #printArea .pr-table td.num { text-align: right; white-space: nowrap; }
     #printArea .pr-table .pr-date { color: #000 !important; font-size: 12.5px !important; }
     #printArea .pr-item { font-weight: 600; }
     #printArea .pr-sub { margin-top: 2px; font-size: 11px; font-weight: 400; color: #555; }
@@ -671,6 +674,22 @@
   .saved-btns .btn { flex: 1; min-height: 44px; font-size: 13px; padding: 0 8px; background: var(--card); }
   .saved-btns .btn.ghost-danger { background: transparent; color: var(--danger-text); }
 
+  .stmt-col-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .stmt-col-add-wrap { display: flex; flex: 1 1 100%; gap: 6px; align-items: center; min-width: 0; }
+  .stmt-col-add-input { flex: 1 1 0; min-width: 0; }
+  .stmt-col-hint { margin: 0; flex: 1 1 100%; font-size: 12px; color: var(--quiet); }
+  .pr-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
+  .pr-th-edit:hover, .pr-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
+  .pr-th-input { display: block; width: 100%; min-width: 0; padding: 1px 1px; border: 1.5px solid var(--pr-line, var(--tbl-line, #94a3b8)); border-radius: 5px; background: var(--card); color: var(--text); font: inherit; font-weight: 800; font-size: inherit; text-align: center; }
+  .pr-th-extra { position: relative; }
+  .pr-th-del { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: var(--danger-bg, #B42318); color: #fff; font-size: 11px; font-weight: 800; line-height: 16px; text-align: center; cursor: pointer; }
+  .pr-table td.pr-date, .pr-table td.pr-unit { text-align: center; }
+  .pr-table td.pr-qty { text-align: center; white-space: nowrap; font-weight: 700; }
+  .pr-table td.pr-extra { text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+  .pr-table col.pr-c-extra { width: 58px; }
+  .pr-table col.pr-c-vehicle { width: 64px; }
+  .pr-table col.pr-c-note { width: 86px; }
+  .pr-table col.pr-c-driver { width: 64px; }
   /* ---------- 정식 거래명세서 ---------- */
   :root {
     --pr-ink: #12233A; --pr-quiet: #4A5A70; --pr-line: #1E3A5F; --pr-head-bg: #E8EEF6;
@@ -707,14 +726,15 @@
   .pr-table col.pr-c-price { width: 48px; }
   .pr-table col.pr-c-supply { width: 54px; }
   .pr-table col.pr-c-tax { width: 38px; }
-  .pr-table th { padding: 5px 2px; background: var(--pr-head-bg); border-top: 1.5px solid var(--pr-line); border-bottom: 1.5px solid var(--pr-line); font-size: 13px; font-weight: 700; color: var(--pr-ink); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pr-table th.num { text-align: right; }
+  .pr-table th { padding: 5px 2px; background: var(--pr-head-bg); border-top: 1.5px solid var(--pr-line); border-bottom: 1.5px solid var(--pr-line); font-size: 13px; font-weight: 700; color: var(--pr-ink); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pr-table th.num { text-align: center; }
   .pr-table td { padding: 5px 2px; border-bottom: 1px solid var(--pr-grid); font-size: 13px; font-weight: 600; color: var(--pr-ink); vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
   .pr-table td.num { text-align: right; white-space: nowrap; font-weight: 700; }
   .pr-table td.pr-date { white-space: nowrap; color: var(--pr-quiet); }
   .pr-table td.pr-unit { white-space: nowrap; }
   .pr-item { font-weight: 800; }
   .pr-sub { margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--pr-quiet); }
+  .pr-spec { margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--pr-quiet); white-space: nowrap; }
   .pr-blank td { height: 20px; }
   .pr-empty { text-align: center !important; color: var(--pr-quiet) !important; padding: 16px 0 !important; font-weight: 500; }
   .pr-foot { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
@@ -736,7 +756,12 @@
 
   /* ---------- 인쇄 (A4 정식 양식) ---------- */
   @media print {
-    @page { size: A4; margin: 12mm; }
+    @page { size: A4 portrait; margin: 12mm; }
+    #printArea .pr-table thead { display: table-header-group; }
+    #printArea .pr-table tbody { display: table-row-group; }
+    #printArea .pr-table tr { break-inside: avoid; page-break-inside: avoid; page-break-after: auto; }
+    #printArea .pr-table th, #printArea .pr-table td { break-inside: avoid; page-break-inside: avoid; }
+    #printArea .pr-parties, #printArea .pr-grand, #printArea .pr-foot, #printArea .pr-note { break-inside: avoid; page-break-inside: avoid; }
     #printArea { --pr-ink: #12233A; --pr-quiet: #4A5A70; --pr-line: #1E3A5F; --pr-head-bg: #E8EEF6; --pr-grid: #C9D4E2; --pr-on-line: #FFFFFF; --pr-unpaid: #B42318; }
     #printArea .pr-doc { color: #12233A; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #printArea .pr-head { text-align: center; }
@@ -762,14 +787,19 @@
     #printArea .pr-table col.pr-c-price { width: 88px; }
     #printArea .pr-table col.pr-c-supply { width: 96px; }
     #printArea .pr-table col.pr-c-tax { width: 84px; }
-    #printArea .pr-table th { padding: 7px 5px; background: #E2E8F0; border: 1px solid #94A3B8; border-bottom: 2px solid #64748B; font-size: 13px; font-weight: 800; color: #12233A; text-align: left; white-space: nowrap; }
-    #printArea .pr-table th.num, #printArea .pr-table td.num { text-align: right; }
+    #printArea .pr-table th { padding: 7px 5px; background: #E2E8F0; border: 1px solid #94A3B8; border-bottom: 2px solid #64748B; font-size: 13px; font-weight: 800; color: #12233A; text-align: center; white-space: nowrap; }
+    #printArea .pr-table th.num { text-align: center; }
+    #printArea .pr-table td.num { text-align: right; }
     #printArea .pr-table td { padding: 6px 5px; border: 1px solid #CBD5E1; font-size: 13.5px; font-weight: 600; color: #12233A; vertical-align: top; }
     #printArea .pr-table td.num { white-space: nowrap; font-weight: 700; }
     #printArea .pr-table td.pr-date { white-space: nowrap; color: #4A5A70; font-size: 12px; }
     #printArea .pr-table td.pr-unit { white-space: nowrap; }
     #printArea .pr-item { font-weight: 800; }
     #printArea .pr-sub { margin-top: 2px; font-size: 11px; font-weight: 500; color: #4A5A70; }
+    #printArea .pr-spec { margin-top: 1px; font-size: 10.5px; font-weight: 600; color: #4A5A70; }
+    #printArea .pr-table td.pr-date, #printArea .pr-table td.pr-unit, #printArea .pr-table td.pr-qty, #printArea .pr-table td.pr-extra { text-align: center; }
+    #printArea .pr-table td.pr-qty { white-space: nowrap; font-weight: 700; }
+    #printArea .pr-table col.pr-c-extra { width: 62px; }
     #printArea .pr-blank td { height: 26px; }
     #printArea .pr-empty { text-align: center !important; color: #4A5A70 !important; padding: 18px !important; font-weight: 500; }
     #printArea .pr-foot { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 14px; margin-top: 10px; align-items: flex-start; }
@@ -1287,13 +1317,61 @@
   .paper .pr-table col.pr-c-price { width: 90px; }
   .paper .pr-table col.pr-c-supply { width: 96px; }
   .paper .pr-table col.pr-c-tax { width: 78px; }
-  .paper .pr-table th { padding: 9px 7px; background: var(--tbl-head); border: 1px solid var(--tbl-line); border-bottom: 2px solid var(--tbl-head-line); font-size: 15px; font-weight: 800; color: var(--text); }
-  .paper .pr-table th.num { text-align: right; }
+  .paper .pr-table th { padding: 9px 7px; background: var(--tbl-head); border: 1px solid var(--tbl-line); border-bottom: 2px solid var(--tbl-head-line); font-size: 15px; font-weight: 800; color: var(--text); text-align: center; }
+  .paper .pr-table th.num { text-align: center; }
   .paper .pr-table td { padding: 9px 7px; border: 1px solid var(--tbl-line); font-size: 15px; font-weight: 600; color: var(--pr-ink); }
   .paper .pr-table td.num { font-size: 15px; font-weight: 800; }
   .paper .pr-date { font-size: 15px !important; }
   .paper .pr-item { font-size: 15px; font-weight: 800; }
   .paper .pr-sub { font-size: 13px; }
+  /* 2027-01-01: 360~390px 폰에서 거래명세서 미리보기 카드가 양쪽 여백까지 화면 안에 딱 맞게 (인쇄는 A4 그대로) */
+  @media (max-width: 640px) {
+    .paper { padding: 12px 10px; border-radius: 16px; }
+    .paper .pr-parties { grid-template-columns: 1fr; gap: 6px; }
+    .paper .pr-title { font-size: 19px; letter-spacing: .16em; }
+    .paper .pr-title-sub { font-size: 11.5px; }
+    .paper .pr-subline { font-size: 11.5px; padding: 5px 6px; gap: 2px 8px; }
+    .paper .pr-party-h { font-size: 11.5px; padding: 4px 6px; }
+    .paper .pr-party-b { padding: 5px 6px 6px; }
+    .paper .pr-pname { font-size: 12.5px; }
+    .paper .pr-pline { font-size: 11px; line-height: 1.4; }
+    .paper .pr-grand { padding: 7px 9px; margin-top: 8px; }
+    .paper .pr-grand-l { font-size: 11px; }
+    .paper .pr-grand-v { font-size: 12.5px; }
+    .paper .pr-table-wrap { margin-top: 8px; overflow-x: auto; }
+    .paper .pr-table { min-width: 0; width: 100%; }
+    .paper .pr-table col.pr-c-date { width: 34px; }
+    .paper .pr-table col.pr-c-spec { width: 50px; }
+    .paper .pr-table col.pr-c-qty { width: 26px; }
+    .paper .pr-table col.pr-c-price { width: 42px; }
+    .paper .pr-table col.pr-c-supply { width: 48px; }
+    .paper .pr-table col.pr-c-tax { width: 36px; }
+    .paper .pr-table col.pr-c-extra { width: 42px; }
+    .paper .pr-table col.pr-c-vehicle { width: 46px; }
+    .paper .pr-table col.pr-c-note { width: 56px; }
+    .paper .pr-table col.pr-c-driver { width: 46px; }
+    .paper .pr-table.has-extra { table-layout: auto; width: max-content; min-width: 100%; }
+    .paper .pr-table.has-extra col { width: auto !important; }
+    .paper .pr-table.has-extra th { white-space: nowrap; word-break: keep-all; padding: 5px 5px; }
+    .paper .pr-table.has-extra td { white-space: nowrap; padding: 5px 5px; }
+    .paper .pr-table.has-extra td:nth-child(2) { white-space: normal; min-width: 108px; max-width: 148px; }
+    .paper .pr-table.has-extra td.pr-extra-note { white-space: normal; min-width: 76px; max-width: 120px; }
+    .paper .pr-table th { padding: 5px 2px; font-size: 10px; line-height: 1.15; letter-spacing: -0.02em; white-space: normal; overflow: visible; text-overflow: clip; word-break: break-all; }
+    .paper .pr-table td { padding: 5px 2px; font-size: 10.5px; line-height: 1.3; }
+    .paper .pr-table td.num { font-size: 10.5px; }
+    .paper .pr-table td.pr-qty { font-size: 10.5px; }
+    .paper .pr-table td.pr-extra { font-size: 9.5px; line-height: 1.25; }
+    .paper .pr-date { font-size: 10.5px !important; }
+    .paper .pr-item { font-size: 11px; line-height: 1.3; }
+    .paper .pr-sub { font-size: 10px; }
+    .paper .pr-spec { font-size: 9.5px; }
+    .paper .pr-foot { gap: 8px; margin-top: 8px; }
+    .paper .pr-acct { padding: 5px 7px; }
+    .paper .pr-acct-h, .paper .pr-status, .paper .pr-sign, .paper .pr-note { font-size: 10.5px; }
+    .paper .pr-acct-v { font-size: 11px; }
+    .paper .pr-sums > div { font-size: 11px; padding: 4px 2px; }
+    .paper .pr-sums .grand { font-size: 11.5px; }
+  }
 
   /* ============================================================
      2027-01-01: 매출 › 개인별매출표 · 거래처별매출표 · 거래명세서 (3버튼 → 월별 목록 → 월별 표/거래처별 PDF)
@@ -1779,6 +1857,15 @@
         <div class="saved-banner" id="savedBanner" hidden>
           <span id="savedBannerTxt"></span>
           <button type="button" class="btn sm" id="savedBackBtn" data-i18n="savedBack">현재 명세서로 돌아가기</button>
+        </div>
+        <div class="stmt-col-bar" id="stmtColBar">
+          <button type="button" class="btn sm stmt-col-add-btn" id="stmtColAddBtn">＋ 열 추가</button>
+          <div class="stmt-col-add-wrap" id="stmtColAddWrap" hidden>
+            <input type="text" class="input stmt-col-add-input" id="stmtColAddInput" maxlength="12" placeholder="예: 차량, 현장, 작업자" autocomplete="off">
+            <button type="button" class="btn sm key" id="stmtColAddSave">저장</button>
+            <button type="button" class="btn sm" id="stmtColAddCancel">취소</button>
+          </div>
+          <p class="stmt-col-hint" id="stmtColHint">열 제목을 누르면 이름을 바꿀 수 있어요</p>
         </div>
         <section class="paper" id="paper" aria-label="거래명세서 미리보기"></section>
         <div class="stmt-grid">
@@ -2686,7 +2773,7 @@
       prDocTitle: '거 래 명 세 서', prDocSub: '(공급받는자 보관용)', prWritten: '작성일자', prPeriod: '기간',
       prBuyer: '공급받는자', prSupplier: '공급자', prClosing: '마감일', prContact: '연락처', prRegNo: '등록번호', prCeo: '대표자', prBizTypeItem: '업태/종목', prAddr: '주소',
       prGrandLabel: '합계금액 (VAT 포함)', prGrandKo: '일금 {words}원정',
-      thDate: '월/일', thItem: '품목', thSpec: '규격/단위', thQty: '수량', thPrice: '단가', thSupply: '공급가액', thTax: '세액',
+      thDate: '월/일', thItem: '품목', thSpec: '규격/단위', thSpecShort: '단위', thQty: '수량', thPrice: '단가', thSupply: '공급가액', thTax: '세액',
       prDriver: '담당 {name}', prEmptyPeriod: '이 기간에 해당하는 작업 내역이 없어요.',
       prSubtotal: '공급가액 합계', prVat: '부가가치세 (10%)', prTotal: '총 합계', prPaidAmt: '기입금액', prUnpaidAmt: '미수잔액',
       prAccount: '입금 계좌', prAccountEmpty: '계좌번호를 입력하면 여기에 표시돼요', prSignBuyer: '인수자 (서명)', prSignConfirm: '확인 (서명)',
@@ -2881,7 +2968,7 @@
       prDocTitle: 'INVOICE / STATEMENT', prDocSub: '(Buyer\'s copy)', prWritten: 'Issue date', prPeriod: 'Period',
       prBuyer: 'Buyer', prSupplier: 'Supplier', prClosing: 'Closing', prContact: 'Contact', prRegNo: 'Business No.', prCeo: 'Representative', prBizTypeItem: 'Type / Item', prAddr: 'Address',
       prGrandLabel: 'Total (incl. VAT)', prGrandKo: 'KRW {words}',
-      thDate: 'Date', thItem: 'Description', thSpec: 'Unit', thQty: 'Qty', thPrice: 'Unit Price', thSupply: 'Subtotal', thTax: 'VAT',
+      thDate: 'Date', thItem: 'Description', thSpec: 'Unit', thSpecShort: 'Unit', thQty: 'Qty', thPrice: 'Unit Price', thSupply: 'Subtotal', thTax: 'VAT',
       prDriver: 'Driver: {name}', prEmptyPeriod: 'No jobs in this period.',
       prSubtotal: 'Subtotal', prVat: 'VAT (10%)', prTotal: 'Total', prPaidAmt: 'Paid', prUnpaidAmt: 'Balance Due',
       prAccount: 'Bank Account', prAccountEmpty: 'Add a bank account above to show it here', prSignBuyer: 'Received by (sign)', prSignConfirm: 'Confirmed by (sign)',
@@ -3075,7 +3162,7 @@
       prDocTitle: '交易明细单', prDocSub: '（收件方存根）', prWritten: '开具日期', prPeriod: '期间',
       prBuyer: '收件方', prSupplier: '供应方', prClosing: '结算日', prContact: '联系电话', prRegNo: '登记号', prCeo: '代表', prBizTypeItem: '行业/项目', prAddr: '地址',
       prGrandLabel: '合计金额（含VAT）', prGrandKo: '壹拾 {words} 圆整',
-      thDate: '月/日', thItem: '品名', thSpec: '规格/单位', thQty: '数量', thPrice: '单价', thSupply: '供应价额', thTax: '税额',
+      thDate: '月/日', thItem: '品名', thSpec: '规格/单位', thSpecShort: '单位', thQty: '数量', thPrice: '单价', thSupply: '供应价额', thTax: '税额',
       prDriver: '司机：{name}', prEmptyPeriod: '该期间没有作业记录。',
       prSubtotal: '供应价额合计', prVat: '增值税（10%）', prTotal: '总计', prPaidAmt: '已收金额', prUnpaidAmt: '未收余额',
       prAccount: '入账账号', prAccountEmpty: '输入账号后会显示在这里', prSignBuyer: '收货人（签字）', prSignConfirm: '确认（签字）',
@@ -3269,7 +3356,7 @@
       prDocTitle: '取引明細書', prDocSub: '（受領者控え）', prWritten: '作成日', prPeriod: '期間',
       prBuyer: '受領者', prSupplier: '供給者', prClosing: '締め日', prContact: '連絡先', prRegNo: '登録番号', prCeo: '代表者', prBizTypeItem: '業態/業種', prAddr: '住所',
       prGrandLabel: '合計金額（税込）', prGrandKo: '{words}ウォン也',
-      thDate: '月/日', thItem: '品目', thSpec: '規格/単位', thQty: '数量', thPrice: '単価', thSupply: '供給価額', thTax: '税額',
+      thDate: '月/日', thItem: '品目', thSpec: '規格/単位', thSpecShort: '単位', thQty: '数量', thPrice: '単価', thSupply: '供給価額', thTax: '税額',
       prDriver: '担当：{name}', prEmptyPeriod: 'この期間に該当する作業はありません。',
       prSubtotal: '供給価額合計', prVat: '付加価値税（10%）', prTotal: '合計', prPaidAmt: '入金済額', prUnpaidAmt: '未収残高',
       prAccount: '入金口座', prAccountEmpty: '口座番号を入力するとここに表示されます', prSignBuyer: '受領者（署名）', prSignConfirm: '確認（署名）',
@@ -4556,21 +4643,83 @@
     if (hourly <= 0) return 0;
     return Math.round(hourly * hours);
   }
+  /* 2027-01-01: 작업확인서 OCR 결과 정제 — 품목(작업내용)에는 순수 작업 내용만 남기고
+     날짜·문서 제목·차량번호·시간대·성명·'톤 지게차' 등은 품목에서 빼서 제 칸/메모로 분리한다. */
+  function ocrTxt(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function ocrEscRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function ocrCleanWork(raw, o) {
+    o = o || {};
+    var s = ' ' + String(raw == null ? '' : raw).replace(/[\r\n\t]+/g, ' / ') + ' ';
+    function rep(re, to) { s = s.replace(re, to === undefined ? ' ' : to); }
+    rep(/(?:19|20)\d{2}\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{1,2}\s*일?/g);
+    rep(/(^|[^\d])\d{1,2}\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{1,2}(?=$|[^\d])/g, '$1 ');
+    rep(/(^|[^\d])\d{1,2}\s*[.\-\/]\s*\d{1,2}(?=$|[^\d])/g, '$1 ');
+    rep(/\d{4}\s*년\s*\d{1,2}\s*월\s*\d{1,2}\s*일?/g);
+    rep(/\d{1,2}\s*월\s*\d{1,2}\s*일/g);
+    rep(/지게차\s*작업\s*확인서|작업\s*확인서|작업\s*일보|거래\s*명세서/g);
+    rep(/\d{1,2}\s*:\s*\d{2}\s*(?:~|-|–|—|부터)\s*\d{1,2}\s*:\s*\d{2}/g);
+    rep(/\d{1,2}\s*:\s*\d{2}/g);
+    rep(/차\s*량?\s*번?호?\s*[:.]?\s*\d{3,4}\s*번?/g);
+    rep(/차\s*\d{3,4}(?=$|[^\d])/g);
+    rep(/(^|[^\d])(\d{1,2}(?:\.\d+)?)\s*(?:시간|시)(?![가-힣])/g, '$1 ');
+    rep(/\d+(?:\.\d+)?\s*톤\s*지게차/g);
+    rep(/톤\s*지게차/g);
+    rep(/TEL\b[\s\S]*$/i);
+    rep(/(^|[^\d])\d{2,3}\s*[-.]\s*\d{3,4}\s*[-.]\s*\d{4}(?=$|[^\d])/g, '$1 ');
+    rep(/가업\s*지게차/g);
+    rep(/회사명|작업내용|작업자|사용자\s*확인\s*\(?성명\)?|차량번호|작업\s*확인/g);
+    var names = [];
+    function addName(x) { x = ocrTxt(x).replace(/[^가-힣A-Za-z0-9]/g, ''); if (x.length >= 2 && x.length <= 6 && names.indexOf(x) < 0) names.push(x); }
+    addName(o.worker); addName(ocrTxt(o.client).replace(/\s+/g, ''));
+    var nt = ocrTxt(o.note).replace(/\d{1,2}\s*:\s*\d{2}\s*(?:~|-|–|—)\s*\d{1,2}\s*:\s*\d{2}/g, ' ')
+      .replace(/사용자\s*확인\s*\(?성명\)?|성명|서명|대표|담당|회사명|작업자|차량번호|시간|금액/g, ' ').replace(/\d+/g, ' ');
+    nt.split(/[^가-힣A-Za-z]+/).forEach(addName);
+    names.forEach(function (nm) { if (nm) s = s.replace(new RegExp(ocrEscRe(nm), 'g'), ' '); });
+    var keep = [];
+    s.split(/\s*[\/|;]\s*/).forEach(function (seg) {
+      var g = ocrTxt(seg).replace(/^[\s·.,\-:]+|[\s·.,\-:]+$/g, '');
+      if (!g || /^[\d\s.,:\-~]+$/.test(g)) return;
+      keep.push(g);
+    });
+    s = keep.join(' · ').replace(/\s*[·•∙‧⋅]\s*/g, '·').replace(/\s*[.．]\s*/g, '·').replace(/\s*[,，]\s*/g, '·')
+      .replace(/·{2,}/g, '·').replace(/^·+|·+$/g, '').replace(/\s+/g, ' ').trim();
+    s = s.replace(/([가-힣]) ?(하차|상차|운반|하역|이동|정리)(?=\s|·|$)/g, function (m, a, b) { return (b === '하차' && /상$/.test(a)) ? m : (a + ' ' + b); });
+    s = s.replace(/\s*·\s*/g, '·').replace(/\s+/g, ' ').trim().replace(/^[\s·.,\-]+|[\s·.,\-]+$/g, '');
+    if (/철근/.test(s) && /속재/.test(s)) s = s.replace(/속재/g, '솔져');
+    if (s.length > 60) s = s.slice(0, 60).trim();
+    return s;
+  }
+  function ocrCleanClient(v) {
+    var s = ocrTxt(v).replace(/\d{1,2}\s*:\s*\d{2}\s*(?:~|-|–|—)\s*\d{1,2}\s*:\s*\d{2}/g, ' ').replace(/회사명|거래처/g, ' ');
+    return ocrTxt(s).replace(/^[\s·,\-:]+|[\s·,\-:]+$/g, '');
+  }
+  function ocrCleanCar(v) { var s = ocrTxt(v).replace(/차\s*량?\s*번?호?/g, ' '); var m = /(\d{3,4})/.exec(s) || /(\d{2,4})/.exec(s); return m ? m[1] : ''; }
+  function ocrCleanNote(v, work) {
+    var s = ocrTxt(v).replace(/사용자\s*확인\s*\(?성명\)?\s*[:·]?/g, ' ').replace(/\s*,\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^[\s·:;\-]+|[\s·:;\-]+$/g, '');
+    if (work && s.indexOf(work) === 0) s = s.slice(work.length).replace(/^[\s·,:;\-]+/, '');
+    return s.length > 60 ? s.slice(0, 60).trim() : s;
+  }
   function applyOcrToScan(sc, o, ms, model, demo) {
     if (!sc || !o) return;
     var ymd = /^\d{4}-\d{2}-\d{2}$/.test(String(o.date || '')) ? String(o.date) : '';
     if (ymd) sc.date = ymd;
     if (sc.cat === 'work') {
-      if (o.client) sc.title = String(o.client).trim();
-      var hrs = (o.hours == null || o.hours === '') ? 0 : num(o.hours);
-      var amt = (o.amount == null || o.amount === '') ? 0 : Math.round(num(o.amount));
+      var wCli = ocrCleanClient(o.client);
+      if (wCli) sc.title = wCli;
+      var oHrs = ocrRoleValue(o, 'qty'), oAmt = ocrRoleValue(o, 'supply');
+      var hrs = (oHrs == null || oHrs === '') ? 0 : num(oHrs);
+      var amt = (oAmt == null || oAmt === '') ? 0 : Math.round(num(oAmt));
       if (!amt && hrs > 0 && sc.title) amt = ocrGuessAmount(sc.title, hrs);
       if (amt > 0) sc.amount = amt;
+      var wTxt = ocrCleanWork(ocrRoleValue(o, 'item'), o);
+      var wCar = ocrCleanCar(ocrRoleValue(o, 'vehicle') || o.car);
+      var wNote = ocrCleanNote(o.note, wTxt);
       var mem = [];
-      if (o.work) mem.push(String(o.work).trim());
+      if (wTxt) mem.push(wTxt);
       if (hrs) mem.push(hrs + '시간');
-      if (o.car) mem.push('차 ' + String(o.car).trim());
-      if (o.note) mem.push(String(o.note).trim());
+      if (wCar) mem.push('차 ' + wCar);
+      if (wNote) mem.push(wNote);
       if (mem.length) sc.memo = mem.filter(Boolean).join(' · ');
       if (hrs) sc.hours = hrs;
       var dm = driverByName(o.worker);
@@ -4850,13 +4999,17 @@
     var nm = String(sc.title || '').trim();
     if (nm) r.clientName = nm;
     if (sc.cat === 'work') {
-      var parts = [];
-      if (o.work) parts.push(String(o.work).trim());
-      if (o.car) parts.push('차 ' + String(o.car).trim());
-      if (!parts.length && (r.item || '').trim()) parts.push(String(r.item).trim());
-      if (parts.length) r.item = parts.join(' · ');
-      if (o.hours != null && o.hours !== '' && num(o.hours) > 0) r.qty = num(o.hours);
-      if (o.note) r.memo = String(o.note).trim();
+      /* 2027-01-01: 품목(item) = 순수 작업 내용만. 차량번호·시간대·서명자는 비고(메모) 칸으로 분리 */
+      var wTxt2 = ocrCleanWork(ocrRoleValue(o, 'item'), o);
+      var wCar2 = ocrCleanCar(ocrRoleValue(o, 'vehicle') || o.car);
+      var wNote2 = ocrCleanNote(o.note, wTxt2);
+      if (wTxt2) r.item = wTxt2;
+      var oQty2 = ocrRoleValue(o, 'qty');
+      if (oQty2 != null && oQty2 !== '' && num(oQty2) > 0) r.qty = num(oQty2);
+      var ex2 = [];
+      if (wCar2) ex2.push('차 ' + wCar2);
+      if (wNote2) ex2.push(wNote2);
+      if (ex2.length) r.memo = ex2.join(' · ');
     } else if (sc.cat === 'collect') {
       if (o.note) r.memo = String(o.note).trim();
     }
@@ -4985,14 +5138,15 @@
     card.appendChild(h('p', { class: 'scan-review-lock-note', id: 'srLockNote', hidden: true }));
 
     if (r.cat === 'work') {
-      var itemIn = h('input', { type: 'text', class: 'input', id: 'srItem', maxlength: '80', placeholder: t('scanReviewItemPh'), 'aria-label': t('tblWorkItem') });
+      var itemLabel = stmtHeadForRole('item');
+      var itemIn = h('input', { type: 'text', class: 'input', id: 'srItem', maxlength: '80', placeholder: t('scanReviewItemPh'), 'aria-label': itemLabel });
       itemIn.value = r.item || '';
       itemIn.addEventListener('input', function () { r.item = itemIn.value; saveScanReview(); });
       var qtyIn = h('input', { type: 'number', class: 'input', id: 'srQty', inputmode: 'decimal', min: '0', step: 'any', 'aria-label': t('tblTime') });
       qtyIn.value = r.qty != null ? String(r.qty) : '';
       qtyIn.addEventListener('input', function () { r.qty = num(qtyIn.value); saveScanReview(); });
       card.appendChild(h('div', { class: 'grid2' },
-        fld(t('tblWorkItem'), itemIn), fld(t('tblTime'), qtyIn)));
+        fld(itemLabel, itemIn), fld(stmtHeadForRole('qty'), qtyIn)));
     }
 
     var dsel = h('select', { class: 'input select', id: 'srDriver', 'aria-label': t('repColWorker') });
@@ -8211,15 +8365,180 @@
     renderStatement();
   }
 
+  /* 2027-01-01: 거래명세서 열 제목(머리글) — 사용자가 눌러 직접 수정·열 추가, localStorage에 영구 저장.
+     회사마다 '품목'/'작업'/'상품', '단위'/'시간' 등 다르게 부르므로 제목 키워드로 칸 역할을 찾고
+     스캔(OCR) 데이터가 제목에 맞는 칸으로 들어가게 한다. */
+  var K_STMT_HEADS = PFX + 'stmtHeads';
+  var STMT_BASE_COLS = ['date', 'item', 'spec', 'qty', 'price', 'supply', 'tax'];
+  var STMT_ROLES = ['date', 'item', 'spec', 'qty', 'price', 'supply', 'tax', 'vehicle', 'note', 'driver'];
+  var STMT_HEAD_I18N = { date: 'thDate', item: 'thItem', spec: 'thSpecShort', qty: 'thQty', price: 'thPrice', supply: 'thSupply', tax: 'thTax' };
+  var STMT_HEAD_ALIAS = {
+    date: ['월/일', '날짜', '일자', '일시', 'date'],
+    item: ['품목', '상품', '제품', '작업', '작업내용', '내용', '내역', '항목', '품명', 'item', 'work', 'product', 'description'],
+    spec: ['규격', '단위', '규격/단위', '사이즈', '톤', '기종', 'spec', 'unit', 'size'],
+    qty: ['수량', '시간', '작업시간', '실시간', '갯수', '개수', '시수', 'qty', 'quantity', 'hours', 'time'],
+    price: ['단가', '요금', '시급', '판매가', 'price', 'rate'],
+    supply: ['금액', '공급가액', '매출', '합계', 'amount', 'supply', 'total'],
+    tax: ['세액', '부가세', '부가가치세', 'vat', 'tax'],
+    vehicle: ['차량', '차량번호', '차번호', '차넘버', '차', '장비', '장비번호', 'vehicle', 'car', 'plate'],
+    note: ['현장', '현장명', '비고', '메모', '특이사항', '참고', 'site', 'note', 'memo', 'remark'],
+    driver: ['작업자', '기사', '운전자', '운전수', '담당', '담당자', 'driver', 'worker']
+  };
+  var _stmtHeads = null;
+  function stmtHeadsLoad() {
+    if (_stmtHeads) return _stmtHeads;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(K_STMT_HEADS) || '{}') || {}; } catch (e) { raw = {}; }
+    var st = { base: {}, extra: [] };
+    if (raw && typeof raw === 'object') {
+      var b = (raw.base && typeof raw.base === 'object') ? raw.base : raw;
+      STMT_BASE_COLS.forEach(function (c) { st.base[c] = (typeof b[c] === 'string' && b[c].trim()) ? b[c].trim().slice(0, 12) : ''; });
+      if (Object.prototype.toString.call(raw.extra) === '[object Array]') {
+        raw.extra.forEach(function (x) { if (x && x.id && typeof x.label === 'string' && x.label.trim()) st.extra.push({ id: String(x.id), label: x.label.trim().slice(0, 12) }); });
+      }
+    }
+    _stmtHeads = st;
+    return st;
+  }
+  function stmtHeadsPersist() { try { localStorage.setItem(K_STMT_HEADS, JSON.stringify(stmtHeadsLoad())); } catch (e) {} }
+  function stmtHead(col) {
+    var st = stmtHeadsLoad();
+    if (String(col).indexOf('x:') === 0) {
+      var id = col.slice(2);
+      for (var i = 0; i < st.extra.length; i++) if (st.extra[i].id === id) return st.extra[i].label;
+      return '';
+    }
+    return st.base[col] || t(STMT_HEAD_I18N[col] || 'thItem');
+  }
+  function stmtHeadSave(col, val) {
+    var st = stmtHeadsLoad();
+    var v = String(val == null ? '' : val).replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (String(col).indexOf('x:') === 0) {
+      var id = col.slice(2);
+      for (var i = 0; i < st.extra.length; i++) if (st.extra[i].id === id && v) st.extra[i].label = v;
+    } else {
+      st.base[col] = (v && v !== t(STMT_HEAD_I18N[col] || 'thItem')) ? v : '';
+    }
+    stmtHeadsPersist();
+  }
+  function stmtCols() {
+    var st = stmtHeadsLoad();
+    var out = STMT_BASE_COLS.map(function (c) { return { key: c, label: stmtHead(c), extra: false }; });
+    st.extra.forEach(function (x) { out.push({ key: 'x:' + x.id, label: x.label, extra: true, id: x.id }); });
+    return out;
+  }
+  function stmtHeadNorm(s) { return String(s || '').toLowerCase().replace(/[\s\/·._\-()\[\]]+/g, ''); }
+  function stmtHeadRole(label, fallback) {
+    var n = stmtHeadNorm(label);
+    if (!n) return fallback || '';
+    var i, k, arr, a;
+    for (i = 0; i < STMT_ROLES.length; i++) {
+      arr = STMT_HEAD_ALIAS[STMT_ROLES[i]] || [];
+      for (k = 0; k < arr.length; k++) if (stmtHeadNorm(arr[k]) === n) return STMT_ROLES[i];
+    }
+    for (i = 0; i < STMT_ROLES.length; i++) {
+      arr = STMT_HEAD_ALIAS[STMT_ROLES[i]] || [];
+      for (k = 0; k < arr.length; k++) { a = stmtHeadNorm(arr[k]); if (a.length >= 2 && n.indexOf(a) >= 0) return STMT_ROLES[i]; }
+    }
+    return fallback || '';
+  }
+  function stmtColRoleMap() {
+    var out = {};
+    stmtCols().forEach(function (c) { out[c.key] = stmtHeadRole(c.label, c.extra ? '' : c.key); });
+    return out;
+  }
+  function stmtHeadForRole(role) {
+    var cols = stmtCols();
+    for (var i = 0; i < cols.length; i++) if (stmtHeadRole(cols[i].label, cols[i].extra ? '' : cols[i].key) === role) return cols[i].label;
+    return t(STMT_HEAD_I18N[role] || 'thItem');
+  }
+  function stmtAddExtraCol(label) {
+    var v = String(label || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (!v) return { ok: false, err: '열 이름을 적어 주세요' };
+    var dup = stmtCols().some(function (c) { return stmtHeadNorm(c.label) === stmtHeadNorm(v); });
+    if (dup) return { ok: false, err: '같은 이름의 열이 이미 있어요' };
+    var st = stmtHeadsLoad();
+    var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10);
+    st.extra.push({ id: id, label: v });
+    stmtHeadsPersist();
+    return { ok: true, id: id };
+  }
+  function stmtDelExtraCol(id) {
+    var st = stmtHeadsLoad();
+    st.extra = st.extra.filter(function (x) { return x.id !== id; });
+    stmtHeadsPersist();
+  }
+  /* 스캔(OCR) 결과에서 의미(role)에 맞는 값을 꺼낸다 — 결과 키 이름이 달라도 동의어로 찾는다 */
+  function ocrRoleValue(o, role) {
+    if (!o || typeof o !== 'object') return '';
+    var keys = {
+      date: ['date', '날짜', '일자'],
+      item: ['work', 'item', 'product', 'name', 'title', 'desc', '품목', '상품', '제품', '작업', '내용'],
+      spec: ['spec', 'unit', 'size', '규격', '단위'],
+      qty: ['hours', 'qty', 'quantity', 'count', '시간', '수량', '개수'],
+      price: ['unitPrice', 'price', 'rate', '단가', '요금'],
+      supply: ['amount', 'supply', 'total', '금액', '공급가액'],
+      tax: ['tax', 'vat', '세액', '부가세'],
+      vehicle: ['car', 'vehicle', 'plate', '차량', '차량번호', '차번호'],
+      note: ['note', 'memo', 'site', '비고', '메모', '현장'],
+      driver: ['worker', 'driver', '작업자', '기사']
+    };
+    var arr = keys[role] || [];
+    for (var i = 0; i < arr.length; i++) { var v = o[arr[i]]; if (v !== undefined && v !== null && v !== '') return v; }
+    return '';
+  }
+  function isDocEquipLabel(s) {
+    var v = String(s || '').trim();
+    return !v || v === '작업확인서' || v === '작업일보' || /^work sheet$/i.test(v) || v === '作业内容' || v === '作業内容' || v === t('scanCatWork');
+  }
   function workItem(w) {
     var qty = num(w.qty), price = num(w.unitPrice);
     var unit = w.unit || jobDef().defUnit;
     var amount = Math.round(qty * price);
+    var equip = String(w.equip || '').trim();
+    var docLabel = isDocEquipLabel(equip);
+    var rawMemo = String(w.memo || '').trim();
+    var title = equip || t('jobFallback'), memo = rawMemo, spec = '', car = '', note = '';
+    var drvName = driverName(w.driver);
+    var driver = drvName;
+    if (docLabel) {
+      /* 2027-01-01: 거래명세서 품목 칸에는 순수 작업 내용만 — '작업확인서' 제목·차량번호·시간·서명 줄은 빼고
+         차량번호는 차량 칸(규격 칸)에, 시간대·서명자는 비고 칸에 간결하게 둔다 */
+      var segs = rawMemo ? rawMemo.split(/\s+·\s+/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+      var workTxt = '', carTxt = '', noteParts = [];
+      for (var i = 0; i < segs.length; i++) {
+        var sg = segs[i];
+        if (/^차\s*\d+/.test(sg)) { if (!carTxt) carTxt = sg.replace(/\s+/g, ' '); continue; }
+        if (/^\d+(\.\d+)?\s*(?:시간|시)$/.test(sg)) continue;
+        if (/^담당\s/.test(sg)) continue;
+        if (!workTxt) {
+          var w1 = ocrCleanWork(sg, {});
+          if (w1) { workTxt = w1; continue; }
+          noteParts.push(sg); continue;
+        }
+        if (!carTxt) { var c2 = ocrCleanCar(sg); if (c2) { carTxt = '차 ' + c2; continue; } }
+        noteParts.push(sg);
+      }
+      if (!workTxt) workTxt = ocrCleanWork(rawMemo, {});
+      title = workTxt || equip || t('jobFallback');
+      memo = '';
+      spec = carTxt;
+      car = carTxt;
+      note = noteParts.join(' · ');
+      driver = '';   /* 품목 칸 아래 '담당 대표(본인)' 서명 줄은 넣지 않는다 (작업자 열에는 driverName 으로 남음) */
+    } else {
+      note = rawMemo;
+    }
     return {
       dateText: mmdd(w.date),
-      title: (w.equip || '').trim() || t('jobFallback'),
-      memo: (w.memo || '').trim(),
-      driver: driverName(w.driver),
+      title: title,
+      memo: memo,
+      spec: spec,
+      car: car,
+      note: note,
+      driver: driver,
+      driverName: drvName,
+      docLabel: docLabel,
       unit: unit,
       qtyText: fmtQty(qty),
       price: Math.round(price),
@@ -8286,7 +8605,27 @@
     return '₩ ' + fmt(m.total);
   }
 
-  function statementHtml(m) {
+  function stmtCellHtml(role, it) {
+    if (role === 'date') return '<td class="pr-date">' + esc(it.dateText) + '</td>';
+    if (role === 'item') {
+      var sub = '';
+      if (it.memo) sub += '<div class="pr-sub">' + esc(it.memo) + '</div>';
+      if (it.driver) sub += '<div class="pr-sub">' + esc(t('prDriver', { name: it.driver })) + '</div>';
+      return '<td><div class="pr-item">' + esc(it.title) + '</div>' + sub + '</td>';
+    }
+    if (role === 'spec') return '<td class="pr-unit">' + esc(unitLabel(it.unit)) + (it.spec ? '<div class="pr-spec">' + esc(it.spec) + '</div>' : '') + '</td>';
+    if (role === 'qty') return '<td class="pr-qty">' + esc(it.qtyText) + '</td>';
+    if (role === 'price') return '<td class="num">' + fmt(it.price) + '</td>';
+    if (role === 'supply') return '<td class="num">' + fmt(it.amount) + '</td>';
+    if (role === 'tax') return '<td class="num">' + fmt(it.tax) + '</td>';
+    if (role === 'vehicle') return '<td class="pr-extra">' + esc(it.car || '') + '</td>';
+    if (role === 'note') return '<td class="pr-extra pr-extra-note">' + esc(it.note || '') + '</td>';
+    if (role === 'driver') return '<td class="pr-extra">' + esc(it.driverName || '') + '</td>';
+    return '<td class="pr-extra"></td>';
+  }
+  function statementHtml(m, opts) {
+    opts = opts || {};
+    var editable = !!opts.editable;
     var sup = m.supplier || {};
     function pLine(label, val) {
       if (!val) return '';
@@ -8314,26 +8653,34 @@
       pLine(t('prContact'), sup.tel || '') +
       '</div></div>';
 
+    /* 2027-01-01: 사용자가 바꾼 열 제목 + 추가한 열까지 표 머리글·본문에 반영 (제목 키워드로 역할 매칭) */
+    var cols = stmtCols();
+    var rolesByCol = stmtColRoleMap();
+    var ncol = cols.length;
+    function thCell(c) {
+      var lab = c.label;
+      var ed = editable ? '<button type="button" class="pr-th-edit" data-col="' + esc(c.key) + '" title="눌러서 제목 수정">' + esc(lab) + '</button>' : esc(lab);
+      var del = (editable && c.extra) ? '<button type="button" class="pr-th-del" data-del="' + esc(c.id) + '" aria-label="' + esc(lab) + ' 열 삭제" title="열 삭제">×</button>' : '';
+      return '<th' + (c.extra ? ' class="pr-th-extra"' : '') + '>' + ed + del + '</th>';
+    }
+    var colgroup = '<colgroup>' + cols.map(function (c) {
+      var role = rolesByCol[c.key];
+      return (role === 'item') ? '<col>' : '<col class="pr-c-' + (role || 'extra') + '">';
+    }).join('') + '</colgroup>';
+    var thead = '<thead><tr>' + cols.map(thCell).join('') + '</tr></thead>';
     var rowsHtml = (m.items || []).map(function (it) {
-      var sub = '';
-      if (it.memo) sub += '<div class="pr-sub">' + esc(it.memo) + '</div>';
-      if (it.driver) sub += '<div class="pr-sub">' + esc(t('prDriver', { name: it.driver })) + '</div>';
-      return '<tr>' +
-        '<td class="pr-date">' + esc(it.dateText) + '</td>' +
-        '<td><div class="pr-item">' + esc(it.title) + '</div>' + sub + '</td>' +
-        '<td class="pr-unit">' + esc(unitLabel(it.unit)) + '</td>' +
-        '<td class="num">' + esc(it.qtyText) + '</td>' +
-        '<td class="num">' + fmt(it.price) + '</td>' +
-        '<td class="num">' + fmt(it.amount) + '</td>' +
-        '<td class="num">' + fmt(it.tax) + '</td>' +
-        '</tr>';
+      return '<tr>' + cols.map(function (c) { return stmtCellHtml(rolesByCol[c.key], it); }).join('') + '</tr>';
     }).join('');
     var blanks = '';
     if ((m.items || []).length) {
       var need = Math.max(0, 7 - m.items.length);
-      for (var bi = 0; bi < need; bi++) blanks += '<tr class="pr-blank"><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+      for (var bi = 0; bi < need; bi++) {
+        var btr = '<tr class="pr-blank">';
+        for (var bc = 0; bc < ncol; bc++) btr += bc === 0 ? '<td>&nbsp;</td>' : '<td></td>';
+        blanks += btr + '</tr>';
+      }
     }
-    var bodyRows = (rowsHtml + blanks) || '<tr><td colspan="7" class="pr-empty">' + esc(t('prEmptyPeriod')) + '</td></tr>';
+    var bodyRows = (rowsHtml + blanks) || '<tr><td colspan="' + ncol + '" class="pr-empty">' + esc(t('prEmptyPeriod')) + '</td></tr>';
     var acct = sup.bank ? esc(sup.bank) : '<span class="pr-muted">' + esc(t('prAccountEmpty')) + '</span>';
 
     return '<div class="pr-doc">' +
@@ -8350,9 +8697,9 @@
         '<span class="pr-grand-l">' + esc(t('prGrandLabel')) + '</span>' +
         '<span class="pr-grand-v">' + esc(grandValue(m)) + '</span>' +
       '</div>' +
-      '<div class="pr-table-wrap"><table class="pr-table">' +
-        '<colgroup><col class="pr-c-date"><col><col class="pr-c-spec"><col class="pr-c-qty"><col class="pr-c-price"><col class="pr-c-supply"><col class="pr-c-tax"></colgroup>' +
-        '<thead><tr><th>' + esc(t('thDate')) + '</th><th>' + esc(t('thItem')) + '</th><th>' + esc(t('thSpec')) + '</th><th class="num">' + esc(t('thQty')) + '</th><th class="num">' + esc(t('thPrice')) + '</th><th class="num">' + esc(t('thSupply')) + '</th><th class="num">' + esc(t('thTax')) + '</th></tr></thead>' +
+      '<div class="pr-table-wrap"><table class="pr-table' + (ncol > 7 ? ' has-extra' : '') + '">' +
+        colgroup +
+        thead +
         '<tbody>' + bodyRows + '</tbody>' +
       '</table></div>' +
       '<div class="pr-foot">' +
@@ -8376,13 +8723,49 @@
     '</div>';
   }
 
+  /* 2027-01-01: 거래명세서 머리글 눌러 이름 바꾸기 · 추가한 열 삭제 */
+  function bindStmtHeadEdit() {
+    var host = $('#paper'); if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll('.pr-th-edit'), function (btn) {
+      btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); startStmtHeadEdit(btn); });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('.pr-th-del'), function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        stmtDelExtraCol(btn.getAttribute('data-del') || '');
+        renderPaper();
+      });
+    });
+  }
+  function startStmtHeadEdit(btn) {
+    var col = btn.getAttribute('data-col'); if (!col) return;
+    var th = btn.parentNode; if (!th || th.querySelector('.pr-th-input')) return;
+    var inp = h('input', { type: 'text', class: 'pr-th-input', maxlength: '12', 'aria-label': '열 제목 수정', value: stmtHead(col) });
+    btn.style.display = 'none';
+    th.insertBefore(inp, btn);
+    try { inp.focus(); inp.select(); } catch (e) {}
+    var done = false;
+    function commit(save) {
+      if (done) return; done = true;
+      if (save) stmtHeadSave(col, inp.value);
+      renderPaper();
+      try { renderScanReview(); } catch (e) {}
+    }
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commit(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); commit(false); }
+    });
+    inp.addEventListener('blur', function () { commit(true); });
+    inp.addEventListener('click', function (e) { e.stopPropagation(); });
+  }
   function renderPaper() {
     var errEl = $('#stmtErr'), paperEl = $('#paper');
     var sv = viewedSaved();
     if (sv) {
       errEl.hidden = true;
       paperEl.hidden = false;
-      paperEl.innerHTML = statementHtml(sv.model);
+      paperEl.innerHTML = statementHtml(sv.model, { editable: true });
+      bindStmtHeadEdit();
       $('#savedBanner').hidden = false;
       $('#savedBannerTxt').textContent = (sv.sent ? '🔒 ' + t('salesStmtSent') + ' · ' : '') + t('savedViewing') + ' · ' + t('savedAt', { d: savedDate(sv) });
     } else {
@@ -8391,7 +8774,8 @@
       if (cur && cur.valid) {
         errEl.hidden = true;
         paperEl.hidden = false;
-        paperEl.innerHTML = statementHtml(cur);
+        paperEl.innerHTML = statementHtml(cur, { editable: true });
+        bindStmtHeadEdit();
       } else if (cur) {
         errEl.textContent = cur.err || t('errStmtPeriod');
         errEl.hidden = false;
@@ -8990,14 +9374,18 @@
     '.pr-table col.pr-c-price{width:88px}',
     '.pr-table col.pr-c-supply{width:96px}',
     '.pr-table col.pr-c-tax{width:84px}',
-    '.pr-table th{padding:7px 5px;background:#E8EEF6;border:1px solid #1E3A5F;font-size:12px;font-weight:700;color:#12233A;text-align:left;white-space:nowrap}',
-    '.pr-table th.num,.pr-table td.num{text-align:right}',
+    '.pr-table th{padding:7px 5px;background:#E8EEF6;border:1px solid #1E3A5F;font-size:12px;font-weight:700;color:#12233A;text-align:center;white-space:nowrap}',
+    '.pr-table th.num{text-align:center}.pr-table td.num{text-align:right}',
+    '.pr-table td.pr-date,.pr-table td.pr-unit,.pr-table td.pr-qty,.pr-table td.pr-extra{text-align:center}',
+    '.pr-table td.pr-qty{white-space:nowrap;font-weight:700}',
+    '.pr-table col.pr-c-extra{width:62px}',
     '.pr-table td{padding:6px 5px;border:1px solid #C9D4E2;font-size:12.5px;font-weight:600;color:#12233A;vertical-align:top}',
     '.pr-table td.num{white-space:nowrap;font-weight:700}',
     '.pr-table td.pr-date{white-space:nowrap;color:#4A5A70}',
     '.pr-table td.pr-unit{white-space:nowrap}',
     '.pr-item{font-weight:800}',
     '.pr-sub{margin-top:2px;font-size:11px;font-weight:500;color:#4A5A70}',
+    '.pr-spec{margin-top:1px;font-size:10px;font-weight:600;color:#4A5A70}',
     '.pr-blank td{height:26px}',
     '.pr-empty{text-align:center!important;color:#4A5A70!important;padding:18px!important;font-weight:500}',
     '.pr-foot{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;align-items:flex-start}',
@@ -9016,7 +9404,7 @@
     '.pr-sums .grand{font-size:15px;background:#E8EEF6}',
     '.pr-sums .unpaid b{color:#B42318}',
     '.pr-note{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#4A5A70}',
-    '@media print{@page{size:A4;margin:12mm}body{padding:0;background:#fff}.pr-doc{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}',
+    '@media print{@page{size:A4 portrait;margin:12mm}body{padding:0;background:#fff}.pr-doc{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr-table thead{display:table-header-group}.pr-table tr{break-inside:avoid;page-break-inside:avoid;page-break-after:auto}.pr-table th,.pr-table td{break-inside:avoid;page-break-inside:avoid}}',
     '@media (max-width:640px){.pr-doc{padding:20px 14px}.pr-parties{grid-template-columns:1fr}.pr-sums{flex-basis:100%}.pr-table th,.pr-table td{font-size:10px;padding:4px 2px}.pr-table col.pr-c-date{width:38px}.pr-table col.pr-c-spec{width:40px}.pr-table col.pr-c-qty{width:28px}.pr-table col.pr-c-price{width:52px}.pr-table col.pr-c-supply{width:58px}.pr-table col.pr-c-tax{width:44px}}'
   ].join('\n');
 
@@ -9115,20 +9503,33 @@
         var maxLines = Math.max(buyerLines.length, supLines.length, 1);
         var partyH = 34 + 30 + maxLines * 24 + 14;
 
-        var ITEM_W = 290;
-        var cols = [56, ITEM_W, 90, 60, 110, 120, 86]; // date, item, spec, qty, price, supply, tax  (sum 812)
+        var colsDef = stmtCols();
+        var rolesByCol = stmtColRoleMap();
+        var ROLE_W = { date: 56, item: 290, spec: 90, qty: 60, price: 110, supply: 120, tax: 86, vehicle: 96, note: 150, driver: 96 };
+        var cols = colsDef.map(function (c) { var r0 = rolesByCol[c.key]; return r0 === 'item' ? 290 : (ROLE_W[r0] || 84); });
+        var fixedSum = 0;
+        for (var ciw = 0; ciw < cols.length; ciw++) if (rolesByCol[colsDef[ciw].key] !== 'item') fixedSum += cols[ciw];
+        var itemSlot = -1;
+        for (var cis = 0; cis < colsDef.length; cis++) if (rolesByCol[colsDef[cis].key] === 'item') { itemSlot = cis; break; }
+        if (itemSlot >= 0) cols[itemSlot] = Math.max(80, CW - fixedSum);
         var colX = [0];
         for (var ci = 0; ci < cols.length; ci++) colX.push(colX[ci] + cols[ci]);
+        var scaleX = (colX[colX.length - 1] > CW && colX[colX.length - 1] > 0) ? (CW / colX[colX.length - 1]) : 1;
 
         var rows = (m.items || []).map(function (it) {
           mc.font = f(17, 800);
-          var titleLines = wrapCanvasText(mc, it.title, ITEM_W - 12);
+          var islW = itemSlot >= 0 ? cols[itemSlot] - 12 : 200;
+          var titleLines = wrapCanvasText(mc, it.title, islW);
           mc.font = f(13.5, 500);
           var subLines = [];
-          if (it.memo) subLines = subLines.concat(wrapCanvasText(mc, it.memo, ITEM_W - 12));
-          if (it.driver) subLines = subLines.concat(wrapCanvasText(mc, t('prDriver', { name: it.driver }), ITEM_W - 12));
-          var hRow = 12 + titleLines.length * 22 + subLines.length * 18 + 10;
-          return { it: it, titleLines: titleLines, subLines: subLines, h: Math.max(46, hRow) };
+          if (it.memo) subLines = subLines.concat(wrapCanvasText(mc, it.memo, islW));
+          if (it.driver) subLines = subLines.concat(wrapCanvasText(mc, t('prDriver', { name: it.driver }), islW));
+          var noteLines = [];
+          for (var nci = 0; nci < colsDef.length; nci++) if (rolesByCol[colsDef[nci].key] === 'note' && it.note) {
+            mc.font = f(13.5, 500); noteLines = wrapCanvasText(mc, it.note, cols[nci] - 12); break;
+          }
+          var hRow = 12 + titleLines.length * 22 + Math.max(subLines.length * 18, noteLines.length * 18) + 10;
+          return { it: it, titleLines: titleLines, subLines: subLines, noteLines: noteLines, h: Math.max(it.spec || it.note ? 58 : 46, hRow) };
         });
         var fillerCount = rows.length ? Math.max(0, 7 - rows.length) : 0;
         var tableH = 40 + rows.reduce(function (a, r) { return a + r.h; }, 0) + fillerCount * 34;
@@ -9218,12 +9619,11 @@
         ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
         ctx.strokeRect(PAD, y, CW, 40);
         ctx.font = f(13, 700); ctx.fillStyle = INK;
-        var heads = [t('thDate'), t('thItem'), t('thSpec'), t('thQty'), t('thPrice'), t('thSupply'), t('thTax')];
+        var heads = colsDef.map(function (c) { return c.label; });
         for (var hi = 0; hi < heads.length; hi++) {
-          var isNum = hi >= 3;
-          ctx.textAlign = isNum ? 'right' : 'left';
-          var hx = isNum ? PAD + colX[hi + 1] - 6 : PAD + colX[hi] + 6;
-          ctx.fillText(fitCanvasText(ctx, heads[hi], cols[hi] - 8), hx, y + 25);
+          ctx.textAlign = 'center';
+          var hx = PAD + Math.round(colX[hi] * scaleX) + Math.round(cols[hi] * scaleX) / 2;
+          ctx.fillText(fitCanvasText(ctx, heads[hi], cols[hi] * scaleX - 8), hx, y + 25);
         }
         y += 40;
         ctx.lineWidth = 1;
@@ -9232,28 +9632,35 @@
           // vertical grid
           ctx.strokeStyle = GRID;
           for (var v = 1; v < cols.length; v++) {
-            ctx.beginPath(); ctx.moveTo(PAD + colX[v], y - 40); ctx.lineTo(PAD + colX[v], y + r.h); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(PAD + Math.round(colX[v] * scaleX), y - 40); ctx.lineTo(PAD + Math.round(colX[v] * scaleX), y + r.h); ctx.stroke();
           }
           ctx.strokeStyle = GRID;
           ctx.beginPath(); ctx.moveTo(PAD, y + r.h); ctx.lineTo(PAD + CW, y + r.h); ctx.stroke();
-          // date
-          ctx.font = f(13, 600); ctx.fillStyle = QUIET; ctx.textAlign = 'left';
-          ctx.fillText(it.dateText, PAD + 6, y + 23);
-          // title
-          ctx.font = f(17, 800); ctx.fillStyle = INK;
-          var ty = y + 25;
-          r.titleLines.forEach(function (ln) { ctx.fillText(ln, PAD + colX[1] + 6, ty); ty += 22; });
-          ctx.font = f(13.5, 500); ctx.fillStyle = QUIET;
-          r.subLines.forEach(function (ln) { ctx.fillText(ln, PAD + colX[1] + 6, ty - 2); ty += 18; });
-          // spec
-          ctx.font = f(15, 600); ctx.fillStyle = INK; ctx.textAlign = 'left';
-          ctx.fillText(fitCanvasText(ctx, unitLabel(it.unit), cols[2] - 8), PAD + colX[2] + 6, y + 24);
-          // numbers
-          ctx.font = f(15, 700); ctx.textAlign = 'right';
-          ctx.fillText(it.qtyText, PAD + colX[4] - 6, y + 24);
-          ctx.fillText(fmt(it.price), PAD + colX[5] - 6, y + 24);
-          ctx.fillText(fmt(it.amount), PAD + colX[6] - 6, y + 24);
-          ctx.fillText(fmt(it.tax), PAD + colX[7] - 6, y + 24);
+          for (var ri = 0; ri < colsDef.length; ri++) {
+            var rrole = rolesByCol[colsDef[ri].key];
+            var rx = PAD + Math.round(colX[ri] * scaleX), rw = cols[ri] * scaleX;
+            ctx.fillStyle = INK;
+            if (rrole === 'date') { ctx.font = f(13, 600); ctx.fillStyle = QUIET; ctx.textAlign = 'center'; ctx.fillText(it.dateText, rx + rw / 2, y + 23); }
+            else if (rrole === 'item') {
+              ctx.font = f(17, 800); ctx.fillStyle = INK; ctx.textAlign = 'left';
+              var ty = y + 25;
+              r.titleLines.forEach(function (ln) { ctx.fillText(ln, rx + 6, ty); ty += 22; });
+              ctx.font = f(13.5, 500); ctx.fillStyle = QUIET;
+              r.subLines.forEach(function (ln) { ctx.fillText(ln, rx + 6, ty - 2); ty += 18; });
+            }
+            else if (rrole === 'spec') {
+              ctx.font = f(15, 600); ctx.fillStyle = INK; ctx.textAlign = 'center';
+              ctx.fillText(fitCanvasText(ctx, unitLabel(it.unit), rw - 8), rx + rw / 2, y + 24);
+              if (it.spec) { ctx.font = f(12, 600); ctx.fillStyle = QUIET; ctx.fillText(fitCanvasText(ctx, it.spec, rw - 8), rx + rw / 2, y + 42); }
+            }
+            else if (rrole === 'qty') { ctx.font = f(15, 700); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(it.qtyText, rx + rw / 2, y + 24); }
+            else if (rrole === 'price') { ctx.font = f(15, 700); ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(fitCanvasText(ctx, fmt(it.price), rw - 10), rx + rw - 6, y + 24); }
+            else if (rrole === 'supply') { ctx.font = f(15, 700); ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(fitCanvasText(ctx, fmt(it.amount), rw - 10), rx + rw - 6, y + 24); }
+            else if (rrole === 'tax') { ctx.font = f(15, 700); ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(fitCanvasText(ctx, fmt(it.tax), rw - 10), rx + rw - 6, y + 24); }
+            else if (rrole === 'vehicle') { ctx.font = f(13.5, 600); ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(fitCanvasText(ctx, it.car || '', rw - 10), rx + 6, y + 24); }
+            else if (rrole === 'note') { ctx.font = f(13.5, 500); ctx.fillStyle = QUIET; ctx.textAlign = 'left'; var ny = y + 24; r.noteLines.forEach(function (ln) { ctx.fillText(ln, rx + 6, ny); ny += 18; }); }
+            else if (rrole === 'driver') { ctx.font = f(13.5, 500); ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(fitCanvasText(ctx, it.driverName || '', rw - 10), rx + 6, y + 24); }
+          }
           y += r.h;
         });
         if (!rows.length) {
@@ -10000,6 +10407,23 @@
       toast(t('toastUnlocked'));
     });
 
+    // 거래명세서 열 추가 바
+    (function () {
+      var addBtn = $('#stmtColAddBtn'), wrap = $('#stmtColAddWrap'), inp = $('#stmtColAddInput');
+      if (!addBtn || !wrap || !inp) return;
+      function closeAdd() { wrap.hidden = true; addBtn.hidden = false; }
+      function saveAdd() {
+        var r = stmtAddExtraCol(inp.value);
+        if (!r.ok) { toast(r.err); try { inp.focus(); } catch (e) {} return; }
+        closeAdd();
+        renderPaper();
+        toast('열 추가 · ' + inp.value.replace(/\s+/g, ' ').trim());
+      }
+      addBtn.addEventListener('click', function () { wrap.hidden = false; addBtn.hidden = true; inp.value = ''; try { inp.focus(); } catch (e) {} });
+      $('#stmtColAddCancel').addEventListener('click', closeAdd);
+      $('#stmtColAddSave').addEventListener('click', saveAdd);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveAdd(); } });
+    })();
     // 거래명세서 inputs
     $('#stmtStart').addEventListener('change', function () { stmtStart = $('#stmtStart').value; viewSaved = null; hideShareHint(); renderStatement(); });
     $('#stmtEnd').addEventListener('change', function () { stmtEnd = $('#stmtEnd').value; viewSaved = null; hideShareHint(); renderStatement(); });

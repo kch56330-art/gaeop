@@ -680,10 +680,40 @@
   .stmt-col-add-wrap { display: flex; flex: 1 1 100%; gap: 6px; align-items: center; min-width: 0; }
   .stmt-col-add-input { flex: 1 1 0; min-width: 0; }
   .stmt-col-hint { margin: 0; flex: 1 1 100%; font-size: 12px; color: var(--quiet); }
+  /* 2027-01-01e: 매출 정리표 = 열 제목·열 추가·열 순서의 유일한 편집처 (거래명세서는 읽기 전용) */
+  .stmt-col-bar .stmt-col-add-btn { min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); white-space: nowrap; }
+  .sales-col-bar { margin: 6px 0 2px; }
+  .sales-col-bar .sales-col-order-btn { min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--tbl-line); color: var(--text); white-space: nowrap; }
+  .sales-col-bar .sales-col-order-btn[aria-expanded="true"] { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  .sales-col-order { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--tbl-line); border-radius: 12px; background: var(--card); }
+  .sales-col-order[hidden] { display: none; }
+  .sales-ord-row { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+  .sales-ord-name { flex: 1 1 auto; min-width: 0; font-size: 14.5px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sales-ord-row .btn { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 800; background: var(--card); border: 1px solid var(--tbl-line); color: var(--text); }
+  .sales-ord-row .btn[disabled] { opacity: .32; }
+  .sales-ord-row .btn.sales-ord-del { color: var(--danger-text); }
+  #salesList table.ledger-tbl thead th, #salesList table.ledger-tbl th.num { text-align: center; }
+  .col-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: nowrap; }
+  .col-th-edit:hover, .col-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
+  .col-th-extra { position: relative; padding-right: 15px !important; }
+  .col-th-del { position: absolute; top: 1px; right: 1px; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: var(--danger-bg, #B42318); color: #fff; font-family: inherit; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+  .col-th-input { display: block; width: 100%; min-width: 72px; box-sizing: border-box; padding: 2px 4px; border: 1.5px solid var(--key); border-radius: 5px; background: var(--card); color: var(--text); font: inherit; font-weight: 800; text-align: center; }
+  #salesList table.ledger-tbl td.td-date { font-size: 13.5px; font-weight: 700; color: var(--quiet); }
+  #salesList table.ledger-tbl td.td-item { min-width: 108px; max-width: 190px; }
+  #salesList table.ledger-tbl td.td-note { white-space: normal; text-align: left; min-width: 92px; line-height: 1.35; }
+  #salesList table.ledger-tbl td.ro-val { color: var(--quiet); font-weight: 700; }
+  #salesList table.ledger-tbl td.td-xcol { white-space: normal; text-align: center; min-width: 56px; line-height: 1.35; }
+  #salesList table.ledger-tbl td.td-item .sales-sub { display: block; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  /* 2027-01-01e: 거래명세서 상단 📷 스캔 + 읽기 전용 안내 */
+  .stmt-scan-bar { display: grid; grid-template-columns: 1fr; margin: 6px 0 0; }
+  .stmt-scan-bar .btn { min-height: 52px; font-size: 16px; font-weight: 800; }
+  .stmt-ro-hint { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.5; font-weight: 600; color: var(--quiet); word-break: keep-all; }
+  .stmt-ro-hint b { color: var(--text); font-weight: 800; }
   .pr-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
   .pr-th-edit:hover, .pr-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
   .pr-th-input { display: block; width: 100%; min-width: 0; padding: 1px 1px; border: 1.5px solid var(--pr-line, var(--tbl-line, #94a3b8)); border-radius: 5px; background: var(--card); color: var(--text); font: inherit; font-weight: 800; font-size: inherit; text-align: center; }
   .pr-th-extra { position: relative; }
+  .pr-table th.pr-th-extra { white-space: normal; word-break: keep-all; line-height: 1.15; }
   .pr-th-del { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: var(--danger-bg, #B42318); color: #fff; font-size: 11px; font-weight: 800; line-height: 16px; text-align: center; cursor: pointer; }
   .pr-table td.pr-date, .pr-table td.pr-unit { text-align: center; }
   .pr-table td.pr-qty { text-align: center; white-space: nowrap; font-weight: 700; }
@@ -815,6 +845,7 @@
     #printArea .pr-table col.pr-c-extra { width: 58px; }
     #printArea .pr-table th { padding: 7px 4px; background: #1E3A5F !important; border: 1px solid #1E3A5F; font-size: 12.5px; font-weight: 800; color: #FFFFFF !important; text-align: center; white-space: nowrap; letter-spacing: -0.02em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #printArea .pr-table th.num { text-align: center; }
+    #printArea .pr-table th.pr-th-extra { white-space: normal; word-break: keep-all; line-height: 1.15; }
     #printArea .pr-table td { padding: 6px 5px; border: 1px solid #C9D4E2; font-size: 12.5px; font-weight: 600; color: #12233A; vertical-align: middle; }
     #printArea .pr-table td.num { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
     #printArea .pr-table tbody tr.pr-alt td { background: #F2F6FB !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1347,10 +1378,10 @@
   .row-flash td { animation: rowFlash 1.9s ease-out 1; }
   @keyframes rowFlash { 0%, 55% { background: var(--c1-bg); } 100% { background: var(--card); } }
   /* 2027-01-01: 표 가로 스크롤 — 열 경계에 맞춰 멈추고(맨 왼쪽에 빈 조각 열이 남지 않게), 고정 [관리] 열 폭만큼 오른쪽을 비워 둔다 */
-  .sup-wrap, .tbl-wrap { scroll-padding-right: 72px; }
+  .sup-wrap, .tbl-wrap { scroll-padding-right: 68px; }
   .sup-wrap, .tbl-wrap { scroll-snap-type: x proximity; }
   table.sup-tbl thead th:not(:last-child), table.sup-tbl tbody td:not(.sup-act) { scroll-snap-align: start; }
-  table.ledger-tbl thead th:not(:last-child), table.ledger-tbl tbody td:not(.td-actions) { scroll-snap-align: start; }
+  table.ledger-tbl thead th:not(:last-child), table.ledger-tbl tbody td:not(.td-actions) { scroll-snap-align: end; }
   .tbl-hint { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: var(--quiet); font-weight: 600; word-break: keep-all; }
   .cell-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .cb-s { font-size: 15px; }
@@ -1391,11 +1422,13 @@
   /* 2027-01-01: 360~390px 폰에서 거래명세서 미리보기 카드가 양쪽 여백까지 화면 안에 딱 맞게 (인쇄는 A4 그대로) */
   @media (max-width: 640px) {
     .paper { padding: 12px 10px; border-radius: 16px; }
-    .paper .pr-s-hero { gap: 4px 8px; }
-    .paper .pr-s-title { font-size: 26px; }
+    .paper .pr-s-hero { gap: 4px 8px; flex-wrap: nowrap; }
+    .paper .pr-s-hero-l { flex: 0 1 auto; min-width: 0; }
+    .paper .pr-s-hero-r { flex: 0 1 auto; min-width: 0; }
+    .paper .pr-s-title { font-size: 24px; }
     .paper .pr-s-client { font-size: 14px; margin-top: 4px; }
     .paper .pr-s-month { font-size: 14px; }
-    .paper .pr-s-period { font-size: 10.5px; margin-top: 3px; }
+    .paper .pr-s-period { font-size: 10.5px; margin-top: 3px; white-space: normal; word-break: keep-all; }
     .paper .pr-s-sup { margin-top: 10px; padding: 9px 11px 10px; border-radius: 8px; }
     .paper .pr-s-sup-l { font-size: 10.5px; }
     .paper .pr-s-sup-l b { font-size: 16px; margin-left: 6px; }
@@ -1792,6 +1825,17 @@
           <h2 class="list-title" data-i18n="tblTitleSales">매출 정리표</h2>
           <span class="list-sum" id="salesListSum"></span>
         </div>
+        <div class="stmt-col-bar sales-col-bar" id="salesColBar">
+          <button type="button" class="btn sm stmt-col-add-btn" id="salesColAddBtn">＋ 열 추가</button>
+          <button type="button" class="btn sm sales-col-order-btn" id="salesColOrderBtn" aria-expanded="false">⇄ 열 순서</button>
+          <div class="stmt-col-add-wrap" id="salesColAddWrap" hidden>
+            <input type="text" class="input stmt-col-add-input" id="salesColAddInput" maxlength="12" placeholder="예: 차량, 작업자, 비고" autocomplete="off">
+            <button type="button" class="btn sm key" id="salesColAddSave">저장</button>
+            <button type="button" class="btn sm" id="salesColAddCancel">취소</button>
+          </div>
+          <p class="stmt-col-hint" id="salesColHint">열 제목을 누르면 이름을 바꿀 수 있어요 · 추가한 열은 × 로 지워요 · 여기서 바꾼 열이 거래명세서에 그대로 들어가요</p>
+          <div class="sales-col-order" id="salesColOrder" hidden></div>
+        </div>
         <div id="salesList" class="wk-list wide-cols"></div>
         <section class="card">
           <h2 class="card-title" data-i18n="addTitle">매출 한 줄 입력</h2>
@@ -1878,6 +1922,10 @@
         <button type="button" data-m="scan" aria-pressed="false">📷 <span data-i18n="tabScan">스캔·증빙 보관</span></button>
       </div>
       <div id="libPaneStmt" class="tabpane">
+      <div class="stmt-scan-bar">
+        <button type="button" class="btn key act-scan" id="stmtActScan">📷 <span data-i18n="actScan">스캔</span></button>
+      </div>
+      <p class="stmt-ro-hint" id="stmtRoHint">거래명세서는 <b>보기·인쇄·공유 전용</b>이에요 — 스캔한 작업확인서·거래명세서는 <b>매출 정리표</b>에 저장되고, 열 제목·열 추가·값 수정도 <b>매출 정리표</b>에서 하면 여기에 그대로 반영돼요.</p>
       <div id="stmtEmpty" class="card" hidden>
         <p class="empty-title" data-i18n="stmtEmptyTitle">거래명세서를 뽑을 거래처가 없어요</p>
         <p class="empty-sub" data-i18n="stmtEmptySub">수금·미수 탭에서 거래처를 추가하거나, 작업일보에 거래처를 직접 입력해 보세요.</p>
@@ -1925,15 +1973,6 @@
         <div class="saved-banner" id="savedBanner" hidden>
           <span id="savedBannerTxt"></span>
           <button type="button" class="btn sm" id="savedBackBtn" data-i18n="savedBack">현재 명세서로 돌아가기</button>
-        </div>
-        <div class="stmt-col-bar" id="stmtColBar">
-          <button type="button" class="btn sm stmt-col-add-btn" id="stmtColAddBtn">＋ 열 추가</button>
-          <div class="stmt-col-add-wrap" id="stmtColAddWrap" hidden>
-            <input type="text" class="input stmt-col-add-input" id="stmtColAddInput" maxlength="12" placeholder="예: 차량, 현장, 작업자" autocomplete="off">
-            <button type="button" class="btn sm key" id="stmtColAddSave">저장</button>
-            <button type="button" class="btn sm" id="stmtColAddCancel">취소</button>
-          </div>
-          <p class="stmt-col-hint" id="stmtColHint">열 제목을 누르면 이름을 바꿀 수 있어요</p>
         </div>
         <section class="paper" id="paper" aria-label="거래명세서 미리보기"></section>
         <div class="stmt-grid">
@@ -3753,6 +3792,7 @@
   var salesSheetMonth = '';
   var stmtMailId = null;          /* 메일 발송 확인 상자가 열린 savedStmt id */
   var menuScanTarget = '';        /* 메뉴 상단 📷 스캔으로 촬영했을 때 돌아갈 메뉴 */
+  var scanOriginView = '';        /* 2027-01-01e: 거래명세서 화면에서 스캔을 시작했을 때 — 저장 뒤 그 화면으로 돌아간다 */
   var lastScanCat = 'work';
   /* 스캔 확인(미리보기) 대기열 — 매출·수입 스캔은 이 카드에서 [저장]/[거래처등록]을 고른다. sessionStorage 에 임시 보관 */
   var scanReview = null;
@@ -5160,8 +5200,9 @@
       id: sc.id, cat: isCollect ? 'collect' : 'work', fromView: isCollect ? 'income' : 'sales',
       date: sc.date || todayYMD(), clientName: '', item: '', qty: 1, amount: 0,
       driverId: sc.driver || (drivers[0] ? drivers[0].id : ''), memo: '',
-      ocrPending: sc.kind === 'image', returnPending: false, at: Date.now()
+      ocrPending: sc.kind === 'image', returnPending: false, origin: scanOriginView || '', x: {}, note: '', at: Date.now()
     };
+    scanOriginView = '';
     saveScanReview();
     showView(scanReview.fromView);
     toast(t('scanReviewOpenToast'));
@@ -5339,6 +5380,26 @@
     memoIn.addEventListener('input', function () { r.memo = memoIn.value; saveScanReview(); });
     card.appendChild(h('div', { class: 'grid2' }, fld(t('repColWorker'), dw), fld(t('scanFMemo'), memoIn)));
 
+    /* 2027-01-01e: 매출 정리표에서 [＋ 열 추가]한 열 — 스캔 확인 카드에서 바로 적으면 저장과 동시에 그 열(거래명세서)에 들어간다 */
+    if (r.cat === 'work') {
+      if (!r.x || typeof r.x !== 'object') r.x = {};
+      stmtCols().forEach(function (c) {
+        if (!c.extra) return;
+        var roleX = stmtColRoleMap()[c.key] || '';
+        if (roleX === 'note') {
+          var sNoteIn = h('input', { type: 'text', class: 'input sr-x-in', id: 'srX_' + c.id, maxlength: '80', 'aria-label': c.label, placeholder: c.label });
+          sNoteIn.value = r.note || '';
+          sNoteIn.addEventListener('input', function () { r.note = sNoteIn.value; saveScanReview(); });
+          card.appendChild(fld(c.label, sNoteIn));
+          return;
+        }
+        if (roleX) return;
+        var sXIn = h('input', { type: 'text', class: 'input sr-x-in', id: 'srX_' + c.id, maxlength: '40', 'aria-label': c.label, placeholder: c.label });
+        sXIn.value = r.x[c.id] || '';
+        sXIn.addEventListener('input', function () { r.x[c.id] = sXIn.value; saveScanReview(); });
+        card.appendChild(fld(c.label, sXIn));
+      });
+    }
     var note = h('p', { class: 'scan-review-note', id: 'srNote', hidden: true }, t('scanReviewNewNote'));
     card.appendChild(note);
 
@@ -5398,15 +5459,34 @@
     sc.memo = memo;
     sc.driver = driverId;
     sc.ledger = w.id;
+    /* 2027-01-01e: 스캔 확인 카드에서 적은 추가 열 값·비고도 저장 (거래명세서 그 열에 그대로) */
+    if (!isCollect) {
+      var xScan = {};
+      stmtCols().forEach(function (c) {
+        if (!c.extra || (stmtColRoleMap()[c.key] || '')) return;
+        var xvS = (r.x && r.x[c.id] != null) ? String(r.x[c.id]).replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+        if (xvS) xScan[c.id] = xvS;
+      });
+      if (Object.keys(xScan).length) w.x = xScan;
+      if (r.note !== undefined && String(r.note || '').trim()) stmtNoteSet(w.id, r.note);
+    }
     works.push(w);
     writeWork(w);
     writeScan(sc);
     var savedYm = monthKeyOf(dateOk);
     var lockedStmt = sentStmtForWork(w);
+    var originView = r.origin || '';
     clearScanReview();
     /* 2027-01-01b: 문서 날짜의 달로 귀속 — 보고 있는 달과 다르면 그 달로 옮겨 저장된 행을 바로 보여 준다 */
     if (monthSel !== 'all' && savedYm && savedYm !== monthSel) goMonth(savedYm);
-    showView(isCollect ? 'income' : 'sales');
+    if (!isCollect && originView === 'library') {
+      /* 2027-01-01e: 거래명세서 화면에서 스캔했으면 — 저장된 거래처의 거래명세서로 돌아가 반영된 결과를 바로 보여 준다 */
+      if (stmtKey !== client.id) { stmtKey = client.id; applyStmtDefault(client); }
+      viewSaved = null;
+      showView('library');
+    } else {
+      showView(isCollect ? 'income' : 'sales');
+    }
     var savedMsg = t('savedMonthToast', { m: monthLabel(savedYm) }) + ' · ' + t(isCollect ? 'scanReviewSavedCollect' : 'scanReviewSavedWork', { name: client.name, v: money(amount) });
     if (lockedStmt) savedMsg += ' · ' + t('savedMonthLockedNote');
     toast(savedMsg);
@@ -6532,6 +6612,8 @@
       priceAuto: false,
       memo: '',
       photo: '',
+      x: {},
+      note: '',
       status: 'unpaid'
     };
   }
@@ -6702,6 +6784,25 @@
     memoIn.addEventListener('input', function () { draft.memo = memoIn.value; });
     form.appendChild(fld(t('fMemo'), memoIn));
 
+    /* 2027-01-01e: 매출 정리표에서 [＋ 열 추가]한 열(역할 없음)·비고 열 — 여기 적은 값도 거래명세서 그 열에 그대로 들어간다 */
+    if (!draft.x || typeof draft.x !== 'object') draft.x = {};
+    stmtCols().forEach(function (c) {
+      if (!c.extra) return;
+      var roleX = stmtColRoleMap()[c.key] || '';
+      if (roleX === 'note') {
+        var noteIn = h('input', { type: 'text', class: 'input', maxlength: '80', 'aria-label': c.label, placeholder: c.label });
+        noteIn.value = draft.note || '';
+        noteIn.addEventListener('input', function () { draft.note = noteIn.value; });
+        form.appendChild(fld(c.label, noteIn));
+        return;
+      }
+      if (roleX) return;
+      var xIn = h('input', { type: 'text', class: 'input', maxlength: '40', 'aria-label': c.label, placeholder: c.label });
+      xIn.value = draft.x[c.id] || '';
+      xIn.addEventListener('input', function () { draft.x[c.id] = xIn.value; });
+      form.appendChild(fld(c.label, xIn));
+    });
+
     // 현장 주소 (선택 · 한 줄)
     var addrIn = h('input', { class: 'input', placeholder: t('phAddr'), maxlength: '60', 'aria-label': t('fAddr') });
     addrIn.value = draft.addr || '';
@@ -6812,16 +6913,32 @@
         photo: draft.photo || '',
         status: draft.status || 'unpaid'
       };
+      var xOut = {};
+      stmtCols().forEach(function (c) {
+        if (!c.extra || (stmtColRoleMap()[c.key] || '')) return;
+        var xv = (draft.x && draft.x[c.id] != null) ? String(draft.x[c.id]).replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+        if (xv) xOut[c.id] = xv;
+      });
+      rec.x = xOut;
 
       if (mode === 'edit') {
         var target = works.filter(function (x) { return x.id === draft.id; })[0];
-        if (target) { Object.assign(target, rec); writeWork(target); }
+        if (target) {
+          var oldEquip = String(target.equip || '');
+          Object.assign(target, rec);
+          if (oldEquip !== String(rec.equip || '')) delete target.titleOv;
+          if (!Object.keys(target.x || {}).length) delete target.x;
+          if (draft.note !== undefined) stmtNoteSet(target.id, draft.note);
+          writeWork(target);
+        }
         wlEdit = null;
         render();
         toast(lastWriteNote || t('toastWorkEdited'));
       } else {
         var nw = Object.assign({ id: uid('wk'), order: Date.now() }, rec);
+        if (!Object.keys(nw.x || {}).length) delete nw.x;
         works.push(nw);
+        if (draft.note !== undefined) stmtNoteSet(nw.id, draft.note);
         writeWork(nw);
         addDraft.qty = '';
         addDraft.price = 0;
@@ -6836,6 +6953,8 @@
         addDraft.driverCustom = '';
         addDraft.unit = rec.unit;
         addDraft.status = rec.status;
+        addDraft.x = {};
+        addDraft.note = '';
         render();
         if (lastWriteNote) toast(lastWriteNote);
         else if (madeNew && madeNewDriver) toast(t('toastBothAdded'));
@@ -6932,7 +7051,8 @@
       driverId: w.driver || (drivers[0] ? drivers[0].id : ''), driverCustom: '',
       equip: w.equip || '', addr: w.addr || '', qty: String(w.qty),
       unit: w.unit || jobDef().defUnit, price: num(w.unitPrice),
-      memo: w.memo || '', photo: w.photo || '', status: w.status || 'unpaid'
+      memo: w.memo || '', photo: w.photo || '', status: w.status || 'unpaid',
+      note: stmtNoteOf(w.id), x: JSON.parse(JSON.stringify(w.x || {}))
     };
     wlDelId = null; exEdit = null; exDelId = null; scanEditId = null; scanEdit = null;
     render();
@@ -7136,12 +7256,22 @@
   }
   function startInlineEdit(type, id) {
     var d = null;
-    if (type === 'sales' || type === 'income') {
+    if (type === 'sales') {
       var w = works.filter(function (x) { return x.id === id; })[0];
       if (!w) return;
       if (isWorkLocked(w)) { toast(t('toastWorkLocked')); return; }
-      d = { date: w.date, clientId: w.client || '', item: itemTextOf(w), qty: String(w.qty),
-        amount: amt(w), unitPrice: num(w.unitPrice), driverId: w.driver || (drivers[0] ? drivers[0].id : ''), unit: w.unit || jobDef().defUnit };
+      /* 2027-01-01e: 매출 정리표 인라인 편집 — 거래명세서와 같은 열(역할) + 추가한 열 값까지 모두 이 초안에 담는다 */
+      var it0 = workItem(w);
+      d = { date: w.date, clientId: w.client || '', title: isDocEquipLabel(w.equip) ? it0.title : itemTextOf(w), unit: String(w.unit || jobDef().defUnit || ''),
+        qty: String(w.qty), price: String(Math.round(num(w.unitPrice))), amount: String(amt(w)),
+        driverId: w.driver || (drivers[0] ? drivers[0].id : ''), car: it0.car || '', note: stmtNoteOf(w.id), x: {} };
+      salesExtraCols().forEach(function (c) { d.x[c.id] = (w.x && w.x[c.id] != null) ? String(w.x[c.id]) : ''; });
+    } else if (type === 'income') {
+      var wI = works.filter(function (x) { return x.id === id; })[0];
+      if (!wI) return;
+      if (isWorkLocked(wI)) { toast(t('toastWorkLocked')); return; }
+      d = { date: wI.date, clientId: wI.client || '', item: itemTextOf(wI), qty: String(wI.qty),
+        amount: amt(wI), unitPrice: num(wI.unitPrice), driverId: wI.driver || (drivers[0] ? drivers[0].id : ''), unit: wI.unit || jobDef().defUnit };
     } else if (type === 'expense') {
       var e = exps.filter(function (x) { return x.id === id; })[0];
       if (!e) return;
@@ -7231,16 +7361,36 @@
   function saveInlineWork(w, d) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(d.date || ''))) w.date = d.date;
     if (d.clientId && clientOf(d.clientId)) w.client = d.clientId;
-    var sp = splitItemText(d.item);
-    if (sp.equip) w.equip = sp.equip;
-    w.memo = sp.memo || '';
+    if (d.item !== undefined) {
+      /* 수입(수금) 화면의 예전 인라인 수정 — 품목·메모 한 줄 */
+      var sp = splitItemText(d.item);
+      if (sp.equip) { w.equip = sp.equip; if (w.titleOv) delete w.titleOv; }
+      w.memo = sp.memo || '';
+    } else if (d.title !== undefined) {
+      setWorkTitle(w, d.title);
+    }
+    if (d.unit !== undefined && String(d.unit).trim()) w.unit = String(d.unit).trim();
     if (d.qty !== undefined && num(d.qty) > 0) w.qty = num(d.qty);
+    var q = num(w.qty) > 0 ? num(w.qty) : 1;
     if (d.amount !== undefined && String(d.amount) !== '' && num(d.amount) >= 0) {
-      var q = num(w.qty) > 0 ? num(w.qty) : 1;
       w.unitPrice = Math.round(num(d.amount) / q);
+    } else if (d.price !== undefined && String(d.price) !== '' && num(d.price) >= 0) {
+      w.unitPrice = Math.round(num(d.price));
     }
     if (d.driverId && driverOf(d.driverId)) w.driver = d.driverId;
-    if (d.unit) w.unit = d.unit;
+    if (d.car !== undefined) {
+      var cv = normCarOv(d.car);
+      if (cv) w.carOv = cv; else delete w.carOv;
+    }
+    if (d.note !== undefined) stmtNoteSet(w.id, d.note);
+    /* 매출 정리표에서 [＋ 열 추가]한 열 값 */
+    if (d.x && typeof d.x === 'object') {
+      salesExtraCols().forEach(function (c) {
+        var v = (d.x[c.id] != null) ? String(d.x[c.id]).replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+        if (v) { if (!w.x || typeof w.x !== 'object') w.x = {}; w.x[c.id] = v; }
+        else if (w.x) { delete w.x[c.id]; if (!Object.keys(w.x).length) delete w.x; }
+      });
+    }
     writeWork(w);
   }
   function saveInlineEdit() {
@@ -7365,42 +7515,88 @@
     tr.appendChild(std);
     return tr;
   }
-  /* ---------- 매출(입력·수정) 전용 행 — 날짜|거래처|작업내용|시간|금액|작업자|관리(✏️수정 🗑️삭제) ---------- */
+  /* ---------- 매출(입력·수정) 전용 행 — 매출 정리표 열 구성(salesCols) 그대로 = 거래명세서와 같은 값 ---------- */
   function buildSalesEditRow(w, d) {
     var tr = h('tr', { 'data-id': w.id, class: 'lrow is-editing' });
-    tr.appendChild(h('td', { class: 'td-date' }, cellInput('date', d.date, t('fDate'), { on: function (v) { d.date = v; } })));
-    tr.appendChild(h('td', { class: 'td-client' }, cellSelect(clientOptions(), d.clientId, t('fClient'), function (v) { d.clientId = v; })));
-    tr.appendChild(h('td', { class: 'td-item' }, cellInput('text', d.item, t('tblWorkItem'), { on: function (v) { d.item = v; } })));
-    var amtIn;
-    var qtyIn = cellInput('number', d.qty, t('tblTime'), { inputmode: 'decimal', step: 'any', min: '0', on: function (v) {
-      d.qty = v;
-      if (num(v) > 0) { d.amount = Math.round(num(v) * num(d.unitPrice)); if (amtIn) amtIn.value = String(d.amount); }
-    } });
-    tr.appendChild(h('td', { class: 'num' }, qtyIn));
-    amtIn = cellInput('number', d.amount, t('repColAmt'), { inputmode: 'numeric', min: '0', on: function (v) { d.amount = v; } });
-    tr.appendChild(h('td', { class: 'num' }, amtIn));
-    tr.appendChild(h('td', null, cellSelect(driverOptions(), d.driverId, t('repColWorker'), function (v) { d.driverId = v; })));
+    var qtyIn = null, priceIn = null, amtIn = null, taxCell = null;
+    function syncTax() { if (taxCell) taxCell.textContent = fmt(Math.round(num(d.amount) * 0.1)); }
+    function recalcQP() {
+      if (num(d.qty) > 0 && d.price !== undefined) { d.amount = String(Math.round(num(d.qty) * num(d.price))); if (amtIn) amtIn.value = d.amount; }
+      syncTax();
+    }
+    function recalcA() {
+      var q = num(d.qty) > 0 ? num(d.qty) : 1;
+      d.price = String(Math.round(num(d.amount) / q));
+      if (priceIn) priceIn.value = d.price;
+      syncTax();
+    }
+    salesCols().forEach(function (col) {
+      var role = salesColRole(col);
+      var lab = col.label;
+      if (role === 'client') { tr.appendChild(h('td', { class: 'td-client' }, cellSelect(clientOptions(), d.clientId, t('fClient'), function (v) { d.clientId = v; }))); return; }
+      if (role === 'date') { tr.appendChild(h('td', { class: 'td-date' }, cellInput('date', d.date, t('fDate'), { on: function (v) { d.date = v; } }))); return; }
+      if (role === 'item') { tr.appendChild(h('td', { class: 'td-item' }, cellInput('text', d.title, lab, { on: function (v) { d.title = v; } }))); return; }
+      if (role === 'spec') { tr.appendChild(h('td', null, cellInput('text', d.unit, lab, { on: function (v) { d.unit = v; } }))); return; }
+      if (role === 'qty') {
+        qtyIn = cellInput('number', d.qty, lab, { inputmode: 'decimal', step: 'any', min: '0', on: function (v) { d.qty = v; recalcQP(); } });
+        tr.appendChild(h('td', { class: 'num' }, qtyIn)); return;
+      }
+      if (role === 'price') {
+        priceIn = cellInput('number', d.price, lab, { inputmode: 'numeric', min: '0', on: function (v) { d.price = v; recalcQP(); } });
+        tr.appendChild(h('td', { class: 'num' }, priceIn)); return;
+      }
+      if (role === 'supply') {
+        amtIn = cellInput('number', d.amount, lab, { inputmode: 'numeric', min: '0', on: function (v) { d.amount = v; recalcA(); } });
+        tr.appendChild(h('td', { class: 'num' }, amtIn)); return;
+      }
+      if (role === 'tax') {
+        taxCell = h('td', { class: 'num ro-val' }, fmt(Math.round(num(d.amount) * 0.1)));
+        tr.appendChild(taxCell); return;
+      }
+      if (role === 'vehicle') { tr.appendChild(h('td', { class: 'td-xcol' }, cellInput('text', d.car, lab, { on: function (v) { d.car = v; } }))); return; }
+      if (role === 'note') { tr.appendChild(h('td', { class: 'td-note' }, cellInput('text', d.note, lab, { on: function (v) { d.note = v; } }))); return; }
+      if (role === 'driver') { tr.appendChild(h('td', null, cellSelect(driverOptions(), d.driverId, lab, function (v) { d.driverId = v; }))); return; }
+      /* 추가한 열(역할 없음) — 적은 값이 거래명세서 그 열에 그대로 들어간다 */
+      tr.appendChild(h('td', { class: 'td-xcol' }, cellInput('text', d.x[col.id] || '', lab, { on: function (v) { d.x[col.id] = v; } })));
+    });
     tr.appendChild(inlineActions());
     return tr;
   }
   function buildSalesRow(w) {
     var locked = isWorkLocked(w);
     if (!locked && inlineEdit && inlineEdit.type === 'sales' && inlineEdit.id === w.id) return buildSalesEditRow(w, inlineEdit.draft);
+    var it = workItem(w);
     var c = clientOf(w.client);
     var tr = h('tr', { 'data-id': w.id, class: 'lrow' + (locked ? ' is-locked' : '') });
-    tr.appendChild(h('td', { class: 'td-date' }, shortDate(w.date)));
-    var ctd = h('td', { class: 'td-client' });
-    ctd.appendChild(h('span', { class: 'cb cb-s cb' + colorIdx(c) }, h('span', { class: 'dot' }), c ? c.name : t('deletedClient')));
-    tr.appendChild(ctd);
-    var itd = h('td', { class: 'td-item' });
-    var line = (w.equip || t('jobFallback'));
-    if ((w.memo || '').trim()) line += ' · ' + w.memo.trim();
-    itd.appendChild(h('span', null, line));
-    if (w.photo) itd.appendChild(tblPhotoBtn(w.photo));
-    tr.appendChild(itd);
-    tr.appendChild(h('td', { class: 'num' }, fmtQty(w.qty) + unitLabel(w.unit || jobDef().defUnit)));
-    tr.appendChild(h('td', { class: 'num td-amt' }, money(amt(w))));
-    tr.appendChild(h('td', null, driverName(w.driver)));
+    salesCols().forEach(function (col) {
+      var role = salesColRole(col);
+      if (role === 'client') {
+        var ctd = h('td', { class: 'td-client' });
+        ctd.appendChild(h('span', { class: 'cb cb-s cb' + colorIdx(c) }, h('span', { class: 'dot' }), c ? c.name : t('deletedClient')));
+        tr.appendChild(ctd); return;
+      }
+      if (!role) {   /* 추가한 열(역할 없음): 매출 정리표에서 적어 둔 값 그대로 */
+        tr.appendChild(h('td', { class: 'td-xcol' }, (it.x && it.x[col.id] != null) ? String(it.x[col.id]) : ''));
+        return;
+      }
+      if (role === 'date') { tr.appendChild(h('td', { class: 'td-date' }, it.dateText)); return; }
+      if (role === 'item') {
+        var itd = h('td', { class: 'td-item' });
+        itd.appendChild(h('span', null, it.title || ''));
+        if ((it.memo || '').trim()) itd.appendChild(h('small', { class: 'sales-sub' }, it.memo.trim()));
+        if (w.photo) itd.appendChild(tblPhotoBtn(w.photo));
+        tr.appendChild(itd); return;
+      }
+      if (role === 'spec') { tr.appendChild(h('td', { class: 'td-unit' }, unitLabel(it.unit))); return; }
+      if (role === 'qty') { tr.appendChild(h('td', { class: 'num' }, it.qtyText)); return; }
+      if (role === 'price') { tr.appendChild(h('td', { class: 'num' }, fmt(it.price))); return; }
+      if (role === 'supply') { tr.appendChild(h('td', { class: 'num td-amt' }, fmt(it.amount))); return; }
+      if (role === 'tax') { tr.appendChild(h('td', { class: 'num' }, fmt(it.tax))); return; }
+      if (role === 'vehicle') { tr.appendChild(h('td', { class: 'td-xcol' }, it.car || '')); return; }
+      if (role === 'note') { tr.appendChild(h('td', { class: 'td-note' }, stmtNoteOf(it.wid))); return; }
+      if (role === 'driver') { tr.appendChild(h('td', null, it.driverName || '')); return; }
+      tr.appendChild(h('td', { class: 'td-xcol' }, ''));
+    });
     if (locked) {
       /* 발송 마감된 거래명세서(거래처+기간) 행 — 🔒 마감 배지 + 수정·삭제 불가 */
       var tdL = h('td', { class: 'td-actions sup-act' });
@@ -7707,7 +7903,58 @@
     host.appendChild(makeLedgerTable(t('tblTitleReport'), cols, rows, t('tblSwipeHintReport')));
   }
 
-  /* ---------- 매출 탭: 6열 격자표 + ✏️수정 + 🗑️삭제 · 날짜 최신순 ---------- */
+  /* 2027-01-01e: 매출 정리표 = 단일 원본(유일한 편집처) —
+     열 구성은 거래명세서와 같은 한 곳(fieldLedger:stmtHeads)을 쓴다.
+     [거래처(매출 정리표 전용 맨 앞 열)] + stmtCols()(거래명세서와 같은 열·제목·순서) + [관리(오른쪽 고정)] */
+  var K_SALES_CLIENT_COL = 'client';
+  function salesCols() {
+    var out = [{ key: K_SALES_CLIENT_COL, label: stmtHead(K_SALES_CLIENT_COL), extra: false, client: true }];
+    stmtCols().forEach(function (c) { out.push(c); });
+    return out;
+  }
+  function salesColRole(c) {
+    if (!c) return '';
+    if (c.key === K_SALES_CLIENT_COL) return 'client';
+    var roles = stmtColRoleMap();
+    return roles[c.key] || (c.extra ? '' : c.key);
+  }
+  function salesExtraCols() {
+    return stmtCols().filter(function (c) { return c.extra && !salesColRole(c); });
+  }
+  /* 매출 정리표 인라인 수정에서 고친 값을 매출(작업)에 저장 — 거래명세서도 같은 값을 그대로 보여 준다 */
+  function setWorkTitle(w, txt) {
+    var v = String(txt == null ? '' : txt).replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!v) return;
+    if (isDocEquipLabel(w.equip)) { w.titleOv = v; return; }   /* 작업확인서·작업일보(스캔) 행: 품목 제목만 덮어쓴다 */
+    /* 직접 입력한 매출 행: 예전처럼 '품목 · 메모' 한 줄로 고친다 */
+    var sp = splitItemText(v);
+    if (sp.equip) w.equip = sp.equip;
+    w.memo = sp.memo || '';
+  }
+  function normCarOv(v) {
+    var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!s) return '';
+    if (/^\d{2,4}$/.test(s)) return '차 ' + s;
+    return s;
+  }
+  function renderSalesColOrder() {
+    var host = $('#salesColOrder');
+    if (!host || host.hidden) return;
+    host.textContent = '';
+    var cols = stmtCols();
+    cols.forEach(function (c, i) {
+      var row = h('div', { class: 'sales-ord-row' });
+      row.appendChild(h('span', { class: 'sales-ord-name' }, (i + 1) + '. ' + c.label));
+      var up = h('button', { type: 'button', class: 'btn sm sales-ord-up', 'data-col': c.key, 'aria-label': c.label + ' 위로' }, '↑');
+      if (i === 0) up.disabled = true;
+      var dn = h('button', { type: 'button', class: 'btn sm sales-ord-down', 'data-col': c.key, 'aria-label': c.label + ' 아래로' }, '↓');
+      if (i === cols.length - 1) dn.disabled = true;
+      row.appendChild(up); row.appendChild(dn);
+      if (c.extra) row.appendChild(h('button', { type: 'button', class: 'btn sm sales-ord-del', 'data-del': c.id, 'aria-label': c.label + ' 열 삭제' }, '×'));
+      host.appendChild(row);
+    });
+  }
+  /* ---------- 매출 정리표: 거래명세서와 같은 열 + ✏️수정 + 🗑️삭제 · 날짜 최신순 ---------- */
   function renderSalesList() {
     var host = $('#salesList');
     if (!host) return;
@@ -7715,22 +7962,57 @@
     var sorted = sortDateList(S.works, sortState.sales);
     var sumParts = [monthShort(monthSel), t('sumCnt', { n: sorted.length }), money(S.total)];
     $('#salesListSum').textContent = sumParts.join(' · ');
+    renderSalesColOrder();
     if (!sorted.length) {
       host.appendChild(h('div', { class: 'card' },
         h('p', { class: 'empty-title' }, t('workEmptyTitle')),
         h('p', { class: 'empty-sub' }, t('workEmptySub'))));
       return;
     }
-    var cols = [
-      { l: t('tblDate') }, { l: t('tblClient') }, { l: t('tblWorkItem') }, { l: t('repColTime'), num: true },
-      { l: t('tblAmount'), num: true }, { l: t('repColWorker') }, { l: t('tblManage') }
-    ];
-    var rows = [];
-    sorted.forEach(function (w) {
-      rows.push(buildSalesRow(w));
-      if (wlEdit && wlEdit.id === w.id) rows.push(editRow(buildWorkForm(wlEdit, 'edit'), cols.length));
+    var cols = salesCols();
+    var wrap = h('div', { class: 'tbl-wrap', role: 'region', 'aria-label': t('tblTitleSales'), tabindex: '0' });
+    var tbl = h('table', { class: 'ledger-tbl sales-tbl', 'aria-label': t('tblTitleSales') });
+    var thead = h('thead'); var trh = h('tr');
+    cols.forEach(function (c) {
+      var th = h('th', { class: (c.extra ? 'col-th-extra' : '') });
+      th.appendChild(h('button', { type: 'button', class: 'col-th-edit', 'data-col': c.key, title: '눌러서 제목 수정' }, c.label));
+      if (c.extra) th.appendChild(h('button', { type: 'button', class: 'col-th-del', 'data-del': c.id, 'aria-label': c.label + ' 열 삭제', title: '열 삭제' }, '×'));
+      trh.appendChild(th);
     });
-    host.appendChild(makeLedgerTable(t('tblTitleSales'), cols, rows));
+    trh.appendChild(h('th', null, t('tblManage')));
+    thead.appendChild(trh); tbl.appendChild(thead);
+    var tbody = h('tbody');
+    sorted.forEach(function (w) {
+      tbody.appendChild(buildSalesRow(w));
+      if (wlEdit && wlEdit.id === w.id) tbody.appendChild(editRow(buildWorkForm(wlEdit, 'edit'), cols.length + 1));
+    });
+    tbl.appendChild(tbody);
+    wrap.appendChild(tbl);
+    host.appendChild(h('div', { class: 'tbl-block' }, h('p', { class: 'tbl-hint' }, t('tblSwipeHint')), wrap));
+    alignSalesScroll(wrap);
+  }
+  /* 2027-01-01e: 고정 [관리] 열 왼쪽 경계에 데이터 열의 끝을 딱 맞춘다 —
+     밀다 멈추거나 처음 열었을 때 옆 열 글자(직/김 조각)가 고정 열에 반쯤 걸쳐 보이지 않게. 320/360/390px 공통. */
+  function alignSalesScroll(wrap) {
+    if (!wrap) return;
+    try {
+      var cw = wrap.clientWidth, sw = wrap.scrollWidth;
+      if (!(cw > 0) || !(sw > cw + 1)) return;
+      var ths = wrap.querySelectorAll('thead th');
+      if (ths.length < 3) return;
+      var actW = ths[ths.length - 1].offsetWidth || 68;
+      var bound = cw - actW;                  /* 고정 [관리] 열 왼쪽 경계 (내용 좌표) */
+      var wr = wrap.getBoundingClientRect();
+      var maxL = sw - cw;
+      var best = null;
+      for (var i = 0; i < ths.length - 1; i++) {
+        var r = ths[i].getBoundingClientRect().right - wr.left + wrap.scrollLeft;   /* 이 열의 오른쪽 끝 */
+        var pos = Math.min(maxL, Math.max(0, r - bound));
+        if (r < bound && i < ths.length - 2) continue;
+        if (best === null || Math.abs(pos - wrap.scrollLeft) < Math.abs(best - wrap.scrollLeft)) best = pos;
+      }
+      if (best !== null && Math.abs(best - wrap.scrollLeft) > 1) wrap.scrollLeft = best;
+    } catch (e) {}
   }
 
   function deleteWork(id) {
@@ -8685,6 +8967,7 @@
   var STMT_BASE_COLS = ['date', 'item', 'spec', 'qty', 'price', 'supply', 'tax'];
   var STMT_ROLES = ['date', 'item', 'spec', 'qty', 'price', 'supply', 'tax', 'vehicle', 'note', 'driver'];
   var STMT_HEAD_I18N = { date: 'thDate', item: 'thItem', spec: 'thSpecShort', qty: 'thQty', price: 'thPrice', supply: 'thSupply', tax: 'thTax' };
+  var SALES_HEAD_I18N = { client: 'tblClient' };   /* 2027-01-01e: 매출 정리표에만 있는 맨 앞 열(거래처)의 기본 제목 */
   var STMT_HEAD_ALIAS = {
     date: ['월/일', '날짜', '일자', '일시', 'date'],
     item: ['품목', '상품', '제품', '작업', '작업내용', '내용', '내역', '항목', '품명', 'item', 'work', 'product', 'description'],
@@ -8714,18 +8997,41 @@
     if (_stmtHeads) return _stmtHeads;
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(K_STMT_HEADS) || '{}') || {}; } catch (e) { raw = {}; }
-    var st = { base: {}, extra: [] };
+    var st = { base: {}, extra: [], order: [] };
     if (raw && typeof raw === 'object') {
       var b = (raw.base && typeof raw.base === 'object') ? raw.base : raw;
-      STMT_BASE_COLS.forEach(function (c) { st.base[c] = (typeof b[c] === 'string' && b[c].trim()) ? b[c].trim().slice(0, 12) : ''; });
+      /* 기본 열(월/일·품목·…·세액) + 매출 정리표에만 있는 맨 앞 열(거래처) 제목 */
+      STMT_BASE_COLS.concat(['client']).forEach(function (c) { st.base[c] = (typeof b[c] === 'string' && b[c].trim()) ? b[c].trim().slice(0, 12) : ''; });
       if (Object.prototype.toString.call(raw.extra) === '[object Array]') {
         raw.extra.forEach(function (x) { if (x && x.id && typeof x.label === 'string' && x.label.trim()) st.extra.push({ id: String(x.id), label: x.label.trim().slice(0, 12) }); });
       }
+      /* 2027-01-01e: 열 순서 — 저장된 순서(raw.order)를 쓰고, 빠진 열은 뒤에 붙인다 (예전 stmtHeads 저장값 자동 호환) */
+      var valid = {};
+      STMT_BASE_COLS.forEach(function (c) { valid[c] = true; });
+      st.extra.forEach(function (x) { valid['x:' + x.id] = true; });
+      var seen = {};
+      if (Object.prototype.toString.call(raw.order) === '[object Array]') {
+        raw.order.forEach(function (k) { k = String(k || ''); if (valid[k] && !seen[k]) { seen[k] = true; st.order.push(k); } });
+      }
+      STMT_BASE_COLS.forEach(function (c) { if (!seen[c]) { seen[c] = true; st.order.push(c); } });
+      st.extra.forEach(function (x) { var k = 'x:' + x.id; if (!seen[k]) { seen[k] = true; st.order.push(k); } });
     }
     _stmtHeads = st;
     return st;
   }
   function stmtHeadsPersist() { try { localStorage.setItem(K_STMT_HEADS, JSON.stringify(stmtHeadsLoad())); } catch (e) {} }
+  function stmtHeadDefault(col) { return t(STMT_HEAD_I18N[col] || SALES_HEAD_I18N[col] || 'thItem'); }
+  function stmtColMeta(col) {
+    col = String(col || '');
+    if (col.indexOf('x:') === 0) {
+      var id = col.slice(2);
+      var ex = stmtHeadsLoad().extra;
+      for (var i = 0; i < ex.length; i++) if (ex[i].id === id) return { key: col, label: ex[i].label, extra: true, id: id };
+      return null;
+    }
+    if (col !== 'client' && STMT_BASE_COLS.indexOf(col) < 0) return null;
+    return { key: col, label: stmtHead(col), extra: false };
+  }
   function stmtHead(col) {
     var st = stmtHeadsLoad();
     if (String(col).indexOf('x:') === 0) {
@@ -8733,7 +9039,7 @@
       for (var i = 0; i < st.extra.length; i++) if (st.extra[i].id === id) return st.extra[i].label;
       return '';
     }
-    return st.base[col] || t(STMT_HEAD_I18N[col] || 'thItem');
+    return st.base[col] || stmtHeadDefault(col);
   }
   function stmtHeadSave(col, val) {
     var st = stmtHeadsLoad();
@@ -8742,14 +9048,16 @@
       var id = col.slice(2);
       for (var i = 0; i < st.extra.length; i++) if (st.extra[i].id === id && v) st.extra[i].label = v;
     } else {
-      st.base[col] = (v && v !== t(STMT_HEAD_I18N[col] || 'thItem')) ? v : '';
+      st.base[col] = (v && v !== stmtHeadDefault(col)) ? v : '';
     }
     stmtHeadsPersist();
   }
+  /* 거래명세서 열 구성 = 저장된 순서 그대로 (기본 열 + 추가한 열) — 매출 정리표도 같은 함수를 쓴다 */
   function stmtCols() {
     var st = stmtHeadsLoad();
-    var out = STMT_BASE_COLS.map(function (c) { return { key: c, label: stmtHead(c), extra: false }; });
-    st.extra.forEach(function (x) { out.push({ key: 'x:' + x.id, label: x.label, extra: true, id: x.id }); });
+    var out = [];
+    st.order.forEach(function (k) { var m = stmtColMeta(k); if (m) out.push(m); });
+    if (!out.length) STMT_BASE_COLS.forEach(function (c) { out.push({ key: c, label: stmtHead(c), extra: false }); });
     return out;
   }
   function stmtHeadNorm(s) { return String(s || '').toLowerCase().replace(/[\s\/·._\-()\[\]]+/g, ''); }
@@ -8785,13 +9093,34 @@
     var st = stmtHeadsLoad();
     var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10);
     st.extra.push({ id: id, label: v });
+    st.order.push('x:' + id);
     stmtHeadsPersist();
     return { ok: true, id: id };
   }
   function stmtDelExtraCol(id) {
     var st = stmtHeadsLoad();
     st.extra = st.extra.filter(function (x) { return x.id !== id; });
+    st.order = st.order.filter(function (k) { return k !== 'x:' + id; });
     stmtHeadsPersist();
+    /* 그 열에 적어 둔 매출 값들도 함께 지운다 (저장 공간 정리) */
+    for (var wI = 0; wI < works.length; wI++) {
+      var w0 = works[wI];
+      if (w0 && w0.x && Object.prototype.hasOwnProperty.call(w0.x, id)) {
+        delete w0.x[id];
+        if (!Object.keys(w0.x).length) delete w0.x;
+        try { writeWork(w0); } catch (e) {}
+      }
+    }
+  }
+  /* 2027-01-01e: 열 순서 바꾸기 — order 배열에서 이웃한 열과 자리를 맞바꾼다 (기본 열·추가 열 모두) */
+  function stmtMoveCol(key, delta) {
+    var st = stmtHeadsLoad();
+    var i = st.order.indexOf(key);
+    var j = i + (delta < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= st.order.length) return false;
+    var tmp = st.order[i]; st.order[i] = st.order[j]; st.order[j] = tmp;
+    stmtHeadsPersist();
+    return true;
   }
   /* 2027-01-01: 개인별매출표 · 거래처별매출표 머리글 — 눌러서 직접 수정, localStorage에 영구 저장 (화면·PDF 공통) */
   var K_REP_HEADS = PFX + 'repHeads';
@@ -8889,8 +9218,12 @@
     } else {
       note = rawMemo;
     }
+    /* 2027-01-01e: 매출 정리표에서 직접 고친 값(제목·차량)이 있으면 그것을 쓴다 — 거래명세서도 같은 값 그대로 */
+    if (typeof w.titleOv === 'string' && w.titleOv.trim()) title = w.titleOv.trim();
+    if (typeof w.carOv === 'string' && w.carOv.trim()) car = w.carOv.trim();
     return {
       wid: w.id,
+      x: (w && w.x && typeof w.x === 'object') ? w.x : {},
       dateText: mmdd(w.date),
       title: title,
       memo: memo,
@@ -8994,6 +9327,11 @@
     if (role === 'driver') return '<td class="pr-extra">' + esc(it.driverName || '') + '</td>';
     return '<td class="pr-extra"></td>';
   }
+  /* 2027-01-01e: 매출 정리표에서 [＋ 열 추가]한 열(역할 없음)은 거기서 적은 값을 그대로 보여 준다 */
+  function stmtExtraCellHtml(it, colId) {
+    var v = (it && it.x && colId && it.x[colId] != null) ? String(it.x[colId]) : '';
+    return '<td class="pr-extra">' + esc(v) + '</td>';
+  }
   /* 2027-01-01: 비고 칸 — 시간대(11:10~14:40)·차량번호(차 5910)는 중간에 줄바꿈되지 않게 묶어 표시 */
   function stmtNoteHtml(txt) {
     var s = esc(txt);
@@ -9079,9 +9417,15 @@
       var del = (editable && c.extra) ? '<button type="button" class="pr-th-del" data-del="' + esc(c.id) + '" aria-label="' + esc(lab) + ' 열 삭제" title="열 삭제">×</button>' : '';
       return '<th' + (c.extra ? ' class="pr-th-extra"' : '') + '>' + ed + del + '</th>';
     }
+    /* 2027-01-01e: 인쇄·파일 내보내기(A4)에서는 열이 몇 개든 종이 폭에 꼭 맞게 비율(%)로 나눠 갖는다 —
+       추가한 열이 많아도 품목 칸이 1글자 폭으로 무너지지 않는다 */
+    var STMT_PCT_W = { date: 8, item: 26, spec: 7, qty: 6, price: 9, supply: 10, tax: 8, vehicle: 8, note: 12, driver: 8, extra: 8 };
+    var pctSum = 0;
+    if (opts.colPct) cols.forEach(function (c) { pctSum += (STMT_PCT_W[rolesByCol[c.key] || 'extra'] || 8); });
     var colgroup = '<colgroup>' + cols.map(function (c) {
       var role = rolesByCol[c.key] || 'extra';
-      return '<col class="pr-c-' + role + '">';
+      var cst = (opts.colPct && pctSum > 0) ? (' style="width:' + (Math.round((STMT_PCT_W[role] || 8) * 1000 / pctSum) / 10) + '%"') : '';
+      return '<col class="pr-c-' + role + '"' + cst + '>';
     }).join('') + '</colgroup>';
     /* 2027-01-01: 보호 최소 폭 — 역할별 폭 합계를 표 min-width 로 준다. 390px를 넘으면 표 컨테이너 안에서만 가로 스크롤 */
     var STMT_MOB_W = { date: 46, item: 132, spec: 44, qty: 44, price: 62, supply: 74, tax: 58, vehicle: 64, note: 116, driver: 68, extra: 56 };
@@ -9094,7 +9438,11 @@
     });
     var thead = '<thead><tr>' + cols.map(thCell).join('') + '</tr></thead>';
     var rowsHtml = (m.items || []).map(function (it, ix) {
-      return '<tr' + (ix % 2 ? ' class="pr-alt"' : '') + '>' + cols.map(function (c) { return stmtCellHtml(rolesByCol[c.key], it, { editable: editable, locked: !!opts.locked }); }).join('') + '</tr>';
+      return '<tr' + (ix % 2 ? ' class="pr-alt"' : '') + '>' + cols.map(function (c) {
+        var role0 = rolesByCol[c.key] || '';
+        if (!role0) return stmtExtraCellHtml(it, c.id);
+        return stmtCellHtml(role0, it, { editable: editable, locked: !!opts.locked });
+      }).join('') + '</tr>';
     }).join('');
     var blanks = '';
     if ((m.items || []).length) {
@@ -9171,70 +9519,25 @@
     inp.addEventListener('click', function (e) { e.stopPropagation(); });
     inp.addEventListener('blur', function () { commit(true); });
   }
-  /* 2027-01-01: 거래명세서 머리글 눌러 이름 바꾸기 · 추가한 열 삭제 */
-  function bindStmtHeadEdit() {
-    var host = $('#paper'); if (!host) return;
-    Array.prototype.forEach.call(host.querySelectorAll('.pr-th-edit'), function (btn) {
-      btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); startStmtHeadEdit(btn); });
-    });
-    Array.prototype.forEach.call(host.querySelectorAll('.pr-th-del'), function (btn) {
-      btn.addEventListener('click', function (ev) {
-        ev.preventDefault(); ev.stopPropagation();
-        stmtDelExtraCol(btn.getAttribute('data-del') || '');
-        renderPaper();
-      });
-    });
-  }
-  /* 2027-01-01c: 거래명세서 비고 칸을 누르면 그 자리에서 바로 입력칸이 열린다.
-     입력한 글만 작업별 localStorage(fieldLedger:stmtNote:<작업id>)에 저장되고 미리보기·PDF 인쇄·이미지 공유에 모두 쓰인다 */
-  function bindStmtNoteEdit() {
-    var host = $('#paper'); if (!host) return;
-    Array.prototype.forEach.call(host.querySelectorAll('td.pr-note-edit'), function (td) {
-      td.addEventListener('click', function (ev) {
-        if (td.querySelector('.pr-note-input')) return;
-        var wid = td.getAttribute('data-wid') || '';
-        if (!wid) return;
-        ev.preventDefault(); ev.stopPropagation();
-        var cur = stmtNoteOf(wid);
-        var inp = h('input', { type: 'text', class: 'pr-note-input', maxlength: '80', autocomplete: 'off', 'aria-label': stmtHeadForRole('note') });
-        inp.value = cur;
-        td.textContent = '';
-        td.appendChild(inp);
-        try { inp.focus(); inp.select(); } catch (e) {}
-        var done = false;
-        function commit(save) {
-          if (done) return; done = true;
-          if (save) {
-            var nv = stmtNoteSet(wid, inp.value);
-            if (nv !== cur) toast(t('toastSaved'));
-          }
-          renderPaper();
-        }
-        inp.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') { e.preventDefault(); commit(true); }
-          else if (e.key === 'Escape') { e.preventDefault(); commit(false); }
-        });
-        inp.addEventListener('click', function (e) { e.stopPropagation(); });
-        inp.addEventListener('blur', function () { commit(true); });
-      });
-      td.addEventListener('keydown', function (ev) {
-        if ((ev.key === 'Enter' || ev.key === ' ') && !td.querySelector('.pr-note-input')) { ev.preventDefault(); td.click(); }
-      });
-    });
-  }
-  function startStmtHeadEdit(btn) {
+  /* 2027-01-01e: 매출 정리표(유일한 편집처) 머리글 눌러 이름 바꾸기 — 거래명세서는 읽기 전용이라 여기서만 이름을 바꾼다 */
+  function startColHeadEdit(btn) {
     var col = btn.getAttribute('data-col'); if (!col) return;
-    var th = btn.parentNode; if (!th || th.querySelector('.pr-th-input')) return;
-    var inp = h('input', { type: 'text', class: 'pr-th-input', maxlength: '12', 'aria-label': '열 제목 수정', value: stmtHead(col) });
+    var th = btn.parentNode; if (!th || th.querySelector('.col-th-input')) return;
+    var inp = h('input', { type: 'text', class: 'col-th-input', maxlength: '12', 'aria-label': '열 제목 수정', value: stmtHead(col) });
     btn.style.display = 'none';
     th.insertBefore(inp, btn);
     try { inp.focus(); inp.select(); } catch (e) {}
     var done = false;
     function commit(save) {
       if (done) return; done = true;
-      if (save) stmtHeadSave(col, inp.value);
-      renderPaper();
-      try { renderScanReview(); } catch (e) {}
+      var changed = false;
+      if (save) {
+        var before = stmtHead(col);
+        stmtHeadSave(col, inp.value);
+        changed = stmtHead(col) !== before;
+      }
+      render();
+      if (changed) toast('열 제목 · ' + stmtHead(col));
     }
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); commit(true); }
@@ -9256,9 +9559,8 @@
     if (sv) {
       errEl.hidden = true;
       paperEl.hidden = false;
-      paperEl.innerHTML = statementHtml(sv.model, { editable: true, locked: isStmtLockedRecord(sv) });
-      bindStmtHeadEdit();
-      bindStmtNoteEdit();
+      /* 2027-01-01e: 거래명세서는 보기·인쇄·공유 전용(읽기 전용) — 열 제목·열 추가·비고 수정은 매출 정리표에서만 */
+      paperEl.innerHTML = statementHtml(sv.model);
       stmtShowSwipeHint();
       $('#savedBanner').hidden = false;
       $('#savedBannerTxt').textContent = (sv.sent ? '🔒 ' + t('salesStmtSent') + ' · ' : '') + t('savedViewing') + ' · ' + t('savedAt', { d: savedDate(sv) });
@@ -9268,9 +9570,7 @@
       if (cur && cur.valid) {
         errEl.hidden = true;
         paperEl.hidden = false;
-        paperEl.innerHTML = statementHtml(cur, { editable: true });
-        bindStmtHeadEdit();
-        bindStmtNoteEdit();
+        paperEl.innerHTML = statementHtml(cur);
         stmtShowSwipeHint();
       } else if (cur) {
         errEl.textContent = cur.err || t('errStmtPeriod');
@@ -9448,7 +9748,7 @@
     }, 600);
   }
   function printModel(m) {
-    printWithTitle(statementHtml(m), statementFileTitle(m));
+    printWithTitle(statementHtml(m, { colPct: true }), statementFileTitle(m));
   }
 
   function printSaved(id) {
@@ -9879,6 +10179,7 @@
     '.pr-table col.pr-c-extra{width:64px}',
     '.pr-table th{padding:8px 4px;background:#1E3A5F;border:1px solid #1E3A5F;font-size:12.5px;font-weight:800;color:#FFFFFF;text-align:center;white-space:nowrap;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;word-break:normal}',
     '.pr-table th.num{text-align:center}.pr-table td.num{text-align:right}',
+    '.pr-table th.pr-th-extra{white-space:normal;word-break:keep-all;line-height:1.15}',
     '.pr-table td{padding:7px 5px;border:1px solid #C9D4E2;font-size:12.5px;font-weight:600;color:#12233A;vertical-align:middle}',
     '.pr-table tbody tr.pr-alt td{background:#F2F6FB}',
     '.pr-table td.num{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}',
@@ -9914,7 +10215,7 @@
   function downloadDocHtml(m) {
     return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>' + esc(t('filePrefix') + ' - ' + (m.clientName || '') + ' (' + (m.periodStart || '') + ' ~ ' + (m.periodEnd || '') + ')') + '</title>' +
-      '<style>' + PRINT_FILE_CSS + '</style></head><body>' + statementHtml(m) + '</body></html>';
+      '<style>' + PRINT_FILE_CSS + '</style></head><body>' + statementHtml(m, { colPct: true }) + '</body></html>';
   }
 
   /* ---------- 공유 (문자용 이미지 · 메일/카톡 파일) ---------- */
@@ -10183,6 +10484,11 @@
             else if (rrole === 'vehicle') { ctx.font = f(13.5, 600); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(fitCanvasText(ctx, it.car || '', rw - 10), rx + rw / 2, y + 26); }
             else if (rrole === 'note') { ctx.font = f(13, 500); ctx.fillStyle = QUIET; ctx.textAlign = 'left'; var ny = y + 26; r.noteLines.forEach(function (ln) { ctx.fillText(ln, rx + 8, ny); ny += 17; }); }
             else if (rrole === 'driver') { ctx.font = f(13.5, 600); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(fitCanvasText(ctx, it.driverName || '', rw - 10), rx + rw / 2, y + 26); }
+            else {
+              /* 2027-01-01e: 매출 정리표에서 [＋ 열 추가]한 열(역할 없음) 값 */
+              var xvP = (it.x && colsDef[ri].id && it.x[colsDef[ri].id] != null) ? String(it.x[colsDef[ri].id]) : '';
+              if (xvP) { ctx.font = f(13, 500); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(fitCanvasText(ctx, xvP, rw - 8), rx + rw / 2, y + 26); }
+            }
           }
           y += r.h;
         });
@@ -10379,7 +10685,7 @@
     });
     $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support';
     if (name === 'report') renderReport();
-    if (name === 'sales') { renderWorkAdd(); renderSalesList(); renderSalesSheet(); }
+    if (name === 'sales') { renderWorkAdd(); renderSalesList(); renderSalesSheet(); setTimeout(function () { alignSalesScroll(document.querySelector('#salesList .tbl-wrap')); }, 80); }
     if (name === 'income') renderCollect();
     if (name === 'expense') { renderExpAdd(); renderCatBars(); renderExpList(); }
     if (name === 'library') { renderStatement(); renderScan(); }
@@ -10439,7 +10745,7 @@
   /* ============================================================
      2027-01-01: 핵심 4개 메뉴 공통 상단 액션바 — 📷 스캔(CamGuide 네모 가이드선) + ＋ 추가
      ============================================================ */
-  function startGuideScan(menu) {
+  function startGuideScan(menu, originView) {
     var cat = menu === 'support' ? 'doc' : menu;   /* 'work' | 'collect' | 'expense' | 'doc' */
     scanCat = cat;
     if (cat === 'doc') {
@@ -10461,7 +10767,7 @@
         kind: 'doc',
         fallbackInputId: 'scanCamInput',
         galleryInputId: 'scanGalleryInput',
-        onFile: function (file) { menuScanTarget = menu; saveScanFile(file); }
+        onFile: function (file) { menuScanTarget = menu; scanOriginView = originView || ''; saveScanFile(file); }
       });
       navPush('cam', function () { try { window.CamGuide.close(); } catch (e0) {} });
     } else {
@@ -10685,6 +10991,8 @@
     });
     /* 2027-01-01: 메뉴 상단 액션바 — 📷 스캔(네모 가이드선) + ＋ 추가. 사업성과(보고서)에는 두지 않는다 */
     $('#salesActScan').addEventListener('click', function () { startGuideScan('work'); });
+    /* 2027-01-01e: 거래명세서 화면의 📷 스캔 — 결과는 매출 정리표(원본)로 저장되고 거래명세서에 반영된다 */
+    $('#stmtActScan').addEventListener('click', function () { startGuideScan('work', 'library'); });
     $('#salesActAdd').addEventListener('click', function () { focusAddForm('#workAddHost'); });
     $('#salesDriverBtn').addEventListener('click', function () { openSalesSheet('driver'); });
     $('#salesClientBtn').addEventListener('click', function () { openSalesSheet('client'); });
@@ -10918,23 +11226,50 @@
         startRepHeadEdit(btn);
       });
     })();
-    // 거래명세서 열 추가 바
+    /* 2027-01-01e: 매출 정리표 열 막대 — [＋ 열 추가] · [⇄ 열 순서] · th 클릭 제목 수정 · 추가 열 × 삭제 */
     (function () {
-      var addBtn = $('#stmtColAddBtn'), wrap = $('#stmtColAddWrap'), inp = $('#stmtColAddInput');
+      var addBtn = $('#salesColAddBtn'), wrap = $('#salesColAddWrap'), inp = $('#salesColAddInput');
       if (!addBtn || !wrap || !inp) return;
       function closeAdd() { wrap.hidden = true; addBtn.hidden = false; }
       function saveAdd() {
+        var v0 = inp.value.replace(/\s+/g, ' ').trim();
         var r = stmtAddExtraCol(inp.value);
         if (!r.ok) { toast(r.err); try { inp.focus(); } catch (e) {} return; }
         closeAdd();
-        renderPaper();
-        toast('열 추가 · ' + inp.value.replace(/\s+/g, ' ').trim());
+        render();
+        toast('열 추가 · ' + v0 + ' — 거래명세서에도 그대로 들어가요');
       }
       addBtn.addEventListener('click', function () { wrap.hidden = false; addBtn.hidden = true; inp.value = ''; try { inp.focus(); } catch (e) {} });
-      $('#stmtColAddCancel').addEventListener('click', closeAdd);
-      $('#stmtColAddSave').addEventListener('click', saveAdd);
+      $('#salesColAddCancel').addEventListener('click', closeAdd);
+      $('#salesColAddSave').addEventListener('click', saveAdd);
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveAdd(); } });
+      var ordBtn = $('#salesColOrderBtn'), ordHost = $('#salesColOrder');
+      if (ordBtn && ordHost) {
+        ordBtn.addEventListener('click', function () {
+          ordHost.hidden = !ordHost.hidden;
+          ordBtn.setAttribute('aria-expanded', ordHost.hidden ? 'false' : 'true');
+          if (!ordHost.hidden) renderSalesColOrder();
+        });
+        ordHost.addEventListener('click', function (ev) {
+          var tEl = ev.target;
+          var up = (tEl && tEl.closest) ? tEl.closest('.sales-ord-up') : null;
+          if (up) { if (stmtMoveCol(up.getAttribute('data-col'), -1)) render(); return; }
+          var dn = (tEl && tEl.closest) ? tEl.closest('.sales-ord-down') : null;
+          if (dn) { if (stmtMoveCol(dn.getAttribute('data-col'), 1)) render(); return; }
+          var dl = (tEl && tEl.closest) ? tEl.closest('.sales-ord-del') : null;
+          if (dl) { ev.preventDefault(); stmtDelExtraCol(dl.getAttribute('data-del') || ''); render(); toast(t('toastDeleted')); }
+        });
+      }
+      var listHost = $('#salesList');
+      if (listHost) listHost.addEventListener('click', function (ev) {
+        var tEl = ev.target;
+        var ed = (tEl && tEl.closest) ? tEl.closest('.col-th-edit') : null;
+        if (ed && listHost.contains(ed)) { ev.preventDefault(); ev.stopPropagation(); startColHeadEdit(ed); return; }
+        var dl = (tEl && tEl.closest) ? tEl.closest('.col-th-del') : null;
+        if (dl && listHost.contains(dl)) { ev.preventDefault(); ev.stopPropagation(); stmtDelExtraCol(dl.getAttribute('data-del') || ''); render(); toast(t('toastDeleted')); }
+      });
     })();
+    // 거래명세서 inputs
     // 거래명세서 inputs
     $('#stmtStart').addEventListener('change', function () { stmtStart = $('#stmtStart').value; viewSaved = null; hideShareHint(); renderStatement(); });
     $('#stmtEnd').addEventListener('change', function () { stmtEnd = $('#stmtEnd').value; viewSaved = null; hideShareHint(); renderStatement(); });
@@ -10977,6 +11312,8 @@
       review: function () { return scanReview; },
       snapshot: function () { return S; },
       state: function () { return { works: works, exps: exps, clients: clients, drivers: drivers, scans: scans, savedStmts: savedStmts, payRounds: payRounds, profile: profile, monthSel: monthSel, jobType: jobType, lang: lang }; },
+      cols: function () { return stmtCols(); },
+      stmtHeads: function () { return stmtHeadsLoad(); },
       libraryMode: function () { return libraryMode; },
       setLibraryMode: function (m) { setLibraryMode(m); },
       scanMode: function () { return libraryMode === 'scan' ? 'scan' : 'stmt'; },

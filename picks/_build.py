@@ -16,6 +16,19 @@ os.makedirs(IMG, exist_ok=True)
 
 # (slug, 이름, 카테고리, 할인율(정수 또는 None), 판매가, 정가(int 또는 None), 배지문구, 배송, 링크, 원본이미지)
 CU = [
+    # 🧽 2027-01-01 인스타에서 확인한 행주 6종 (쿠팡 파트너스 AF1559399 · 간편 링크로 생성 → 302에서 lptag=AF1559399 확인)
+    ("oilpang-viscose-hangju-gray", "오일팡 비스코스 행주 그레이 (비스코스 100% · 세제 없이 물로 닦는 만능 행주)", "주방·욕실", None, 11550, None, None, "로켓배송",
+     "https://link.coupang.com/a/jWJMUml0Nw", "downloads/2027-01-01_인스타_오일팡행주/01_오일팡행주_제품라벨.jpg"),
+    ("salimtuntun-stainless-magic-hangju-black", "살림뜬뜬 얼룩없는 매직행주 블랙 (극세사 · 물자국·손자국 제거)", "주방·욕실", None, 0, None, None, "일반배송",
+     "https://link.coupang.com/a/jWJhr3sNwq", "downloads/2027-01-01_인스타_살림뜬뜬_얼룩없는매직행주/01_얼룩없는매직행주_제품컷.jpg"),
+    ("honeyhouse-microfiber-yosul-hangju", "허니하우스 극세사 요술행주 (물만 묻혀 인덕션·수전·세면대 물자국 제거)", "주방·욕실", None, 0, None, None, "일반배송",
+     "https://link.coupang.com/a/jWJf3DLICO", "downloads/2027-01-01_인스타_허니하우스_요술행주_AI/01_요술행주_인덕션닦기.jpg"),
+    ("gongguribing-kkaggeumi-yosul-hangju-10", "공구리빙 깔끄미 요술행주 극세사 유리 주방 차량, 10개", "주방·욕실", None, 17500, None, None, "일반배송",
+     "https://link.coupang.com/a/jWJeKBh5cO", "downloads/2027-01-01_인스타_리빙스윗_블랙요술행주/01_깔끄미요술블랙행주.jpg"),
+    ("actera-waterlock-yosul-hangju-10", "액테라 워터락 요술행주 물먹는 극세사 친수성 주방행주, 10개", "주방·욕실", None, 20930, None, None, "로켓배송",
+     "https://link.coupang.com/a/jWJdpXsQge", "downloads/2027-01-01_인스타_쇼핑타임_액테라요술행주/01_액테라워터락요술행주.jpg"),
+    ("eoldings-microfiber-magic-hangju-10", "[안심소재] 얼띵스 더 커지고 물자국없는 초극세사 다용도 매직 행주, 10개", "주방·욕실", None, 17000, None, None, "일반배송",
+     "https://link.coupang.com/a/jWJbJbUGRw", "downloads/2027-01-01_인스타_히든아이템_요술행주/01_히든아이템_요술행주_제품.jpg"),
     ("camera-detector-door-alarm", "불법촬영카메라 탐지기+경보기 (호텔·숙소 숨은 카메라 탐지 · 문고리 경보기 · 빨간 뷰파인더 · 스트랩 포함)", "디지털·가전", None, 30000, None, None, "무료배송",
      "https://link.coupang.com/a/jTwoGRRO32", "work/shorts-camera-alarm-20261230/img/cd_clean.png"),
     ("gmktec-nucbox-k12-r7h255-16-512gb", "GMKtec NucBox K12 미니PC AMD 라이젠 7 H 255 (16GB · 512GB · 윈도우 11 프로 · 라데온 780M)", "디지털·가전", 23, 999000, 1299000, None, "로켓배송",
@@ -1442,6 +1455,11 @@ def won(n):
 
 def save_jpg(src, slug, size=500):
     im = Image.open(os.path.join(ROOT, src)).convert("RGB")
+    if im.width != im.height:   # 9:16 세로컷 등은 늘이지 않고 가운데 정사각 크롭
+        side = min(im.width, im.height)
+        left = (im.width - side) // 2
+        top = (im.height - side) // 2
+        im = im.crop((left, top, left + side, top + side))
     im = im.resize((size, size), Image.LANCZOS) if im.size != (size, size) else im
     dest = os.path.join(IMG, slug + ".jpg")
     im.save(dest, "JPEG", quality=84, optimize=True, progressive=True)
@@ -1521,8 +1539,11 @@ def card(p, kind, no, tags=None):
         ph = ""
         if disc:
             ph += f'<span class="pct">{disc}%</span>'
-        ph += f'<strong>{won(price)}</strong><span class="won">원</span>'
-        if orig and len(won(price)) <= 6 and len(won(orig)) <= 6:
+        if price:
+            ph += f'<strong>{won(price)}</strong><span class="won">원</span>'
+        else:   # 가격을 확인하지 못한 상품(쿠팡 접속 차단 시)은 0원 대신 안내
+            ph += '<span class="tbd">가격 확인 →</span>'
+        if price and orig and len(won(price)) <= 6 and len(won(orig)) <= 6:
             ph += f'<s class="orig">{won(orig)}원</s>'
     else:
         ph = f'<strong>{won(price)}</strong><span class="won">원</span>'
@@ -1716,6 +1737,7 @@ img{display:block; max-width:100%}
 .foot{display:flex; align-items:center; gap:6px; margin-top:2px; min-width:0}
 .price{flex:1 1 auto; min-width:0; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .price .pct{color:var(--accent); font-weight:900; font-size:12.5px; margin-right:2px}
+.price .tbd{font-size:12.5px; font-weight:800; color:#6b5326}
 .price strong{font-size:15px; font-weight:900; letter-spacing:-.4px}
 .price .won{font-size:11.5px; font-weight:800}
 .price .orig{font-size:10.5px; color:#a9a08c; text-decoration:line-through; margin-left:3px; font-weight:600}

@@ -725,9 +725,19 @@
   #salesList table.sales-tbl .cw-fixed { overflow: hidden; text-overflow: ellipsis; }
   /* 2027-01-01j: 직접 정한 열 폭이 하나라도 있으면 자동 스냅을 끈다 — 새로고침 때 표가 저절로 옆으로 밀리지 않고 맨 앞 열부터 보이게 */
   #salesList .tbl-wrap:has(table.sales-tbl .cw-fixed) { scroll-snap-type: none; }
-  /* 2027-01-01k: [열 간격] 조정 모드 — 표 바로 위 [−] [저장] [＋] 버튼과 선택한 열 강조(오른쪽 경계 강조선) */
-  .sales-colw-group { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-  .sales-col-bar .sales-colw-group + .stmt-col-add-btn { margin-left: 0; }
+  /* 2027-01-01k: [행·열 간격] 조정 모드 — 표 바로 위 한 줄: 좌 [행 − ＋] · 가운데 [저장] · 우 [열 − ＋] (2027-01-01l 좌우 분리)
+     평소 읽기 모드에서는 [행·열 간격] [＋ 열 추가] 두 개만 보인다(좌우 조절 묶음은 숨김). */
+  .sales-col-bar.is-adjust { flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+  .sales-colw-group { display: flex; align-items: center; gap: 6px; margin-left: 0; }
+  .sales-colw-lbl { flex: none; font-size: 15px; font-weight: 900; color: var(--text); white-space: nowrap; line-height: 1; }
+  .sales-col-bar.is-adjust .sales-colw-group { gap: 4px; }
+  .sales-col-bar.is-adjust .sales-colw-step { min-width: 42px; padding: 0 8px; }
+  .sales-col-bar #salesColWBtn { margin-left: auto; }
+  .sales-col-bar.is-adjust #salesColWBtn { margin-left: 0; flex: 0 0 auto; }
+  .sales-col-bar #salesColAddBtn { margin-left: 0; }
+  .sales-col-bar:not(.is-adjust) #salesColWGroup,
+  .sales-col-bar:not(.is-adjust) #salesRowHGroup { display: none !important; }
+  .sales-col-bar.is-adjust #salesColAddBtn { display: none; }
   .sales-colw-btn, .sales-colw-step { flex: 0 0 auto; min-height: 44px; padding: 0 14px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); white-space: nowrap; box-sizing: border-box; }
   .sales-colw-btn.on { background: var(--key); color: var(--on-key); }
   .sales-colw-step { min-width: 46px; padding: 0 10px; font-size: 22px; font-weight: 900; line-height: 1; touch-action: manipulation; }
@@ -747,6 +757,16 @@
     #salesList table.sales-tbl.colw-flash-inc thead th.sales-colw-sel,
     #salesList table.sales-tbl.colw-flash-inc tbody tr.lrow > td.sales-colw-sel { box-shadow: inset -5px 0 0 0 #F87171; }
   }
+  /* 2027-01-01l: 매출 정리표 행 높이(세로 간격) — 조정 모드 왼쪽 [행 −/＋] 로 3단계(좁게·보통·넓게) 즉시 전환,
+     [저장] 때 fieldLedger:salesRowH 에 영구 저장한다(기본=보통, 예전보다 촘촘 · 좁게는 한 화면에 5~6행 이상). */
+  #salesList table.sales-tbl { --srh-td-pv: 6px; --srh-lh: 1.3; --srh-th-pv: 7px; --srh-act-pv: 4px; --srh-act-gap: 4px; --srh-act-minh: 30px; --srh-act-py: 0px; --srh-act-px: 2px; --srh-act-fs: 12px; }
+  #salesList table.sales-tbl[data-rowh="tight"] { --srh-td-pv: 4px; --srh-lh: 1.25; --srh-th-pv: 6px; --srh-act-pv: 3px; --srh-act-gap: 3px; --srh-act-minh: 0px; --srh-act-py: 3px; --srh-act-px: 6px; --srh-act-fs: 11px; }
+  #salesList table.sales-tbl[data-rowh="wide"] { --srh-td-pv: 10px; --srh-lh: 1.4; --srh-th-pv: 10px; --srh-act-pv: 8px; --srh-act-gap: 5px; --srh-act-minh: 38px; --srh-act-py: 0px; --srh-act-px: 2px; --srh-act-fs: 13px; }
+  #salesList table.sales-tbl[data-rowh] thead th { padding-top: var(--srh-th-pv); padding-bottom: var(--srh-th-pv); }
+  #salesList table.sales-tbl[data-rowh] tbody tr.lrow:not(.is-editing) > td { padding-top: var(--srh-td-pv); padding-bottom: var(--srh-td-pv); line-height: var(--srh-lh); }
+  #salesList table.sales-tbl[data-rowh] tbody tr.lrow:not(.is-editing) > td.td-actions { padding-top: var(--srh-act-pv); padding-bottom: var(--srh-act-pv); }
+  #salesList table.sales-tbl[data-rowh] tbody tr.lrow:not(.is-editing) .row-actions { gap: var(--srh-act-gap); }
+  #salesList table.sales-tbl[data-rowh] tbody tr.lrow:not(.is-editing) .row-actions .btn.row-act { min-height: var(--srh-act-minh); padding: var(--srh-act-py) var(--srh-act-px); font-size: var(--srh-act-fs); line-height: 1.15; }
   /* 2027-01-01e: 거래명세서 상단 📷 스캔 + 읽기 전용 안내 */
   .stmt-scan-bar { display: grid; grid-template-columns: 1fr; margin: 6px 0 0; }
   .stmt-scan-bar .btn { min-height: 52px; font-size: 16px; font-weight: 800; }
@@ -1890,10 +1910,16 @@
         </div>
         <div class="sales-tbl-host">
           <div class="sales-col-bar" id="salesColBar">
-            <div class="sales-colw-group" id="salesColWGroup">
-              <button type="button" class="btn sm sales-colw-step sales-colw-dec" id="salesColWDec" hidden aria-label="선택한 열 좁히기">−</button>
-              <button type="button" class="btn sm sales-colw-btn" id="salesColWBtn" aria-pressed="false" aria-label="열 간격 조정">열 간격</button>
-              <button type="button" class="btn sm sales-colw-step sales-colw-inc" id="salesColWInc" hidden aria-label="선택한 열 넓히기">＋</button>
+            <div class="sales-colw-group" id="salesRowHGroup" role="group" aria-label="행 높이 조절(세로)" hidden>
+              <span class="sales-colw-lbl" aria-hidden="true">행</span>
+              <button type="button" class="btn sm sales-colw-step sales-colw-dec" id="salesRowHDec" aria-label="행 높이 좁히기">−</button>
+              <button type="button" class="btn sm sales-colw-step sales-colw-inc" id="salesRowHInc" aria-label="행 높이 넓히기">＋</button>
+            </div>
+            <button type="button" class="btn sm sales-colw-btn" id="salesColWBtn" aria-pressed="false" aria-label="행·열 간격 조정">행·열 간격</button>
+            <div class="sales-colw-group" id="salesColWGroup" role="group" aria-label="선택한 열 폭 조절(가로)" hidden>
+              <span class="sales-colw-lbl" aria-hidden="true">열</span>
+              <button type="button" class="btn sm sales-colw-step sales-colw-dec" id="salesColWDec" aria-label="선택한 열 좁히기">−</button>
+              <button type="button" class="btn sm sales-colw-step sales-colw-inc" id="salesColWInc" aria-label="선택한 열 넓히기">＋</button>
             </div>
             <button type="button" class="btn sm stmt-col-add-btn" id="salesColAddBtn">＋ 열 추가</button>
           </div>
@@ -8280,6 +8306,7 @@
     });
     tbl.appendChild(tbody);
     wrap.appendChild(tbl);
+    salesRowHApply(tbl);   /* 2027-01-01l: 저장된(또는 조정 중 임시) 행 높이를 표에 입힌다 */
     /* 2027-01-01j: 직접 정해 둔 열 폭([열 간격] 조정 저장값)을 그대로 다시 입힌다 — 새로고침해도 유지 */
     cols.forEach(function (c, ci) { if (cwMap[c.key]) salesColApplyW(tbl, ci, cwMap[c.key]); });
     /* 2027-01-01h: 안내 줄은 표 아래로 — [＋ 열 추가] 버튼과 표 사이에는 아무것도 끼지 않는다.
@@ -8325,6 +8352,41 @@
   /* 지금 화면에 쓰는 폭 — 조정 중이면 임시 폭, 아니면 저장된 폭 */
   function salesColWActive() { return _salesColWDraft || salesColWLoad(); }
   function salesColWSave() { try { localStorage.setItem(K_SALES_COLW, JSON.stringify(_salesColW || {})); } catch (e) {} }
+  /* 2027-01-01l: 매출 정리표 행 높이(세로 간격) — 'tight'|'normal'|'wide' 를 fieldLedger:salesRowH 에 저장.
+     조정 모드 왼쪽 [행 −][＋] 로 한 단계씩 즉시 바뀌고, [저장] 때 파일에 저장된다. */
+  var K_SALES_ROWH = PFX + 'salesRowH';
+  var SALES_ROWH_OPTS = ['tight', 'normal', 'wide'];
+  var _salesRowH = null;          /* 저장된(확정) 행 높이 */
+  var _salesRowHDraft = null;     /* 조정 중 임시 행 높이 — [저장] 을 눌러야 저장된다 */
+  function salesRowHLoad() {
+    if (_salesRowH) return _salesRowH;
+    var v = 'normal';
+    try {
+      var raw = JSON.parse(localStorage.getItem(K_SALES_ROWH) || 'null');
+      if (SALES_ROWH_OPTS.indexOf(raw) >= 0) v = raw;
+    } catch (e) {}
+    _salesRowH = v;
+    return v;
+  }
+  function salesRowHActive() { return _salesRowHDraft || salesRowHLoad(); }
+  function salesRowHSave() { try { localStorage.setItem(K_SALES_ROWH, JSON.stringify(_salesRowH || 'normal')); } catch (e) {} }
+  function salesRowHApply(tbl, mode) {
+    if (!tbl) tbl = document.querySelector('#salesList table.sales-tbl');
+    if (tbl) tbl.setAttribute('data-rowh', mode || salesRowHActive());
+  }
+  /* 좁게(0) ← 보통(1) → 넓게(2): 파란 [−] 는 한 단계 좁게, 빨간 [＋] 는 한 단계 넓게 */
+  var SALES_ROWH_LABEL = { tight: '좁게', normal: '보통', wide: '넓게' };
+  function salesRowHStep(delta) {
+    if (!salesColwMode) return;
+    var cur = salesRowHActive();
+    var i = SALES_ROWH_OPTS.indexOf(cur);
+    if (i < 0) i = 1;
+    var ni = Math.max(0, Math.min(SALES_ROWH_OPTS.length - 1, i + (delta < 0 ? -1 : 1)));
+    if (ni === i) { paintSalesColwBar(); return; }
+    _salesRowHDraft = SALES_ROWH_OPTS[ni];
+    salesRowHApply();
+    paintSalesColwBar();
+  }
   function salesColCells(tbl, i) {
     var out = [];
     var rows = tbl.querySelectorAll('thead tr, tbody tr');
@@ -8383,19 +8445,36 @@
     var w = Math.max(72, avail);
     if (tbl.style.getPropertyValue('--sw-item-w') !== (w + 'px')) tbl.style.setProperty('--sw-item-w', w + 'px');
   }
-  /* 2027-01-01k: [열 간격] 버튼 막대 — 평소 '열 간격' / 조정 모드 '저장' + 좌우 [−] [＋] (끝에 닿으면 잠금) */
+  /* 2027-01-01k/l: [행·열 간격] 버튼 막대 — 평소: [행·열 간격] [＋ 열 추가]
+     조정 모드(한 줄): 좌 [행 − ＋] · 가운데 검정 [저장] · 우 [열 − ＋] (끝에 닿으면 그 [−]·[＋] 잠금) */
   function paintSalesColwBar() {
     var btn = $('#salesColWBtn'), dec = $('#salesColWDec'), inc = $('#salesColWInc');
     if (!btn) return;
-    btn.textContent = salesColwMode ? '저장' : '열 간격';
+    var bar = $('#salesColBar');
+    if (bar) bar.classList.toggle('is-adjust', !!salesColwMode);
+    btn.textContent = salesColwMode ? '저장' : '행·열 간격';
     btn.classList.toggle('on', !!salesColwMode);
     btn.setAttribute('aria-pressed', salesColwMode ? 'true' : 'false');
-    btn.setAttribute('aria-label', salesColwMode ? '열 간격 조정을 저장하고 닫기' : '열 간격 조정 열기');
+    btn.setAttribute('aria-label', salesColwMode ? '행·열 간격 조정을 저장하고 닫기' : '행·열 간격 조정 열기');
     if (dec) dec.hidden = !salesColwMode;
     if (inc) inc.hidden = !salesColwMode;
-    /* 조정 중에는 [＋ 열 추가] 를 잠가 둔다 — 열 제목 새로 적기와 섞이지 않게 */
+    /* 조정 중에는 [＋ 열 추가] 를 잠근다 — 열 제목 새로 적기와 섞이지 않게(조정 중에는 숨김) */
     var addB = $('#salesColAddBtn');
     if (addB) addB.disabled = !!salesColwMode;
+    /* 2027-01-01l: 행 높이 [−][＋] — 조정 모드에서만 보이고, 좁게/넓게 끝에 닿으면 잠금 */
+    var cwG = $('#salesColWGroup');
+    if (cwG) cwG.hidden = !salesColwMode;
+    var rhG = $('#salesRowHGroup'), rhDec = $('#salesRowHDec'), rhInc = $('#salesRowHInc');
+    if (rhG) rhG.hidden = !salesColwMode;
+    var rhCur = salesRowHActive();
+    if (rhDec) {
+      rhDec.disabled = !salesColwMode || rhCur === 'tight';
+      rhDec.setAttribute('aria-label', '행 높이 좁히기 (현재 ' + (SALES_ROWH_LABEL[rhCur] || '보통') + ')');
+    }
+    if (rhInc) {
+      rhInc.disabled = !salesColwMode || rhCur === 'wide';
+      rhInc.setAttribute('aria-label', '행 높이 넓히기 (현재 ' + (SALES_ROWH_LABEL[rhCur] || '보통') + ')');
+    }
     if (salesColwMode) {
       var tbl = document.querySelector('#salesList table.sales-tbl');
       var i = salesColwSelIndex();
@@ -8473,6 +8552,7 @@
     var st = salesColWLoad();
     Object.keys(st).forEach(function (kk) { cp[kk] = st[kk]; });
     _salesColWDraft = cp;
+    _salesRowHDraft = null;   /* 2027-01-01l: 조정 시작 — 저장된 행 높이에서 출발 */
     salesColwMode = true;
     salesColwSel = salesColwItemKey() || (salesCols()[0] ? salesCols()[0].key : '');
     paintSalesColwBar();
@@ -8489,8 +8569,12 @@
       });
       _salesColW = out;
       salesColWSave();
+      /* 2027-01-01l: 행 높이도 [저장] 때 함께 영구 저장 */
+      _salesRowH = _salesRowHDraft || salesRowHLoad();
+      salesRowHSave();
     }
     _salesColWDraft = null;
+    _salesRowHDraft = null;
     salesColwMode = false;
     salesColwSel = '';
     paintSalesColwBar();
@@ -8500,9 +8584,11 @@
   function salesColwReset() {
     if (!salesColwMode) return;
     _salesColWDraft = null;
+    _salesRowHDraft = null;   /* 2027-01-01l: 저장 안 한 행 높이 임시값도 버리고 저장된 값으로 되돌린다 */
     salesColwMode = false;
     salesColwSel = '';
     try { clearTimeout(salesColwFlashT); } catch (e) {}
+    salesRowHApply(null, salesRowHLoad());
     paintSalesColwBar();
   }
   /* 2027-01-01e: 고정 [관리] 열 왼쪽 경계에 데이터 열의 끝을 딱 맞춘다 —
@@ -11848,6 +11934,17 @@
       }
       bindStep(decBtn, -SALES_COL_W_STEP);
       bindStep(incBtn, SALES_COL_W_STEP);
+      /* 2027-01-01l: 행 높이 [−][＋] — 누르면 즉시 한 단계 좁게/넓게(좁게·보통·넓게), [저장] 때 영구 저장 */
+      function bindRowH(btn, delta) {
+        if (!btn) return;
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (!salesColwMode) return;
+          salesRowHStep(delta);
+        });
+      }
+      bindRowH($('#salesRowHDec'), -1);
+      bindRowH($('#salesRowHInc'), 1);
       /* 조정 모드일 때는 표 안 아무 칸을 눌러도 그 열 선택(제목 수정·행 수정·삭제 단추는 잠깐 잠긴다) */
       host.addEventListener('click', function (ev) {
         if (!salesColwMode) return;
@@ -11921,7 +12018,9 @@
       scanMode: function () { return libraryMode === 'scan' ? 'scan' : 'stmt'; },
       setScanMode: function (m) { if (m === 'support') { showView('support'); return; } setLibraryMode('scan'); },
       salesColW: function () { return salesColWLoad(); },
-      salesColwState: function () { return { mode: salesColwMode, sel: salesColwSel, draft: _salesColWDraft }; }
+      salesColwState: function () { return { mode: salesColwMode, sel: salesColwSel, draft: _salesColWDraft }; },
+      salesRowH: function () { return salesRowHLoad(); },
+      salesRowhState: function () { return { draft: _salesRowHDraft, active: salesRowHActive() }; }
     };
 
     if (shouldLock()) showLock(false);

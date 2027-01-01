@@ -247,8 +247,19 @@
   }
   .seg button:active { transform: scale(.97); }
   .seg button.on { background: var(--key); color: var(--on-key); }
-  .collect-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 0 2px; }
-  .collect-head .list-title { font-size: 17px; }
+  .collect-head { display: flex; align-items: center; justify-content: flex-start; gap: 6px; flex-wrap: nowrap; padding: 0 2px; min-width: 0; }
+  .collect-head .list-title { font-size: 17px; flex: none; }
+  /* 2027-01-02: 수입 제목 옆 [분배구조: 현재모드] — 390px에서 수입 · 분배구조 · 수금 N건·금액 한 줄 정렬 */
+  .incdist-headbtn { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--card); color: #1E3A5F; border: 1.5px solid #1E3A5F; }
+  @media (prefers-color-scheme: dark) { .incdist-headbtn { color: #FFFFFF; border-color: #6BA4FF; } }
+  .collect-head .list-sum { margin-left: auto; flex: 0 1 auto; min-width: 0; font-size: 12px; white-space: nowrap; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+  .dist-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .dist-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 58px; padding: 0 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-align: left; }
+  .dist-opt:active { transform: scale(.98); }
+  .dist-opt.is-on { border-color: #1E3A5F; background: #EEF3FA; color: #13304D; }
+  @media (prefers-color-scheme: dark) { .dist-opt.is-on { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } }
+  .dist-opt-chk { flex: none; font-size: 19px; font-weight: 900; color: #1E3A5F; }
+  @media (prefers-color-scheme: dark) { .dist-opt-chk { color: #6BA4FF; } }
 
   /* client / category badge */
   .cb {
@@ -1753,6 +1764,13 @@
   .incset-note-acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
   .incset-rowdel { min-height: 34px; padding: 0 8px; border: 1px solid var(--tbl-line); border-radius: 999px; background: var(--card); color: var(--danger-text); font-size: 12px; font-weight: 800; white-space: nowrap; }
   .incset-rowdel.is-ask { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--danger-on); }
+  /* 2027-01-02: 수금 데이터 행 높이 균등 — 모든 행 같은 높이(68px)로 깔끔하게, 과도하게 높지 않게 */
+  table.incset-tbl tbody tr.incset-data { height: 68px; }
+  table.incset-tbl tbody tr.incset-data > td { height: 68px; padding-top: 2px; padding-bottom: 2px; }
+  table.incset-tbl tbody tr.incset-data .incset-note-wrap { gap: 2px; }
+  table.incset-tbl tbody tr.incset-data .incset-note-in { height: 32px; padding: 2px 5px; }
+  table.incset-tbl tbody tr.incset-data .incset-undo,
+  table.incset-tbl tbody tr.incset-data .incset-rowdel { min-height: 30px; padding: 0 8px; }
   table.incset-tbl tr.incset-fix td { background: var(--inc-tint); }
   table.incset-tbl tr.incset-fix td.incset-fix-tag { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: -0.03em; padding: 4px 1px; }
   table.incset-tbl tr.incset-fix td.incset-c-amt, table.incset-tbl tr.incset-fix td.incset-c-dist { padding: 3px 2px; }
@@ -1763,8 +1781,10 @@
   .incset-empty-sub { display: block; margin-top: 2px; color: var(--quiet); font-size: 12px; font-weight: 600; }
   table.incset-tbl tr.incset-sum th.incset-lbl { padding: 0 4px; background: var(--inc-tint); color: var(--text); font-size: 13.5px; font-weight: 800; text-align: center; white-space: nowrap; letter-spacing: -0.03em; }
   table.incset-tbl tr.incset-sum td { background: var(--inc-tint); font-weight: 800; padding: 3px 3px; }
-  table.incset-tbl tr.incset-sum td.incset-val { font-size: 14px; white-space: nowrap; }
-  table.incset-tbl tr.incset-sum td.incset-val.is-neg { color: var(--danger-text); }
+  table.incset-tbl tr.incset-sum td.incset-val { font-size: 14px; white-space: nowrap; font-weight: 800; }
+  /* 2027-01-02: 표 안 마이너스 숫자는 선명한 빨간색 (라이트 #DC2626 · 다크 #FF7A7A) */
+  table.incset-tbl tr.incset-sum td.incset-val.is-neg { color: #DC2626; }
+  @media (prefers-color-scheme: dark) { table.incset-tbl tr.incset-sum td.incset-val.is-neg { color: #FF7A7A; } }
   table.incset-tbl tr.incset-mid th.incset-lbl, table.incset-tbl tr.incset-mid td { background: var(--inc-tint2); }
   table.incset-tbl tr.incset-sum td.incset-sum-note { padding: 3px 4px; white-space: normal; }
   .incset-suggest { display: block; width: 100%; min-height: 40px; padding: 3px 5px; border: 1px solid #1E3A5F; border-radius: 8px; background: var(--card); color: var(--text); font-size: 11px; font-weight: 800; line-height: 1.25; white-space: normal; word-break: keep-all; }
@@ -1773,7 +1793,10 @@
   table.incset-tbl tr.incset-final th.incset-lbl, table.incset-tbl tr.incset-final td { background: var(--inc-navy-d); border-color: var(--inc-navy-d); color: #FFFFFF; }
   table.incset-tbl tr.incset-final th.incset-lbl { font-size: 14px; }
   table.incset-tbl tr.incset-final td.incset-val { font-size: 15px; font-weight: 800; }
-  table.incset-tbl tr.incset-final td.incset-val.is-neg { color: #FDE68A; }
+  /* 2027-01-02: 합계 구간(합계·수금미입금액·정산금액·지출정산금액·최종지급액) 전체 굵은 글씨 800 */
+  table.incset-tbl tr.incset-sum th, table.incset-tbl tr.incset-sum td,
+  table.incset-tbl tr.incset-sum th *, table.incset-tbl tr.incset-sum td * { font-weight: 800; }
+  table.incset-tbl tr.incset-final td.incset-val.is-neg { color: #FF7A7A; }
   .incset-badge { display: inline-block; margin-right: 4px; padding: 1px 7px; border-radius: 999px; background: #FFFFFF; color: var(--inc-navy-d); font-size: 11px; font-weight: 800; letter-spacing: 0; vertical-align: middle; }
   .incset-foot { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; }
   .incset-addrow { min-height: 46px; padding: 0 14px; font-size: 14px; font-weight: 800; white-space: nowrap; background: var(--card); color: #1E3A5F; border: 1.5px solid #1E3A5F; }
@@ -2173,6 +2196,7 @@
       <div class="tab-pdf-row"><button type="button" class="btn sm pdf-btn" id="collectPdfBtn" data-i18n="btnPdfSave">📄 PDF 저장·인쇄</button></div>
       <div class="collect-head">
         <h2 class="list-title" data-i18n="tabIncome">수입</h2>
+        <button type="button" class="btn sm incdist-headbtn" id="incSetDistBtn" aria-haspopup="dialog" data-i18n-al="incDistTitle" aria-label="분배구조">분배구조</button>
         <span class="list-sum" id="collectSum"></span>
       </div>
       <section class="card" aria-label="미수금내역" id="incUnpaidCard">
@@ -2542,6 +2566,18 @@
       <button type="button" class="btn" id="pdCancel" data-i18n="btnCancel">취소</button>
       <button type="button" class="btn key" id="pdSave" data-i18n="btnSave">저장</button>
     </div>
+  </div>
+</div>
+
+<!-- ===== 수입 → 수금·분배·정산표: [분배구조] 선택 sheet (회사통합 · 개인매출 · 균등분할) ===== -->
+<div class="backdrop" id="sheetDist" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="distTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="distTitle" data-i18n="incDistTitle">분배구조</h2>
+      <button type="button" class="icon-btn" id="distClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="dist-opts" id="distOpts" role="radiogroup" aria-label="분배구조"></div>
+    <p class="hint" id="distHint"></p>
   </div>
 </div>
 
@@ -3363,8 +3399,17 @@
       incSetRowDel: '수금 행 삭제', incSetRowDelAsk: '한 번 더 누르면 이 수금을 지워요', incSetRowDelAskShort: '확인',
       incSetFillUnpaid: '미수금 {v} 넣기', incSetFillExpense: '지출 탭 {v} 넣기', incSetFilled: '넣었어요 · {v}',
       incSetEmpty: '수금 완료 내역이 없어요', incSetEmptySub: '매출 입금완료 또는 미수금 [수금완] → 여기에 쌓여요',
-      incSetFormula: '계산식 · 정산금액 = 합계 − 수금미입금액 · 최종지급액 = 정산금액 − 지출정산금액 · 합계는 수금 데이터 행만 (단위: 원)',
+      incSetFormula: '계산식 · 정산금액 = 합계 + 수금미입금액(마이너스) · 최종지급액 = 정산금액 − 지출정산금액 · 합계는 수금 데이터 행만 (단위: 원)',
       incSetHint: '← 좌우로 밀면 모든 열이 보여요 · 거래처는 자동 표시 · 월분·수금자·분배액·비고는 눌러서 바로 입력해요',
+      incDistTitle: '분배구조', incDistBtn: '분배구조: {mode}', incDistCompany: '회사통합', incDistPersonal: '개인매출', incDistEqual: '균등분할',
+      incDistHint: '방식을 고르면 수금 금액이 이 방식으로 바로 다시 나뉘어 저장돼요.',
+      incDistManualNote: '직접 고친 칸 {n}개가 있어요 — 방식을 고르면 새 방식으로 다시 나눠요.',
+      incDistApplied: '분배구조 · {mode} 방식으로 다시 나눴어요',
+      incDistNoteCompany: '회사통합 · 수금액을 개인별로 나누지 않고 회사 합계로 집계해요',
+      incDistNotePersonal: '개인매출 · 수금 순서대로 그 시점의 개인별 남은 미수 잔액 비율로 나눠요',
+      incDistNoteEqual: '균등분할 · 각 행 금액을 사람 열 수만큼 똑같이 나눠요',
+      incDistFbEqual: '매출 기록이 없어 균등분할로 나눈 행: {n}건',
+      incSetFormulaCompany: '계산식 · 회사통합 — 수금미입금액 없음 · 정산금액 = 합계 · 최종지급액 = 정산금액 − 지출정산금액 (단위: 원)',
       expSetTitle: '지출내역', expSetColDate: '월일', expSetColContent: '내용', expSetColAmt: '금액', expSetColNote: '비고',
       expSetBarHint: '열 이름을 누르면 이름 변경 · × 누르면 삭제', expSetColAdd: '열 추가', expSetDefCol: '사람 {n}',
       expSetColEditAria: '열 제목 고치기', expSetColDeleteAria: '열 삭제', expSetColAdded: '열을 추가했어요: {name}', expSetColSaved: '열 이름을 바꿨어요: {name}', expSetColDeleted: '열을 삭제했어요: {name}',
@@ -3593,8 +3638,17 @@
       incSetUndo: 'Undo collection', incSetUndoAsk: 'Tap again to undo this collection', incSetUndoAskShort: 'Confirm',
       incSetFillUnpaid: 'Fill unpaid {v}', incSetFillExpense: 'Fill expenses {v}', incSetFilled: 'Filled · {v}',
       incSetEmpty: 'No collections yet', incSetEmptySub: 'Mark a sale paid or tap [Collected] in Unpaid → it shows here',
-      incSetFormula: 'Settled = Total − Uncollected · Final payout = Settled − Expense settled · Total counts collection rows only (KRW)',
+      incSetFormula: 'Settled = Total + uncollected (shown negative) · Final payout = Settled − Expense settled · Total counts collection rows only (KRW)',
       incSetHint: '← Swipe sideways for all columns · Tap Month, Collector, Share or Note to edit it right here.',
+      incDistTitle: 'Distribution', incDistBtn: 'Split: {mode}', incDistCompany: 'Company total', incDistPersonal: 'By sales', incDistEqual: 'Equal split',
+      incDistHint: 'Pick a way to divide each collected amount right away.',
+      incDistManualNote: '{n} cells edited by hand — picking a way recalculates them.',
+      incDistApplied: 'Distribution · recalculated by {mode}',
+      incDistNoteCompany: 'Company total · collected amounts are kept as one company total, not split per person',
+      incDistNotePersonal: 'By sales · in collection order, split by each person\'s remaining unpaid balance at that time',
+      incDistNoteEqual: 'Equal split · each row is divided equally across the people columns',
+      incDistFbEqual: 'Rows split equally for lack of sales records: {n}',
+      incSetFormulaCompany: 'Settled = Total (no uncollected line in company total) · Final payout = Settled − Expense settled (KRW)',
       expSetTitle: 'Expense details', expSetColDate: 'Date', expSetColContent: 'Item', expSetColAmt: 'Amount', expSetColNote: 'Note',
       expSetBarHint: 'Tap a column name to rename · × to delete', expSetColAdd: 'Add column', expSetDefCol: 'Person {n}',
       expSetColEditAria: 'Edit column title', expSetColDeleteAria: 'Delete column', expSetColAdded: 'Column added: {name}', expSetColSaved: 'Column renamed: {name}', expSetColDeleted: 'Column deleted: {name}',
@@ -3823,8 +3877,17 @@
       incSetUndo: '撤销收款', incSetUndoAsk: '再按一次撤销该收款', incSetUndoAskShort: '确认',
       incSetFillUnpaid: '填入未收 {v}', incSetFillExpense: '填入支出 {v}', incSetFilled: '已填入 · {v}',
       incSetEmpty: '暂无收款记录', incSetEmptySub: '销售设为已收款或在未收款管理按［已收］ → 显示在这里',
-      incSetFormula: '结算额 = 合计 − 未收款 · 最终支付额 = 结算额 − 支出结算额 · 合计只算收款行（单位：韩元）',
+      incSetFormula: '结算额 = 合计 + 未收款(负数) · 最终支付额 = 结算额 − 支出结算额 · 合计只算收款行（单位：韩元）',
       incSetHint: '← 左右滑动可看全部列 · 月份·收款人·分配额·备注点一下即可修改',
+      incDistTitle: '分配结构', incDistBtn: '分配结构: {mode}', incDistCompany: '公司合计', incDistPersonal: '个人业绩', incDistEqual: '平均分配',
+      incDistHint: '选择方式后，收款金额会立即按该方式重新分配并保存。',
+      incDistManualNote: '有 {n} 个手动修改的格子 — 重新选择方式将按新方式重新分配。',
+      incDistApplied: '分配结构 · 已按{mode}重新分配',
+      incDistNoteCompany: '公司合计 · 收款不按个人拆分，汇总为公司合计',
+      incDistNotePersonal: '个人业绩 · 按收款顺序，以当时各人剩余未收余额的比例分配',
+      incDistNoteEqual: '平均分配 · 每行金额按人员列数平均分配',
+      incDistFbEqual: '没有业绩记录而按平均分配的行: {n}件',
+      incSetFormulaCompany: '公司合计无未收行 · 结算额 = 合计 · 最终支付额 = 结算额 − 支出结算额（韩元）',
       expSetTitle: '支出明细', expSetColDate: '月日', expSetColContent: '内容', expSetColAmt: '金额', expSetColNote: '备注',
       expSetBarHint: '点列名可改名 · 点 × 可删除', expSetColAdd: '添加列', expSetDefCol: '人员 {n}',
       expSetColEditAria: '修改列标题', expSetColDeleteAria: '删除列', expSetColAdded: '已添加列：{name}', expSetColSaved: '已改列名：{name}', expSetColDeleted: '已删除列：{name}',
@@ -4053,8 +4116,17 @@
       incSetUndo: '入金を取り消す', incSetUndoAsk: 'もう一度押すと入金を取り消します', incSetUndoAskShort: '確認',
       incSetFillUnpaid: '未収 {v} を入れる', incSetFillExpense: '支出 {v} を入れる', incSetFilled: '入れました · {v}',
       incSetEmpty: '入金済みの記録はありません', incSetEmptySub: '売上を入金済み、または未収管理で［入金済］ → ここに並びます',
-      incSetFormula: '精算額 = 合計 − 入金未済額 · 最終支給額 = 精算額 − 支出精算額 · 合計は入金行のみ（単位：ウォン）',
+      incSetFormula: '精算額 = 合計 + 入金未済額(マイナス) · 最終支給額 = 精算額 − 支出精算額 · 合計は入金行のみ（単位：ウォン）',
       incSetHint: '← 左右にスワイプで全列表示 · 月分·入金担当·配分額·備考は押してその場で修正',
+      incDistTitle: '配分構造', incDistBtn: '配分構造: {mode}', incDistCompany: '会社合算', incDistPersonal: '個人売上', incDistEqual: '均等割り',
+      incDistHint: '方式を選ぶと入金金額がすぐにその方式で配分し直され保存されます。',
+      incDistManualNote: '手で直したセルが {n} 個あります — 方式を選ぶと新しく配分し直します。',
+      incDistApplied: '配分構造 · {mode}で配分し直しました',
+      incDistNoteCompany: '会社合算 · 入金を個人別に分けず会社合計として集計します',
+      incDistNotePersonal: '個人売上 · 入金順に、その時点の担当別の残り未収残高の比率で配分します',
+      incDistNoteEqual: '均等割り · 各行の金額を担当列の数で均等に配分します',
+      incDistFbEqual: '売上記録がなく均等割りで配分した行: {n}件',
+      incSetFormulaCompany: '会社合算では入金未済行なし · 精算額 = 合計 · 最終支給額 = 精算額 − 支出精算額（ウォン）',
       expSetTitle: '支出内訳', expSetColDate: '月日', expSetColContent: '内容', expSetColAmt: '金額', expSetColNote: '備考',
       expSetBarHint: '列名を押すと名前変更 · × で削除', expSetColAdd: '列を追加', expSetDefCol: '担当 {n}',
       expSetColEditAria: '列タイトルを編集', expSetColDeleteAria: '列を削除', expSetColAdded: '列を追加しました：{name}', expSetColSaved: '列名を変更しました：{name}', expSetColDeleted: '列を削除しました：{name}',
@@ -10130,14 +10202,14 @@
   var K_INCSET = PFX + 'incSet:';
   var INCSET_PRESETS = ['관리비', '지입사관리비', '건강보험료', '종합소득세 (5월)'];
   var INCSET_W = { date: 64, client: 76, ym: 54, who: 70, amt: 84, dist: 66, note: 112 };   /* 2027-01-02: 수금일 다음 '거래처' 열 */
-  var incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, seeded: false };
+  var incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, manual: {}, seeded: false };
   var incSetEdit = null;      /* 표 위/아래 편집 패널: { type:'col-add'|'col-edit'|'row-add'|'row-edit', id, name, delAsk } */
   var incSetUndoAsk = null;   /* 수금 되돌리기 두 번 누르기 확인 중인 수금 기록 id */
   var incSetColEditId = null;   /* 2027-01-02: 표 머리글에서 제목을 입력 중인 분배액 열 id ([＋ 열 추가] → 바로 입력 모드) */
   var incSetRowDelAsk = null;   /* 2027-01-02: 수금 데이터 행 삭제 두 번 누르기 확인 중인 행 id */
 
   function incSetLoad() {
-    incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, seeded: false };
+    incSet = { cols: [], rows: [], cells: {}, notes: {}, yms: {}, whos: {}, manual: {}, seeded: false };
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (!k || k.indexOf(K_INCSET) !== 0) continue;
@@ -10152,6 +10224,7 @@
       else if (rest.indexOf('note:') === 0) incSet.notes[rest.slice(5)] = raw == null ? '' : String(raw);
       else if (rest.indexOf('ym:') === 0) incSet.yms[rest.slice(3)] = raw == null ? '' : String(raw);
       else if (rest.indexOf('who:') === 0) incSet.whos[rest.slice(4)] = raw == null ? '' : String(raw);
+      else if (rest.indexOf('man:') === 0) incSet.manual[rest.slice(4)] = raw === '1';
     }
     incSet.cols.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     incSet.rows.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
@@ -10230,20 +10303,34 @@
   }
   /* 1원까지 맞물림: 합계(데이터 행만) → 정산금액 = 합계 − 수금미입금액 → 최종지급액 = 정산금액 − 지출정산금액
      (2027-01-02: 고정비는 지출 탭 지출내역 표로 옮겼다) */
+  /* 1원까지 맞물림: 합계(수금 데이터 행만) → 정산금액 = 합계 + 수금미입금액(음수) → 최종지급액 = 정산금액 − 지출정산금액
+     (2027-01-02: 고정비는 지출 탭 지출내역 표로 옮겼다)
+     - 2027-01-02: 수금미입금액 자동 — 개인매출·균등분할: 수금자 이름 ↔ 분배액 사람 열 매칭 누계액 · 회사통합: 제외(0, 정산금액에서 빼지 않음) */
   function incSetCalc(paid) {
     var out = {};
     var totals = { amt: 0 };
-    incSet.cols.forEach(function (c) { totals[c.id] = 0; });
+    var unpaid = { amt: 0 };
+    incSet.cols.forEach(function (c) { totals[c.id] = 0; unpaid[c.id] = 0; });
+    var mode = incDistCur();
+    var names = incSet.cols.map(function (c) { return incDistNameKey(c.name); });
     paid.forEach(function (w) {
       totals.amt += amt(w);
       incSet.cols.forEach(function (c) { totals[c.id] += num(incSet.cells[w.id + '|' + c.id]); });
+      if (mode !== 'company') {
+        var meta = incSetRowMeta(w);
+        var whoTxt = Object.prototype.hasOwnProperty.call(incSet.whos, w.id) ? incSet.whos[w.id] : meta.who;
+        var wi = incDistWhoIdx(whoTxt, names);
+        if (wi >= 0) { unpaid[incSet.cols[wi].id] += amt(w); unpaid.amt += amt(w); }
+      }
     });
     incSetColKeys().forEach(function (k) {
       var total = Math.round(totals[k] || 0);
-      var unpaid = Math.round(num(incSet.cells['unpaid|' + k]));
-      var settle = total - unpaid;
+      var unp = Math.round(unpaid[k] || 0);
+      var negUnp = unp ? -unp : 0;   /* 수금미입금액은 빼야 하므로 마이너스로 표시 */
+      var settle = total + negUnp;   /* 정산금액 = 합계 + 수금미입금액(음수) = 합계 − 수금누계 */
       var expense = Math.round(num(incSet.cells['expense|' + k]));
       out['total:' + k] = total;
+      out['unpaid:' + k] = negUnp;
       out['settle:' + k] = settle;
       out['final:' + k] = settle - expense;
     });
@@ -10275,6 +10362,7 @@
       var norm = digits ? String(Number(digits)) : '';
       if (norm === '') delete incSet.cells[key]; else incSet.cells[key] = norm;
       incSetWrite('cell', key, norm);
+      if (rowKey !== 'unpaid' && rowKey !== 'expense') incSetMarkManual(key);
       incSetPaintCalc();
     });
     inp.addEventListener('blur', function () {
@@ -10293,6 +10381,7 @@
     inp.addEventListener('input', function () {
       store[rowId] = inp.value;
       incSetWrite(kind, rowId, inp.value);
+      if (kind === 'who') incSetPaintCalc();
     });
     return inp;
   }
@@ -10517,12 +10606,312 @@
     renderCollect();
     toast(t('incSetRowDeleted', { name: r ? r.label : '' }));
   }
+  /* ============================================================
+     2027-01-02: [분배구조] — 수금 금액을 회사통합 / 개인매출 / 균등분할 3가지 방식으로 자동 분배
+     - 저장: fieldLedger:incDistMode ('company' | 'personal' | 'equal') · 아직 고르지 않았으면 기존 수동 입력을 건드리지 않는다
+     · 회사통합(company): 개인별로 쪼개지 않고 회사 합계로 통합 — 각 사람 칸 0
+     · 개인매출(personal): 수금 순서(오래된 수금 → 최신 수금)대로 그 시점의 개인별 '남은 미수 잔액' 비율로 분배
+        ① 이 수금이 어느 작업에서 나온 돈인지 알면(수금 기록 allocs · 입금완료 작업의 기사) 그 사람 잔액에서 먼저 뺀다
+           → 예: 매출 김차현 200,000 · 권철오 100,000 인데 김차현 현금 100,000 선수금이면
+                 잔액 김차현 100,000 : 권철오 100,000(1:1) → 나머지 200,000 수금은 김차현 100,000 / 권철오 100,000
+        ② 알 수 없으면 그 시점의 개인별 남은 잔액 비율 ③ 잔액이 모두 0이면 그 달 전체 잔액 비율
+        ④ 그래도 0이면 원 매출 비율 → ⑤ 균등분할
+     · 균등분할(equal): 행 금액 ÷ 사람 열 수 (나머지 1원은 앞 열부터)
+     · 어느 방식이든 행의 사람 열 합 == 그 행의 금액 (1원 오차 0) · 최종 개인별 수금 합 == 개인별 매출
+     ============================================================ */
+  var K_INCDIST = PFX + 'incDistMode';
+  var INC_DIST_ORDER = ['company', 'personal', 'equal'];
+  function incDistSaved() {
+    var v = '';
+    try { v = String(localStorage.getItem(K_INCDIST) || ''); } catch (e) {}
+    return INC_DIST_ORDER.indexOf(v) >= 0 ? v : '';
+  }
+  function incDistCur() { return incDistSaved() || 'equal'; }
+  function incDistLabel(m) {
+    return m === 'company' ? t('incDistCompany') : m === 'personal' ? t('incDistPersonal') : t('incDistEqual');
+  }
+  function incDistNameKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  function incDistZero(n) { var a = [], i; for (i = 0; i < n; i++) a.push(0); return a; }
+  function incDistSum(arr) { var s = 0, i; for (i = 0; i < arr.length; i++) s += Math.round(num(arr[i])); return s; }
+  /* 월분 입력칸 글자('26.12' · '12월' · '2026-12')를 'YYYY-MM' 로 */
+  function incDistParseYm(text, fallback) {
+    var s = String(text == null ? '' : text).replace(/\s+/g, '');
+    if (!s) return fallback || '';
+    if (/^\d{4}-\d{2}$/.test(s)) return s;
+    var m = s.match(/^(\d{4})[.\/년-](\d{1,2})월?$/);
+    if (m) return m[1] + '-' + pad2(Number(m[2]));
+    m = s.match(/^(\d{2})[.\/년-](\d{1,2})월?$/);
+    if (m) return '20' + m[1] + '-' + pad2(Number(m[2]));
+    m = s.match(/^(\d{1,2})월?$/);
+    if (m) {
+      var y = String(fallback || '').slice(0, 4) || String(new Date().getFullYear());
+      return y + '-' + pad2(Number(m[1]));
+    }
+    return fallback || '';
+  }
+  function incDistRowYm(w) {
+    var meta = incSetRowMeta(w);
+    if (Object.prototype.hasOwnProperty.call(incSet.yms, w.id)) return incDistParseYm(incSet.yms[w.id], meta.ym);
+    return meta.ym;
+  }
+  /* 수금 순서: 오래된 수금 → 최신 수금 (같은 날이면 먼저 기록한 것부터) */
+  function incDistChrono(a, b) {
+    var da = String(a.date || ''), db = String(b.date || '');
+    if (da !== db) return da < db ? -1 : 1;
+    var ca = num(a.createdAt || a.order || 0), cb = num(b.createdAt || b.order || 0);
+    if (ca !== cb) return ca - cb;
+    return String(a.id) < String(b.id) ? -1 : (String(a.id) > String(b.id) ? 1 : 0);
+  }
+  function incDistEqualVals(amtR, n) {
+    var out = [], base = Math.floor(amtR / n), rem = amtR - base * n;
+    for (var i = 0; i < n; i++) out.push(base + (i < rem ? 1 : 0));
+    return out;
+  }
+  function incDistFloorMul(amtR, w, total) {
+    if (typeof BigInt === 'function') {
+      try { return Number(BigInt(Math.round(amtR)) * BigInt(Math.round(w)) / BigInt(Math.round(total))); } catch (e) {}
+    }
+    return Math.floor(amtR * w / total + 1e-9);
+  }
+  function incDistRemainder(amtR, w, total) {
+    if (typeof BigInt === 'function') {
+      try { return Number((BigInt(Math.round(amtR)) * BigInt(Math.round(w))) % BigInt(Math.round(total))); } catch (e) {}
+    }
+    return amtR * w - incDistFloorMul(amtR, w, total) * total;
+  }
+  /* 비중대로 나누기 — 내림 후 남은 원은 나머지가 큰 열부터 1원씩 (합 == amtR) */
+  function incDistWeighted(amtR, weights) {
+    var n = weights.length, total = 0, i;
+    for (i = 0; i < n; i++) total += Math.max(0, Math.round(num(weights[i])));
+    if (!(total > 0)) return null;
+    var out = [], frac = [], used = 0;
+    for (i = 0; i < n; i++) {
+      var w = Math.max(0, Math.round(num(weights[i])));
+      var b = incDistFloorMul(amtR, w, total);
+      out[i] = b; used += b;
+      frac.push({ i: i, r: w > 0 ? incDistRemainder(amtR, w, total) : -1 });
+    }
+    frac.sort(function (a, b2) { return (b2.r - a.r) || (a.i - b2.i); });
+    var left = amtR - used, k = 0;
+    while (left > 0 && k < n) { if (frac[k].r >= 0) { out[frac[k].i] += 1; left -= 1; } k++; }
+    if (left > 0) out[0] += left;
+    return out;
+  }
+  /* 수금자 글자('김차현' · '김차현 외 1' · '김차현, 권철오') → 사람 열 번호 (없으면 -1) */
+  function incDistWhoIdx(who, names) {
+    var s = incDistNameKey(who);
+    if (!s) return -1;
+    var i, p, pk, parts;
+    for (i = 0; i < names.length; i++) if (names[i] && names[i] === s) return i;
+    parts = String(who || '').split(/[외,·+및\s]/);
+    for (p = 0; p < parts.length; p++) {
+      pk = incDistNameKey(parts[p]).replace(/[0-9]+$/g, '');
+      if (!pk) continue;
+      for (i = 0; i < names.length; i++) if (names[i] && names[i] === pk) return i;
+    }
+    return -1;
+  }
+  function incDistDriverIdx(driverId, names) {
+    var d = driverOf(driverId);
+    var nm = incDistNameKey(d ? d.name : '');
+    if (!nm) return -1;
+    for (var i = 0; i < names.length; i++) if (names[i] && names[i] === nm) return i;
+    return -1;
+  }
+  /* 이 수금 행이 실제로 어느 사람 몫인지 알 수 있으면 그 값(열 순서) — 모르면 null */
+  function incDistOwnVals(w, names, n, byId) {
+    var a = incDistZero(n), any = false;
+    if (w._col) {
+      (w._col.allocs || []).forEach(function (x) {
+        if (!x) return;
+        var wk = byId[x.id];
+        if (!wk) return;
+        var idx = incDistDriverIdx(wk.driver, names);
+        if (idx < 0) return;
+        var v = Math.round(num(x.amt));
+        if (v > 0) { a[idx] += v; any = true; }
+      });
+    } else {
+      var k = incDistDriverIdx(w.driver, names);
+      if (k >= 0) { a[k] = Math.round(num(amt(w))); any = true; }
+    }
+    return any ? a : null;
+  }
+  function incDistFits(vals, bal) {
+    for (var i = 0; i < vals.length; i++) if (Math.round(num(vals[i])) > Math.round(num(bal[i])) + 0) return false;
+    return true;
+  }
+  /* 개인매출 플랜 — 행마다 { vals:[사람 열], fallback:균등분할로 떨어졌는지 } */
+  function incDistPersonalPlan(paid, cols) {
+    var n = cols.length, out = {};
+    if (!n) return out;
+    var names = cols.map(function (c) { return incDistNameKey(c.name); });
+    var byId = {};
+    works.forEach(function (wk) { if (wk && wk.id) byId[wk.id] = wk; });
+    var salesMC = {}, salesM = {};
+    works.forEach(function (wk) {
+      var ym = monthKeyOf(wk.date);
+      if (!ym) return;
+      var idx = incDistDriverIdx(wk.driver, names);
+      if (idx < 0) return;
+      var a = Math.round(num(amt(wk)));
+      if (!(a > 0)) return;
+      var kMC = ym + '|' + (wk.client || '');
+      if (!salesMC[kMC]) salesMC[kMC] = incDistZero(n);
+      salesMC[kMC][idx] += a;
+      if (!salesM[ym]) salesM[ym] = incDistZero(n);
+      salesM[ym][idx] += a;
+    });
+    var balMC = {}, balM = {};
+    function led(map, src, k) {
+      if (!map[k]) map[k] = src[k] ? src[k].slice() : incDistZero(n);
+      return map[k];
+    }
+    var list = (paid || []).slice().sort(incDistChrono);
+    list.forEach(function (w) {
+      var amtR = Math.round(num(amt(w)));
+      var ym = incDistRowYm(w);
+      var kMC = ym + '|' + (w.client || '');
+      var balA = led(balMC, salesMC, kMC);
+      var balB = led(balM, salesM, ym || '');
+      var vals = null, fb = false, i;
+      if (!(amtR > 0)) vals = incDistZero(n);
+      /* ① 이 수금이 어느 작업(→ 어느 기사)에서 나온 돈인지 알면 그 사람 몫으로 먼저 차감 */
+      if (!vals) {
+        var own = incDistOwnVals(w, names, n, byId);
+        if (own && incDistSum(own) === amtR && incDistFits(own, balA)) vals = own;
+      }
+      /* ② 그 시점의 그 달·거래처 개인별 남은 잔액 비율 */
+      if (!vals && incDistSum(balA) > 0) vals = incDistWeighted(amtR, balA);
+      /* ③ 그 달 전체 개인별 남은 잔액 비율 */
+      if (!vals && incDistSum(balB) > 0) vals = incDistWeighted(amtR, balB);
+      /* ④ 원 매출 비율 (그 달·거래처 → 그 달) */
+      if (!vals && incDistSum(salesMC[kMC] || []) > 0) vals = incDistWeighted(amtR, salesMC[kMC]);
+      if (!vals && incDistSum(salesM[ym || ''] || []) > 0) vals = incDistWeighted(amtR, salesM[ym || '']);
+      /* ⑤ 균등분할 */
+      if (!vals) { vals = incDistEqualVals(amtR, n); fb = true; }
+      for (i = 0; i < n; i++) {
+        var v = Math.round(num(vals[i]));
+        balA[i] = Math.max(0, balA[i] - v);
+        balB[i] = Math.max(0, balB[i] - v);
+      }
+      out[w.id] = { vals: vals, fallback: fb };
+    });
+    return out;
+  }
+  function incDistPlan(mode, paid, cols) {
+    var n = cols.length, out = {};
+    if (!n) return out;
+    if (mode === 'personal') return incDistPersonalPlan(paid, cols);
+    (paid || []).forEach(function (w) {
+      var amtR = Math.round(num(amt(w)));
+      if (mode === 'company' || !(amtR > 0)) { out[w.id] = { vals: incDistZero(n), fallback: false }; return; }
+      out[w.id] = { vals: incDistEqualVals(amtR, n), fallback: false };
+    });
+    return out;
+  }
+  function incSetWriteRowVals(w, r) {
+    if (!r) return;
+    var cols = incSet.cols;
+    for (var i = 0; i < cols.length; i++) {
+      var key = w.id + '|' + cols[i].id;
+      var val = String((r.vals && r.vals[i]) || 0);
+      incSet.cells[key] = val;
+      incSetWrite('cell', key, val);
+    }
+  }
+  function incSetMarkManual(key) {
+    if (!incSet.manual) incSet.manual = {};
+    if (incSet.manual[key]) return;
+    incSet.manual[key] = true;
+    safeSetItem(K_INCSET + 'man:' + key, '1');
+  }
+  function incSetManualCount() {
+    var n = 0, paid = incSetPaidRows();
+    Object.keys(incSet.manual || {}).forEach(function (k) {
+      if (!incSet.manual[k]) return;
+      var p = k.split('|');
+      if (p.length !== 2) return;
+      if (!paid.some(function (w) { return w.id === p[0]; })) return;
+      if (!incSet.cols.some(function (c) { return c.id === p[1]; })) return;
+      n++;
+    });
+    return n;
+  }
+  function incSetClearManual() {
+    Object.keys(incSet.manual || {}).forEach(function (k) {
+      if (incSet.manual[k]) { incSet.manual[k] = false; try { localStorage.removeItem(K_INCSET + 'man:' + k); } catch (e) {} }
+    });
+  }
+  /* 모드 적용 — 모든 수금 행을 그 방식으로 즉시 다시 나눠 저장 (확인 없이) */
+  function incSetApplyDist(mode) {
+    if (INC_DIST_ORDER.indexOf(mode) < 0) return 0;
+    if (!incSet.cols.length) incSetEnsureSeed();
+    safeSetItem(K_INCDIST, mode);
+    var paid = incSetPaidRows();
+    var plan = incDistPlan(mode, paid, incSet.cols);
+    paid.forEach(function (w) { incSetWriteRowVals(w, plan[w.id]); });
+    incSetClearManual();
+    return paid.length;
+  }
+  /* 모드가 정해진 뒤 새로 생긴 수금 행(분배액 칸이 모두 비어 있음)은 그 모드로 자동으로 채운다 */
+  function incSetAutoFillDist(paid) {
+    var mode = incDistSaved();
+    if (!mode || !incSet.cols.length) return;
+    var cols = incSet.cols;
+    var missing = (paid || []).filter(function (w) {
+      for (var i = 0; i < cols.length; i++) {
+        var v = incSet.cells[w.id + '|' + cols[i].id];
+        if (String(v == null ? '' : v).trim() !== '') return false;
+      }
+      return true;
+    });
+    if (!missing.length) return;
+    var plan = incDistPlan(mode, paid, cols);
+    missing.forEach(function (w) { incSetWriteRowVals(w, plan[w.id]); });
+  }
+  function openDistSheet() {
+    var sh = $('#sheetDist');
+    if (!sh) return;
+    paintDistSheet();
+    openSheet(sh);
+  }
+  function closeDistSheet() {
+    var sh = $('#sheetDist');
+    if (sh && !sh.hidden) closeSheet(sh);
+  }
+  function paintDistSheet() {
+    var host = $('#distOpts');
+    if (!host) return;
+    host.setAttribute('aria-label', t('incDistTitle'));
+    host.textContent = '';
+    var cur = incDistCur();
+    INC_DIST_ORDER.forEach(function (m) {
+      var on = cur === m;
+      var b = h('button', { type: 'button', class: 'dist-opt' + (on ? ' is-on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'data-dist': m },
+        h('span', { class: 'dist-opt-t' }, incDistLabel(m)),
+        h('span', { class: 'dist-opt-chk', 'aria-hidden': 'true' }, on ? '✓' : ''));
+      b.addEventListener('click', function () {
+        incSetApplyDist(m);
+        closeDistSheet();
+        renderCollect();
+        toast(t('incDistApplied', { mode: incDistLabel(m) }));
+      });
+      host.appendChild(b);
+    });
+    var hint = $('#distHint');
+    if (hint) {
+      var mc = incSetManualCount();
+      hint.textContent = mc > 0 ? t('incDistManualNote', { n: mc }) : t('incDistHint');
+    }
+  }
   function renderIncomeSettlement(host) {
     host.textContent = '';
     if (!host.classList.contains('incset-host')) host.className = 'incset-host';
     incSetEnsureSeed();
     var paid = incSetPaidRows();
     var cols = incSet.cols;
+    incSetAutoFillDist(paid);
     var ncol = 6 + cols.length;
     var colKeys = incSetColKeys();
 
@@ -10644,15 +11033,16 @@
     trTotal.appendChild(h('td', { class: 'incset-sum-note' }));
     tbody.appendChild(trTotal);
 
-    /* ⑥ 수금미입금액 (입력 · 미수금 참고 1탭) — 지출정산금액 참고값 = 지출내역 표 합계(지출 데이터 + 고정비) */
+    /* ⑥ 수금미입금액 — 자동 계산 (개인매출·균등분할: 수금자 이름 ↔ 사람 열 매칭 누계 / 회사통합: 제외 — 행 숨김, 정산금액에서 빼지 않음)
+       지출정산금액 참고값 = 지출내역 표 합계(지출 데이터 + 고정비) */
     var expAll = expSetGrandTotalAll();
-    var trUnpaid = h('tr', { class: 'incset-sum' });
+    var trUnpaid = h('tr', { class: 'incset-sum incset-unpaidrow' });
+    var distModeNow = incDistCur();
+    if (distModeNow === 'company') trUnpaid.hidden = true;
     trUnpaid.appendChild(h('th', { colspan: '4', scope: 'row', class: 'incset-lbl' }, t('incSetSumUnpaid')));
-    colKeys.forEach(function (k) { trUnpaid.appendChild(h('td', {}, incSetNumIn('unpaid', k, t('incSetSumUnpaid') + ' ' + incSetColLabel(k)))); });
-    var tdUN = h('td', { class: 'incset-sum-note' });
-    var sgU = incSetSuggest('unpaid', 'amt', num(S.allUnpaid), t('incSetFillUnpaid', { v: fmt(S.allUnpaid) }));
-    if (sgU) tdUN.appendChild(sgU);
-    trUnpaid.appendChild(tdUN);
+    trUnpaid.appendChild(incSetCalcTd('unpaid:amt'));
+    cols.forEach(function (c) { trUnpaid.appendChild(incSetCalcTd('unpaid:' + c.id)); });
+    trUnpaid.appendChild(h('td', { class: 'incset-sum-note' }));
     tbody.appendChild(trUnpaid);
 
     /* ⑦ 정산금액 = 합계 − 수금미입금액 */
@@ -10687,8 +11077,21 @@
     wrap.appendChild(tbl);
     host.appendChild(wrap);
 
+    /* ⑩ 분배구조 안내 — 고른 방식이 있을 때 한 줄 (개인매출에서 매출 기록이 없어 균등분할한 행이 있으면 함께) */
+    var distSaved = incDistSaved();
+    if (distSaved) {
+      var dNote = distSaved === 'company' ? t('incDistNoteCompany') : distSaved === 'personal' ? t('incDistNotePersonal') : t('incDistNoteEqual');
+      if (distSaved === 'personal') {
+        var fbN = 0;
+        var planP = incDistPlan('personal', paid, cols);
+        paid.forEach(function (w) { if (planP[w.id] && planP[w.id].fallback) fbN++; });
+        if (fbN > 0) dNote += ' · ' + t('incDistFbEqual', { n: fbN });
+      }
+      host.appendChild(h('p', { class: 'incset-distnote', id: 'incSetDistNote' }, dNote));
+    }
+
     /* ⑩ 계산식·안내 — 고정비는 지출 탭 지출내역 표에서 (2027-01-02) */
-    host.appendChild(h('p', { class: 'incset-formula' }, t('incSetFormula')));
+    host.appendChild(h('p', { class: 'incset-formula' }, t(incDistCur() === 'company' ? 'incSetFormulaCompany' : 'incSetFormula')));
     host.appendChild(h('p', { class: 'incset-hint' }, t('incSetHint')));
 
     incSetPaintCalc();
@@ -10757,6 +11160,12 @@
     /* 2027-01-02: 수금 완료 이력 → 차현님 손그림 그대로 '수금·분배·정산표'
        (데이터 행은 수금일 최신순 · 같은 날 최근 등록순 / 고정비 행 / 합계·수금미입금액·정산금액·지출정산금액·최종지급액) */
     var pc = $('#incPaidCnt'); if (pc) pc.textContent = t('sumCnt', { n: paid.length });
+    var distBtn = $('#incSetDistBtn');
+    if (distBtn) {
+      var dmCur = incDistCur();
+      distBtn.textContent = t('incDistBtn', { mode: incDistLabel(dmCur) });
+      distBtn.setAttribute('data-mode', dmCur);
+    }
     renderIncomeSettlement(host0);
   }
 
@@ -14019,6 +14428,10 @@
     $('#sheetSub').addEventListener('click', function (ev) { if (ev.target === this) closeSheet($('#sheetSub')); });
     // 2027-01-02: 거래명세서 반영기간 sheet — [시작]·[마감] 버튼 → 달력, 날짜 입력칸 → 고른 날짜, [저장]
     $('#sheetPeriod').addEventListener('click', function (ev) { if (ev.target === this) closePeriodSheet(); });
+    /* 2027-01-02: 수입 수금·분배·정산표 [분배구조] 선택 sheet */
+    $('#sheetDist').addEventListener('click', function (ev) { if (ev.target === this) closeDistSheet(); });
+    $('#distClose').addEventListener('click', closeDistSheet);
+    $('#incSetDistBtn').addEventListener('click', function () { openDistSheet(); });
     $('#pdClose').addEventListener('click', closePeriodSheet);
     $('#pdCancel').addEventListener('click', closePeriodSheet);
     $('#pdSave').addEventListener('click', savePeriodSheet);
@@ -14036,6 +14449,7 @@
         if (!$('#sheetClient').hidden) { closeClientSheet(); return; }
         if (!$('#sheetDriver').hidden) { closeDriverSheet(); return; }
         if (!$('#sheetPeriod').hidden) { closePeriodSheet(); return; }
+        if (!$('#sheetDist').hidden) { closeDistSheet(); return; }
         if (!$('#sheetSub').hidden) closeSheet($('#sheetSub'));
       }
     });
@@ -14241,7 +14655,8 @@
       expSet: function () { return expSet; },
       collections: function () { return collections; },
       remainOf: remainOf, gotOf: gotOf,
-      misuGroups: function () { return misuClientModel(); }
+      misuGroups: function () { return misuClientModel(); },
+      incDist: function () { return { cur: incDistCur(), saved: incDistSaved(), manual: incSetManualCount() }; }
     };
 
     if (shouldLock()) showLock(false);

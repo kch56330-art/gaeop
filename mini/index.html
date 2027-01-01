@@ -1137,6 +1137,8 @@
   .pyr-banner.pyr-slim .pyr-b-txt b { font-size: 14px; }
   .pyr-banner .glyph { flex: none; width: 22px; height: 22px; color: #F3D48A; }
   .pyr-foot { margin: auto 0 0; padding-top: 6px; text-align: center; font-size: 13px; font-weight: 600; color: #A493CB; line-height: 1.4; }
+  .reset-link { align-self: center; margin: 2px 0 0; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #8E7FB5; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .reset-link:active { transform: scale(.97); }
 
   /* 상세 화면 머리: ← 현황판 */
   .d-top { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 2px 0 0; }
@@ -1928,6 +1930,7 @@
       </button>
 
       <p class="pyr-foot" data-i18n="homeFoot">카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원</p>
+      <button type="button" class="reset-link" id="resetOpenBtn" data-i18n="resetBtn">데이터 초기화 (포맷)</button>
     </div>
   </div>
 
@@ -2341,6 +2344,26 @@
       <p class="note" data-i18n="noteSaved">입력한 작업일보·수금·지출 장부는 이 미니앱에 저장돼요.</p>
       <button type="button" class="lock-preview" id="lockPreviewBtn"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg><span data-i18n="lockPreview">잠금 화면 미리보기 (테스트)</span></button>
     </section>
+  </div>
+</div>
+
+<!-- ===== 데이터 초기화(포맷) — 2단계 확인 ===== -->
+<div class="backdrop" id="sheetReset" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="resetTitle" data-i18n="resetTitle">데이터 초기화 (포맷)</h2>
+      <button type="button" class="icon-btn" id="resetClose" data-i18n-al="btnClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="form-stack">
+      <p class="del-msg" id="resetMsg1">모든 시험 데이터를 지우고 처음 상태로 비울까요?</p>
+      <p class="del-msg" id="resetMsg2" hidden>정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.</p>
+      <p class="hint" id="resetCount"></p>
+      <p class="hint" data-i18n="resetKeptNote">체험 시작일 같은 앱 정보는 그대로 두고, 장부·사진만 비워요.</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="resetCancel" data-i18n="btnCancel">취소</button>
+        <button type="button" class="btn key" id="resetNext">다음</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3243,7 +3266,7 @@
       pdfWorkList: '작업 목록', pdfByDriver: '기사별 매출', pdfByClient: '거래처별 매출', pdfExpList: '지출 내역', pdfCatSum: '항목별 지출', pdfScanList: '스캔·증빙 정리 표', pdfCollectList: '수금·미수 내역',
       pdfColDate: '날짜', pdfColClient: '거래처', pdfColDriver: '기사', pdfColItem: '내용', pdfColQty: '수량', pdfColPrice: '단가', pdfColAmt: '금액', pdfColStatus: '상태', pdfColCnt: '건수', pdfColRev: '매출', pdfColPaid: '수금', pdfColUnpaid: '미수', pdfColCat: '항목', pdfColMemo: '메모', pdfColKind: '종류', pdfColTitle: '제목 / 거래처', pdfColDday: '만료·오일',
       pdfTotalRev: '총 매출', pdfTotalPaid: '수금 합계', pdfTotalUnpaid: '미수 합계', pdfTotalExp: '지출 합계', pdfTotalNet: '순수익', pdfTotalAll: '합계', pdfPrintedAt: '인쇄일', pdfPeriodLabel: '기간', pdfNoRows: '표시할 내역이 없어요.', ccOldest: '최초 미수 {d}'
-      ,actScan: '스캔', actAdd: '추가', actAddInput: '입력추가', rowEdit: '수정', rowDel: '삭제', rowDelConfirm: '삭제 확인', tblManage: '관리', tblDate: '날짜', tblClient: '거래처', tblDriver: '기사', tblItem: '품목·내용', tblQtyPrice: '수량 × 단가', tblAmount: '금액', tblStatus: '상태', tblCat: '항목', tblMemo: '메모', tblTitleWork: '사업성과 정리표', tblTitleCollect: '수입 정리표', tblTitleExpense: '지출 정리표', tblPaidHistory: '수금 완료 이력 {n}건 (최신순)', scanModeScan: '스캔·증빙', scanModeSupport: '지원서류', camGuideHint: '네모 안에 서류를 맞춰 주세요', fileSupport: '지원서류', tblSwipeHint: '표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정', tblSwipeHintReport: '표를 좌우로 밀면 모든 열이 보여요', tblTitleReport: '사업성과 정리표', tblTitleSales: '매출 정리표', tblWorkItem: '작업내용', tblTime: '시간', tileReportCap: '읽기 전용 자동 집계', tileSalesCap: '스캔 · 입력 · 수정', tileIncomeCap: '미수 · 입금 체크', tileLibraryCap: '거래명세서 · 스캔 증빙', tileSupportCap: '사업자등록증 · 각종 서류', tileReportVal: '순수익 {v}', tileSalesVal: '{n}건 · 매출 {v}', tileLibraryVal: '문서 {n}건', tileSupportVal: '서류 {n}건', workReportNote: '보고서 전용 화면이에요 · 매출·수입·지출·지원서류에서 입력·수정하면 여기에 바로 반영돼요.', repSumTitle: '전체 핵심 요약', repNetNote: '순이익 = 매출 − 지출 (VAT 별도)', repKpiTotal: '총 매출', repKpiPaid: '수금', repKpiUnpaid: '미수금', repKpiExp: '지출', repKpiNet: '순이익 (매출 − 지출)', repDriverTitle: '개인별 매출 집계표', repClientTitle: '거래처별 매출 집계표', repCollectTitle: '수금 · 미수금 집계표', repExpenseTitle: '지출 집계표', repPaidRecent: '최근 수금 내역', repUnpaidByClient: '거래처별 미수금', repColWorker: '작업자', repColCnt: '건수', repColTime: '수량', repColRev: '매출', repColPaid: '수금', repColUnpaid: '미수금', repColAmt: '금액', repColShare: '비중', repColFirstUnpaid: '최초 미수', repSumRow: '합계', repCollectSub: '이번 달 수금 {p} ({pc}건) · 지급 전 {nc}건 {cv} · 전체 미수금 {u} ({uc}곳)', repTabCollect: '수금', repTabUnpaid: '미수금', repCollectCurTitle: '수금표 (지급 전)', repPayBtn: '지급 (정산 회차 마감)', repPayHint: '지급을 누르면 이 수금표가 지급일 기준 보관표로 저장되고, 다음에 들어오는 수금은 새 수금표에 쌓여요.', repRoundsTitle: '보관된 지급 회차', repRoundsEmpty: '아직 지급(정산 마감)한 회차가 없어요.', repRoundNo: '{n}회차 지급', repRoundMeta: '지급일 {d} · {n}건 · 합계 {v}', repExpMonthNote: '{m} 한 달 전체 · 월말 마감 ({a} ~ {b}) · {n}건 · {v}', repExpMonthNoteAll: '전체 기간 · {n}건 · {v}', repExpListTitle: '월 지출 내역 (전체)', repUnpaidTitle: '미수금 현황', repUnpaidSub: '전체 미수금 {u} · {c}곳 · {n}건 · 월 많은 곳 상단', repDupTitle: '같은 거래처 중복 미수 (맨 위)', repSingleTitle: '1건 미수 거래처', repDupEmpty: '중복 미수는 없어요.', repSingleEmpty: '1건 미수 거래처도 없어요.', repGroupSum: '소계 {v}', dupCountBadge: '{n}건 중복', toastPayRound: '지급 처리했어요 · {no}회차 · {n}건 · {v} (보관된 지급 회차에 저장)', repCollectNone: '지급 전 수금이 없어요 · 수입 메뉴에서 입금 체크하면 여기에 쌓여요.', sortNew: '정리: 최신순 ↓', sortOld: '정리: 오래된순 ↑', sortHigh: '정리: 높은순 ↓', sortLow: '정리: 낮은순 ↑', incUnpaidTitle: '미수금내역', incCollectCol: '수금', incCollectBtn: '수금', incInvCol: '계산서', incPaidTitle: '수금 완료 이력', incPaidEmptyTitle: '수금 완료 내역이 없어요', incPaidEmptySub: '거래처별 미수금에서 수금 단추를 누르면 여기에 쌓여요.', incRestMemo: '잔액', toastCollected: '수금 처리했어요 · {v}', incPartialBtn: '부분', toastPartCollected: '부분 수금 {v} 처리 · 남은 미수 {r}', supColAddBtn: '열 추가', supRowAddBtn: '행 추가', supColAddPh: '예: 만료일, 보험사, 교육기관', supColAdded: '열을 추가했어요: {name}', misuColMonth: '월', misuEmpty: '아직 미수금이 없어요 · 매출을 저장하면 그 거래처·그 달 미수금내역이 바로 생겨요', misuPaidDone: '수금완', misuPaidDoneAria: '수금완 · 누르면 미수로 되돌리기', misuUndoToast: '미수로 되돌렸어요 · {v}', misuMenuAria: '수금 처리 열기', misuColAct: '처리', misuErrOver: '남은 잔액은 미수금보다 클 수 없어요', misuColFullLabel: '미수금 수금완({ym})', misuColPartLabel: '미수금 부분수금({ym})', toastColUndone: '수금 기록을 지웠어요 · 미수로 되돌렸어요 · {v}'
+      ,actScan: '스캔', actAdd: '추가', actAddInput: '입력추가', rowEdit: '수정', rowDel: '삭제', rowDelConfirm: '삭제 확인', tblManage: '관리', tblDate: '날짜', tblClient: '거래처', tblDriver: '기사', tblItem: '품목·내용', tblQtyPrice: '수량 × 단가', tblAmount: '금액', tblStatus: '상태', tblCat: '항목', tblMemo: '메모', tblTitleWork: '사업성과 정리표', tblTitleCollect: '수입 정리표', tblTitleExpense: '지출 정리표', tblPaidHistory: '수금 완료 이력 {n}건 (최신순)', scanModeScan: '스캔·증빙', scanModeSupport: '지원서류', camGuideHint: '네모 안에 서류를 맞춰 주세요', fileSupport: '지원서류', tblSwipeHint: '표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정', tblSwipeHintReport: '표를 좌우로 밀면 모든 열이 보여요', tblTitleReport: '사업성과 정리표', tblTitleSales: '매출 정리표', tblWorkItem: '작업내용', tblTime: '시간', tileReportCap: '읽기 전용 자동 집계', tileSalesCap: '스캔 · 입력 · 수정', tileIncomeCap: '미수 · 입금 체크', tileLibraryCap: '거래명세서 · 스캔 증빙', tileSupportCap: '사업자등록증 · 각종 서류', tileReportVal: '순수익 {v}', tileSalesVal: '{n}건 · 매출 {v}', tileLibraryVal: '문서 {n}건', tileSupportVal: '서류 {n}건', workReportNote: '보고서 전용 화면이에요 · 매출·수입·지출·지원서류에서 입력·수정하면 여기에 바로 반영돼요.', repSumTitle: '전체 핵심 요약', repNetNote: '순이익 = 매출 − 지출 (VAT 별도)', repKpiTotal: '총 매출', repKpiPaid: '수금', repKpiUnpaid: '미수금', repKpiExp: '지출', repKpiNet: '순이익 (매출 − 지출)', repDriverTitle: '개인별 매출 집계표', repClientTitle: '거래처별 매출 집계표', repCollectTitle: '수금 · 미수금 집계표', repExpenseTitle: '지출 집계표', repPaidRecent: '최근 수금 내역', repUnpaidByClient: '거래처별 미수금', repColWorker: '작업자', repColCnt: '건수', repColTime: '수량', repColRev: '매출', repColPaid: '수금', repColUnpaid: '미수금', repColAmt: '금액', repColShare: '비중', repColFirstUnpaid: '최초 미수', repSumRow: '합계', repCollectSub: '이번 달 수금 {p} ({pc}건) · 지급 전 {nc}건 {cv} · 전체 미수금 {u} ({uc}곳)', repTabCollect: '수금', repTabUnpaid: '미수금', repCollectCurTitle: '수금표 (지급 전)', repPayBtn: '지급 (정산 회차 마감)', repPayHint: '지급을 누르면 이 수금표가 지급일 기준 보관표로 저장되고, 다음에 들어오는 수금은 새 수금표에 쌓여요.', repRoundsTitle: '보관된 지급 회차', repRoundsEmpty: '아직 지급(정산 마감)한 회차가 없어요.', repRoundNo: '{n}회차 지급', repRoundMeta: '지급일 {d} · {n}건 · 합계 {v}', repExpMonthNote: '{m} 한 달 전체 · 월말 마감 ({a} ~ {b}) · {n}건 · {v}', repExpMonthNoteAll: '전체 기간 · {n}건 · {v}', repExpListTitle: '월 지출 내역 (전체)', repUnpaidTitle: '미수금 현황', repUnpaidSub: '전체 미수금 {u} · {c}곳 · {n}건 · 월 많은 곳 상단', repDupTitle: '같은 거래처 중복 미수 (맨 위)', repSingleTitle: '1건 미수 거래처', repDupEmpty: '중복 미수는 없어요.', repSingleEmpty: '1건 미수 거래처도 없어요.', repGroupSum: '소계 {v}', dupCountBadge: '{n}건 중복', toastPayRound: '지급 처리했어요 · {no}회차 · {n}건 · {v} (보관된 지급 회차에 저장)', repCollectNone: '지급 전 수금이 없어요 · 수입 메뉴에서 입금 체크하면 여기에 쌓여요.', sortNew: '정리: 최신순 ↓', sortOld: '정리: 오래된순 ↑', sortHigh: '정리: 높은순 ↓', sortLow: '정리: 낮은순 ↑', incUnpaidTitle: '미수금내역', incCollectCol: '수금', incCollectBtn: '수금', incInvCol: '계산서', incPaidTitle: '수금 완료 이력', incPaidEmptyTitle: '수금 완료 내역이 없어요', incPaidEmptySub: '거래처별 미수금에서 수금 단추를 누르면 여기에 쌓여요.', incRestMemo: '잔액', toastCollected: '수금 처리했어요 · {v}', incPartialBtn: '부분', toastPartCollected: '부분 수금 {v} 처리 · 남은 미수 {r}', supColAddBtn: '열 추가', supRowAddBtn: '행 추가', supColAddPh: '예: 만료일, 보험사, 교육기관', supColAdded: '열을 추가했어요: {name}', misuColMonth: '월', misuEmpty: '아직 미수금이 없어요 · 매출을 저장하면 그 거래처·그 달 미수금내역이 바로 생겨요', misuPaidDone: '수금완', misuPaidDoneAria: '수금완 · 누르면 미수로 되돌리기', misuUndoToast: '미수로 되돌렸어요 · {v}', misuMenuAria: '수금 처리 열기', misuColAct: '처리', misuErrOver: '남은 잔액은 미수금보다 클 수 없어요', misuColFullLabel: '미수금 수금완({ym})', misuColPartLabel: '미수금 부분수금({ym})', toastColUndone: '수금 기록을 지웠어요 · 미수로 되돌렸어요 · {v}', resetBtn: '데이터 초기화 (포맷)', resetTitle: '데이터 초기화 (포맷)', resetMsg1: '모든 시험 데이터를 지우고 처음 상태로 비울까요?', resetMsg2: '정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.', resetCount: '지금 저장된 데이터 · 매출 {w}건 · 지출 {e}건 · 거래처 {c}곳 · 수금 {k}건 · 스캔 {s}건', resetKeptNote: '체험 시작일 같은 앱 정보는 그대로 두고, 장부·사진만 비워요.', resetNext: '다음', resetDo: '초기화'
       ,salesDriverTitle: '개인별매출표', salesClientTitle: '거래처별매출표', salesStmtTitle: '거래명세서', salesUnpaidTitle: '미수금관리',
       salesDriverSub: '월을 누르면 그 달의 개인별매출표가 격자로 열려요.', salesClientSub: '월을 누르면 그 달의 거래처별매출표가 격자로 열려요.',
       salesStmtSub: '월을 누르면 거래처별 거래명세서 PDF가 펼쳐져요. 보낸 명세서는 🔒 발송 마감으로 잠겨요.',
@@ -4188,6 +4211,27 @@
   function sum(arr) { return arr.reduce(function (a, b) { return a + num(b); }, 0); }
   function amt(w) { return Math.round(num(w.qty) * num(w.unitPrice)); }
   function isPaid(w) { return w.status === 'paid' || w.status === 'cash'; }
+  /* 2027-01-02: 매출 원본 1건 잠금 — 부분수금은 매출(works)을 쪼개지 않고 수금 기록(fieldLedger:col:*)의 배분(allocs)으로만 센다.
+     · colAllocOf(w) = 지금까지 수금 기록이 이 작업에서 받은 금액 합계
+     · remainOf(w) = 남은 미수금 (입금완료면 0)   · gotOf(w) = 지금까지 받은 금액 (원금액 − 남은 미수) */
+  function colAllocOf(w) {
+    if (!w || !w.id || !collections.length) return 0;
+    var tot = 0;
+    for (var i = 0; i < collections.length; i++) {
+      var al = collections[i] && collections[i].allocs;
+      if (!al) continue;
+      for (var j = 0; j < al.length; j++) if (al[j] && al[j].id === w.id) tot += num(al[j].amt);
+    }
+    return Math.round(tot);
+  }
+  function remainOf(w) {
+    if (!w) return 0;
+    var a = amt(w);
+    if (isPaid(w)) return 0;
+    var r = a - colAllocOf(w);
+    return r > 0 ? Math.min(a, r) : 0;
+  }
+  function gotOf(w) { return amt(w) - remainOf(w); }
   function fmtQty(q) {
     var n = num(q);
     if (Number.isInteger(n)) return String(n);
@@ -4459,6 +4503,56 @@
       w.unit = defU;
       try { writeWork(w); } catch (e) {}
     });
+  }
+  /* 2027-01-02: 예전 버전이 [부분] 수금 때 매출 원본 1줄을 '입금분' + '잔액분' 2줄로 쪼개 저장한 것을 다시 1줄로 되돌린다 (원금액 그대로 · 흔적이 없으면 무해) */
+  function mergeLegacyPartialSplits() {
+    var lbls = [];
+    for (var lg in I18N) if (I18N[lg] && I18N[lg].incRestMemo) lbls.push(I18N[lg].incRestMemo);
+    function stripRest(memo) {
+      var m = String(memo || '');
+      for (var i = 0; i < lbls.length; i++) {
+        var L = lbls[i];
+        if (m === L) return { hit: true, base: '' };
+        if (m.length > L.length && m.slice(-(L.length + 3)) === ' · ' + L) return { hit: true, base: m.slice(0, -(L.length + 3)) };
+      }
+      return { hit: false, base: m };
+    }
+    var merged = 0;
+    works.slice().forEach(function (w2) {
+      if (!w2 || isPaid(w2)) return;
+      var st = stripRest(w2.memo);
+      var linked = !!(w2.parentWorkId || w2.splitFrom);
+      if (!st.hit && !linked) return;
+      var parentId = w2.parentWorkId || w2.splitFrom || '';
+      var parent = null;
+      for (var i = 0; i < works.length; i++) {
+        var w = works[i];
+        if (!w || w.id === w2.id || !isPaid(w)) continue;
+        if (parentId) { if (w.id === parentId) { parent = w; break; } continue; }
+        if (w.client !== w2.client || w.date !== w2.date || w.driver !== w2.driver) continue;
+        if (String(w.equip || '') !== String(w2.equip || '')) continue;
+        var covered = collections.some(function (cr) {
+          return cr && cr.kind === 'part' && (cr.workIds || []).indexOf(w.id) >= 0;
+        });
+        if (covered) { parent = w; break; }
+      }
+      if (!parent) return;
+      var rest = amt(w2), oldParentAmt = amt(parent), fullAmt = oldParentAmt + rest;
+      parent.qty = 1; parent.unitPrice = fullAmt; parent.status = 'unpaid';
+      if (st.hit) parent.memo = st.base;
+      delete parent.remain; delete parent.splitFrom; delete parent.parentWorkId;
+      writeWork(parent);
+      collections.forEach(function (cr) {
+        if (!cr || !(cr.workIds || []).length || cr.allocs) return;
+        if ((cr.workIds || []).indexOf(parent.id) < 0) return;
+        cr.allocs = [{ id: parent.id, amt: oldParentAmt }];
+        writeCol(cr);
+      });
+      works = works.filter(function (x) { return x.id !== w2.id; });
+      try { localStorage.removeItem(kWork(w2.id)); } catch (e) {}
+      merged += 1;
+    });
+    return merged;
   }
   function migrateDrivers() {
     ensureDefaultDriver();
@@ -7053,7 +7147,7 @@
   function buildWorkPrintHtml() {
     var mws = works.filter(function (w) { return inMonth(w.date, monthSel); }).sort(byDateAsc);
     var total = sum(mws.map(amt));
-    var paid = sum(mws.filter(isPaid).map(amt));
+    var paid = sum(mws.map(gotOf));
     var unpaid = total - paid;
     var es = exps.filter(function (e) { return inMonth(e.date, monthSel); });
     var expTotal = sum(es.map(function (e) { return e.amount; }));
@@ -7067,8 +7161,8 @@
         drivers.filter(function (d) { return mws.some(function (w) { return w.driver === d.id; }); })
           .map(function (d) {
             var iw = mws.filter(function (w) { return w.driver === d.id; });
-            var p = sum(iw.filter(isPaid).map(amt));
-            var u = sum(iw.filter(function (w) { return !isPaid(w); }).map(amt));
+            var p = sum(iw.map(gotOf));
+            var u = sum(iw.map(remainOf));
             return [d.name, String(iw.length), qtyText(iw), fmt(p + u), fmt(p), u ? { v: fmt(u), cls: 'unpaid' } : fmt(u)];
           })) +
       '<h3 class="pr-h3">' + esc(t('repClientTitle')) + '</h3>' +
@@ -7076,8 +7170,8 @@
         clients.filter(function (c) { return mws.some(function (w) { return w.client === c.id; }); })
           .map(function (c) {
             var iw = mws.filter(function (w) { return w.client === c.id; });
-            var p = sum(iw.filter(isPaid).map(amt));
-            var u = sum(iw.filter(function (w) { return !isPaid(w); }).map(amt));
+            var p = sum(iw.map(gotOf));
+            var u = sum(iw.map(remainOf));
             return [c.name, String(iw.length), fmt(p + u), fmt(p), u ? { v: fmt(u), cls: 'unpaid' } : fmt(u)];
           })) +
       '<h3 class="pr-h3">' + esc(t('repCollectCurTitle')) + '</h3>' +
@@ -7117,7 +7211,7 @@
     var rows = sortCollectRows(collectModel());
     var mwsAll = works.filter(function (w) { return inMonth(w.date, monthSel); });
     var totalUnpaid = sum(rows.map(function (r) { return r.unpaidAmt; }));
-    var paidTotal = unpaidMode ? sum(works.filter(isPaid).map(amt)) : sum(mwsAll.filter(isPaid).map(amt));
+    var paidTotal = unpaidMode ? sum(works.map(gotOf)) : sum(mwsAll.map(gotOf));
     var html = pdfDocOpen(t('tabCollect'), (unpaidMode ? t('collectAllUnpaid') : monthLabel(monthSel)) + ' · ' + t('appTitle')) +
       pdfMeta(unpaidMode ? t('collectAllUnpaid') : monthPeriodText()) +
       pdfTotals([[t('pdfTotalUnpaid'), money(totalUnpaid), totalUnpaid > 0 ? 'unpaid' : ''], [t('pdfTotalPaid'), money(paidTotal), 'grand']]) +
@@ -7126,7 +7220,7 @@
     rows.forEach(function (r) {
       var list = unpaidMode ? r.unp.slice().sort(byDateAsc) : r.cwM.slice().sort(byDateDesc);
       if (!list.length) return;
-      var u = unpaidMode ? r.unpaidAmt : sum(r.cwM.filter(function (w) { return !isPaid(w); }).map(amt));
+      var u = unpaidMode ? r.unpaidAmt : sum(r.cwM.map(remainOf));
       var tag = r.c.name + (r.dup ? '  [' + t('dupMonthsBadge', { n: r.months }) + ']' : '') + '  ·  ' + t('ccUnpaid') + ' ' + money(u);
       body.push({ grp: tag });
       list.forEach(function (w) {
@@ -7308,20 +7402,20 @@
     var mw = works.filter(function (w) { return inMonth(w.date, monthSel); }).slice().sort(byDateDesc);
     var me = exps.filter(function (e) { return inMonth(e.date, monthSel); }).slice().sort(byDateDesc);
     var total = sum(mw.map(amt));
-    var paid = sum(mw.filter(isPaid).map(amt));
+    var paid = sum(mw.map(gotOf));
     var unpaid = total - paid;
     var expTotal = sum(me.map(function (e) { return num(e.amount); }));
     var net = total - expTotal;
     var dRows = drivers.map(function (d) {
       var iw = mw.filter(function (w) { return w.driver === d.id; });
-      var p = sum(iw.filter(isPaid).map(amt));
-      var u = sum(iw.filter(function (w) { return !isPaid(w); }).map(amt));
+      var p = sum(iw.map(gotOf));
+      var u = sum(iw.map(remainOf));
       return { it: d, cnt: iw.length, rev: p + u, paid: p, unpaid: u };
     });
     var cRows = clients.map(function (c) {
       var iw = mw.filter(function (w) { return w.client === c.id; });
-      var p = sum(iw.filter(isPaid).map(amt));
-      var u = sum(iw.filter(function (w) { return !isPaid(w); }).map(amt));
+      var p = sum(iw.map(gotOf));
+      var u = sum(iw.map(remainOf));
       return { it: c, cnt: iw.length, rev: p + u, paid: p, unpaid: u };
     });
     var cModel = sortCollectRows(collectModel());
@@ -7337,7 +7431,7 @@
       return { id: cr.id, _col: cr, date: cr.date, client: cr.client, equip: cr.item, item: cr.item, memo: '', qty: 1, unitPrice: cr.amount, status: 'paid', invoice: colInvoiceState(cr), order: cr.createdAt || 0, createdAt: cr.createdAt || 0 };
     });
     var paidRows = colRows.concat(works.filter(function (w) { return isPaid(w) && !colCovered[w.id]; })).sort(byDateDesc);
-    var allUnpaidAmt = sum(works.filter(function (w) { return !isPaid(w); }).map(amt));
+    var allUnpaidAmt = sum(works.map(remainOf));
     var cats = jobDef().cats.slice();
     me.forEach(function (e) { if (e.cat && cats.indexOf(e.cat) < 0) cats.push(e.cat); });
     var catTotals = cats.map(function (c) {
@@ -9410,8 +9504,8 @@
   function collectModel() {
     return clients.map(function (c) {
       var cAll = works.filter(function (w) { return w.client === c.id; });
-      var unp = cAll.filter(function (w) { return !isPaid(w); });
-      var paidAll = cAll.filter(isPaid);
+      var unp = cAll.filter(function (w) { return remainOf(w) > 0; });
+      var paidAll = cAll.filter(function (w) { return gotOf(w) > 0; });
       var monthMap = {};
       unp.forEach(function (w) { monthMap[monthKeyOf(w.date)] = true; });
       var months = Object.keys(monthMap).length;
@@ -9419,7 +9513,7 @@
       var cwM = cAll.filter(function (w) { return inMonth(w.date, monthSel); });
       return {
         c: c, unp: unp, paidAll: paidAll, months: months, oldest: oldest, cwM: cwM,
-        unpaidAmt: sum(unp.map(amt)), dup: months >= 2
+        unpaidAmt: sum(unp.map(remainOf)), dup: months >= 2
       };
     });
   }
@@ -9517,7 +9611,7 @@
   function misuClientModel() {
     var byClient = {};
     works.forEach(function (w) {
-      if (isPaid(w)) return;
+      if (!(remainOf(w) > 0)) return;
       var ym = monthKeyOf(w.date);
       if (!/^\d{4}-\d{2}$/.test(ym)) ym = '-';
       var cid = w.client || '';
@@ -9528,8 +9622,9 @@
       }
       var r = cg.months[ym];
       if (!r) r = cg.months[ym] = { key: ym + '|' + cid, ym: ym, clientId: cid, c: cg.c, name: cg.name, unpaidAmt: 0, count: 0, unp: [], oldest: '', paid: false };
-      r.unp.push(w); r.unpaidAmt += amt(w); r.count += 1;
-      cg.total += amt(w); cg.count += 1;
+      var _rem = remainOf(w);
+      r.unp.push(w); r.unpaidAmt += _rem; r.count += 1;
+      cg.total += _rem; cg.count += 1;
       if (!cg.oldest || w.date < cg.oldest) cg.oldest = w.date;
     });
     var groups = Object.keys(byClient).map(function (k) {
@@ -9569,27 +9664,23 @@
       if (now - f.ts >= MISU_FLASH_MS) return false;
       var live = f.ids.map(function (id) { return works.filter(function (w) { return w.id === id; })[0]; }).filter(Boolean);
       if (live.length !== f.ids.length || !live.every(isPaid)) return false;
-      f.amount = sum(live.map(amt)); f.count = live.length;
+      f.amount = Math.round(num(f.amount)) || sum(live.map(amt)); f.count = live.length;
       f.fresh = (now - f.ts) < MISU_POP_MS;
       out.push(f);
       return true;
     });
     return out;
   }
-  function misuPushFlash(r, ids, colId) {
+  function misuPushFlash(r, ids, colId, amount) {
     misuPaidFlash = misuPaidFlash.filter(function (f) { return f.key !== r.key; });
-    misuPaidFlash.push({ key: r.key, ym: r.ym, clientId: r.clientId, name: r.name, ids: ids.slice(), colId: colId || null, amount: 0, count: ids.length, ts: Date.now(), fresh: true });
+    misuPaidFlash.push({ key: r.key, ym: r.ym, clientId: r.clientId, name: r.name, ids: ids.slice(), colId: colId || null, amount: Math.round(num(amount)), count: ids.length, ts: Date.now(), fresh: true });
   }
   /* [수금완] 풍선을 다시 누르면 그 달에 수금한 건들만 미수로 되돌린다 (수금내역에 남긴 1건도 함께 지운다) */
   function misuUndoFlash(key) {
     var f = misuPaidFlash.filter(function (x) { return x.key === key; })[0];
     if (!f) return;
     if (f.colId) misuRemoveCollection(f.colId);
-    var back = 0;
-    f.ids.forEach(function (id) {
-      var w = works.filter(function (x) { return x.id === id; })[0];
-      if (w && isPaid(w)) { w.status = 'unpaid'; writeWork(w); back += amt(w); }
-    });
+    var back = revertWorksByCols(f.ids);
     misuPaidFlash = misuPaidFlash.filter(function (x) { return x.key !== key; });
     collectDraft = null;
     syncAll();
@@ -9601,15 +9692,18 @@
     if (!r || !r.unp.length) return;
     var full = r.unpaidAmt;
     if (!(full > 0)) { toast(t('errAmount')); return; }
-    var ids = [];
+    var ids = [], allocs = [];
     r.unp.forEach(function (w) {
+      var rem = remainOf(w);   /* 이 작업의 남은 미수금 — 이미 받은 부분수금은 빼고 남은 것만 */
+      if (!(rem > 0)) return;
+      allocs.push({ id: w.id, amt: rem });
       w.status = 'paid';
       if (!w.invoice) w.invoice = 'before';
       writeWork(w);
       ids.push(w.id);
     });
-    var colId = misuAddCollection(r, full, 'full', ids);
-    misuPushFlash(r, ids, colId);
+    var colId = misuAddCollection(r, full, 'full', ids, allocs);
+    misuPushFlash(r, ids, colId, full);
     collectDraft = null;
     misuMenuKey = null;
     syncAll();
@@ -9629,19 +9723,19 @@
     }, 0);
   }
   /* 수금 기록 1건을 '수입 → 수금내역'에 남긴다 (오늘 날짜 · 거래처 · 미수금 수금완(26.10) · 금액) — 같은 작업 묶음은 두 번 기록하지 않는다 */
-  function misuAddCollection(r, amount, kind, ids) {
+  /* 2027-01-02: 수금 기록은 '실제 들어온 돈'만 1건씩 쌓는다 (같은 작업에 부분수금이 여러 번 와도 각각 1건).
+     allocs = 이 기록이 각 작업에서 받은 금액 — 매출 원본(works)은 건드리지 않고 이 배분으로만 미수를 줄인다. */
+  function misuAddCollection(r, amount, kind, ids, allocs) {
     if (!(amount > 0) || !ids.length) return null;
-    var dup = collections.some(function (cr) {
-      var set = {};
-      (cr.workIds || []).forEach(function (id) { set[id] = true; });
-      return ids.every(function (id) { return set[id]; });
-    });
-    if (dup) return null;
     var ymTxt = /^\d{4}-\d{2}$/.test(String(r.ym || '')) ? String(r.ym).slice(2).replace('-', '.') : String(r.ym || '');
     var label = t(kind === 'full' ? 'misuColFullLabel' : 'misuColPartLabel', { ym: ymTxt });
+    var now = Date.now();
+    collections.forEach(function (cr) { if (cr && num(cr.createdAt) >= now) now = num(cr.createdAt) + 1; });   /* 같은 날 최근 등록이 맨 위(최신순) */
     var rec = {
       id: uid('col'), date: todayYMD(), client: r.clientId, item: label, ym: r.ym,
-      amount: Math.round(amount), kind: kind, workIds: ids.slice(), createdAt: Date.now()
+      amount: Math.round(amount), kind: kind, workIds: ids.slice(),
+      allocs: (allocs || []).map(function (a) { return { id: a.id, amt: Math.round(num(a.amt)) }; }),
+      createdAt: now
     };
     collections.push(rec);
     writeCol(rec);
@@ -9662,15 +9756,28 @@
     var live = works.filter(function (w) { return ids.indexOf(w.id) >= 0; });
     return (live.length && live.every(function (w) { return w.invoice === 'done'; })) ? 'done' : 'before';
   }
-  /* 수금내역에서 수금 기록을 지우면 그 기록이 묶고 있던 작업들을 다시 미수로 돌린다 (되돌리기) */
+  /* 2027-01-02: 수금 기록 1건을 지우면 남은 기록만 다시 계산한다 —
+     남은 수금이 원금액보다 적으면 그 작업은 다시 미수(남은 금액 = 원금액 − 남은 수금 기록), 다 채웠으면 입금완료 유지. 원본 매출 1건은 그대로. */
+  function revertWorksByCols(workIds) {
+    var back = 0;
+    (workIds || []).forEach(function (wid) {
+      var w = works.filter(function (x) { return x.id === wid; })[0];
+      if (!w) return;
+      var rem = amt(w) - colAllocOf(w);
+      if (rem > 0) {
+        if (isPaid(w)) { w.status = 'unpaid'; writeWork(w); }
+        back += rem;
+      } else if (!isPaid(w)) {
+        w.status = 'paid'; writeWork(w);
+      }
+    });
+    return back;
+  }
+  /* 수금내역에서 수금 기록을 지우면 그 기록이 받았던 금액만큼 다시 미수로 돌린다 (되돌리기) */
   function undoMisuCollection(id) {
     var rec = misuRemoveCollection(id);
     if (!rec) return;
-    var back = 0;
-    (rec.workIds || []).forEach(function (wid) {
-      var w = works.filter(function (x) { return x.id === wid; })[0];
-      if (w && isPaid(w)) { w.status = 'unpaid'; writeWork(w); back += amt(w); }
-    });
+    var back = revertWorksByCols(rec.workIds);
     misuPaidFlash = misuPaidFlash.filter(function (f) { return f.colId !== id; });
     wlDelId = null;
     syncAll();
@@ -9690,34 +9797,26 @@
     if (remain > total) { toast(t('misuErrOver')); return; }
     if (remain === total) { collectDraft = null; misuMenuKey = null; renderCollect(); return; }
     if (remain === 0) { collectDraft = null; misuCollectRow(key); return; }
-    var amount = total - remain;   /* 실제 받은 금액 = 기존 미수 − 남은 잔액 */
+    var amount = total - remain;   /* 이번 수금액 = 기존 남은 미수 − 입력한 남은 미수 */
     var left = amount;
-    var paidIds = [];
+    var paidIds = [], allocs = [];
     r.unp.forEach(function (w) {
       if (left <= 0) return;
-      var full = amt(w);
-      if (!(full > 0)) return;
-      if (left >= full) {
+      var rem = remainOf(w);   /* 이 작업의 남은 미수금 */
+      if (!(rem > 0)) return;
+      var take = Math.min(rem, left);
+      allocs.push({ id: w.id, amt: take });
+      if (take >= rem) {
+        /* 남은 미수 전부 받음 → 입금완료 (매출 원본 1건·금액은 그대로, 쪼개지 않는다) */
         w.status = 'paid';
         if (!w.invoice) w.invoice = 'before';
         writeWork(w);
-        paidIds.push(w.id);
-        left -= full;
-      } else {
-        /* 일부 수금: 받은 금액만큼 입금완료로 바꾸고, 남은 잔액은 새 미수 작업으로 만든다 — 합계 1원도 안 틀림 */
-        var rest = full - left;
-        var w2 = {};
-        for (var k in w) w2[k] = w[k];
-        w2.id = uid('wk'); w2.qty = 1; w2.unitPrice = rest; w2.status = 'unpaid'; w2.invoice = 'before';
-        w2.memo = ((w.memo || '').trim() ? w.memo.trim() + ' · ' : '') + t('incRestMemo');
-        w2.order = Date.now(); delete w2.photo;
-        w.qty = 1; w.unitPrice = left; w.status = 'paid'; if (!w.invoice) w.invoice = 'before';
-        writeWork(w); writeWork(w2); works.push(w2);
-        paidIds.push(w.id);
-        left = 0;
       }
+      /* 일부만 받음 → 매출 원본은 손대지 않고, 받은 금액은 수금 기록(allocs)에만 남긴다 */
+      paidIds.push(w.id);
+      left -= take;
     });
-    if (paidIds.length) misuAddCollection(r, amount, 'part', paidIds);
+    if (allocs.length) misuAddCollection(r, amount, 'part', paidIds, allocs);
     collectDraft = null; misuMenuKey = null;
     syncAll();
     toast(t('toastPartCollected', { v: money(amount), r: money(remain) }));
@@ -11831,8 +11930,8 @@
 
   /* 월별 집계 행 (개인별 · 거래처별 공통) */
   function aggSalesRow(name, order, iw) {
-    var p = sum(iw.filter(isPaid).map(amt));
-    var u = sum(iw.filter(function (w) { return !isPaid(w); }).map(amt));
+    var p = sum(iw.map(gotOf));
+    var u = sum(iw.map(remainOf));
     return { name: name, order: order, cnt: iw.length, qtyParts: qtyParts(iw), hrs: sum(iw.map(function (w) { return num(w.qty); })), rev: p + u, paid: p, unpaid: u };
   }
   function driverSalesRows(ym) {
@@ -11981,7 +12080,7 @@
     var b = boundsOf(ym) || { start: ym + '-01', end: ym + '-31' };
     var period = dotDate(b.start) + ' ~ ' + dotDate(b.end);
     var mw = works.filter(function (w) { return monthKeyOf(w.date) === ym; });
-    var total = sum(mw.map(amt)), paid = sum(mw.filter(isPaid).map(amt)), unpaid = total - paid;
+    var total = sum(mw.map(amt)), paid = sum(mw.map(gotOf)), unpaid = total - paid;
     var html = pdfDocOpen(title, monthLabel(ym) + ' · ' + t('appTitle')) + pdfMeta(period) +
       pdfGrand(t('repKpiTotal'), money(total)) +
       pdfTotals([[t('repKpiPaid'), money(paid)], [t('repKpiUnpaid'), money(unpaid), unpaid > 0 ? 'unpaid' : '']]);
@@ -12067,7 +12166,7 @@
     var ym = salesSheetMonth;
     var rows = kind === 'driver' ? driverSalesRows(ym) : clientSalesRows(ym);
     var mw = works.filter(function (w) { return monthKeyOf(w.date) === ym; });
-    var total = sum(mw.map(amt)), paid = sum(mw.filter(isPaid).map(amt)), unpaid = total - paid;
+    var total = sum(mw.map(amt)), paid = sum(mw.map(gotOf)), unpaid = total - paid;
     var monthQtyTxt = qtyText(mw);
     mTitle.textContent = monthLabel(ym) + ' · ' + t(sheetTitleKey(kind));
     var card = h('section', { class: 'ssm-table-card', 'data-kind': kind, 'data-month': ym });
@@ -12950,9 +13049,60 @@
   /* ============================================================
      init
      ============================================================ */
+  /* ============================================================
+     2027-01-02: 데이터 초기화(포맷) — 2단계 확인을 거쳐 fieldLedger:* 저장 키 + IndexedDB 사진을 비우고 새로고침.
+     trialStartedAt 같은 앱 메타는 유지 / 취소하면 아무것도 지우지 않는다.
+     ============================================================ */
+  var resetStep = 0;
+  function paintResetSheet() {
+    var step2 = resetStep === 2;
+    $('#resetMsg1').hidden = step2;
+    $('#resetMsg2').hidden = !step2;
+    $('#resetCount').textContent = t('resetCount', { w: works.length, e: exps.length, c: clients.length, k: collections.length, s: scans.length });
+    var nx = $('#resetNext');
+    nx.textContent = step2 ? t('resetDo') : t('resetNext');
+    nx.classList.toggle('danger', step2);
+    nx.classList.toggle('key', !step2);
+    nx.setAttribute('data-step', String(resetStep));
+  }
+  function openResetSheet() { resetStep = 1; paintResetSheet(); openSheet($('#sheetReset')); }
+  function closeResetSheet() { resetStep = 0; closeSheet($('#sheetReset')); }
+  function resetLedgerNow() {
+    try {
+      var del = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(PFX) === 0) del.push(k);
+      }
+      del.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+    var go = function () { try { location.reload(); } catch (e) {} };
+    try {
+      if (window.indexedDB) {
+        var rq = indexedDB.open(IMG_DB, 1);
+        rq.onupgradeneeded = function () { try { var d0 = rq.result; if (!d0.objectStoreNames.contains(IMG_ST)) d0.createObjectStore(IMG_ST); } catch (e) {} };
+        rq.onsuccess = function () {
+          try {
+            var db = rq.result;
+            var tx = db.transaction(IMG_ST, 'readwrite');
+            tx.objectStore(IMG_ST).clear();
+            tx.oncomplete = function () { try { db.close(); } catch (e) {} go(); };
+            tx.onerror = function () { try { db.close(); } catch (e) {} go(); };
+          } catch (e) { go(); }
+        };
+        rq.onerror = function () { go(); };
+        rq.onblocked = function () { go(); };
+        return;
+      }
+    } catch (e) {}
+    go();
+  }
+
   function init() {
     loadAll();
     purgeLegacySamples();
+    try { mergeLegacyPartialSplits(); } catch (eMerge) {}
     migrateDrivers();
     migrateScanUnits();
     scanReview = loadScanReview();
@@ -12983,6 +13133,14 @@
     $('#tile-support').addEventListener('click', function () { showView('support'); });
     $('#tile-settings').addEventListener('click', function () { showView('settings'); });
     $('#backBtn').addEventListener('click', function () { if (!navBack()) showView('home'); });
+    /* 2027-01-02: 데이터 초기화(포맷) — 1단계 경고 → 2단계 '초기화' 확인 */
+    $('#resetOpenBtn').addEventListener('click', openResetSheet);
+    $('#resetClose').addEventListener('click', closeResetSheet);
+    $('#resetCancel').addEventListener('click', closeResetSheet);
+    $('#resetNext').addEventListener('click', function () {
+      if (resetStep === 1) { resetStep = 2; paintResetSheet(); return; }
+      if (resetStep === 2) resetLedgerNow();
+    });
 
     // 스캔·증빙 보관: 카테고리 · 촬영/갤러리 즉시 저장 · 메모 한 줄 · PDF 저장
     $$('#scanCats .scan-cat').forEach(function (b) {
@@ -13393,7 +13551,10 @@
       salesColwState: function () { return { mode: salesColwMode, sel: salesColwSel, draft: _salesColWDraft }; },
       salesRowH: function () { return salesRowHLoad(); },
       salesRowhState: function () { return { draft: _salesRowHDraft, active: salesRowHActive() }; },
-      incSet: function () { return incSet; }
+      incSet: function () { return incSet; },
+      collections: function () { return collections; },
+      remainOf: remainOf, gotOf: gotOf,
+      misuGroups: function () { return misuClientModel(); }
     };
 
     if (shouldLock()) showLock(false);

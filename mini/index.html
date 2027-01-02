@@ -1078,7 +1078,7 @@
   .pyr-staff:active { transform: scale(.96); background: rgb(255 255 255 / .16); }
   .pyr-staff .pyr-staff-l { font-size: 13.5px; font-weight: 700; color: #E8D9FF; }
   .pyr-staff b { font-size: 16px; font-weight: 900; color: #F3D48A; }
-  /* 2027-01-02: [사원수] 바로 위 [업종: 건설기계] 단추 — 누르면 업종 선택 시트(7가지 + 직접 입력) */
+  /* 2027-01-02: [사원수] 바로 위 [업종: 건설기계] 단추 — 누르면 업종 선택 시트(6개 분류 40종 + 검색 + 직접 입력) */
   .pyr-job { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-height: 44px; margin-top: 6px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(232 192 106 / .45); background: rgb(255 255 255 / .06); color: #F3E9FF; font-family: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; }
   .pyr-job:active { transform: scale(.96); background: rgb(255 255 255 / .16); }
   .pyr-job .pyr-job-l { font-size: 13.5px; font-weight: 700; color: #D9CBFF; }
@@ -1095,12 +1095,19 @@
   .staff-cnt-max { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
   .staff-names { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-height: 44vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .staff-names .fld { min-width: 0; }
-  /* 2027-01-02: 업종 선택 sheet — 기본 7가지 + 직접 입력 */
-  .jobtype-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .jobtype-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer; }
+  /* 2027-01-02: 업종 선택 sheet — 6개 분류 40종(기존 7종 포함) · 검색 1줄 · 직접 입력 */
+  .jobtype-first { margin: 0; padding: 11px 13px; border-radius: 12px; background: #EEF3FA; color: #13304D; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .jobtype-search { min-height: 46px; }
+  .jobtype-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-height: min(39vh, 330px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 2px 2px 0; }
+  .jobtype-first[hidden] ~ .jobtype-opts { max-height: min(46vh, 420px); }
+  .jobtype-grp { margin-top: 6px; padding: 4px 4px 0; font-size: 13px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
+  .jobtype-grp:first-child { margin-top: 0; }
+  .jobtype-empty { margin: 4px 0; padding: 16px 12px; border-radius: 12px; background: var(--fill); font-size: 14px; font-weight: 700; color: var(--quiet); text-align: center; line-height: 1.45; }
+  .jobtype-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px; padding: 6px 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 17px; font-weight: 800; line-height: 1.25; text-align: left; cursor: pointer; }
+  .jobtype-opt-t { flex: 1 1 auto; min-width: 0; }
   .jobtype-opt:active { transform: scale(.98); }
   .jobtype-opt.is-on { border-color: #1E3A5F; background: #EEF3FA; color: #13304D; }
-  @media (prefers-color-scheme: dark) { .jobtype-opt.is-on { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } .staff-cnt-btn { border-color: #6BA4FF; color: #FFFFFF; } .staff-cnt-btn:active { background: #1B2A3D; } }
+  @media (prefers-color-scheme: dark) { .jobtype-opt.is-on { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } .jobtype-first { background: #1B2A3D; color: #E6F0FF; } .staff-cnt-btn { border-color: #6BA4FF; color: #FFFFFF; } .staff-cnt-btn:active { background: #1B2A3D; } }
   /* 2027-01-02: 홈 [회사통합 | 개인별 | 균등분할] — 회사 운영 방식(분배구조) 3택1, 선택은 골드로 강조 */
   .pyr-dist { display: flex; align-items: stretch; justify-content: center; gap: 5px; width: 100%; max-width: 318px; margin-top: 8px; padding: 4px; border-radius: 14px; background: rgb(8 3 26 / .30); border: 1px solid rgb(232 192 106 / .30); box-sizing: border-box; }
   .pyr-dist-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: transparent; color: #D9CBFF; font-family: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform 120ms ease-out, background-color 120ms ease-out; }
@@ -1629,17 +1636,18 @@
   .vault-status { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
   .vault-status[hidden] { display: none; }
   /* 2027-01-01: 지원서류 종류 메뉴 — 큼직한 버튼(누르면 그 종류가 태그된 새 행이 인라인 입력모드로 열린다) */
-  .sup-cats { gap: 8px; }
-  .sup-cats .chip { min-height: 52px; padding: 0 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--tbl-line); align-items: center; }
-  .sup-cats .chip b { font-size: 15px; font-weight: 800; }
+  .sup-cats { gap: 8px; align-items: flex-start; }
+  /* 2027-01-02b: 지원서류 카테고리 칩 — 슬림(40px)·글씨 정가운데(세로·가로)·긴 이름도 한 줄에 */
+  .sup-cats .chip { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; height: auto; min-height: 40px; padding: 8px 14px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--tbl-line); line-height: 1.2; text-align: center; }
+  .sup-cats .chip b { font-size: 15px; font-weight: 800; line-height: 1.2; text-align: center; }
   .sup-cats .chip.on { background: var(--key); color: var(--on-key); border-color: var(--key); }
   .sup-cats .chip-add { border: 1.5px dashed var(--faint); background: transparent; }
   /* 2027-01-02: 지원서류 목록 단추 편집 — [편집] 토글·인라인 이름 입력·× 삭제 */
   .sup-chip { position: relative; display: inline-flex; align-items: stretch; max-width: 100%; min-width: 0; }
   .sup-cats .sup-chip .chip { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-  .sup-cats .sup-chip .chip-del { flex: none; min-width: 44px; min-height: 52px; margin: 0; padding: 0; border: 1.5px solid var(--danger-text); border-left: 0; border-radius: 0 14px 14px 0; background: var(--card); color: var(--danger-text); font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; font-family: inherit; }
+  .sup-cats .sup-chip .chip-del { flex: none; min-width: 40px; min-height: 40px; margin: 0; padding: 0; border: 1.5px solid var(--danger-text); border-left: 0; border-radius: 0 12px 12px 0; background: var(--card); color: var(--danger-text); font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; font-family: inherit; }
   .sup-cats .sup-chip .chip-del:active { transform: scale(.96); background: var(--fill); }
-  .sup-cats .sup-chip-in { min-height: 52px; width: 196px; max-width: 100%; padding: 0 14px; border: 2px solid var(--key); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 800; }
+  .sup-cats .sup-chip-in { min-height: 40px; width: 196px; max-width: 100%; padding: 0 14px; border: 2px solid var(--key); border-radius: 12px; background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 800; }
   .sup-cats .sup-chip-in:focus { outline: none; box-shadow: 0 0 0 3px rgb(37 99 235 / .22); }
   .sup-cats .chip-toggle { border: 1.5px solid var(--key); background: transparent; }
   .sup-cats .chip-toggle b { color: var(--key); }
@@ -3041,7 +3049,7 @@
   </div>
 </div>
 
-<!-- ===== 홈 [업종: ○○] → 업종 선택 sheet (건설기계 · 일반화물 · 덤프 · 레미콘 · 프리랜서 · 창고업 · 식품도매업 + 직접 입력) ===== -->
+<!-- ===== 홈 [업종: ○○] → 업종 선택 sheet (6개 분류 40종 — 기존 7종 건설기계·일반화물·덤프·레미콘·프리랜서·창고업·식품도매업 포함 + 검색 + 직접 입력) ===== -->
 <div class="backdrop" id="sheetJobType" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jtTitle">
     <div class="sheet-head">
@@ -3049,6 +3057,8 @@
       <button type="button" class="icon-btn" id="jtClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="form-stack">
+      <p class="jobtype-first" id="jtFirst" data-i18n="jobTypeFirst" hidden>처음이시네요! 회사에 맞는 업종을 고르고 아래 [확인]을 눌러 주세요. 홈 [업종] 단추에서 언제든 바꿀 수 있어요.</p>
+      <input class="input jobtype-search" id="jtSearch" type="search" data-i18n-ph="jobTypeSearchPh" data-i18n-al="jobTypeSearchPh" placeholder="업종 찾기 (예: 목수)" maxlength="30" autocomplete="off" aria-label="업종 찾기">
       <div class="jobtype-opts" id="jtOpts" role="radiogroup" aria-label="업종"></div>
       <label class="fld"><span class="fld-l" data-i18n="jobTypeCustomL">직접 입력</span><input class="input" id="jtCustom" data-i18n-ph="jobTypeCustomPh" data-i18n-al="jobTypeCustomPh" placeholder="직접 입력 (예: 소방설비)" maxlength="20" autocomplete="off"></label>
       <p class="hint" data-i18n="jobTypeHint">고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.</p>
@@ -3661,11 +3671,14 @@
   var I18N = {
     ko: {
       badge: '건설장비', appTitle: '우리회사현황판 미니', langLabel: '언어', unit: '원', jobLabel: '업종',
-      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 30명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 요금 안내', staffMaxMsg: '5인 이하: 월 3만 원 · 6명 이상: 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)', staffMaxCompany: '6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.', staffMaxInfoBtn: '요금 안내', staffMaxOk: '확인', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업', homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원', backHome: '현황판', setTitle: '설정',
+      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 30명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 요금 안내', staffMaxMsg: '5인 이하: 월 3만 원 · 6명 이상: 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)', staffMaxCompany: '6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.', staffMaxInfoBtn: '요금 안내', staffMaxOk: '확인', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업',
+      ctBuild: '건설업', ctCarpenter: '목수', ctElecWork: '전기공사', ctInterior: '인테리어·리모델링', ctElectric: '전기·설비·배관', ctClean: '청소·방역·철거', ctGarden: '조경·벌초', ctTrans: '운수·용달·택배', ctManpower: '인력관리', ctBroker: '공인중개사', ctSales: '영업직', ctInsurance: '보험·금융설계', ctLegal: '법무·세무·노무', ctConsult: '컨설팅·마케팅', ctFarm: '농사업', ctOrchard: '과수·원예', ctLivestock: '축산·낙농', ctFishery: '수산·양식', ctRestaurant: '식당·음식점', ctCafe: '카페·베이커리', ctBeauty: '미용실·네일·에스테틱', ctLaundry: '세탁소·수선', ctLodging: '숙박·펜션', ctMart: '편의점·마트', ctRetail: '도소매·온라인쇼핑', ctFactory: '제조·공장', ctAuto: '자동차정비·카센터', ctFranchise: '프랜차이즈·가맹점', ctAcademy: '학원·교습소', ctFitness: '헬스·PT·필라테스', ctClinic: '병의원·한의원·약국', ctStudio: '사진·영상·스튜디오', ctPet: '반려동물·펫샵',
+      jgBuild: '건설·물류·현장', jgBiz: '부동산·영업·전문직', jgFarm: '농수축산', jgStore: '외식·숙박·매장', jgMaking: '유통·제조·정비', jgEdu: '교육·건강·창작', jobTypeSearchPh: '업종 찾기 (예: 목수)', jobTypeNoRes: '찾는 업종이 없어요 — 아래 직접 입력에 적어 주세요.', jobTypeFirst: '처음이시네요! 회사에 맞는 업종을 고르고 아래 [확인]을 눌러 주세요. 홈 [업종] 단추에서 언제든 바꿀 수 있어요.', jobTypeOk: '확인',
+      homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원', backHome: '현황판', setTitle: '설정',
       tileWorkVal: '{n}건 · 매출 {v}', tileUnpaidVal: '미수 {v}', tileExpenseVal: '지출 {v}', tileStmtVal: '보관 {n}건 · PDF/문자',
       tileWorkCap: '한 줄 입력 · 매출 확인', tileCollectCap: '거래처별 미수 · 입금 체크', tileExpenseCap: '주유 · 수리 · 식대 기록', tileStmtCap: 'PDF · 문자 이미지 공유',
-      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 5종 · 기사/거래처 추가 · 4개국어 · 10일 무료 · 친구 소개 시 10일 연장',
-      setJobTitle: '업종 선택', setJobSub: '업종에 맞춰 품목·단위·지출 항목이 바뀌어요. (5종)', setTeamTitle: '기사 · 거래처', setTeamSub: '추가하면 매출과 수입에서 바로 골라 쓸 수 있어요.', setDriversL: '기사', setClientsL: '거래처',
+      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 40종 · 기사/거래처 추가 · 4개국어 · 10일 무료 · 친구 소개 시 10일 연장',
+      setJobTitle: '업종 선택', setJobSub: '업종에 맞춰 품목·단위·지출 항목이 바뀌어요. (40종)', setTeamTitle: '기사 · 거래처', setTeamSub: '추가하면 매출과 수입에서 바로 골라 쓸 수 있어요.', setDriversL: '기사', setClientsL: '거래처',
       jobEquip: '건설장비', jobCargo: '용달·화물', jobFix: '설비·출장수리', jobClean: '청소·현장시공', jobGeneral: '일반 개인사업자',
       jbEquip: '건설장비', jbCargo: '용달·화물', jbFix: '설비·수리', jbClean: '현장·시공', jbGeneral: '사업장부',
       jtEquip: '우리회사현황판 미니', jtCargo: '우리회사현황판 미니', jtFix: '우리회사현황판 미니', jtClean: '우리회사현황판 미니', jtGeneral: '우리회사현황판 미니',
@@ -3933,11 +3946,14 @@
     },
     en: {
       badge: 'EQUIP', appTitle: 'My Company Board Mini', langLabel: 'Language', unit: 'KRW', jobLabel: 'Trade',
-      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 30', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff pricing', staffMaxMsg: 'Up to 5 staff: ₩30,000/month · 6 or more: +₩10,000 per extra person over 5 (6 staff ₩40,000 · 7 staff ₩50,000)', staffMaxCompany: 'With 6 or more staff you keep using this one app — you can add and save up to 30 staff.', staffMaxInfoBtn: 'Pricing guide', staffMaxOk: 'OK', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale', homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 10 days free · +10 days when you refer a friend · Up to 5 staff ₩30,000/mo · +₩10,000 per extra person', backHome: 'Board', setTitle: 'Settings',
+      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 30', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff pricing', staffMaxMsg: 'Up to 5 staff: ₩30,000/month · 6 or more: +₩10,000 per extra person over 5 (6 staff ₩40,000 · 7 staff ₩50,000)', staffMaxCompany: 'With 6 or more staff you keep using this one app — you can add and save up to 30 staff.', staffMaxInfoBtn: 'Pricing guide', staffMaxOk: 'OK', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale',
+      ctBuild: 'Construction', ctCarpenter: 'Carpentry', ctElecWork: 'Electrical works', ctInterior: 'Interior · remodeling', ctElectric: 'Electrical · plumbing', ctClean: 'Cleaning · pest control · demolition', ctGarden: 'Landscaping · brush clearing', ctTrans: 'Transport · delivery · courier', ctManpower: 'Manpower · staffing', ctBroker: 'Real estate agent', ctSales: 'Sales', ctInsurance: 'Insurance · financial planning', ctLegal: 'Legal · tax · labor', ctConsult: 'Consulting · marketing', ctFarm: 'Farming', ctOrchard: 'Orchard · horticulture', ctLivestock: 'Livestock · dairy', ctFishery: 'Fishery · aquaculture', ctRestaurant: 'Restaurant', ctCafe: 'Cafe · bakery', ctBeauty: 'Hair salon · nails · esthetics', ctLaundry: 'Laundry · alterations', ctLodging: 'Lodging · pension', ctMart: 'Convenience store · mart', ctRetail: 'Wholesale & retail · online shop', ctFactory: 'Manufacturing · factory', ctAuto: 'Auto repair · service shop', ctFranchise: 'Franchise · branch', ctAcademy: 'Academy · tutoring', ctFitness: 'Gym · PT · pilates', ctClinic: 'Clinic · hospital · pharmacy', ctStudio: 'Photo · video studio', ctPet: 'Pet care · pet shop',
+      jgBuild: 'Construction · logistics · field work', jgBiz: 'Real estate · sales · professions', jgFarm: 'Farm · livestock · fishery', jgStore: 'Dining · lodging · shops', jgMaking: 'Trade · manufacturing · repair', jgEdu: 'Education · health · creative', jobTypeSearchPh: 'Search trades (e.g. carpenter)', jobTypeNoRes: 'No matching trade — type it in Custom below.', jobTypeFirst: 'Welcome! Pick the trade that fits your business and tap [OK] below. You can change it anytime from the Home [Trade] button.', jobTypeOk: 'OK',
+      homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 10 days free · +10 days when you refer a friend · Up to 5 staff ₩30,000/mo · +₩10,000 per extra person', backHome: 'Board', setTitle: 'Settings',
       tileWorkVal: '{n} jobs · {v}', tileUnpaidVal: 'Unpaid {v}', tileExpenseVal: 'Spent {v}', tileStmtVal: 'Saved {n} · PDF/text',
       tileWorkCap: 'One-line entry · check sales', tileCollectCap: 'Unpaid by client · mark paid', tileExpenseCap: 'Fuel · repair · meals', tileStmtCap: 'Share PDF · text image',
-      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '5 trades · add drivers/clients · 4 languages · 10 days free · +10 days when you refer a friend',
-      setJobTitle: 'Choose your trade', setJobSub: 'Item, unit and expense labels change to match your trade. (5 presets)', setTeamTitle: 'Drivers · Clients', setTeamSub: 'Added people appear right away in job logs and payments.', setDriversL: 'Drivers', setClientsL: 'Clients',
+      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '40 trades · add drivers/clients · 4 languages · 10 days free · +10 days when you refer a friend',
+      setJobTitle: 'Choose your trade', setJobSub: 'Item, unit and expense labels change to match your trade. (40 trades)', setTeamTitle: 'Drivers · Clients', setTeamSub: 'Added people appear right away in job logs and payments.', setDriversL: 'Drivers', setClientsL: 'Clients',
       jobEquip: 'Construction Equipment', jobCargo: 'Delivery · Freight', jobFix: 'Facility Repair', jobClean: 'Cleaning · Site Work', jobGeneral: 'General Business',
       jbEquip: 'EQUIP', jbCargo: 'FREIGHT', jbFix: 'REPAIR', jbClean: 'SITE WORK', jbGeneral: 'LEDGER',
       jtEquip: 'My Company Board Mini', jtCargo: 'My Company Board Mini', jtFix: 'My Company Board Mini', jtClean: 'My Company Board Mini', jtGeneral: 'My Company Board Mini',
@@ -4202,11 +4218,14 @@
     },
     zh: {
       badge: '工程机械', appTitle: '我们公司看板 迷你版', langLabel: '语言', unit: '韩元', jobLabel: '行业',
-      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多30名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数资费说明', staffMaxMsg: '5人以下：每月3万韩元 · 6人以上：超过5人每多1人加1万韩元（6人4万韩元 · 7人5万韩元）', staffMaxCompany: '6人以上也照样用这一个应用——最多可添加·保存30名员工。', staffMaxInfoBtn: '资费说明', staffMaxOk: '确认', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业', homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 免费10天 · 推荐朋友再延长10天 · 5人以下每月3万韩元 · 每多1人加1万韩元', backHome: '看板', setTitle: '设置',
+      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多30名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数资费说明', staffMaxMsg: '5人以下：每月3万韩元 · 6人以上：超过5人每多1人加1万韩元（6人4万韩元 · 7人5万韩元）', staffMaxCompany: '6人以上也照样用这一个应用——最多可添加·保存30名员工。', staffMaxInfoBtn: '资费说明', staffMaxOk: '确认', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业',
+      ctBuild: '建筑业', ctCarpenter: '木工', ctElecWork: '电气工程', ctInterior: '室内装修·翻新', ctElectric: '电气·设备·管道', ctClean: '清洁·防疫·拆除', ctGarden: '园林绿化·除草', ctTrans: '运输·货运·快递', ctManpower: '人力管理·劳务', ctBroker: '房地产经纪人', ctSales: '销售员', ctInsurance: '保险·理财规划', ctLegal: '法务·税务·劳务', ctConsult: '咨询·营销', ctFarm: '农业', ctOrchard: '果树·园艺', ctLivestock: '畜牧·乳业', ctFishery: '水产·养殖', ctRestaurant: '餐厅·餐饮', ctCafe: '咖啡厅·烘焙', ctBeauty: '美发·美甲·美容', ctLaundry: '洗衣·修补', ctLodging: '住宿·民宿', ctMart: '便利店·超市', ctRetail: '批发零售·网店', ctFactory: '制造·工厂', ctAuto: '汽车维修·修理厂', ctFranchise: '连锁加盟·加盟店', ctAcademy: '学院·补习班', ctFitness: '健身·私教·普拉提', ctClinic: '医院·诊所·药房', ctStudio: '摄影·摄像工作室', ctPet: '宠物·宠物店',
+      jgBuild: '建筑·物流·现场', jgBiz: '房地产·销售·专业职', jgFarm: '农畜水产', jgStore: '餐饮·住宿·门店', jgMaking: '流通·制造·维修', jgEdu: '教育·健康·创作', jobTypeSearchPh: '搜索行业（例：木工）', jobTypeNoRes: '没有匹配的行业 — 请在下方直接输入。', jobTypeFirst: '欢迎！请选择适合您公司的行业，再点击下方[确认]。所选行业可随时在首页[行业]按钮中更改。', jobTypeOk: '确认',
+      homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 免费10天 · 推荐朋友再延长10天 · 5人以下每月3万韩元 · 每多1人加1万韩元', backHome: '看板', setTitle: '设置',
       tileWorkVal: '{n}件 · 销售额 {v}', tileUnpaidVal: '未收 {v}', tileExpenseVal: '支出 {v}', tileStmtVal: '已存 {n}件 · PDF/短信',
       tileWorkCap: '一行输入 · 查看销售', tileCollectCap: '按客户未收 · 入账勾选', tileExpenseCap: '加油 · 维修 · 餐费', tileStmtCap: '分享PDF · 短信图片',
-      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '5种行业 · 添加司机/客户 · 4种语言 · 免费10天 · 推荐朋友再延长10天',
-      setJobTitle: '选择行业', setJobSub: '项目·单位·支出项目会随行业变化。（5种）', setTeamTitle: '司机 · 客户', setTeamSub: '添加后可在工作日志和收款中直接选择。', setDriversL: '司机', setClientsL: '客户',
+      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '40种行业 · 添加司机/客户 · 4种语言 · 免费10天 · 推荐朋友再延长10天',
+      setJobTitle: '选择行业', setJobSub: '项目·单位·支出项目会随行业变化。（40种）', setTeamTitle: '司机 · 客户', setTeamSub: '添加后可在工作日志和收款中直接选择。', setDriversL: '司机', setClientsL: '客户',
       jobEquip: '工程机械', jobCargo: '货运·物流', jobFix: '设备·上门维修', jobClean: '清洁·现场施工', jobGeneral: '一般个体商户',
       jbEquip: '工程机械', jbCargo: '货运', jbFix: '设备维修', jbClean: '现场施工', jbGeneral: '营业账簿',
       jtEquip: '我们公司看板 迷你版', jtCargo: '我们公司看板 迷你版', jtFix: '我们公司看板 迷你版', jtClean: '我们公司看板 迷你版', jtGeneral: '我们公司看板 迷你版',
@@ -4471,11 +4490,14 @@
     },
     ja: {
       badge: '建設機械', appTitle: 'わが社ダッシュボード ミニ', langLabel: '言語', unit: 'ウォン', jobLabel: '業種',
-      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大30名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数の料金案内', staffMaxMsg: '5名以下：月3万ウォン · 6名以上：5名を超えた分1名ごとに+1万ウォン（6名 4万ウォン · 7名 5万ウォン）', staffMaxCompany: '6名以上もこのアプリひとつでそのまま使えます。社員数は30名まで追加・保存できます。', staffMaxInfoBtn: '料金案内', staffMaxOk: '確認', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業', homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・10日間無料・友だち紹介で10日延長・5名以下 月3万ウォン・1名増ごとに+1万ウォン', backHome: 'ボード', setTitle: '設定',
+      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大30名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数の料金案内', staffMaxMsg: '5名以下：月3万ウォン · 6名以上：5名を超えた分1名ごとに+1万ウォン（6名 4万ウォン · 7名 5万ウォン）', staffMaxCompany: '6名以上もこのアプリひとつでそのまま使えます。社員数は30名まで追加・保存できます。', staffMaxInfoBtn: '料金案内', staffMaxOk: '確認', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業',
+      ctBuild: '建設業', ctCarpenter: '大工', ctElecWork: '電気工事', ctInterior: 'インテリア・リフォーム', ctElectric: '電気・設備・配管', ctClean: '清掃・防除・解体', ctGarden: '造園・草刈り', ctTrans: '運輸・運送・宅配', ctManpower: '人材管理・スタッフ派遣', ctBroker: '宅地建物取引士', ctSales: '営業職', ctInsurance: '保険・ファイナンシャルプランニング', ctLegal: '法務・税務・労務', ctConsult: 'コンサルティング・マーケティング', ctFarm: '農業', ctOrchard: '果樹・園芸', ctLivestock: '畜産・酪農', ctFishery: '水産・養殖', ctRestaurant: '飲食店・レストラン', ctCafe: 'カフェ・ベーカリー', ctBeauty: '美容室・ネイル・エステ', ctLaundry: 'クリーニング・修理', ctLodging: '宿泊・ペンション', ctMart: 'コンビニ・スーパー', ctRetail: '卸売小売・ネット通販', ctFactory: '製造・工場', ctAuto: '自動車整備・カーセンター', ctFranchise: 'フランチャイズ・加盟店', ctAcademy: '塾・教室', ctFitness: 'ジム・PT・ピラティス', ctClinic: '病院・クリニック・薬局', ctStudio: '写真・映像スタジオ', ctPet: 'ペット・ペットショップ',
+      jgBuild: '建設・物流・現場', jgBiz: '不動産・営業・専門職', jgFarm: '農林水産・畜産', jgStore: '外食・宿泊・店舗', jgMaking: '流通・製造・整備', jgEdu: '教育・健康・創作', jobTypeSearchPh: '業種を検索（例：大工）', jobTypeNoRes: '該当する業種がありません — 下の直接入力にご記入ください。', jobTypeFirst: 'ようこそ！会社に合う業種を選び、下の[確認]を押してください。選んだ業種はホーム[業種]ボタンからいつでも変更できます。', jobTypeOk: '確認',
+      homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・10日間無料・友だち紹介で10日延長・5名以下 月3万ウォン・1名増ごとに+1万ウォン', backHome: 'ボード', setTitle: '設定',
       tileWorkVal: '{n}件・売上 {v}', tileUnpaidVal: '未収 {v}', tileExpenseVal: '経費 {v}', tileStmtVal: '保存 {n}件・PDF/文字',
       tileWorkCap: '一行入力・売上確認', tileCollectCap: '取引先別の未収・入金チェック', tileExpenseCap: '燃料・修理・食事代', tileStmtCap: 'PDF・文字用画像を共有',
-      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種5種・ドライバー/取引先追加・4言語・10日間無料・友だち紹介で10日延長',
-      setJobTitle: '業種を選択', setJobSub: '品目・単位・支出項目が業種に合わせて変わります。（5種）', setTeamTitle: 'ドライバー・取引先', setTeamSub: '追加すると作業日誌や入金ですぐ選べます。', setDriversL: 'ドライバー', setClientsL: '取引先',
+      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種40種・ドライバー/取引先追加・4言語・10日間無料・友だち紹介で10日延長',
+      setJobTitle: '業種を選択', setJobSub: '品目・単位・支出項目が業種に合わせて変わります。（40種）', setTeamTitle: 'ドライバー・取引先', setTeamSub: '追加すると作業日誌や入金ですぐ選べます。', setDriversL: 'ドライバー', setClientsL: '取引先',
       jobEquip: '建設機械', jobCargo: '運送・貨物', jobFix: '設備・出張修理', jobClean: '清掃・現場施工', jobGeneral: '一般個人事業者',
       jbEquip: '建設機械', jbCargo: '運送', jbFix: '設備修理', jbClean: '現場施工', jbGeneral: '事業帳簿',
       jtEquip: 'わが社ダッシュボード ミニ', jtCargo: 'わが社ダッシュボード ミニ', jtFix: 'わが社ダッシュボード ミニ', jtClean: 'わが社ダッシュボード ミニ', jtGeneral: 'わが社ダッシュボード ミニ',
@@ -12884,18 +12906,63 @@
 
   /* ============================================================
      2027-01-02: 홈 회사구조 카드 [업종: ○○] — 업종 선택 시트
-     기본 7가지(건설기계·일반화물·덤프·레미콘·프리랜서·창고업·식품도매업) + 직접 입력
+     6개 분류 40종(기존 7종 건설기계·일반화물·덤프·레미콘·프리랜서·창고업·식품도매업 그대로 포함) + 직접 입력
      - 저장: fieldLedger:companyType (영구) · 홈 [업종] 단추와 상단 업종 배지(#jobBadge)에 같은 값이 보인다
-     - 기본 7가지 중 하나를 고르면 기존 업종 프리셋(품목·단위·지출 항목)도 함께 맞춘다
+     - 기존 7종 중 하나를 고르면 기존 업종 프리셋(품목·단위·지출 항목)도 함께 맞춘다
+     - 2027-01-02b: 상단 검색 1줄로 업종을 찾고 · 업종이 아직 없으면 첫 화면에서 이 시트가 먼저 열린다
      ============================================================ */
   var K_CTYPE = PFX + 'companyType';
-  var CT_OPTIONS = ['ctEquip', 'ctCargo', 'ctDump', 'ctMixer', 'ctFree', 'ctWarehouse', 'ctFood'];
-  var CT_JOBMAP = { ctEquip: 'equip', ctCargo: 'cargo', ctDump: 'cargo', ctMixer: 'equip', ctFree: 'general', ctWarehouse: 'general', ctFood: 'general' };
+  var CT_GROUPS = [
+    { title: 'jgBuild', keys: ['ctEquip', 'ctCargo', 'ctDump', 'ctMixer', 'ctBuild', 'ctCarpenter', 'ctElecWork', 'ctInterior', 'ctElectric', 'ctClean', 'ctGarden', 'ctTrans', 'ctWarehouse', 'ctManpower'] },
+    { title: 'jgBiz', keys: ['ctBroker', 'ctSales', 'ctInsurance', 'ctLegal', 'ctConsult', 'ctFree'] },
+    { title: 'jgFarm', keys: ['ctFarm', 'ctOrchard', 'ctLivestock', 'ctFishery'] },
+    { title: 'jgStore', keys: ['ctRestaurant', 'ctCafe', 'ctBeauty', 'ctLaundry', 'ctLodging', 'ctMart'] },
+    { title: 'jgMaking', keys: ['ctFood', 'ctRetail', 'ctFactory', 'ctAuto', 'ctFranchise'] },
+    { title: 'jgEdu', keys: ['ctAcademy', 'ctFitness', 'ctClinic', 'ctStudio', 'ctPet'] }
+  ];
+  var CT_OPTIONS = [];
+  CT_GROUPS.forEach(function (g) { g.keys.forEach(function (k) { CT_OPTIONS.push(k); }); });
+  /* 2027-01-02c: 업종마다 품목·단위·지출 항목 프리셋(JOBS)을 하나씩 연결 — 기존 7종 연결은 그대로 두고 나머지 업종도 가까운 프리셋으로 */
+  var CT_JOBMAP = {
+    ctEquip: 'equip', ctCargo: 'cargo', ctDump: 'cargo', ctMixer: 'equip',
+    ctBuild: 'clean', ctCarpenter: 'clean', ctElecWork: 'fix', ctInterior: 'clean', ctElectric: 'fix', ctClean: 'clean', ctGarden: 'clean', ctTrans: 'cargo', ctWarehouse: 'general', ctManpower: 'general',
+    ctBroker: 'general', ctSales: 'general', ctInsurance: 'general', ctLegal: 'general', ctConsult: 'general', ctFree: 'general',
+    ctFarm: 'general', ctOrchard: 'general', ctLivestock: 'general', ctFishery: 'general',
+    ctRestaurant: 'general', ctCafe: 'general', ctBeauty: 'general', ctLaundry: 'general', ctLodging: 'general', ctMart: 'general',
+    ctFood: 'general', ctRetail: 'general', ctFactory: 'general', ctAuto: 'fix', ctFranchise: 'general',
+    ctAcademy: 'general', ctFitness: 'general', ctClinic: 'general', ctStudio: 'general', ctPet: 'general'
+  };
+  var CT_LANGS = ['ko', 'en', 'zh', 'ja'];
   var jobPick = '';
+  var jobFilter = '';
+  var jobFirstMode = false;   /* 2027-01-02b: 첫 실행(업종 미선택) 자동 열림 — 아래 단추 글씨를 [확인]으로 */
   function companyTypeSaved() { var v = ''; try { v = String(localStorage.getItem(K_CTYPE) || '').trim(); } catch (e) {} return v; }
+  function ctNorm(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  /* 업종 이름(어느 언어로 저장됐든) → 목록의 키. 목록에 없는 직접 입력 이름이면 '' */
+  function ctKeyOfLabel(nm) {
+    if (!nm) return '';
+    var i, j, k, d;
+    for (i = 0; i < CT_OPTIONS.length; i++) {
+      k = CT_OPTIONS[i];
+      for (j = 0; j < CT_LANGS.length; j++) {
+        d = I18N[CT_LANGS[j]];
+        if (d && d[k] === nm) return k;
+      }
+    }
+    return '';
+  }
+  function ctHitFilter(k, q) {
+    if (!q) return true;
+    var j, d;
+    for (j = 0; j < CT_LANGS.length; j++) {
+      d = I18N[CT_LANGS[j]];
+      if (d && ctNorm(d[k]).indexOf(q) >= 0) return true;
+    }
+    return false;
+  }
   function companyTypeLabel() {
     var s = companyTypeSaved();
-    if (s) return s;
+    if (s) { var sk = ctKeyOfLabel(s); return sk ? t(sk) : s; }
     if (jobType === 'equip') return t('ctEquip');
     if (jobType === 'cargo') return t('ctCargo');
     if (jobType === 'general') return t('ctFree');
@@ -12908,58 +12975,80 @@
     if (b) b.setAttribute('aria-label', t('homeJobAria', { v: cur }));
   }
   function applyCompanyType(value) {
-    var nm = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    var raw = String(value || '').replace(/\s+/g, ' ').trim();
+    var ck = ctKeyOfLabel(raw);
+    var nm = ck ? raw : raw.slice(0, 20);   /* 목록의 업종 이름은 그대로 저장(영어 등 20자가 넘는 번역 이름이 잘리지 않게) · 직접 입력만 20자 */
     if (!nm) return '';
     safeSetItem(K_CTYPE, nm);
-    for (var i = 0; i < CT_OPTIONS.length; i++) {
-      if (t(CT_OPTIONS[i]) === nm) {
-        var jk = CT_JOBMAP[CT_OPTIONS[i]];
-        if (jk && JOBS[jk] && jobType !== jk) {
-          jobType = jk;
-          safeSetItem(K_JOB, jobType);
-          var jd = jobDef();
-          if (addDraft) addDraft.unit = jd.defUnit;
-          if (addExpDraft) addExpDraft.cat = jd.cats[0];
-          if (exEdit && jd.cats.indexOf(exEdit.cat) < 0) exEdit.cat = jd.cats[0];
-        }
-        break;
-      }
+    var jk = ck ? CT_JOBMAP[ck] : '';
+    if (jk && JOBS[jk]) {
+      jobType = jk;
+      safeSetItem(K_JOB, jobType);   /* 2027-01-02c: 고른 업종에 맞는 프리셋을 fieldLedger:jobType 에도 바로 저장 */
+      var jd = jobDef();
+      if (addDraft) addDraft.unit = jd.defUnit;
+      if (addExpDraft) addExpDraft.cat = jd.cats[0];
+      if (exEdit && jd.cats.indexOf(exEdit.cat) < 0) exEdit.cat = jd.cats[0];
     }
     return nm;
+  }
+  /* jobType(프리셋 키) → 그 프리셋에 연결된 첫 업종 키 (설정 [업종] 셀렉트의 표시용) */
+  function ctKeyForJobType(jt) {
+    for (var i = 0; i < CT_OPTIONS.length; i++) { if (CT_JOBMAP[CT_OPTIONS[i]] === jt) return CT_OPTIONS[i]; }
+    return CT_OPTIONS[0];
   }
   function paintJobTypeSheet() {
     var host = $('#jtOpts');
     if (!host) return;
     host.textContent = '';
     var cur = companyTypeSaved();
+    var curKey = ctKeyOfLabel(cur);
     var curLbl = companyTypeLabel();
-    CT_OPTIONS.forEach(function (k) {
-      var nm = t(k);
-      var on = jobPick ? jobPick === nm : (cur ? cur === nm : curLbl === nm);
-      var b = h('button', { type: 'button', class: 'jobtype-opt' + (on ? ' is-on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'data-ct': nm },
-        h('span', null, nm), h('span', { class: 'dist-opt-chk', 'aria-hidden': 'true' }, on ? '✓' : ''));
-      b.addEventListener('click', function () {
-        jobPick = nm;
-        var ci = $('#jtCustom'); if (ci) ci.value = '';
-        paintJobTypeSheet();
+    var q = ctNorm(jobFilter);
+    var shown = 0;
+    CT_GROUPS.forEach(function (g) {
+      var gHit = !q || ctNorm(t(g.title)).indexOf(q) >= 0;
+      var keys = g.keys.filter(function (k) { return gHit || ctHitFilter(k, q); });
+      if (!keys.length) return;
+      shown += keys.length;
+      host.appendChild(h('div', { class: 'jobtype-grp' }, t(g.title)));
+      keys.forEach(function (k) {
+        var nm = t(k);
+        var on = jobPick ? jobPick === k : (cur ? (curKey ? curKey === k : cur === nm) : curLbl === nm);
+        var b = h('button', { type: 'button', class: 'jobtype-opt' + (on ? ' is-on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'data-ct': k },
+          h('span', { class: 'jobtype-opt-t' }, nm), h('span', { class: 'dist-opt-chk', 'aria-hidden': 'true' }, on ? '✓' : ''));
+        b.addEventListener('click', function () {
+          jobPick = k;
+          var ci = $('#jtCustom'); if (ci) ci.value = '';
+          var keepTop = host.scrollTop;
+          paintJobTypeSheet();
+          try { host.scrollTop = keepTop; } catch (e) {}   /* 고른 자리를 그대로 보여 준다(맨 위로 튀지 않게) */
+        });
+        host.appendChild(b);
       });
-      host.appendChild(b);
     });
+    if (!shown) host.appendChild(h('p', { class: 'jobtype-empty' }, t('jobTypeNoRes')));
+    var sv = $('#jtSave');
+    if (sv) { var okKey = jobFirstMode ? 'jobTypeOk' : 'btnSave'; sv.textContent = t(okKey); sv.setAttribute('data-i18n', okKey); }
   }
-  function openJobTypeSheet() {
+  function openJobTypeSheet(first) {
     var cur = companyTypeSaved();
-    var isPreset = CT_OPTIONS.some(function (k) { return t(k) === cur; });
-    jobPick = cur ? (isPreset ? cur : '') : companyTypeLabel();
+    var curKey = ctKeyOfLabel(cur);
+    jobPick = curKey || (cur ? '' : ctKeyForJobType(jobType));   /* 아직 고른 적 없으면 지금 jobType 에 맞는 업종을 기본 선택(건설기계 → ctEquip) */
+    jobFilter = '';
+    var qs = $('#jtSearch'); if (qs) qs.value = '';
     var ci = $('#jtCustom');
-    if (ci) ci.value = (cur && !isPreset) ? cur : '';
+    if (ci) ci.value = (cur && !curKey) ? cur : '';
+    jobFirstMode = (first === true);
+    var ft = $('#jtFirst'); if (ft) ft.hidden = !jobFirstMode;
     paintJobTypeSheet();
+    try { var ho = $('#jtOpts'); if (ho) ho.scrollTop = 0; } catch (e) {}
     openSheet($('#sheetJobType'));
   }
-  function closeJobTypeSheet() { jobPick = ''; var sh = $('#sheetJobType'); if (sh && !sh.hidden) closeSheet(sh); }
+  function closeJobTypeSheet() { jobPick = ''; jobFilter = ''; jobFirstMode = false; var sh = $('#sheetJobType'); if (sh && !sh.hidden) closeSheet(sh); }
   function saveJobTypeSheet() {
     var ci = $('#jtCustom');
     var typed = ci ? String(ci.value || '').replace(/\s+/g, ' ').trim().slice(0, 20) : '';
-    var val = typed || (jobPick && jobPick !== '__custom__' ? jobPick : '');
+    var val = typed || (jobPick && jobPick !== '__custom__' ? t(jobPick) : '');
     if (!val) { toast(t('jobTypeEmpty')); return; }
     var nm = applyCompanyType(val);
     closeJobTypeSheet();
@@ -16830,8 +16919,14 @@
     var js = $('#jobSel');
     if (js) {
       js.textContent = '';
-      JOB_ORDER.forEach(function (k) { js.appendChild(h('option', { value: k }, t(JOBS[k].name))); });
-      js.value = jobType;
+      /* 2027-01-02c: 설정의 [업종] 셀렉트도 홈 [업종] 시트와 같은 40종 목록 — 같은 값(companyType)을 보여 주고, 고르면 함께 저장한다 */
+      CT_OPTIONS.forEach(function (k) { js.appendChild(h('option', { value: 'ct:' + k }, t(k))); });
+      var curCt = companyTypeSaved();
+      var curKey = ctKeyOfLabel(curCt);
+      if (curCt && !curKey) js.appendChild(h('option', { value: 'ctcustom' }, curCt));
+      if (curKey) js.value = 'ct:' + curKey;
+      else if (curCt) js.value = 'ctcustom';
+      else js.value = 'ct:' + ctKeyForJobType(jobType);
     }
     var dl = $('#equipSuggest');
     if (dl) {
@@ -16886,6 +16981,7 @@
     initClosingOptions();
     if (!$('#sheetClient').hidden && clientDraft) paintClientSheet();
     if (!$('#sheetDriver').hidden && driverDraft) paintDriverSheet();
+    if (!$('#sheetJobType').hidden) paintJobTypeSheet();
     if (!$('#lock').hidden) {
       $('#lockTitle').textContent = t('planTitleOver');
       $('#lockNote').textContent = lockPreview ? t('lockNotePreview') : t('lockNoteSaved');
@@ -16962,8 +17058,17 @@
     // 언어 선택
     $('#langSel').addEventListener('change', function () { setLang($('#langSel').value); });
 
-    // 업종 선택 (fieldLedger:jobType)
-    $('#jobSel').addEventListener('change', function () { setJob($('#jobSel').value); });
+    // 업종 선택 — 설정 셀렉트도 홈 [업종] 시트와 같은 40종(companyType · jobType 함께 저장)
+    $('#jobSel').addEventListener('change', function () {
+      var v = $('#jobSel').value || '';
+      if (v.indexOf('ct:') === 0) {
+        var k = v.slice(3);
+        if (CT_OPTIONS.indexOf(k) < 0) return;
+        var nm = applyCompanyType(t(k));
+        render();
+        toast(t('jobTypeSaved', { v: nm }));
+      } else { render(); }
+    });
 
     // 월 선택 (홈 피라미드 + 상세 화면)
     $('#homePrev').addEventListener('click', function () { goMonth(shiftMonthKey(monthSel, -1)); });
@@ -17053,6 +17158,7 @@
     $('#jtCancel').addEventListener('click', closeJobTypeSheet);
     $('#jtSave').addEventListener('click', saveJobTypeSheet);
     $('#jtCustom').addEventListener('input', function () { jobPick = '__custom__'; paintJobTypeSheet(); });
+    $('#jtSearch').addEventListener('input', function () { jobFilter = $('#jtSearch').value || ''; paintJobTypeSheet(); });
     /* 2027-01-02: 홈 [회사통합 | 개인별 | 균등분할] — 누르면 fieldLedger:incDistMode 에 즉시 저장하고
        수입 · 지출내역 · 개인별매출표 3곳을 모두 그 방식으로 다시 나눈다 */
     Array.prototype.forEach.call(document.querySelectorAll('#homeDist .pyr-dist-btn'), function (bDist) {
@@ -17546,6 +17652,9 @@
     };
 
     if (shouldLock()) showLock(false);
+    /* 2027-01-02b: 첫 화면을 업종 선택으로 — 업종이 아직 없으면(최초 실행 · 데이터 초기화 직후) 홈 진입 시 [업종] 선택 시트를 먼저 연다.
+       한 번 골라 저장하면 fieldLedger:companyType 이 남아 다음 방문·새로고침부터는 이 시트 없이 평소 홈으로 바로 들어간다. */
+    else if (!companyTypeSaved()) { try { openJobTypeSheet(true); } catch (eJT) {} }
     setInterval(function () {
       if (!document.hidden && shouldLock() && $('#lock').hidden) showLock(false);
     }, 20000);

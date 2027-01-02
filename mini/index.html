@@ -502,6 +502,7 @@
   .plan-title { margin: 0; font-size: 17px; font-weight: 800; }
   .plan-copy { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .plan-end { margin: 0; font-size: 13px; color: var(--quiet); }
+  .plan-ask { margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--fill); font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; word-break: keep-all; }
   .note { margin: 0; padding: 0 4px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
   .lock-preview {
     align-self: center; display: inline-flex; align-items: center; gap: 6px;
@@ -1098,8 +1099,8 @@
   /* 2027-01-02: 업종 선택 sheet — 6개 분류 40종(기존 7종 포함) · 검색 1줄 · 직접 입력 */
   .jobtype-first { margin: 0; padding: 11px 13px; border-radius: 12px; background: #EEF3FA; color: #13304D; font-size: 14px; font-weight: 700; line-height: 1.5; }
   .jobtype-search { min-height: 46px; }
-  .jobtype-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-height: min(39vh, 330px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 2px 2px 0; }
-  .jobtype-first[hidden] ~ .jobtype-opts { max-height: min(46vh, 420px); }
+  .jobtype-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-height: min(35vh, 300px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 2px 2px 0; }
+  .jobtype-first[hidden] ~ .jobtype-opts { max-height: min(42vh, 380px); }
   .jobtype-grp { margin-top: 6px; padding: 4px 4px 0; font-size: 13px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
   .jobtype-grp:first-child { margin-top: 0; }
   .jobtype-empty { margin: 4px 0; padding: 16px 12px; border-radius: 12px; background: var(--fill); font-size: 14px; font-weight: 700; color: var(--quiet); text-align: center; line-height: 1.45; }
@@ -2104,6 +2105,101 @@
   .staff-plan { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; text-align: center; line-height: 1.4; word-break: keep-all; }
   .staff-plan.is-high { background: var(--c5-bg); color: var(--c5-ink); }
   .staff-plan:active { transform: scale(.99); }
+  /* ============================================================
+     2027-01-02d: 업종 선택 — 대분류(접기/펴기) → 소분류 2단계 · 미리보기 단추
+     ============================================================ */
+  .jgrp { border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); overflow: hidden; flex: 0 0 auto; }
+  .jgrp-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; padding: 6px 12px; border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1.25; text-align: left; }
+  .jgrp-head:active { background: var(--tbl-head); }
+  .jgrp-name { flex: 1 1 auto; min-width: 0; }
+  .jgrp-n { flex: none; font-size: 12.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .jgrp-head .glyph { width: 18px; height: 18px; color: var(--quiet); transition: transform 140ms ease-out; }
+  .jgrp.is-open .jgrp-head .glyph { transform: rotate(180deg); }
+  .jgrp.has-cur .jgrp-head { background: #EEF3FA; color: #13304D; }
+  .jgrp-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+  .jrow { display: flex; gap: 6px; min-width: 0; }
+  .jrow .jobtype-opt { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 12px; font-size: 15px; }
+  .jobtype-pv { flex: 0 0 auto; min-width: 62px; min-height: 48px; padding: 0 10px; border: 1.5px solid #C39A48; border-radius: 14px; background: var(--card); color: #7A4E00; font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .jobtype-pv:active { transform: scale(.96); background: #FBF0D9; }
+  @media (prefers-color-scheme: dark) {
+    .jgrp.has-cur .jgrp-head { background: #1B2A3D; color: #E6F0FF; }
+    .jobtype-pv { border-color: #C39A48; color: #F3D48A; }
+    .jobtype-pv:active { background: #3A2D10; }
+  }
+
+  /* ============================================================
+     2027-01-02d: 홈 [업종별 맛보기 세부관리] 단추 · 업종별 맛보기/내 업종 세부관리 화면
+     ============================================================ */
+  .pyr-trade { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-height: 44px; margin-top: 6px; padding: 0 16px; border-radius: 999px; border: 1px dashed rgb(232 192 106 / .60); background: rgb(124 92 255 / .22); color: #F3E9FF; font-family: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .pyr-trade:active { transform: scale(.96); background: rgb(255 255 255 / .16); }
+  .pyr-trade:focus-visible { outline: 2px solid #F8DC95; outline-offset: 2px; }
+  .pyr-trade b { color: #F3D48A; font-weight: 900; }
+  .trade-badge-wrap { display: flex; min-width: 0; }
+  .trade-badge { margin: 0; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .trade-badge.is-preview { background: var(--warn-bg); color: var(--warn-ink); }
+  .trade-badge.is-own { background: var(--c1-bg); color: var(--c1-ink); }
+  .trade-switch { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; min-width: 0; }
+  .trade-switch-l { width: 100%; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .trade-chip { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 44px; padding: 5px 12px; border: 1.5px solid var(--tbl-line); border-radius: 12px; background: var(--card); color: var(--text); font-family: inherit; line-height: 1.2; text-align: left; }
+  .trade-chip b { font-size: 13.5px; font-weight: 800; }
+  .trade-chip small { font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .trade-chip.on { border-color: var(--key); background: var(--key); color: var(--on-key); }
+  .trade-chip.on small { color: var(--on-key); opacity: .8; }
+  .trade-chip:active { transform: scale(.97); }
+  .trade-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .trade-head { min-width: 0; }
+  .trade-head .card-sub { word-break: keep-all; }
+  .trade-tabs, .trade-crops { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .trade-tab { min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--tbl-line); border-radius: 12px; background: var(--card); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.25; text-align: left; }
+  .trade-tab.on { border-color: #1E3A5F; background: #EEF3FA; color: #13304D; }
+  .trade-tab:active { transform: scale(.97); }
+  .trade-crop { min-height: 42px; padding: 0 12px; border: 1.5px solid var(--tbl-line); border-radius: 999px; background: var(--card); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  .trade-crop.on { border-color: #1E3A5F; background: #EEF3FA; color: #13304D; }
+  .trade-crop:active { transform: scale(.97); }
+  .trade-crop-custom { display: flex; gap: 6px; width: 100%; min-width: 0; }
+  .trade-crop-custom .input { min-width: 0; flex: 1 1 auto; min-height: 44px; }
+  .trade-crop-custom .btn { flex: 0 0 auto; }
+  .trade-tools { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .trade-tools .btn { flex: 1 1 auto; min-height: 44px; padding: 0 10px; font-size: 13.5px; white-space: nowrap; }
+  .trade-wrap { max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--tbl-line); border-radius: 12px; background: var(--card); }
+  table.trade-tbl { border-collapse: collapse; width: max-content; min-width: 100%; }
+  table.trade-tbl th, table.trade-tbl td { border: 1px solid var(--tbl-line); padding: 0; vertical-align: middle; text-align: left; }
+  table.trade-tbl th { padding: 10px 8px; background: var(--fill); font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; text-align: center; }
+  table.trade-tbl td { font-size: 14px; }
+  .trade-td { padding: 10px 8px !important; white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .trade-in { display: block; width: 100%; height: 44px; padding: 0 8px; border: 0; border-radius: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 14px; outline: none; min-width: 0; }
+  .trade-in:focus { box-shadow: inset 0 0 0 2px var(--key); }
+  select.trade-in { -webkit-appearance: none; appearance: none; padding-right: 2px; }
+  .trade-chk { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto; border: 0; background: transparent; font-size: 22px; color: var(--quiet); }
+  .trade-chk.on { color: var(--c1-dot); }
+  .trade-th-in { width: calc(100% - 24px); min-width: 0; height: 34px; padding: 0 4px; border: 1.5px solid var(--tbl-line); border-radius: 6px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; text-align: center; }
+  .trade-th-del { width: 22px; height: 34px; border: 0; padding: 0; background: transparent; color: var(--danger-text); font-size: 16px; font-weight: 800; }
+  .trade-row-del { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: var(--danger-text); font-size: 15px; font-weight: 800; }
+  .trade-td-act { padding: 0 !important; }
+  .trade-empty { padding: 18px 12px !important; text-align: center !important; font-size: 13.5px; font-weight: 700; color: var(--quiet); white-space: normal; line-height: 1.45; }
+  .trade-pin { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: var(--fill); min-width: 0; }
+  .trade-pin-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+  .trade-pin .fld { min-width: 0; }
+  .trade-pin-in { text-align: center; letter-spacing: .4em; font-size: 20px; font-weight: 800; }
+  .trade-lock-foot { display: flex; justify-content: flex-end; }
+  @media (prefers-color-scheme: dark) {
+    .trade-tab.on, .trade-crop.on { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; }
+  }
+
+  /* 2027-01-02d: 업종 검색창 — 맨 위에 따로, 진한 보라 배경 + 금색 테두리(회사구조 카드와 어울리는 결) · 또렷한 🔍 */
+  .jobtype-search-wrap { position: relative; display: block; min-width: 0; }
+  .jobtype-search-wrap .jobtype-search {
+    display: block; width: 100%; min-height: 54px; margin: 0; padding: 0 14px 0 44px;
+    border: 2px solid #C8A24A; border-radius: 16px;
+    background: linear-gradient(180deg, #3B2A80 0%, #241653 100%); color: #FFF7DE;
+    font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 5px 14px rgb(24 14 58 / .30), inset 0 1px 0 rgb(255 255 255 / .10);
+    caret-color: #F3D48A; -webkit-appearance: none; appearance: none;
+  }
+  .jobtype-search-wrap .jobtype-search::placeholder { color: #D6C8F5; opacity: 1; font-weight: 700; }
+  .jobtype-search-wrap .jobtype-search:focus { outline: none; border-color: #F3D48A; box-shadow: 0 0 0 3px rgb(232 192 106 / .35), 0 5px 14px rgb(24 14 58 / .30); }
+  .jobtype-search-wrap .jobtype-search::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .jobtype-search-wrap .jobtype-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: #F3D48A; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -2125,6 +2221,7 @@
   <symbol id="glyph-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
   <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol>
   <symbol id="glyph-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="glyph-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
 </svg>
 
@@ -2139,6 +2236,7 @@
   <option value="5톤 크레인"></option>
   <option value="2.5톤 용달 트럭"></option>
 </datalist>
+<datalist id="tradeCropDl"></datalist>
 
 <div id="app">
   <!-- ===== 홈: 다크 퍼플 + 골드 피라미드 현황판 ===== -->
@@ -2179,6 +2277,7 @@
           <button type="button" class="pyr-dist-btn" role="radio" data-dist="equal" aria-checked="false"><span data-i18n="homeDistEqual">균등분할</span></button>
         </div>
         <p class="pyr-sub" id="homeSub"></p>
+        <button type="button" class="pyr-trade" id="homeTradeBtn" data-i18n-al="homeTradeAria"><span aria-hidden="true">🧩</span><span data-i18n="homeTradeBtn">업종별 맛보기 세부관리</span></button>
       </section>
 
       <div class="pyr-conn fork" aria-hidden="true"></div>
@@ -2641,6 +2740,41 @@
     </section>
 
     <!-- ===== 설정 (업종·기사·거래처·구독) ===== -->
+    <!-- ===== 2027-01-02d: 업종별 맛보기 세부관리 (공인중개사 · 농사업/과수·원예 · 요양원·병원) ===== -->
+    <section id="tab-trade" class="tabpane" hidden>
+      <div class="trade-badge-wrap">
+        <p class="trade-badge is-preview" id="tradeBadge" role="status">보기 전용 미리보기 · 내 업종 데이터는 안전해요</p>
+      </div>
+      <div class="trade-switch" id="tradeSwitch"></div>
+      <section class="card trade-card" aria-label="업종별 맛보기 세부관리">
+        <div class="trade-head">
+          <h2 class="card-title" id="tradeCardTitle">공인중개사</h2>
+          <p class="card-sub" id="tradeCardSub"></p>
+        </div>
+        <div class="trade-tabs" id="tradeTabs" role="tablist" hidden></div>
+        <div class="trade-crops" id="tradeCrops" hidden></div>
+        <div class="trade-tools" id="tradeTools" hidden>
+          <button type="button" class="btn sm" id="tradeAddRow">＋ 행 추가</button>
+          <button type="button" class="btn sm" id="tradeAddCol">＋ 열 추가</button>
+          <button type="button" class="btn sm key" id="tradeSave">저장</button>
+          <button type="button" class="btn sm" id="tradeLockBtn" hidden>🔒 잠그기</button>
+        </div>
+        <div class="trade-pin" id="tradePin" hidden>
+          <p class="trade-pin-title" id="tradePinTitle">🔒 입소자·환자 명단은 잠겨 있어요</p>
+          <p class="hint" id="tradePinNote"></p>
+          <label class="fld"><span class="fld-l" id="tradePinNewLbl">4자리 비밀번호</span><input class="input trade-pin-in" id="tradePinNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+          <label class="fld" id="tradePinCfmWrap"><span class="fld-l" data-i18n="carePinCfm">한 번 더 입력</span><input class="input trade-pin-in" id="tradePinCfm" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+          <p class="form-err" id="tradePinErr" hidden></p>
+          <button type="button" class="btn key big" id="tradePinGo">열기</button>
+        </div>
+        <div class="trade-wrap" id="tradeWrap"><table class="trade-tbl" id="tradeTbl" aria-label="업종별 세부관리 표"></table></div>
+        <div class="trade-lock-foot" id="tradeLockFoot" hidden>
+          <button type="button" class="btn sm" id="tradeLockBtn2">🔒 잠그기</button>
+        </div>
+        <p class="hint" id="tradeNote"></p>
+      </section>
+    </section>
+
     <section id="tab-settings" class="tabpane" hidden>
       <section class="card">
         <h2 class="card-title" data-i18n="setJobTitle">업종 선택</h2>
@@ -2665,6 +2799,7 @@
       <section class="plan" aria-label="무료 체험과 구독 안내">
         <p class="plan-title" id="planTitle">10일 무료 체험 중이에요</p>
         <p class="plan-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
+        <p class="plan-ask" data-i18n="planAskMore">서비스 사용 기간 중 추가하고 싶은 항목·업종은 문자(문의)로 주세요!</p>
         <p class="plan-end" id="planEnd"></p>
         <p class="ref-bonus" id="planBonus" hidden></p>
         <button type="button" class="btn big" id="openReferralBtn">🎁 <span data-i18n="refOpen">친구 소개 코드 · +10일 연장</span></button>
@@ -3057,8 +3192,12 @@
       <button type="button" class="icon-btn" id="jtClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="form-stack">
+      <!-- 2027-01-02d: 맨 위에 따로 둔 검색창 — 진한 보라 배경 + 금색 테두리 · 돋보기 아이콘 -->
+      <div class="jobtype-search-wrap">
+        <svg class="glyph jobtype-search-ico" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input class="input jobtype-search" id="jtSearch" type="search" data-i18n-ph="jobTypeSearchPh" data-i18n-al="jobTypeSearchPh" placeholder="업종 찾기 (예: 목수)" maxlength="30" autocomplete="off" aria-label="업종 찾기">
+      </div>
       <p class="jobtype-first" id="jtFirst" data-i18n="jobTypeFirst" hidden>처음이시네요! 회사에 맞는 업종을 고르고 아래 [확인]을 눌러 주세요. 홈 [업종] 단추에서 언제든 바꿀 수 있어요.</p>
-      <input class="input jobtype-search" id="jtSearch" type="search" data-i18n-ph="jobTypeSearchPh" data-i18n-al="jobTypeSearchPh" placeholder="업종 찾기 (예: 목수)" maxlength="30" autocomplete="off" aria-label="업종 찾기">
       <div class="jobtype-opts" id="jtOpts" role="radiogroup" aria-label="업종"></div>
       <label class="fld"><span class="fld-l" data-i18n="jobTypeCustomL">직접 입력</span><input class="input" id="jtCustom" data-i18n-ph="jobTypeCustomPh" data-i18n-al="jobTypeCustomPh" placeholder="직접 입력 (예: 소방설비)" maxlength="20" autocomplete="off"></label>
       <p class="hint" data-i18n="jobTypeHint">고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.</p>
@@ -3677,8 +3816,8 @@
       homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원', backHome: '현황판', setTitle: '설정',
       tileWorkVal: '{n}건 · 매출 {v}', tileUnpaidVal: '미수 {v}', tileExpenseVal: '지출 {v}', tileStmtVal: '보관 {n}건 · PDF/문자',
       tileWorkCap: '한 줄 입력 · 매출 확인', tileCollectCap: '거래처별 미수 · 입금 체크', tileExpenseCap: '주유 · 수리 · 식대 기록', tileStmtCap: 'PDF · 문자 이미지 공유',
-      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 40종 · 기사/거래처 추가 · 4개국어 · 10일 무료 · 친구 소개 시 10일 연장',
-      setJobTitle: '업종 선택', setJobSub: '업종에 맞춰 품목·단위·지출 항목이 바뀌어요. (40종)', setTeamTitle: '기사 · 거래처', setTeamSub: '추가하면 매출과 수입에서 바로 골라 쓸 수 있어요.', setDriversL: '기사', setClientsL: '거래처',
+      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 115종 · 기사/거래처 추가 · 4개국어 · 10일 무료 · 친구 소개 시 10일 연장',
+      setJobTitle: '업종 선택', setJobSub: '업종에 맞춰 품목·단위·지출 항목이 바뀌어요. (115종)', setTeamTitle: '기사 · 거래처', setTeamSub: '추가하면 매출과 수입에서 바로 골라 쓸 수 있어요.', setDriversL: '기사', setClientsL: '거래처',
       jobEquip: '건설장비', jobCargo: '용달·화물', jobFix: '설비·출장수리', jobClean: '청소·현장시공', jobGeneral: '일반 개인사업자',
       jbEquip: '건설장비', jbCargo: '용달·화물', jbFix: '설비·수리', jbClean: '현장·시공', jbGeneral: '사업장부',
       jtEquip: '우리회사현황판 미니', jtCargo: '우리회사현황판 미니', jtFix: '우리회사현황판 미니', jtClean: '우리회사현황판 미니', jtGeneral: '우리회사현황판 미니',
@@ -3952,8 +4091,8 @@
       homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 10 days free · +10 days when you refer a friend · Up to 5 staff ₩30,000/mo · +₩10,000 per extra person', backHome: 'Board', setTitle: 'Settings',
       tileWorkVal: '{n} jobs · {v}', tileUnpaidVal: 'Unpaid {v}', tileExpenseVal: 'Spent {v}', tileStmtVal: 'Saved {n} · PDF/text',
       tileWorkCap: 'One-line entry · check sales', tileCollectCap: 'Unpaid by client · mark paid', tileExpenseCap: 'Fuel · repair · meals', tileStmtCap: 'Share PDF · text image',
-      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '40 trades · add drivers/clients · 4 languages · 10 days free · +10 days when you refer a friend',
-      setJobTitle: 'Choose your trade', setJobSub: 'Item, unit and expense labels change to match your trade. (40 trades)', setTeamTitle: 'Drivers · Clients', setTeamSub: 'Added people appear right away in job logs and payments.', setDriversL: 'Drivers', setClientsL: 'Clients',
+      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '115 trades · add drivers/clients · 4 languages · 10 days free · +10 days when you refer a friend',
+      setJobTitle: 'Choose your trade', setJobSub: 'Item, unit and expense labels change to match your trade. (115 trades)', setTeamTitle: 'Drivers · Clients', setTeamSub: 'Added people appear right away in job logs and payments.', setDriversL: 'Drivers', setClientsL: 'Clients',
       jobEquip: 'Construction Equipment', jobCargo: 'Delivery · Freight', jobFix: 'Facility Repair', jobClean: 'Cleaning · Site Work', jobGeneral: 'General Business',
       jbEquip: 'EQUIP', jbCargo: 'FREIGHT', jbFix: 'REPAIR', jbClean: 'SITE WORK', jbGeneral: 'LEDGER',
       jtEquip: 'My Company Board Mini', jtCargo: 'My Company Board Mini', jtFix: 'My Company Board Mini', jtClean: 'My Company Board Mini', jtGeneral: 'My Company Board Mini',
@@ -4224,8 +4363,8 @@
       homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 免费10天 · 推荐朋友再延长10天 · 5人以下每月3万韩元 · 每多1人加1万韩元', backHome: '看板', setTitle: '设置',
       tileWorkVal: '{n}件 · 销售额 {v}', tileUnpaidVal: '未收 {v}', tileExpenseVal: '支出 {v}', tileStmtVal: '已存 {n}件 · PDF/短信',
       tileWorkCap: '一行输入 · 查看销售', tileCollectCap: '按客户未收 · 入账勾选', tileExpenseCap: '加油 · 维修 · 餐费', tileStmtCap: '分享PDF · 短信图片',
-      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '40种行业 · 添加司机/客户 · 4种语言 · 免费10天 · 推荐朋友再延长10天',
-      setJobTitle: '选择行业', setJobSub: '项目·单位·支出项目会随行业变化。（40种）', setTeamTitle: '司机 · 客户', setTeamSub: '添加后可在工作日志和收款中直接选择。', setDriversL: '司机', setClientsL: '客户',
+      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '115种行业 · 添加司机/客户 · 4种语言 · 免费10天 · 推荐朋友再延长10天',
+      setJobTitle: '选择行业', setJobSub: '项目·单位·支出项目会随行业变化。（115种）', setTeamTitle: '司机 · 客户', setTeamSub: '添加后可在工作日志和收款中直接选择。', setDriversL: '司机', setClientsL: '客户',
       jobEquip: '工程机械', jobCargo: '货运·物流', jobFix: '设备·上门维修', jobClean: '清洁·现场施工', jobGeneral: '一般个体商户',
       jbEquip: '工程机械', jbCargo: '货运', jbFix: '设备维修', jbClean: '现场施工', jbGeneral: '营业账簿',
       jtEquip: '我们公司看板 迷你版', jtCargo: '我们公司看板 迷你版', jtFix: '我们公司看板 迷你版', jtClean: '我们公司看板 迷你版', jtGeneral: '我们公司看板 迷你版',
@@ -4496,8 +4635,8 @@
       homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・10日間無料・友だち紹介で10日延長・5名以下 月3万ウォン・1名増ごとに+1万ウォン', backHome: 'ボード', setTitle: '設定',
       tileWorkVal: '{n}件・売上 {v}', tileUnpaidVal: '未収 {v}', tileExpenseVal: '経費 {v}', tileStmtVal: '保存 {n}件・PDF/文字',
       tileWorkCap: '一行入力・売上確認', tileCollectCap: '取引先別の未収・入金チェック', tileExpenseCap: '燃料・修理・食事代', tileStmtCap: 'PDF・文字用画像を共有',
-      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種40種・ドライバー/取引先追加・4言語・10日間無料・友だち紹介で10日延長',
-      setJobTitle: '業種を選択', setJobSub: '品目・単位・支出項目が業種に合わせて変わります。（40種）', setTeamTitle: 'ドライバー・取引先', setTeamSub: '追加すると作業日誌や入金ですぐ選べます。', setDriversL: 'ドライバー', setClientsL: '取引先',
+      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種115種・ドライバー/取引先追加・4言語・10日間無料・友だち紹介で10日延長',
+      setJobTitle: '業種を選択', setJobSub: '品目・単位・支出項目が業種に合わせて変わります。（115種）', setTeamTitle: 'ドライバー・取引先', setTeamSub: '追加すると作業日誌や入金ですぐ選べます。', setDriversL: 'ドライバー', setClientsL: '取引先',
       jobEquip: '建設機械', jobCargo: '運送・貨物', jobFix: '設備・出張修理', jobClean: '清掃・現場施工', jobGeneral: '一般個人事業者',
       jbEquip: '建設機械', jbCargo: '運送', jbFix: '設備修理', jbClean: '現場施工', jbGeneral: '事業帳簿',
       jtEquip: 'わが社ダッシュボード ミニ', jtCargo: 'わが社ダッシュボード ミニ', jtFix: 'わが社ダッシュボード ミニ', jtClean: 'わが社ダッシュボード ミニ', jtGeneral: 'わが社ダッシュボード ミニ',
@@ -4956,6 +5095,877 @@
         staffPlanToast: '{n}名 · 月{v} — 5名を超えると1名ごとに+1万ウォン',
         staffErrMax: '社員数は最大{n}名まで入力できます。',
         staffPlanAria: '社員数の料金案内を開く'
+      }
+    };
+    Object.keys(X).forEach(function (lg) {
+      if (!I18N[lg]) return;
+      Object.keys(X[lg]).forEach(function (k) { I18N[lg][k] = X[lg][k]; });
+    });
+  })();
+  /* ============================================================
+     2027-01-02d: 업종 115종 확장(건설기계 독립 대분류 · 건설·인테리어·시공 · 운수·물류·배달 … 4개국어) + 업종별 맛보기 세부관리(공인중개사·농사업/과수·원예·요양원·병원)
+     ============================================================ */
+  (function () {
+    var X = {
+      ko: {
+        jgMach: '건설기계', jgBuild: '건설·인테리어·시공', jgTransport: '운수·물류·배달', jgFarm: '농수축산·임업', jgEdu: '교육·의료·돌봄·IT', ctEquip: '건설기계(전체·공통)',
+        ctForklift: '지게차',
+        ctExcavator: '굴착기·포크레인',
+        ctCrane: '크레인·기중기',
+        ctCargoCrane: '카고크레인',
+        ctSky: '스카이차·고소작업차',
+        ctLadder: '사다리차',
+        ctPumpCar: '펌프카',
+        ctLoader: '로더·휠로더',
+        ctDozer: '불도저',
+        ctRoller: '롤러·다짐기',
+        ctGrader: '그레이더',
+        ctDrill: '천공기·항타기',
+        ctWaterTruck: '살수차·진공차',
+        ctFinisher: '콘크리트피니셔',
+        ctBobcat: '밥캣·스키드로더 (바브캣)',
+        ctPaint: '도장·방수·타일',
+        ctWindow: '유리·샤시·창호',
+        ctFire: '소방·기계설비',
+        ctCCTV: '통신·CCTV·네트워크',
+        ctMoving: '이사·포장이사',
+        ctAsphalt: '아스콘·포장공사',
+        ctArch: '건축·설계·감리',
+        ctCourier: '택배·배달대행',
+        ctQuick: '퀵서비스',
+        ctBus: '전세버스·셔틀',
+        ctDesignatedDriver: '대리운전',
+        ctRider: '배달원·라이더',
+        ctColdLogistics: '냉동·냉장물류',
+        ctRentCar: '렌터카·리스',
+        ctForestry: '임업·벌목·조림',
+        ctBeekeeping: '양봉·특수작물',
+        ctSeed: '종묘·농자재',
+        ctKoreanFood: '한식·분식·고기집',
+        ctAsianFood: '중식·일식·양식',
+        ctChicken: '치킨·피자·야식',
+        ctPub: '주점·포차·호프',
+        ctCatering: '급식·도시락·반찬',
+        ctRiceCake: '떡·방앗간·제과',
+        ctFoodProc: '식품가공·제조',
+        ctNail: '네일·피부·속눈썹',
+        ctBarber: '바버샵·두피·왁싱',
+        ctTailor: '옷수선·리폼',
+        ctKeyShop: '열쇠·도장·복사',
+        ctFlowerShop: '꽃집·화원',
+        ctOptical: '안경점·보청기',
+        ctPhoneShop: '휴대전화·수리점',
+        ctAppliance: '가전설치·에어컨청소',
+        ctWedding: '웨딩·이벤트·행사',
+        ctFuneral: '장례·상조',
+        ctMotel: '숙박·모텔·게스트하우스',
+        ctArcade: '당구장·PC방·노래방·골프연습장',
+        ctImportExport: '무역·수출입·통관',
+        ctSmartStore: '스마트스토어·위탁판매',
+        ctRecycle: '중고·재활용·고물상',
+        ctFoodSupply: '꽃·식자재납품',
+        ctMetal: '금속·용접·CNC',
+        ctPlastic: '플라스틱·사출·금형',
+        ctPrint: '인쇄·출판·간판',
+        ctSewing: '봉제·의류·가죽',
+        ctWoodwork: '목공·가구제작',
+        ctAccounting: '회계·관세·특허',
+        ctTranslate: '번역·통역',
+        ctAdAgency: '광고·홍보·대행사',
+        ctPropertyMgr: '부동산임대·건물관리',
+        ctSecurity: '경비·보안·관리사무소',
+        ctCare: '요양원·병원',
+        ctDental: '치과·안과·피부과',
+        ctVet: '동물병원·애견미용',
+        ctKids: '어린이집·유치원',
+        ctHomeCare: '방문요양·돌봄센터',
+        ctLanguageAcademy: '어학원·예체능·음악·미술',
+        ctStudyCafe: '스터디카페·독서실',
+        ctTravel: '여행사·투어·가이드',
+        ctIT: 'IT·소프트웨어·개발',
+        ctDesign: '디자인·영상·편집',
+        jobTypeN: '{n}개',
+        jobTypeNoRes: '찾는 업종이 없어요.',
+        planAskMore: '서비스 사용 기간 중 추가하고 싶은 항목·업종은 문자(문의)로 주세요!',
+        jobTypeNoResUse: '검색어 "{q}" 그대로 [확인]을 누르면 그 이름으로 업종이 저장돼요.',
+        tradeTitle: '업종별 맛보기 세부관리',
+        homeTradeBtn: '업종별 맛보기 세부관리',
+        homeTradeAria: '업종별 맛보기 세부관리 열기 — 공인중개사 · 농사업 · 요양원·병원',
+        tradeBadgePreview: '보기 전용 미리보기 · 내 업종 데이터는 안전해요',
+        tradeBadgeOwn: '내 업종 세부관리 · 이 기기에만 저장돼요',
+        tradeOwnTag: '내 업종',
+        tradePreviewChip: '미리보기',
+        tradePreviewAria: '{v} 맛보기 미리보기 (보기 전용)',
+        tradeSwitchTitle: '업종별 맛보기 — 다른 업종은 보기 전용으로 열려요',
+        tradeBrokerSub: '고객 · 매물 · 계약을 한 표에 — 맛보기 템플릿',
+        tradeFarmSub: '작물별 영농일지 — 파종부터 출하·금액까지 한눈에',
+        tradeCareSub: '입소자·환자 · 투약 · 요양보호사 · 의료기기 — 4탭 세부관리',
+        tradeAddRow: '＋ 행 추가',
+        tradeAddCol: '＋ 열 추가',
+        tradeSave: '저장',
+        tradeSaved: '저장했어요',
+        tradeRowAdded: '새 행을 추가했어요',
+        tradeRowDeleted: '행을 삭제했어요',
+        tradeColAdded: '새 열을 추가했어요 — 제목을 고쳐 보세요',
+        tradeColDeleted: '열을 삭제했어요',
+        tradeDelRow: '행 삭제',
+        tradeDelCol: '열 삭제',
+        tradeColNew: '새 열',
+        tradeColNamePh: '열 제목',
+        tradeEmpty: '아직 적은 내용이 없어요 — [＋ 행 추가]로 시작해 보세요.',
+        tradeEmptyPreview: '예시 행이 없어요.',
+        tradeEmptyCrop: '이 작물의 일지가 아직 없어요 — [＋ 행 추가]로 이 작물 일지를 넣어 보세요.',
+        tradePreviewNote: '보기 전용 미리보기라 추가·수정·삭제가 잠겨 있어요. 내 업종으로 고르면 직접 적고 저장할 수 있고, 지금 쓰는 내 업종 데이터는 그대로 안전해요.',
+        tradeOwnNote: '적은 내용은 이 기기(폰)에만 저장돼요.',
+        tradeFarmHint: '작물 칩을 누르면 그 작물 일지만 보여요 · [＋ 행 추가]를 누르면 고른 작물로 새 일지가 추가돼요.',
+        tradeAllCrops: '전체',
+        tradeCropCustom: '직접 입력',
+        tradeCropCustomPh: '작물 이름 (예: 아욱)',
+        tradeCropCustomOk: '적용',
+        bkColClient: '고객명단',
+        bkColKind: '부동산종류',
+        bkColSize: '크기',
+        bkColDeal: '거래종류',
+        bkColDate: '계약일',
+        bkColDue: '마감일',
+        bkColAmount: '금액',
+        bkColAddr: '소재지',
+        bkColRight: '권리관계',
+        bkKindApt: '아파트',
+        bkKindVilla: '빌라/다세대',
+        bkKindOffice: '오피스텔',
+        bkKindShop: '상가',
+        bkKindLand: '토지',
+        bkKindFactory: '공장/창고',
+        bkDealMonthly: '임대(월세)',
+        bkDealJeonse: '임대(전세)',
+        bkDealShort: '임대(단기월세)',
+        bkDealSell: '매도',
+        bkDealBuy: '매입',
+        fmColCrop: '작물',
+        fmColPlot: '밭/구역',
+        fmColSeed: '파종일',
+        fmColFert: '비료일',
+        fmColPest: '농약일',
+        fmColHarvest: '수확일',
+        fmColYield: '출하량',
+        fmColAmount: '금액',
+        fmColBuyer: '거래처',
+        cropGarlic: '마늘',
+        cropPepper: '고추',
+        cropTomato: '토마토',
+        cropMallow: '아욱',
+        cropLettuce: '상추',
+        cropCabbage: '배추',
+        cropRadish: '무',
+        cropGreenOnion: '대파',
+        cropOnion: '양파',
+        cropPotato: '감자',
+        cropSweetPotato: '고구마',
+        cropRice: '벼(쌀)',
+        cropCucumber: '오이',
+        cropPumpkin: '호박',
+        cropStrawberry: '딸기',
+        cropWatermelon: '수박',
+        cropApple: '사과',
+        cropPear: '배',
+        cropPeach: '복숭아',
+        cropGrape: '포도',
+        careTabPatients: '입소자·환자 (🔒 비번)',
+        careTabMeds: '투약·약제',
+        careTabStaff: '요양보호사·직원',
+        careTabEquip: '의료·첨단기구',
+        ptColName: '이름',
+        ptColAge: '나이',
+        ptColSex: '성별',
+        ptColIn: '입소일',
+        ptColRoom: '생활실',
+        ptColGuardian: '보호자 연락처',
+        ptColNote: '특이사항',
+        ptSexM: '남',
+        ptSexF: '여',
+        mdColWho: '대상자',
+        mdColDrug: '약품명',
+        mdColTime: '복용시간',
+        mdColStock: '재고',
+        mdColExp: '유통기한',
+        mdColCheck: '체크',
+        csColName: '이름',
+        csColRole: '담당',
+        csColHours: '근무시간',
+        csColCert: '자격증 만료일',
+        csColTel: '연락처',
+        eqColName: '기구명',
+        eqColNo: '관리번호',
+        eqColLast: '최근 점검일',
+        eqColNext: '다음 점검일',
+        eqColHist: '수리이력',
+        careLockTitle: '입소자·환자 명단은 잠겨 있어요',
+        carePinNoteVerify: '4자리 비밀번호를 넣으면 입소자·환자 명단이 열려요.',
+        careSetNote: '처음이시네요 — 입소자·환자 명단을 열 때 쓸 4자리 비밀번호를 정해 주세요. 이 기기에만 저장돼요.',
+        careMaskNote: '민감한 정보는 직접 입력해 이 기기에서만 관리하고 서버로는 보내지 않아요.',
+        carePinLbl: '4자리 비밀번호',
+        carePinNew: '새 4자리 비밀번호',
+        carePinCfm: '한 번 더 입력',
+        careUnlock: '열기',
+        carePinSave: '저장하고 열기',
+        careErrLen: '4자리 숫자를 넣어 주세요.',
+        careErrWrong: '비밀번호가 맞지 않아요.',
+        careErrCfm: '두 번 넣은 비밀번호가 달라요.',
+        carePinSet: '비밀번호를 정했어요 — 입소자·환자 명단을 열었어요',
+        careLockBtn: '잠그기',
+        careLocked: '잠갔어요',
+        demoBroker: [['김○○', 'bkKindApt', '84㎡', 'bkDealMonthly', '2027-01-05', '2027-02-04', '보증금 3,000만 · 월 120만', '여주시 현암동', '근저당 없음'], ['박○○', 'bkKindShop', '45평', 'bkDealSell', '2027-01-08', '2027-02-28', '8억 5,000만', '여주시 여흥로', '임차인 2명 · 근저당 1건']],
+        demoFarm: [['cropGarlic', '1번 밭', '2026-09-22', '2026-10-05', '2026-10-18', '2027-05-20', '120포', '1,800,000', '여주농협'], ['cropPepper', '2번 밭', '2026-10-01', '2026-10-20', '2026-11-02', '2027-06-15', '80박스', '2,400,000', '○○식자재'], ['cropTomato', '하우스 1동', '2026-11-10', '2026-11-25', '2026-12-05', '2027-03-10', '300박스', '4,500,000', '○○마트']],
+        demoCarePatients: [['김○○', '82', 'ptSexF', '2025-03-12', '201호', '010-1234-○○○○', '혈압약 복용'], ['이○○', '78', 'ptSexM', '2026-06-02', '202호', '010-2345-○○○○', '거동 보조 필요']],
+        demoCareMeds: [['김○○', '아세트아미노펜', '08:00 · 20:00', '30정', '2027-06-30', '1'], ['이○○', '암로디핀', '08:00', '60정', '2027-09-15', '']],
+        demoCareStaff: [['이○○', '201호 생활지원', '09:00~18:00', '2027-12-31', '010-5678-○○○○'], ['박○○', '야간 돌봄', '22:00~07:00', '2028-02-28', '010-6789-○○○○']],
+        demoCareEquip: [['혈압계', 'EQ-001', '2026-12-01', '2027-03-01', '2026-08 센서 교체'], ['전동 침대', 'EQ-002', '2026-11-15', '2027-02-15', '']],
+      },
+      en: {
+        jgMach: 'Construction machinery', jgBuild: 'Construction · interior · works', jgTransport: 'Transport · logistics · delivery', jgFarm: 'Farm · livestock · forestry', jgEdu: 'Education · care · IT', ctEquip: 'Construction machinery (all)',
+        ctForklift: 'Forklift',
+        ctExcavator: 'Excavator',
+        ctCrane: 'Crane',
+        ctCargoCrane: 'Cargo crane truck',
+        ctSky: 'Aerial work platform',
+        ctLadder: 'Ladder truck',
+        ctPumpCar: 'Concrete pump truck',
+        ctLoader: 'Loader · wheel loader',
+        ctDozer: 'Bulldozer',
+        ctRoller: 'Roller · compactor',
+        ctGrader: 'Motor grader',
+        ctDrill: 'Drilling · pile driver',
+        ctWaterTruck: 'Water · vacuum truck',
+        ctFinisher: 'Concrete finisher',
+        ctBobcat: 'Bobcat · skid loader',
+        ctPaint: 'Painting · waterproofing · tiles',
+        ctWindow: 'Glass · sash · windows',
+        ctFire: 'Fire safety · mechanical systems',
+        ctCCTV: 'Telecom · CCTV · network',
+        ctMoving: 'Moving · packing service',
+        ctAsphalt: 'Asphalt paving',
+        ctArch: 'Architecture · design · supervision',
+        ctCourier: 'Courier · delivery agency',
+        ctQuick: 'Quick delivery service',
+        ctBus: 'Charter bus · shuttle',
+        ctDesignatedDriver: 'Designated driver',
+        ctRider: 'Delivery rider',
+        ctColdLogistics: 'Refrigerated logistics',
+        ctRentCar: 'Car rental · leasing',
+        ctForestry: 'Forestry · logging · reforestation',
+        ctBeekeeping: 'Beekeeping · specialty crops',
+        ctSeed: 'Seeds · farm supplies',
+        ctKoreanFood: 'Korean food · snacks · BBQ',
+        ctAsianFood: 'Chinese · Japanese · Western food',
+        ctChicken: 'Chicken · pizza · late-night food',
+        ctPub: 'Pub · pocha · beer hall',
+        ctCatering: 'Catering · lunch boxes · side dishes',
+        ctRiceCake: 'Rice cake · mill · confectionery',
+        ctFoodProc: 'Food processing · manufacturing',
+        ctNail: 'Nails · skin care · eyelashes',
+        ctBarber: 'Barber · scalp care · waxing',
+        ctTailor: 'Clothing alterations · remake',
+        ctKeyShop: 'Keys · stamps · copying',
+        ctFlowerShop: 'Flower shop · garden center',
+        ctOptical: 'Optical shop · hearing aids',
+        ctPhoneShop: 'Mobile phone · repair shop',
+        ctAppliance: 'Appliance installation · AC cleaning',
+        ctWedding: 'Wedding · events · party planning',
+        ctFuneral: 'Funeral · memorial services',
+        ctMotel: 'Motel · guesthouse',
+        ctArcade: 'Billiards · PC cafe · karaoke · golf range',
+        ctImportExport: 'Trade · import/export · customs',
+        ctSmartStore: 'Smart store · drop shipping',
+        ctRecycle: 'Used goods · recycling · scrap',
+        ctFoodSupply: 'Flower · food ingredient supply',
+        ctMetal: 'Metalwork · welding · CNC',
+        ctPlastic: 'Plastics · injection molding · molds',
+        ctPrint: 'Printing · publishing · signage',
+        ctSewing: 'Sewing · apparel · leather',
+        ctWoodwork: 'Woodworking · furniture making',
+        ctAccounting: 'Accounting · customs · patents',
+        ctTranslate: 'Translation · interpreting',
+        ctAdAgency: 'Advertising · PR agency',
+        ctPropertyMgr: 'Property leasing · building management',
+        ctSecurity: 'Security · building office',
+        ctCare: 'Nursing home · hospital',
+        ctDental: 'Dental · eye · dermatology clinic',
+        ctVet: 'Animal hospital · pet grooming',
+        ctKids: 'Daycare · kindergarten',
+        ctHomeCare: 'Home care · day care center',
+        ctLanguageAcademy: 'Language · arts · music · art academy',
+        ctStudyCafe: 'Study cafe · reading room',
+        ctTravel: 'Travel agency · tour · guide',
+        ctIT: 'IT · software · development',
+        ctDesign: 'Design · video · editing',
+        jobTypeN: '{n}',
+        jobTypeNoRes: 'No matching trade.',
+        planAskMore: 'Want extra items or trades during your service period? Just send us a text (inquiry)!',
+        jobTypeNoResUse: 'Press OK to save "{q}" as your trade name.',
+        tradeTitle: 'Trade starter tables',
+        homeTradeBtn: 'Trade starter tables',
+        homeTradeAria: 'Open trade starter tables — real estate, farming, care',
+        tradeBadgePreview: 'View-only preview · your trade data is safe',
+        tradeBadgeOwn: 'My trade details · saved on this device only',
+        tradeOwnTag: 'My trade',
+        tradePreviewChip: 'Preview',
+        tradePreviewAria: 'Preview {v} (view only)',
+        tradeSwitchTitle: 'Trade previews — other trades open view-only',
+        tradeBrokerSub: 'Clients, listings and deals in one table — starter template',
+        tradeFarmSub: 'Crop diary — from sowing to shipment and amount',
+        tradeCareSub: 'Residents · medication · caregivers · equipment — 4 tabs',
+        tradeAddRow: '＋ Add row',
+        tradeAddCol: '＋ Add column',
+        tradeSave: 'Save',
+        tradeSaved: 'Saved',
+        tradeRowAdded: 'Row added',
+        tradeRowDeleted: 'Row deleted',
+        tradeColAdded: 'Column added — edit its title',
+        tradeColDeleted: 'Column deleted',
+        tradeDelRow: 'Delete row',
+        tradeDelCol: 'Delete column',
+        tradeColNew: 'New column',
+        tradeColNamePh: 'Column title',
+        tradeEmpty: 'Nothing here yet — start with [＋ Add row].',
+        tradeEmptyPreview: 'No sample rows.',
+        tradeEmptyCrop: 'No diary for this crop yet — tap [＋ Add row] to add one.',
+        tradePreviewNote: 'View-only preview: adding, editing and deleting are locked. Pick it as your trade to edit and save — your current trade data stays safe.',
+        tradeOwnNote: 'What you enter is saved on this device only.',
+        tradeFarmHint: 'Tap a crop chip to see only that crop · [＋ Add row] adds a diary for the selected crop.',
+        tradeAllCrops: 'All',
+        tradeCropCustom: 'Custom',
+        tradeCropCustomPh: 'Crop name',
+        tradeCropCustomOk: 'Apply',
+        bkColClient: 'Client',
+        bkColKind: 'Property type',
+        bkColSize: 'Size',
+        bkColDeal: 'Deal type',
+        bkColDate: 'Contract date',
+        bkColDue: 'Due date',
+        bkColAmount: 'Amount',
+        bkColAddr: 'Location',
+        bkColRight: 'Rights / liens',
+        bkKindApt: 'Apartment',
+        bkKindVilla: 'Villa / multi-family',
+        bkKindOffice: 'Officetel',
+        bkKindShop: 'Commercial',
+        bkKindLand: 'Land',
+        bkKindFactory: 'Factory / warehouse',
+        bkDealMonthly: 'Rent (monthly)',
+        bkDealJeonse: 'Rent (jeonse)',
+        bkDealShort: 'Rent (short-term)',
+        bkDealSell: 'Sell',
+        bkDealBuy: 'Buy',
+        fmColCrop: 'Crop',
+        fmColPlot: 'Field / plot',
+        fmColSeed: 'Sown',
+        fmColFert: 'Fertilized',
+        fmColPest: 'Pesticide',
+        fmColHarvest: 'Harvest',
+        fmColYield: 'Shipped',
+        fmColAmount: 'Amount',
+        fmColBuyer: 'Buyer',
+        cropGarlic: 'Garlic',
+        cropPepper: 'Chili pepper',
+        cropTomato: 'Tomato',
+        cropMallow: 'Mallow',
+        cropLettuce: 'Lettuce',
+        cropCabbage: 'Napa cabbage',
+        cropRadish: 'Radish',
+        cropGreenOnion: 'Green onion',
+        cropOnion: 'Onion',
+        cropPotato: 'Potato',
+        cropSweetPotato: 'Sweet potato',
+        cropRice: 'Rice',
+        cropCucumber: 'Cucumber',
+        cropPumpkin: 'Pumpkin',
+        cropStrawberry: 'Strawberry',
+        cropWatermelon: 'Watermelon',
+        cropApple: 'Apple',
+        cropPear: 'Pear',
+        cropPeach: 'Peach',
+        cropGrape: 'Grape',
+        careTabPatients: 'Residents · patients (🔒 PIN)',
+        careTabMeds: 'Medication · drugs',
+        careTabStaff: 'Caregivers · staff',
+        careTabEquip: 'Medical · equipment',
+        ptColName: 'Name',
+        ptColAge: 'Age',
+        ptColSex: 'Sex',
+        ptColIn: 'Admitted',
+        ptColRoom: 'Room',
+        ptColGuardian: 'Guardian phone',
+        ptColNote: 'Notes',
+        ptSexM: 'Male',
+        ptSexF: 'Female',
+        mdColWho: 'Resident',
+        mdColDrug: 'Medicine',
+        mdColTime: 'Time',
+        mdColStock: 'Stock',
+        mdColExp: 'Expiry',
+        mdColCheck: 'Check',
+        csColName: 'Name',
+        csColRole: 'In charge of',
+        csColHours: 'Working hours',
+        csColCert: 'Certificate expiry',
+        csColTel: 'Phone',
+        eqColName: 'Equipment',
+        eqColNo: 'Asset no.',
+        eqColLast: 'Last checked',
+        eqColNext: 'Next check',
+        eqColHist: 'Repair history',
+        careLockTitle: 'Resident · patient list is locked',
+        carePinNoteVerify: 'Enter the 4-digit passcode to open the resident · patient list.',
+        careSetNote: 'First time — choose a 4-digit passcode for the resident · patient list. It is saved on this device only.',
+        careMaskNote: 'Sensitive details are entered here and kept on this device only — never sent to a server.',
+        carePinLbl: '4-digit passcode',
+        carePinNew: 'New 4-digit passcode',
+        carePinCfm: 'Enter it again',
+        careUnlock: 'Open',
+        carePinSave: 'Save and open',
+        careErrLen: 'Enter 4 digits.',
+        careErrWrong: 'That passcode is not correct.',
+        careErrCfm: 'The two passcodes do not match.',
+        carePinSet: 'Passcode set — the list is open',
+        careLockBtn: 'Lock',
+        careLocked: 'Locked',
+        demoBroker: [['Kim ○○', 'bkKindApt', '84㎡', 'bkDealMonthly', '2027-01-05', '2027-02-04', 'Deposit 30M · 1.2M/mo', 'Hyeonam-dong, Yeoju', 'No mortgage'], ['Park ○○', 'bkKindShop', '45 pyeong', 'bkDealSell', '2027-01-08', '2027-02-28', '850M', 'Yeoheung-ro, Yeoju', '2 tenants · 1 mortgage']],
+        demoFarm: [['cropGarlic', 'Plot 1', '2026-09-22', '2026-10-05', '2026-10-18', '2027-05-20', '120 bags', '1,800,000', 'Yeoju Nonghyup'], ['cropPepper', 'Plot 2', '2026-10-01', '2026-10-20', '2026-11-02', '2027-06-15', '80 boxes', '2,400,000', '○○ Foods'], ['cropTomato', 'Greenhouse 1', '2026-11-10', '2026-11-25', '2026-12-05', '2027-03-10', '300 boxes', '4,500,000', '○○ Mart']],
+        demoCarePatients: [['Kim ○○', '82', 'ptSexF', '2025-03-12', 'Room 201', '010-1234-○○○○', 'Blood pressure medicine'], ['Lee ○○', '78', 'ptSexM', '2026-06-02', 'Room 202', '010-2345-○○○○', 'Needs walking aid']],
+        demoCareMeds: [['Kim ○○', 'Acetaminophen', '08:00 · 20:00', '30 tab', '2027-06-30', '1'], ['Lee ○○', 'Amlodipine', '08:00', '60 tab', '2027-09-15', '']],
+        demoCareStaff: [['Lee ○○', 'Room 201 daily care', '09:00~18:00', '2027-12-31', '010-5678-○○○○'], ['Park ○○', 'Night care', '22:00~07:00', '2028-02-28', '010-6789-○○○○']],
+        demoCareEquip: [['Blood pressure monitor', 'EQ-001', '2026-12-01', '2027-03-01', '2026-08 sensor replaced'], ['Electric bed', 'EQ-002', '2026-11-15', '2027-02-15', '']],
+      },
+      zh: {
+        jgMach: '工程机械', jgBuild: '建筑·装修·施工', jgTransport: '运输·物流·配送', jgFarm: '农畜水产·林业', jgEdu: '教育·医疗·照护·IT', ctEquip: '工程机械(全部·通用)',
+        ctForklift: '叉车',
+        ctExcavator: '挖掘机',
+        ctCrane: '起重机',
+        ctCargoCrane: '随车吊',
+        ctSky: '高空作业车',
+        ctLadder: '云梯车',
+        ctPumpCar: '泵车',
+        ctLoader: '装载机',
+        ctDozer: '推土机',
+        ctRoller: '压路机',
+        ctGrader: '平地机',
+        ctDrill: '钻孔机·打桩机',
+        ctWaterTruck: '洒水车·吸污车',
+        ctFinisher: '混凝土整平机',
+        ctBobcat: '滑移装载机',
+        ctPaint: '涂装·防水·瓷砖',
+        ctWindow: '玻璃·门窗',
+        ctFire: '消防·机械设备',
+        ctCCTV: '通信·监控·网络',
+        ctMoving: '搬家·打包搬家',
+        ctAsphalt: '沥青·铺装工程',
+        ctArch: '建筑·设计·监理',
+        ctCourier: '快递·配送代理',
+        ctQuick: '闪送·同城快递',
+        ctBus: '包车·班车',
+        ctDesignatedDriver: '代驾',
+        ctRider: '配送员·骑手',
+        ctColdLogistics: '冷冻·冷藏物流',
+        ctRentCar: '租车·租赁',
+        ctForestry: '林业·伐木·造林',
+        ctBeekeeping: '养蜂·特种作物',
+        ctSeed: '种苗·农资',
+        ctKoreanFood: '韩餐·小吃·烤肉',
+        ctAsianFood: '中餐·日餐·西餐',
+        ctChicken: '炸鸡·披萨·夜宵',
+        ctPub: '酒馆·布帐马车·啤酒屋',
+        ctCatering: '团餐·便当·小菜',
+        ctRiceCake: '年糕·磨坊·糕点',
+        ctFoodProc: '食品加工·制造',
+        ctNail: '美甲·皮肤护理·睫毛',
+        ctBarber: '理发·头皮护理·脱毛',
+        ctTailor: '改衣·改造',
+        ctKeyShop: '钥匙·刻章·复印',
+        ctFlowerShop: '花店·花卉',
+        ctOptical: '眼镜店·助听器',
+        ctPhoneShop: '手机·维修店',
+        ctAppliance: '家电安装·空调清洗',
+        ctWedding: '婚庆·活动·庆典',
+        ctFuneral: '殡葬·丧礼服务',
+        ctMotel: '旅馆·汽车旅馆·民宿',
+        ctArcade: '台球·网吧·KTV·高尔夫练习场',
+        ctImportExport: '贸易·进出口·通关',
+        ctSmartStore: '网店·代发货',
+        ctRecycle: '二手·回收·废品',
+        ctFoodSupply: '花卉·食材配送',
+        ctMetal: '金属·焊接·CNC',
+        ctPlastic: '塑料·注塑·模具',
+        ctPrint: '印刷·出版·招牌',
+        ctSewing: '缝制·服装·皮革',
+        ctWoodwork: '木工·家具制作',
+        ctAccounting: '会计·关税·专利',
+        ctTranslate: '翻译·口译',
+        ctAdAgency: '广告·宣传·代理公司',
+        ctPropertyMgr: '房产租赁·楼宇管理',
+        ctSecurity: '保安·安保·物业管理',
+        ctCare: '养老院·医院',
+        ctDental: '牙科·眼科·皮肤科',
+        ctVet: '动物医院·宠物美容',
+        ctKids: '托儿所·幼儿园',
+        ctHomeCare: '上门护理·照护中心',
+        ctLanguageAcademy: '外语·艺体能·音乐·美术',
+        ctStudyCafe: '自习室·读书室',
+        ctTravel: '旅行社·旅游·导游',
+        ctIT: 'IT·软件·开发',
+        ctDesign: '设计·影像·剪辑',
+        jobTypeN: '{n}항',
+        jobTypeNoRes: '没有找到该行业。',
+        planAskMore: '服务期间想添加的项目·行业，请用短信（咨询）告诉我们！',
+        jobTypeNoResUse: '直接按[确认]即可把"{q}"保存为行业名。',
+        tradeTitle: '行业体验明细管理',
+        homeTradeBtn: '行业体验明细管理',
+        homeTradeAria: '打开行业体验明细管理 — 房产中介·农业·疗养院',
+        tradeBadgePreview: '只读预览 · 我的行业数据很安全',
+        tradeBadgeOwn: '我的行业明细管理 · 只保存在本机',
+        tradeOwnTag: '我的行业',
+        tradePreviewChip: '预览',
+        tradePreviewAria: '{v} 体验预览（只读）',
+        tradeSwitchTitle: '行业体验 — 其他行业以只读方式打开',
+        tradeBrokerSub: '客户·房源·合同一张表 — 体验模板',
+        tradeFarmSub: '按作物的农事日志 — 播种到出货·金额一目了然',
+        tradeCareSub: '入住者·患者·用药·护理员·医疗设备 — 4个标签',
+        tradeAddRow: '＋ 添加行',
+        tradeAddCol: '＋ 添加列',
+        tradeSave: '保存',
+        tradeSaved: '已保存',
+        tradeRowAdded: '已添加新行',
+        tradeRowDeleted: '已删除行',
+        tradeColAdded: '已添加新列 — 请修改标题',
+        tradeColDeleted: '已删除列',
+        tradeDelRow: '删除行',
+        tradeDelCol: '删除列',
+        tradeColNew: '新列',
+        tradeColNamePh: '列标题',
+        tradeEmpty: '还没有内容 — 点 [＋ 添加行] 开始吧。',
+        tradeEmptyPreview: '没有示例行。',
+        tradeEmptyCrop: '这个作物还没有日志 — 点 [＋ 添加行] 添加。',
+        tradePreviewNote: '这是只读预览，添加·修改·删除已锁定。选为自己的行业后可直接填写并保存，现在使用的行业数据不会有任何变化。',
+        tradeOwnNote: '填写的内容只保存在本机（手机）上。',
+        tradeFarmHint: '点作物标签只看该作物日志 · [＋ 添加行] 会以所选作物添加新日志。',
+        tradeAllCrops: '全部',
+        tradeCropCustom: '直接输入',
+        tradeCropCustomPh: '作物名称（例：冬葵）',
+        tradeCropCustomOk: '应用',
+        bkColClient: '客户名单',
+        bkColKind: '房产种类',
+        bkColSize: '面积',
+        bkColDeal: '交易种类',
+        bkColDate: '签约日',
+        bkColDue: '截止日',
+        bkColAmount: '金额',
+        bkColAddr: '所在地',
+        bkColRight: '权利关系',
+        bkKindApt: '公寓',
+        bkKindVilla: '别墅/多户住宅',
+        bkKindOffice: '写字楼',
+        bkKindShop: '商铺',
+        bkKindLand: '土地',
+        bkKindFactory: '工厂/仓库',
+        bkDealMonthly: '出租(月租)',
+        bkDealJeonse: '出租(全租)',
+        bkDealShort: '出租(短租)',
+        bkDealSell: '出售',
+        bkDealBuy: '购入',
+        fmColCrop: '作物',
+        fmColPlot: '田地/区块',
+        fmColSeed: '播种日',
+        fmColFert: '施肥日',
+        fmColPest: '农药日',
+        fmColHarvest: '收获日',
+        fmColYield: '出货量',
+        fmColAmount: '金额',
+        fmColBuyer: '客户',
+        cropGarlic: '大蒜',
+        cropPepper: '辣椒',
+        cropTomato: '西红柿',
+        cropMallow: '冬葵',
+        cropLettuce: '生菜',
+        cropCabbage: '白菜',
+        cropRadish: '萝卜',
+        cropGreenOnion: '大葱',
+        cropOnion: '洋葱',
+        cropPotato: '土豆',
+        cropSweetPotato: '红薯',
+        cropRice: '水稻(大米)',
+        cropCucumber: '黄瓜',
+        cropPumpkin: '南瓜',
+        cropStrawberry: '草莓',
+        cropWatermelon: '西瓜',
+        cropApple: '苹果',
+        cropPear: '梨',
+        cropPeach: '桃子',
+        cropGrape: '葡萄',
+        careTabPatients: '入住者·患者 (🔒 密码)',
+        careTabMeds: '用药·药品',
+        careTabStaff: '护理员·员工',
+        careTabEquip: '医疗·尖端器械',
+        ptColName: '姓名',
+        ptColAge: '年龄',
+        ptColSex: '性别',
+        ptColIn: '入住日',
+        ptColRoom: '房间',
+        ptColGuardian: '监护人电话',
+        ptColNote: '特记事项',
+        ptSexM: '男',
+        ptSexF: '女',
+        mdColWho: '对象',
+        mdColDrug: '药品名',
+        mdColTime: '服用时间',
+        mdColStock: '库存',
+        mdColExp: '有效期',
+        mdColCheck: '确认',
+        csColName: '姓名',
+        csColRole: '负责工作',
+        csColHours: '工作时间',
+        csColCert: '资格证到期日',
+        csColTel: '联系方式',
+        eqColName: '器械名',
+        eqColNo: '管理编号',
+        eqColLast: '最近检查日',
+        eqColNext: '下次检查日',
+        eqColHist: '维修记录',
+        careLockTitle: '入住者·患者名单已锁定',
+        carePinNoteVerify: '请输入4位密码以打开入住者·患者名单。',
+        careSetNote: '第一次使用 — 请设置打开入住者·患者名单时使用的4位密码。只保存在本机。',
+        careMaskNote: '敏感信息请直接输入，只在本机管理，不会发送到服务器。',
+        carePinLbl: '4位密码',
+        carePinNew: '新的4位密码',
+        carePinCfm: '再输入一次',
+        careUnlock: '打开',
+        carePinSave: '保存并打开',
+        careErrLen: '请输入4位数字。',
+        careErrWrong: '密码不正确。',
+        careErrCfm: '两次输入的密码不一致。',
+        carePinSet: '已设置密码 — 已打开名单',
+        careLockBtn: '锁定',
+        careLocked: '已锁定',
+        demoBroker: [['金○○', 'bkKindApt', '84㎡', 'bkDealMonthly', '2027-01-05', '2027-02-04', '押金3,000万 · 月租120万', '骊州市 岘岩洞', '无抵押'], ['朴○○', 'bkKindShop', '45坪', 'bkDealSell', '2027-01-08', '2027-02-28', '8亿5,000万', '骊州市 余兴路', '承租人2名 · 抵押1件']],
+        demoFarm: [['cropGarlic', '1号田', '2026-09-22', '2026-10-05', '2026-10-18', '2027-05-20', '120袋', '1,800,000', '骊州农协'], ['cropPepper', '2号田', '2026-10-01', '2026-10-20', '2026-11-02', '2027-06-15', '80箱', '2,400,000', '○○食材'], ['cropTomato', '温室1栋', '2026-11-10', '2026-11-25', '2026-12-05', '2027-03-10', '300箱', '4,500,000', '○○超市']],
+        demoCarePatients: [['金○○', '82', 'ptSexF', '2025-03-12', '201室', '010-1234-○○○○', '服用降压药'], ['李○○', '78', 'ptSexM', '2026-06-02', '202室', '010-2345-○○○○', '需要行动辅助']],
+        demoCareMeds: [['金○○', '对乙酰氨基酚', '08:00 · 20:00', '30片', '2027-06-30', '1'], ['李○○', '氨氯地平', '08:00', '60片', '2027-09-15', '']],
+        demoCareStaff: [['李○○', '201室 生活支援', '09:00~18:00', '2027-12-31', '010-5678-○○○○'], ['朴○○', '夜间照护', '22:00~07:00', '2028-02-28', '010-6789-○○○○']],
+        demoCareEquip: [['血压计', 'EQ-001', '2026-12-01', '2027-03-01', '2026-08 更换传感器'], ['电动床', 'EQ-002', '2026-11-15', '2027-02-15', '']],
+      },
+      ja: {
+        jgMach: '建設機械', jgBuild: '建設・インテリア・施工', jgTransport: '運輸・物流・配達', jgFarm: '農畜水産・林業', jgEdu: '教育・医療・介護・IT', ctEquip: '建設機械(全体・共通)',
+        ctForklift: 'フォークリフト',
+        ctExcavator: 'ショベル・ユンボ',
+        ctCrane: 'クレーン',
+        ctCargoCrane: 'カーゴクレーン',
+        ctSky: '高所作業車',
+        ctLadder: '梯子車',
+        ctPumpCar: 'コンクリートポンプ車',
+        ctLoader: 'ローダー・ホイールローダー',
+        ctDozer: 'ブルドーザー',
+        ctRoller: 'ロードローラー・締固め機',
+        ctGrader: 'モーターグレーダー',
+        ctDrill: '穿孔機・杭打機',
+        ctWaterTruck: '散水車・吸引車',
+        ctFinisher: 'コンクリートフィニッシャー',
+        ctBobcat: 'ボブキャット・スキッドステアローダー',
+        ctPaint: '塗装・防水・タイル',
+        ctWindow: 'ガラス・サッシ・建具',
+        ctFire: '消防・機械設備',
+        ctCCTV: '通信・CCTV・ネットワーク',
+        ctMoving: '引越し・梱包引越し',
+        ctAsphalt: 'アスコン・舗装工事',
+        ctArch: '建築・設計・監理',
+        ctCourier: '宅配・配達代行',
+        ctQuick: 'クイック便・バイク便',
+        ctBus: '貸切バス・シャトル',
+        ctDesignatedDriver: '代行運転',
+        ctRider: '配達員・ライダー',
+        ctColdLogistics: '冷凍・冷蔵物流',
+        ctRentCar: 'レンタカー・リース',
+        ctForestry: '林業・伐採・造林',
+        ctBeekeeping: '養蜂・特殊作物',
+        ctSeed: '種苗・農資材',
+        ctKoreanFood: '韓国料理・粉食・焼肉',
+        ctAsianFood: '中華・和食・洋食',
+        ctChicken: 'チキン・ピザ・夜食',
+        ctPub: '居酒屋・ポチャ・ホフ',
+        ctCatering: '給食・弁当・おかず',
+        ctRiceCake: '餅・精米所・製菓',
+        ctFoodProc: '食品加工・製造',
+        ctNail: 'ネイル・肌ケア・まつ毛',
+        ctBarber: 'バーバー・頭皮ケア・ワックス',
+        ctTailor: '衣服お直し・リフォーム',
+        ctKeyShop: '鍵・印鑑・コピー',
+        ctFlowerShop: '花屋・園芸店',
+        ctOptical: 'メガネ店・補聴器',
+        ctPhoneShop: '携帯電話・修理店',
+        ctAppliance: '家電取付・エアコン清掃',
+        ctWedding: 'ウェディング・イベント・行事',
+        ctFuneral: '葬儀・終活',
+        ctMotel: '宿泊・モーテル・ゲストハウス',
+        ctArcade: 'ビリヤード・ネットカフェ・カラオケ・ゴルフ練習場',
+        ctImportExport: '貿易・輸出入・通関',
+        ctSmartStore: 'スマートストア・委託販売',
+        ctRecycle: '中古・リサイクル・金属くず商',
+        ctFoodSupply: '花・食材納品',
+        ctMetal: '金属・溶接・CNC',
+        ctPlastic: 'プラスチック・射出成形・金型',
+        ctPrint: '印刷・出版・看板',
+        ctSewing: '縫製・衣類・皮革',
+        ctWoodwork: '木工・家具製作',
+        ctAccounting: '会計・通関・特許',
+        ctTranslate: '翻訳・通訳',
+        ctAdAgency: '広告・PR代理店',
+        ctPropertyMgr: '不動産賃貸・ビル管理',
+        ctSecurity: '警備・セキュリティ・管理事務所',
+        ctCare: '介護施設・病院',
+        ctDental: '歯科・眼科・皮膚科',
+        ctVet: '動物病院・トリミング',
+        ctKids: '保育園・幼稚園',
+        ctHomeCare: '訪問介護・デイサービス',
+        ctLanguageAcademy: '語学・芸術・音楽・美術教室',
+        ctStudyCafe: 'スタディカフェ・自習室',
+        ctTravel: '旅行会社・ツアー・ガイド',
+        ctIT: 'IT・ソフトウェア開発',
+        ctDesign: 'デザイン・映像・編集',
+        jobTypeN: '{n}件',
+        jobTypeNoRes: '該当する業種がありません。',
+        planAskMore: 'サービス利用期間中に追加したい項目・業種は、メッセージ（お問い合わせ）でお送りください！',
+        jobTypeNoResUse: '「{q}」のまま[確認]を押すと、その名前で業種が保存されます。',
+        tradeTitle: '業種別お試し詳細管理',
+        homeTradeBtn: '業種別お試し詳細管理',
+        homeTradeAria: '業種別お試し詳細管理を開く — 宅建・農業・介護施設',
+        tradeBadgePreview: '閲覧専用プレビュー · 自分の業種データは安全です',
+        tradeBadgeOwn: '自分の業種の詳細管理 · この端末にだけ保存',
+        tradeOwnTag: '自分の業種',
+        tradePreviewChip: 'プレビュー',
+        tradePreviewAria: '{v} お試しプレビュー（閲覧専用）',
+        tradeSwitchTitle: '業種別お試し — 他の業種は閲覧専用で開きます',
+        tradeBrokerSub: '顧客・物件・契約を1つの表に — お試しテンプレート',
+        tradeFarmSub: '作物別の営農日誌 — 播種から出荷・金額まで',
+        tradeCareSub: '入所者・患者・投薬・介護士・医療機器 — 4タブ',
+        tradeAddRow: '＋ 行を追加',
+        tradeAddCol: '＋ 列を追加',
+        tradeSave: '保存',
+        tradeSaved: '保存しました',
+        tradeRowAdded: '新しい行を追加しました',
+        tradeRowDeleted: '行を削除しました',
+        tradeColAdded: '新しい列を追加しました — 見出しを直してください',
+        tradeColDeleted: '列を削除しました',
+        tradeDelRow: '行を削除',
+        tradeDelCol: '列を削除',
+        tradeColNew: '新しい列',
+        tradeColNamePh: '列の見出し',
+        tradeEmpty: 'まだ何もありません — [＋ 行を追加] から始めましょう。',
+        tradeEmptyPreview: 'サンプル行はありません。',
+        tradeEmptyCrop: 'この作物の日誌はまだありません — [＋ 行を追加] で追加できます。',
+        tradePreviewNote: '閲覧専用プレビューのため追加・修正・削除はロックされています。自分の業種に選ぶと直接入力・保存でき、今の業種データはそのまま安全です。',
+        tradeOwnNote: '入力した内容はこの端末（スマホ）にだけ保存されます。',
+        tradeFarmHint: '作物チップを押すとその作物の日誌だけ表示 · [＋ 行を追加] で選んだ作物の日誌が追加されます。',
+        tradeAllCrops: '全体',
+        tradeCropCustom: '直接入力',
+        tradeCropCustomPh: '作物名（例：アオイ）',
+        tradeCropCustomOk: '適用',
+        bkColClient: '顧客名簿',
+        bkColKind: '不動産種類',
+        bkColSize: '広さ',
+        bkColDeal: '取引種類',
+        bkColDate: '契約日',
+        bkColDue: '期限日',
+        bkColAmount: '金額',
+        bkColAddr: '所在地',
+        bkColRight: '権利関係',
+        bkKindApt: 'マンション',
+        bkKindVilla: 'ヴィラ/多世帯',
+        bkKindOffice: 'オフィステル',
+        bkKindShop: '店舗',
+        bkKindLand: '土地',
+        bkKindFactory: '工場/倉庫',
+        bkDealMonthly: '賃貸(月払い)',
+        bkDealJeonse: '賃貸(チョンセ)',
+        bkDealShort: '賃貸(短期)',
+        bkDealSell: '売却',
+        bkDealBuy: '購入',
+        fmColCrop: '作物',
+        fmColPlot: '畑/区画',
+        fmColSeed: '播種日',
+        fmColFert: '施肥日',
+        fmColPest: '農薬日',
+        fmColHarvest: '収穫日',
+        fmColYield: '出荷量',
+        fmColAmount: '金額',
+        fmColBuyer: '取引先',
+        cropGarlic: 'にんにく',
+        cropPepper: '唐辛子',
+        cropTomato: 'トマト',
+        cropMallow: 'アオイ',
+        cropLettuce: 'レタス',
+        cropCabbage: '白菜',
+        cropRadish: '大根',
+        cropGreenOnion: 'ねぎ',
+        cropOnion: '玉ねぎ',
+        cropPotato: 'じゃがいも',
+        cropSweetPotato: 'さつまいも',
+        cropRice: '米',
+        cropCucumber: 'きゅうり',
+        cropPumpkin: 'かぼちゃ',
+        cropStrawberry: 'いちご',
+        cropWatermelon: 'すいか',
+        cropApple: 'りんご',
+        cropPear: '梨',
+        cropPeach: 'もも',
+        cropGrape: 'ぶどう',
+        careTabPatients: '入所者・患者 (🔒 パスワード)',
+        careTabMeds: '投薬・薬剤',
+        careTabStaff: '介護士・職員',
+        careTabEquip: '医療・先端機器',
+        ptColName: '氏名',
+        ptColAge: '年齢',
+        ptColSex: '性別',
+        ptColIn: '入所日',
+        ptColRoom: '居室',
+        ptColGuardian: '保護者連絡先',
+        ptColNote: '特記事項',
+        ptSexM: '男',
+        ptSexF: '女',
+        mdColWho: '対象者',
+        mdColDrug: '薬品名',
+        mdColTime: '服用時間',
+        mdColStock: '在庫',
+        mdColExp: '使用期限',
+        mdColCheck: 'チェック',
+        csColName: '氏名',
+        csColRole: '担当',
+        csColHours: '勤務時間',
+        csColCert: '資格証期限',
+        csColTel: '連絡先',
+        eqColName: '機器名',
+        eqColNo: '管理番号',
+        eqColLast: '最近点検日',
+        eqColNext: '次回点検日',
+        eqColHist: '修理履歴',
+        careLockTitle: '入所者・患者名簿はロックされています',
+        carePinNoteVerify: '4桁のパスワードを入力すると入所者・患者名簿が開きます。',
+        careSetNote: 'はじめてですね — 入所者・患者名簿を開くための4桁のパスワードを決めてください。この端末にだけ保存されます。',
+        careMaskNote: '機密情報は直接入力してこの端末だけで管理し、サーバーには送りません。',
+        carePinLbl: '4桁のパスワード',
+        carePinNew: '新しい4桁のパスワード',
+        carePinCfm: 'もう一度入力',
+        careUnlock: '開く',
+        carePinSave: '保存して開く',
+        careErrLen: '4桁の数字を入力してください。',
+        careErrWrong: 'パスワードが一致しません。',
+        careErrCfm: '2回入力したパスワードが違います。',
+        carePinSet: 'パスワードを設定しました — 名簿を開きました',
+        careLockBtn: 'ロック',
+        careLocked: 'ロックしました',
+        demoBroker: [['金○○', 'bkKindApt', '84㎡', 'bkDealMonthly', '2027-01-05', '2027-02-04', '保証金3,000万 · 月120万', '驪州市 峴岩洞', '抵当なし'], ['朴○○', 'bkKindShop', '45坪', 'bkDealSell', '2027-01-08', '2027-02-28', '8億5,000万', '驪州市 余興路', '入居者2名 · 抵当1件']],
+        demoFarm: [['cropGarlic', '1番畑', '2026-09-22', '2026-10-05', '2026-10-18', '2027-05-20', '120袋', '1,800,000', '驪州農協'], ['cropPepper', '2番畑', '2026-10-01', '2026-10-20', '2026-11-02', '2027-06-15', '80箱', '2,400,000', '○○食材'], ['cropTomato', 'ハウス1棟', '2026-11-10', '2026-11-25', '2026-12-05', '2027-03-10', '300箱', '4,500,000', '○○マート']],
+        demoCarePatients: [['金○○', '82', 'ptSexF', '2025-03-12', '201号室', '010-1234-○○○○', '血圧薬を服用'], ['李○○', '78', 'ptSexM', '2026-06-02', '202室', '010-2345-○○○○', '歩行補助が必要']],
+        demoCareMeds: [['金○○', 'アセトアミノフェン', '08:00 · 20:00', '30錠', '2027-06-30', '1'], ['李○○', 'アムロジピン', '08:00', '60錠', '2027-09-15', '']],
+        demoCareStaff: [['李○○', '201号室 生活支援', '09:00~18:00', '2027-12-31', '010-5678-○○○○'], ['朴○○', '夜間介護', '22:00~07:00', '2028-02-28', '010-6789-○○○○']],
+        demoCareEquip: [['血圧計', 'EQ-001', '2026-12-01', '2027-03-01', '2026-08 センサー交換'], ['電動ベッド', 'EQ-002', '2026-11-15', '2027-02-15', '']],
       }
     };
     Object.keys(X).forEach(function (lg) {
@@ -12913,25 +13923,39 @@
      ============================================================ */
   var K_CTYPE = PFX + 'companyType';
   var CT_GROUPS = [
-    { title: 'jgBuild', keys: ['ctEquip', 'ctCargo', 'ctDump', 'ctMixer', 'ctBuild', 'ctCarpenter', 'ctElecWork', 'ctInterior', 'ctElectric', 'ctClean', 'ctGarden', 'ctTrans', 'ctWarehouse', 'ctManpower'] },
-    { title: 'jgBiz', keys: ['ctBroker', 'ctSales', 'ctInsurance', 'ctLegal', 'ctConsult', 'ctFree'] },
-    { title: 'jgFarm', keys: ['ctFarm', 'ctOrchard', 'ctLivestock', 'ctFishery'] },
-    { title: 'jgStore', keys: ['ctRestaurant', 'ctCafe', 'ctBeauty', 'ctLaundry', 'ctLodging', 'ctMart'] },
-    { title: 'jgMaking', keys: ['ctFood', 'ctRetail', 'ctFactory', 'ctAuto', 'ctFranchise'] },
-    { title: 'jgEdu', keys: ['ctAcademy', 'ctFitness', 'ctClinic', 'ctStudio', 'ctPet'] }
+    { title: 'jgMach', keys: ['ctEquip', 'ctForklift', 'ctExcavator', 'ctDump', 'ctMixer', 'ctCrane', 'ctCargoCrane', 'ctSky', 'ctLadder', 'ctPumpCar', 'ctLoader', 'ctDozer', 'ctRoller', 'ctGrader', 'ctDrill', 'ctWaterTruck', 'ctFinisher', 'ctBobcat'] },
+    { title: 'jgBuild', keys: ['ctBuild', 'ctCarpenter', 'ctElecWork', 'ctInterior', 'ctElectric', 'ctClean', 'ctGarden', 'ctManpower', 'ctPaint', 'ctWindow', 'ctFire', 'ctCCTV', 'ctMoving', 'ctAsphalt', 'ctArch'] },
+    { title: 'jgTransport', keys: ['ctCargo', 'ctTrans', 'ctWarehouse', 'ctCourier', 'ctQuick', 'ctBus', 'ctDesignatedDriver', 'ctRider', 'ctColdLogistics', 'ctRentCar'] },
+    { title: 'jgFarm', keys: ['ctFarm', 'ctOrchard', 'ctLivestock', 'ctFishery', 'ctForestry', 'ctBeekeeping', 'ctSeed'] },
+    { title: 'jgStore', keys: ['ctRestaurant', 'ctCafe', 'ctKoreanFood', 'ctAsianFood', 'ctChicken', 'ctPub', 'ctCatering', 'ctRiceCake', 'ctFoodProc', 'ctBeauty', 'ctNail', 'ctBarber', 'ctLaundry', 'ctTailor', 'ctKeyShop', 'ctFlowerShop', 'ctOptical', 'ctPhoneShop', 'ctAppliance', 'ctWedding', 'ctFuneral', 'ctLodging', 'ctMotel', 'ctArcade', 'ctMart'] },
+    { title: 'jgMaking', keys: ['ctFood', 'ctRetail', 'ctFactory', 'ctAuto', 'ctFranchise', 'ctImportExport', 'ctSmartStore', 'ctRecycle', 'ctFoodSupply', 'ctMetal', 'ctPlastic', 'ctPrint', 'ctSewing', 'ctWoodwork'] },
+    { title: 'jgBiz', keys: ['ctBroker', 'ctSales', 'ctInsurance', 'ctLegal', 'ctConsult', 'ctFree', 'ctAccounting', 'ctTranslate', 'ctAdAgency', 'ctPropertyMgr', 'ctSecurity'] },
+    { title: 'jgEdu', keys: ['ctAcademy', 'ctFitness', 'ctClinic', 'ctStudio', 'ctPet', 'ctCare', 'ctDental', 'ctVet', 'ctKids', 'ctHomeCare', 'ctLanguageAcademy', 'ctStudyCafe', 'ctTravel', 'ctIT', 'ctDesign'] }
   ];
   var CT_OPTIONS = [];
   CT_GROUPS.forEach(function (g) { g.keys.forEach(function (k) { CT_OPTIONS.push(k); }); });
-  /* 2027-01-02c: 업종마다 품목·단위·지출 항목 프리셋(JOBS)을 하나씩 연결 — 기존 7종 연결은 그대로 두고 나머지 업종도 가까운 프리셋으로 */
+  /* 2027-01-02d: 업종 115종 — 기존 40종 연결은 그대로 두고 새 업종은 가까운 프리셋으로 */
   var CT_JOBMAP = {
-    ctEquip: 'equip', ctCargo: 'cargo', ctDump: 'cargo', ctMixer: 'equip',
-    ctBuild: 'clean', ctCarpenter: 'clean', ctElecWork: 'fix', ctInterior: 'clean', ctElectric: 'fix', ctClean: 'clean', ctGarden: 'clean', ctTrans: 'cargo', ctWarehouse: 'general', ctManpower: 'general',
-    ctBroker: 'general', ctSales: 'general', ctInsurance: 'general', ctLegal: 'general', ctConsult: 'general', ctFree: 'general',
-    ctFarm: 'general', ctOrchard: 'general', ctLivestock: 'general', ctFishery: 'general',
-    ctRestaurant: 'general', ctCafe: 'general', ctBeauty: 'general', ctLaundry: 'general', ctLodging: 'general', ctMart: 'general',
-    ctFood: 'general', ctRetail: 'general', ctFactory: 'general', ctAuto: 'fix', ctFranchise: 'general',
-    ctAcademy: 'general', ctFitness: 'general', ctClinic: 'general', ctStudio: 'general', ctPet: 'general'
+    ctEquip: 'equip', ctForklift: 'equip', ctExcavator: 'equip', ctDump: 'cargo', ctMixer: 'equip', ctCrane: 'equip', ctCargoCrane: 'equip',
+    ctSky: 'equip', ctLadder: 'equip', ctPumpCar: 'equip', ctLoader: 'equip', ctDozer: 'equip', ctRoller: 'equip', ctGrader: 'equip',
+    ctDrill: 'equip', ctWaterTruck: 'equip', ctFinisher: 'equip', ctBobcat: 'equip', ctBuild: 'clean', ctCarpenter: 'clean', ctElecWork: 'fix',
+    ctInterior: 'clean', ctElectric: 'fix', ctClean: 'clean', ctGarden: 'clean', ctManpower: 'general', ctPaint: 'clean', ctWindow: 'fix',
+    ctFire: 'fix', ctCCTV: 'fix', ctMoving: 'cargo', ctAsphalt: 'clean', ctArch: 'clean', ctCargo: 'cargo', ctTrans: 'cargo',
+    ctWarehouse: 'general', ctCourier: 'cargo', ctQuick: 'cargo', ctBus: 'cargo', ctDesignatedDriver: 'cargo', ctRider: 'cargo', ctColdLogistics: 'cargo',
+    ctRentCar: 'cargo', ctFarm: 'general', ctOrchard: 'general', ctLivestock: 'general', ctFishery: 'general', ctForestry: 'general', ctBeekeeping: 'general',
+    ctSeed: 'general', ctRestaurant: 'general', ctCafe: 'general', ctKoreanFood: 'general', ctAsianFood: 'general', ctChicken: 'general', ctPub: 'general',
+    ctCatering: 'general', ctRiceCake: 'general', ctFoodProc: 'general', ctBeauty: 'general', ctNail: 'general', ctBarber: 'general', ctLaundry: 'general',
+    ctTailor: 'general', ctKeyShop: 'general', ctFlowerShop: 'general', ctOptical: 'general', ctPhoneShop: 'fix', ctAppliance: 'fix', ctWedding: 'general',
+    ctFuneral: 'general', ctLodging: 'general', ctMotel: 'general', ctArcade: 'general', ctMart: 'general', ctFood: 'general', ctRetail: 'general',
+    ctFactory: 'general', ctAuto: 'fix', ctFranchise: 'general', ctImportExport: 'general', ctSmartStore: 'general', ctRecycle: 'general', ctFoodSupply: 'general',
+    ctMetal: 'fix', ctPlastic: 'general', ctPrint: 'general', ctSewing: 'general', ctWoodwork: 'general', ctBroker: 'general', ctSales: 'general',
+    ctInsurance: 'general', ctLegal: 'general', ctConsult: 'general', ctFree: 'general', ctAccounting: 'general', ctTranslate: 'general', ctAdAgency: 'general',
+    ctPropertyMgr: 'general', ctSecurity: 'general', ctAcademy: 'general', ctFitness: 'general', ctClinic: 'general', ctStudio: 'general', ctPet: 'general',
+    ctCare: 'general', ctDental: 'general', ctVet: 'general', ctKids: 'general', ctHomeCare: 'general', ctLanguageAcademy: 'general', ctStudyCafe: 'general',
+    ctTravel: 'general', ctIT: 'general', ctDesign: 'general',
   };
+  /* 2027-01-02d: 검색 보조 단어 — 이름에 없는 줄임말·다른 표기·예전 이름도 즉시 잡히게 */
+  var CT_ALIASES = { ctBobcat: "\ubc14\ube0c\ucea3 \ubc25\ucea3 \uc2a4\ud0a4\ub4dc\ub85c\ub354 bobcat", ctBroker: "\uc911\uac1c\uc0ac \ubd80\ub3d9\uc0b0 \uacf5\uc778\uc911\uac1c\uc0ac", ctBus: "\uc804\uc138\ubc84\uc2a4 \uc154\ud2c0\ubc84\uc2a4", ctCCTV: "\uc528\uc528\ud2f0\ube44 cctv \ud1b5\uc2e0", ctCare: "\uc694\uc591\uc6d0 \uc694\uc591\ubcd1\uc6d0 \ubcd1\uc6d0 nurse hospital", ctCargoCrane: "\uce74\uace0\ud06c\ub808\uc778 cargo crane", ctClinic: "\ubcd1\uc6d0 \uc758\uc6d0 \ud55c\uc758\uc6d0 \uc57d\uad6d", ctColdLogistics: "\ub0c9\ub3d9 \ub0c9\uc7a5 logistics", ctCourier: "\ud0dd\ubc30 \ubc30\ub2ec\ub300\ud589 courier", ctCrane: "\uae30\uc911\uae30 \ud06c\ub808\uc778 crane", ctDesign: "\uc601\uc0c1 \ud3b8\uc9d1 \ub514\uc790\uc778", ctDesignatedDriver: "\ub300\ub9ac\uc6b4\uc804 \ub300\ub9ac designated driver", ctEquip: "\uac74\uc124\uae30\uacc4 \uc804\uccb4 \uacf5\ud1b5 \uc7a5\ube44 construction machinery all", ctExcavator: "\ud3ec\ud074\ub808\uc778 \uad74\uc0ad\uae30 \ud3ec\ud06c\ub808\uc778 excavator", ctFarm: "\ub18d\uc0ac \ub18d\uc5c5", ctForklift: "\uc9c0\uac8c\ucc28 \ud3ec\ud06c\ub9ac\ud504\ud2b8 forklift", ctIT: "\uc544\uc774\ud2f0 IT \ud504\ub85c\uadf8\ub798\ubc0d \uac1c\ubc1c\uc790 \uc18c\ud504\ud2b8\uc6e8\uc5b4", ctKids: "\uc5b4\ub9b0\uc774\uc9d1 \uc720\uce58\uc6d0 kindergarten", ctPumpCar: "\ud38c\ud504\uce74 \ud38c\ud504 concrete pump", ctQuick: "\ud035 \ud035\uc11c\ube44\uc2a4 \ub77c\uc774\ub354 quick", ctRider: "\ubc30\ub2ec\uc6d0 \ub77c\uc774\ub354 \ubc30\ub2ec \ubc30\ubbfc \ucfe0\ud321\uc774\uce20 rider", ctSky: "\uc2a4\uce74\uc774 \uc2a4\uce74\uc774\ucc28 \uace0\uc18c\uc791\uc5c5", jgBiz: "\uc0ac\ubb34\uc9c1", jgBuild: "\uc2dc\uacf5 \uacf5\uc0ac", jgEdu: "\ubcf5\uc9c0", jgFarm: "\ub18d\uc5c5", jgMach: "\uc911\uc7a5\ube44 \uc7a5\ube44", jgMaking: "\ub3c4\uc18c\ub9e4", jgStore: "\uc7a5\uc0ac", jgTransport: "\ubc30\uc1a1" };
   var CT_LANGS = ['ko', 'en', 'zh', 'ja'];
   var jobPick = '';
   var jobFilter = '';
@@ -12949,7 +13973,9 @@
         if (d && d[k] === nm) return k;
       }
     }
-    return '';
+    /* 2027-01-02d: 예전에 저장해 둔 업종 이름(건설기계 등)은 이름이 다듬어져도 같은 업종으로 알아본다 */
+    var lg = { '건설기계': 'ctEquip', 'constructionmachinery': 'ctEquip', '工程机械': 'ctEquip', '建設機械': 'ctEquip' };
+    return lg[ctNorm(nm)] || '';
   }
   function ctHitFilter(k, q) {
     if (!q) return true;
@@ -12958,6 +13984,7 @@
       d = I18N[CT_LANGS[j]];
       if (d && ctNorm(d[k]).indexOf(q) >= 0) return true;
     }
+    if (ctNorm(CT_ALIASES[k] || '').indexOf(q) >= 0) return true;
     return false;
   }
   function companyTypeLabel() {
@@ -12996,6 +14023,15 @@
     for (var i = 0; i < CT_OPTIONS.length; i++) { if (CT_JOBMAP[CT_OPTIONS[i]] === jt) return CT_OPTIONS[i]; }
     return CT_OPTIONS[0];
   }
+  var jobOpenGrp = {};   /* 2027-01-02d: 대분류(접기/펴기) 열림 상태 — 기본은 현재 업종이 속한 대분류만 펼친다 */
+  function jobOpenDefault() {
+    jobOpenGrp = {};
+    var curKey = ctKeyOfLabel(companyTypeSaved());
+    if (!curKey) curKey = ctKeyForJobType(jobType);
+    for (var i = 0; i < CT_GROUPS.length; i++) {
+      if (CT_GROUPS[i].keys.indexOf(curKey) >= 0) { jobOpenGrp[CT_GROUPS[i].title] = true; break; }
+    }
+  }
   function paintJobTypeSheet() {
     var host = $('#jtOpts');
     if (!host) return;
@@ -13006,14 +14042,31 @@
     var q = ctNorm(jobFilter);
     var shown = 0;
     CT_GROUPS.forEach(function (g) {
-      var gHit = !q || ctNorm(t(g.title)).indexOf(q) >= 0;
-      var keys = g.keys.filter(function (k) { return gHit || ctHitFilter(k, q); });
+      var gHit = !!q && (ctNorm(t(g.title)).indexOf(q) >= 0 || ctNorm(CT_ALIASES[g.title] || '').indexOf(q) >= 0);
+      var keys = q ? g.keys.filter(function (k) { return gHit || ctHitFilter(k, q); }) : g.keys;
       if (!keys.length) return;
       shown += keys.length;
-      host.appendChild(h('div', { class: 'jobtype-grp' }, t(g.title)));
+      var open = q ? true : !!jobOpenGrp[g.title];
+      var hasCur = !!curKey && g.keys.indexOf(curKey) >= 0;
+      var sec = h('div', { class: 'jgrp' + (open ? ' is-open' : '') + (hasCur ? ' has-cur' : ''), 'data-grp': g.title });
+      var hd = h('button', { type: 'button', class: 'jgrp-head', 'data-grp': g.title, 'aria-expanded': open ? 'true' : 'false' },
+        h('span', { class: 'jgrp-name' }, t(g.title)),
+        h('span', { class: 'jgrp-n' }, (hasCur ? '✓ ' : '') + t('jobTypeN', { n: keys.length })),
+        icon('chevron-down'));
+      hd.addEventListener('click', function () {
+        if (q) return;   /* 검색 중에는 결과를 모두 펼쳐 둔다 */
+        jobOpenGrp[g.title] = !jobOpenGrp[g.title];
+        var keepTop = host.scrollTop;
+        paintJobTypeSheet();
+        try { host.scrollTop = keepTop; } catch (e) {}
+      });
+      sec.appendChild(hd);
+      if (!open) { host.appendChild(sec); return; }
+      var body = h('div', { class: 'jgrp-body' });
       keys.forEach(function (k) {
         var nm = t(k);
         var on = jobPick ? jobPick === k : (cur ? (curKey ? curKey === k : cur === nm) : curLbl === nm);
+        var row = h('div', { class: 'jrow' });
         var b = h('button', { type: 'button', class: 'jobtype-opt' + (on ? ' is-on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false', 'data-ct': k },
           h('span', { class: 'jobtype-opt-t' }, nm), h('span', { class: 'dist-opt-chk', 'aria-hidden': 'true' }, on ? '✓' : ''));
         b.addEventListener('click', function () {
@@ -13023,10 +14076,19 @@
           paintJobTypeSheet();
           try { host.scrollTop = keepTop; } catch (e) {}   /* 고른 자리를 그대로 보여 준다(맨 위로 튀지 않게) */
         });
-        host.appendChild(b);
+        row.appendChild(b);
+        var pvKey = TRADE_CT2KEY[k];
+        if (pvKey) {
+          var pb = h('button', { type: 'button', class: 'jobtype-pv', 'data-pv': k, 'aria-label': t('tradePreviewAria', { v: nm }) }, t('tradePreviewChip'));
+          pb.addEventListener('click', function (ev) { ev.stopPropagation(); tradePreviewFromSheet(pvKey); });
+          row.appendChild(pb);
+        }
+        body.appendChild(row);
       });
+      sec.appendChild(body);
+      host.appendChild(sec);
     });
-    if (!shown) host.appendChild(h('p', { class: 'jobtype-empty' }, t('jobTypeNoRes')));
+    if (!shown) host.appendChild(h('p', { class: 'jobtype-empty' }, t('jobTypeNoRes') + (String(jobFilter || '').trim() ? ' ' + t('jobTypeNoResUse', { q: String(jobFilter || '').trim().slice(0, 20) }) : '')));
     var sv = $('#jtSave');
     if (sv) { var okKey = jobFirstMode ? 'jobTypeOk' : 'btnSave'; sv.textContent = t(okKey); sv.setAttribute('data-i18n', okKey); }
   }
@@ -13035,6 +14097,7 @@
     var curKey = ctKeyOfLabel(cur);
     jobPick = curKey || (cur ? '' : ctKeyForJobType(jobType));   /* 아직 고른 적 없으면 지금 jobType 에 맞는 업종을 기본 선택(건설기계 → ctEquip) */
     jobFilter = '';
+    jobOpenDefault();
     var qs = $('#jtSearch'); if (qs) qs.value = '';
     var ci = $('#jtCustom');
     if (ci) ci.value = (cur && !curKey) ? cur : '';
@@ -13045,10 +14108,23 @@
     openSheet($('#sheetJobType'));
   }
   function closeJobTypeSheet() { jobPick = ''; jobFilter = ''; jobFirstMode = false; var sh = $('#sheetJobType'); if (sh && !sh.hidden) closeSheet(sh); }
+  function ctAnyHit(q) {
+    if (!q) return true;
+    var i;
+    for (i = 0; i < CT_OPTIONS.length; i++) { if (ctHitFilter(CT_OPTIONS[i], q)) return true; }
+    for (i = 0; i < CT_GROUPS.length; i++) {
+      if (ctNorm(t(CT_GROUPS[i].title)).indexOf(q) >= 0) return true;
+      if (ctNorm(CT_ALIASES[CT_GROUPS[i].title] || '').indexOf(q) >= 0) return true;
+    }
+    return false;
+  }
   function saveJobTypeSheet() {
     var ci = $('#jtCustom');
     var typed = ci ? String(ci.value || '').replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+    var q = String(jobFilter || '').replace(/\s+/g, ' ').trim().slice(0, 20);
     var val = typed || (jobPick && jobPick !== '__custom__' ? t(jobPick) : '');
+    /* 2027-01-02d: 검색 결과가 없으면 검색창에 친 말 그대로 업종으로 저장한다 */
+    if (!typed && q && !ctAnyHit(ctNorm(q))) val = q;
     if (!val) { toast(t('jobTypeEmpty')); return; }
     var nm = applyCompanyType(val);
     closeJobTypeSheet();
@@ -16521,10 +17597,10 @@
      2027-01-01: 확정 6대 메뉴 — 사업성과 / 매출 / 수입 / 지출 / 자료실 / 지원서류 (+ 설정)
      사업성과 = 100% 읽기 전용 자동 집계 보고서 · 매출 = 입력·스캔·수정
      ============================================================ */
-  var VIEW_NAMES = ['report', 'sales', 'income', 'expense', 'library', 'support', 'settings'];
+  var VIEW_NAMES = ['report', 'sales', 'income', 'expense', 'library', 'support', 'settings', 'trade'];
   /* 2027-01-01: 수입 화면 모드 — 'paid' = 홈 → 수입(수금 완료 이력만) · 'unpaid' = 매출 → 💰 미수금관리(미수금내역만) */
   var incomeMode = 'paid';
-  var VIEW_TITLE_KEYS = { report: 'tabReport', sales: 'tabSales', income: 'tabIncome', expense: 'tabExpense', library: 'tabLibrary', support: 'tabSupport', settings: 'setTitle' };
+  var VIEW_TITLE_KEYS = { report: 'tabReport', sales: 'tabSales', income: 'tabIncome', expense: 'tabExpense', library: 'tabLibrary', support: 'tabSupport', settings: 'setTitle', trade: 'tradeTitle' };
   function viewTitle(name) {
     return t(VIEW_TITLE_KEYS[name] || 'tabReport');
   }
@@ -16592,7 +17668,7 @@
       var el = $('#tab-' + vName);
       if (el) el.hidden = vName !== name;
     });
-    $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support' || name === 'sales' || (name === 'income' && incomeMode === 'unpaid');
+    $('#detailMonthBar').hidden = name === 'settings' || name === 'library' || name === 'support' || name === 'sales' || name === 'trade' || (name === 'income' && incomeMode === 'unpaid');
     if (name === 'report') renderReport();
     if (name === 'sales') { renderWorkAdd(); renderSalesList(); renderSalesSheet(); setTimeout(function () { var wS = document.querySelector('#salesList .tbl-wrap'); fitSalesCols(wS); alignSalesScroll(wS); }, 80); }
     if (name === 'income') renderCollect();
@@ -16600,6 +17676,7 @@
     if (name === 'library') { renderStatement(); renderScan(); }
     if (name === 'support') renderScan();
     if (name === 'settings') renderSettings();
+    if (name === 'trade') { tradeCareUnlocked = false; renderTrade(); }
     renderScanReview();
     renderHero();
     window.scrollTo(0, 0);
@@ -16919,8 +17996,13 @@
     var js = $('#jobSel');
     if (js) {
       js.textContent = '';
-      /* 2027-01-02c: 설정의 [업종] 셀렉트도 홈 [업종] 시트와 같은 40종 목록 — 같은 값(companyType)을 보여 주고, 고르면 함께 저장한다 */
-      CT_OPTIONS.forEach(function (k) { js.appendChild(h('option', { value: 'ct:' + k }, t(k))); });
+      /* 2027-01-02d: 설정의 [업종] 셀렉트도 홈 [업종] 시트와 같은 115종 목록(대분류 optgroup) — 같은 값(companyType)을 보여 주고, 고르면 함께 저장한다 */
+      CT_GROUPS.forEach(function (g) {
+        var og = document.createElement('optgroup');
+        og.label = t(g.title);
+        g.keys.forEach(function (k) { og.appendChild(h('option', { value: 'ct:' + k }, t(k))); });
+        js.appendChild(og);
+      });
       var curCt = companyTypeSaved();
       var curKey = ctKeyOfLabel(curCt);
       if (curCt && !curKey) js.appendChild(h('option', { value: 'ctcustom' }, curCt));
@@ -16949,6 +18031,554 @@
   }
 
   /* ============================================================
+     2027-01-02d: 업종별 맛보기 세부관리 (공인중개사 · 농사업/과수·원예 · 요양원·병원)
+     - 보기 전용 미리보기(내 업종이 아닌 업종) : 쓰기·삭제 잠금 + 가상 예시 행만 표시.
+       이때는 어떤 저장도 하지 않는다 — 기존 업종(건설기계 등) 데이터는 그대로 안전하다.
+     - 내 업종 세부관리 : 행 추가·수정·삭제 · [＋ 열 추가] · 저장.
+       저장은 fieldLedger:tradeData:<broker|farm|care> 에만 격리 보관한다.
+     - 요양원·병원 [입소자·환자] 표는 4자리 비밀번호(fieldLedger:carePin · 사원 비밀번호 staffPin 과 분리)로 잠근다.
+     ============================================================ */
+  var TRADE_PFX = PFX + 'tradeData:';
+  var K_CARE_PIN = PFX + 'carePin';
+  var TRADE_OPTS = {
+    brokerKind: ['bkKindApt', 'bkKindVilla', 'bkKindOffice', 'bkKindShop', 'bkKindLand', 'bkKindFactory'],
+    brokerDeal: ['bkDealMonthly', 'bkDealJeonse', 'bkDealShort', 'bkDealSell', 'bkDealBuy'],
+    crop: ['cropGarlic', 'cropPepper', 'cropTomato', 'cropMallow', 'cropLettuce', 'cropCabbage', 'cropRadish', 'cropGreenOnion', 'cropOnion', 'cropPotato', 'cropSweetPotato', 'cropRice', 'cropCucumber', 'cropPumpkin', 'cropStrawberry', 'cropWatermelon', 'cropApple', 'cropPear', 'cropPeach', 'cropGrape'],
+    careSex: ['ptSexM', 'ptSexF']
+  };
+  var TRADE_TEMPLATES = {
+    broker: {
+      nameKey: 'ctBroker', subKey: 'tradeBrokerSub',
+      cols: [
+        { id: 'b0', k: 'bkColClient', w: 92 },
+        { id: 'b1', k: 'bkColKind', w: 118, opts: 'brokerKind' },
+        { id: 'b2', k: 'bkColSize', w: 70 },
+        { id: 'b3', k: 'bkColDeal', w: 118, opts: 'brokerDeal' },
+        { id: 'b4', k: 'bkColDate', w: 128, type: 'date' },
+        { id: 'b5', k: 'bkColDue', w: 128, type: 'date' },
+        { id: 'b6', k: 'bkColAmount', w: 150 },
+        { id: 'b7', k: 'bkColAddr', w: 120 },
+        { id: 'b8', k: 'bkColRight', w: 150 }
+      ],
+      demoKey: 'demoBroker'
+    },
+    farm: {
+      nameKey: 'ctFarm', subKey: 'tradeFarmSub', crops: true,
+      cols: [
+        { id: 'f0', k: 'fmColCrop', w: 96, crop: true },
+        { id: 'f1', k: 'fmColPlot', w: 96 },
+        { id: 'f2', k: 'fmColSeed', w: 128, type: 'date' },
+        { id: 'f3', k: 'fmColFert', w: 128, type: 'date' },
+        { id: 'f4', k: 'fmColPest', w: 128, type: 'date' },
+        { id: 'f5', k: 'fmColHarvest', w: 128, type: 'date' },
+        { id: 'f6', k: 'fmColYield', w: 88 },
+        { id: 'f7', k: 'fmColAmount', w: 116 },
+        { id: 'f8', k: 'fmColBuyer', w: 118 }
+      ],
+      demoKey: 'demoFarm'
+    },
+    care: {
+      nameKey: 'ctCare', subKey: 'tradeCareSub',
+      tabs: [
+        { id: 'patients', k: 'careTabPatients', lock: true, demoKey: 'demoCarePatients', cols: [
+          { id: 'p0', k: 'ptColName', w: 92 },
+          { id: 'p1', k: 'ptColAge', w: 64 },
+          { id: 'p2', k: 'ptColSex', w: 92, opts: 'careSex' },
+          { id: 'p3', k: 'ptColIn', w: 128, type: 'date' },
+          { id: 'p4', k: 'ptColRoom', w: 86 },
+          { id: 'p5', k: 'ptColGuardian', w: 140 },
+          { id: 'p6', k: 'ptColNote', w: 150 }
+        ] },
+        { id: 'meds', k: 'careTabMeds', demoKey: 'demoCareMeds', cols: [
+          { id: 'm0', k: 'mdColWho', w: 92 },
+          { id: 'm1', k: 'mdColDrug', w: 130 },
+          { id: 'm2', k: 'mdColTime', w: 110 },
+          { id: 'm3', k: 'mdColStock', w: 78 },
+          { id: 'm4', k: 'mdColExp', w: 128, type: 'date' },
+          { id: 'm5', k: 'mdColCheck', w: 76, type: 'check' }
+        ] },
+        { id: 'staff', k: 'careTabStaff', demoKey: 'demoCareStaff', cols: [
+          { id: 's0', k: 'csColName', w: 92 },
+          { id: 's1', k: 'csColRole', w: 130 },
+          { id: 's2', k: 'csColHours', w: 120 },
+          { id: 's3', k: 'csColCert', w: 128, type: 'date' },
+          { id: 's4', k: 'csColTel', w: 140 }
+        ] },
+        { id: 'equip', k: 'careTabEquip', demoKey: 'demoCareEquip', cols: [
+          { id: 'e0', k: 'eqColName', w: 120 },
+          { id: 'e1', k: 'eqColNo', w: 90 },
+          { id: 'e2', k: 'eqColLast', w: 128, type: 'date' },
+          { id: 'e3', k: 'eqColNext', w: 128, type: 'date' },
+          { id: 'e4', k: 'eqColHist', w: 150 }
+        ] }
+      ]
+    }
+  };
+  /* 업종 키(ct*) → 맛보기 세부관리 키. 이 4개 업종만 세부 맛보기 템플릿이 있다 */
+  var TRADE_CT2KEY = { ctBroker: 'broker', ctFarm: 'farm', ctOrchard: 'farm', ctCare: 'care' };
+  var TRADE_LIST = [
+    { key: 'broker', k: 'ctBroker' },
+    { key: 'farm', k: 'ctFarm' },
+    { key: 'care', k: 'ctCare' }
+  ];
+  var tradeCtx = { key: '' };
+  var tradeCareTab = 'patients';
+  var tradeCareUnlocked = false;
+  var tradeFarmFilter = '';
+  var tradeCropCustomOpen = false;
+
+  function tradeOwnKey() {
+    var k = ctKeyOfLabel(companyTypeSaved());
+    return TRADE_CT2KEY[k] || '';
+  }
+  function tradeIsPreview() { return tradeCtx.key !== tradeOwnKey(); }
+  function tradeTpl() { return TRADE_TEMPLATES[tradeCtx.key] || TRADE_TEMPLATES.broker; }
+  function tradeTabDef() {
+    var tpl = tradeTpl();
+    if (!tpl.tabs) return tpl;
+    for (var i = 0; i < tpl.tabs.length; i++) if (tpl.tabs[i].id === tradeCareTab) return tpl.tabs[i];
+    return tpl.tabs[0];
+  }
+  function tradeTabId() { return tradeTpl().tabs ? tradeCareTab : 'main'; }
+  function tradeStoreKey(key) { return TRADE_PFX + key; }
+  function tradeLoad(key) {
+    try { var v = JSON.parse(localStorage.getItem(tradeStoreKey(key)) || 'null'); return (v && typeof v === 'object') ? v : null; } catch (e) { return null; }
+  }
+  function tradePut(key, all) { try { localStorage.setItem(tradeStoreKey(key), JSON.stringify(all)); return true; } catch (e) { return false; } }
+  function tradeBucket() {
+    var all = tradeLoad(tradeCtx.key);
+    if (!all || !all.tabs) return null;
+    return all.tabs[tradeTabId()] || null;
+  }
+  /* 쓰기(편집·저장)는 오직 내 업종(미리보기 아님)일 때만. fieldLedger:tradeData:<key> 한 곳에만 저장한다 */
+  function tradeMutate(fn) {
+    if (tradeIsPreview()) return false;
+    var key = tradeCtx.key, tid = tradeTabId();
+    var all = tradeLoad(key) || { tabs: {} };
+    if (!all.tabs) all.tabs = {};
+    if (!all.tabs[tid]) all.tabs[tid] = { addCols: [], rows: [] };
+    var b = all.tabs[tid];
+    if (!b.addCols) b.addCols = [];
+    if (!b.rows) b.rows = [];
+    fn(b, all);
+    return tradePut(key, all);
+  }
+  function tradeNewId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function tradeCols() {
+    var def = tradeTabDef();
+    var cols = def.cols.slice();
+    if (!tradeIsPreview()) {
+      var b = tradeBucket();
+      if (b && b.addCols) b.addCols.forEach(function (a) { cols.push({ id: a.id, custom: true, label: a.label || '', w: 116 }); });
+    }
+    return cols;
+  }
+  function tradeRowCropKey(v) { return TRADE_OPTS.crop.indexOf(String(v || '')) >= 0 ? String(v) : ''; }
+  function tradeRowCropLabel(v) { return tradeRowCropKey(v) ? t(v) : String(v == null ? '' : v); }
+  function tradeCropStore(text) {
+    var s = String(text == null ? '' : text).trim().slice(0, 16);
+    if (!s) return '';
+    for (var i = 0; i < TRADE_OPTS.crop.length; i++) { if (t(TRADE_OPTS.crop[i]) === s) return TRADE_OPTS.crop[i]; }
+    return s;
+  }
+  function tradeCropMatch(v, f) {
+    if (!f) return true;
+    if (f.charAt(0) === '~') return String(v == null ? '' : v) === f.slice(1);
+    return String(v == null ? '' : v) === f;
+  }
+  function tradeValText(col, v) {
+    if (col.opts && TRADE_OPTS[col.opts] && TRADE_OPTS[col.opts].indexOf(String(v)) >= 0) return t(String(v));
+    if (col.crop) return tradeRowCropLabel(v);
+    if (col.type === 'check') return v ? '☑' : '☐';
+    return String(v == null ? '' : v);
+  }
+
+  function openTradeView(key) {
+    if (!TRADE_TEMPLATES[key]) key = 'broker';
+    tradeCtx = { key: key };
+    tradeFarmFilter = ''; tradeCropCustomOpen = false;
+    tradeCareTab = 'patients'; tradeCareUnlocked = false;
+    if (curView === 'trade') { renderTrade(); try { window.scrollTo(0, 0); } catch (e) {} }
+    else showView('trade');
+  }
+  function tradePreviewFromSheet(key) {
+    /* 업종 시트에서 [미리보기] — 시트 칸(히스토리)을 그대로 세부관리 화면 칸으로 바꿔 쓴다.
+       (닫기 history.back + 열기 pushState 를 겹쳐 쓰면 뒤로가기 칸이 어긋나므로 swapSheet 와 같은 방식) */
+    var sh = $('#sheetJobType');
+    var wasOpen = !!(sh && !sh.hidden);
+    jobPick = ''; jobFilter = ''; jobFirstMode = false;
+    if (sh) sh.hidden = true;
+    if (wasOpen) {
+      var top = navStack.length ? navStack[navStack.length - 1] : null;
+      if (top && top.kind === 'sheet:sheetJobType') {
+        top.kind = 'view';
+        top.close = function () { showView('home'); };
+        try { history.replaceState({ cbNav: navStack.length, kind: 'view' }, '', location.href); } catch (e) {}
+      }
+      if (!document.querySelector('.backdrop:not([hidden])') && $('#photoModal').hidden) document.body.classList.remove('sheet-open');
+    }
+    openTradeView(key);
+  }
+
+  /* --- 요양원·병원 입소자·환자 4자리 비밀번호 (fieldLedger:carePin — 사원 staffPin 과 분리) --- */
+  function carePinGet() { var v = ''; try { v = String(localStorage.getItem(K_CARE_PIN) || ''); } catch (e) {} return /^\d{4}$/.test(v) ? v : ''; }
+  function carePinPut(p) { try { localStorage.setItem(K_CARE_PIN, p); } catch (e) {} }
+  function paintTradePin() {
+    var has = !!carePinGet();
+    var ti = $('#tradePinTitle'); if (ti) ti.textContent = '🔒 ' + t('careLockTitle');
+    var nt = $('#tradePinNote'); if (nt) nt.textContent = has ? t('carePinNoteVerify') : t('careSetNote');
+    var nl = $('#tradePinNewLbl'); if (nl) nl.textContent = has ? t('carePinLbl') : t('carePinNew');
+    var cw = $('#tradePinCfmWrap'); if (cw) cw.hidden = has;
+    var go = $('#tradePinGo'); if (go) go.textContent = has ? t('careUnlock') : t('carePinSave');
+    var ni = $('#tradePinNew'); if (ni) ni.value = '';
+    var ci = $('#tradePinCfm'); if (ci) ci.value = '';
+    var er = $('#tradePinErr'); if (er) er.hidden = true;
+  }
+  function submitTradePin() {
+    var has = !!carePinGet();
+    var ni = $('#tradePinNew'), ci = $('#tradePinCfm'), er = $('#tradePinErr');
+    var nw = ni ? ni.value.replace(/\D/g, '') : '', cfm = ci ? ci.value.replace(/\D/g, '') : '';
+    function fail(msg, el) { if (er) { er.textContent = msg; er.hidden = false; } try { el.focus(); el.select(); } catch (e) {} }
+    if (er) er.hidden = true;
+    if (nw.length !== 4) return fail(t('careErrLen'), ni);
+    if (has) {
+      if (nw !== carePinGet()) return fail(t('careErrWrong'), ni);
+      tradeCareUnlocked = true;
+      renderTrade();
+      return;
+    }
+    if (cfm.length !== 4) return fail(t('careErrLen'), ci);
+    if (nw !== cfm) return fail(t('careErrCfm'), ci);
+    carePinPut(nw);
+    tradeCareUnlocked = true;
+    renderTrade();
+    toast(t('carePinSet'));
+  }
+  function lockTradeCare() { tradeCareUnlocked = false; renderTrade(); toast(t('careLocked')); }
+
+  /* --- 표 그리기 --- */
+  function tradeRowsFor(cols) {
+    var def = tradeTabDef();
+    var rows;
+    if (tradeIsPreview()) {
+      var demo = t(def.demoKey);
+      if (!demo || !demo.length) demo = I18N.ko[def.demoKey] || [];
+      rows = demo.map(function (arr, i) {
+        var v = {};
+        cols.forEach(function (c, j) { v[c.id] = arr[j] != null ? arr[j] : ''; });
+        return { id: 'd' + i, v: v };
+      });
+    } else {
+      var b = tradeBucket();
+      rows = (b && b.rows ? b.rows : []).map(function (r) { return { id: r.id, v: r.v || {} }; });
+    }
+    if (tradeTpl().crops && tradeFarmFilter && cols.length) {
+      var cid = cols[0].id;
+      rows = rows.filter(function (r) { return tradeCropMatch(r.v[cid], tradeFarmFilter); });
+    }
+    return rows;
+  }
+  function paintTradeTable() {
+    var def = tradeTabDef();
+    var cols = tradeCols();
+    var prev = tradeIsPreview();
+    var rows = tradeRowsFor(cols);
+    var tbl = $('#tradeTbl');
+    if (!tbl) return;
+    tbl.textContent = '';
+    var cg = document.createElement('colgroup');
+    cols.forEach(function (c) { var co = document.createElement('col'); co.style.width = (c.w || 116) + 'px'; cg.appendChild(co); });
+    if (!prev) cg.appendChild(document.createElement('col'));
+    tbl.appendChild(cg);
+    var thead = document.createElement('thead'); thead.id = 'tradeThead';
+    var htr = document.createElement('tr');
+    cols.forEach(function (c) {
+      var th = document.createElement('th');
+      th.setAttribute('scope', 'col');
+      th.style.width = (c.w || 116) + 'px';
+      if (c.custom && !prev) {
+        var inL = h('input', { type: 'text', class: 'trade-th-in', value: c.label || '', maxlength: '12', autocomplete: 'off', 'aria-label': t('tradeColNamePh'), 'data-colhead': c.id });
+        inL.addEventListener('change', function () { tradeRenameCol(c.id, inL.value); });
+        inL.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); inL.blur(); } });
+        var del = h('button', { type: 'button', class: 'trade-th-del', 'aria-label': t('tradeDelCol'), title: t('tradeDelCol') }, '×');
+        del.addEventListener('click', function () { tradeDeleteCol(c.id); });
+        th.appendChild(inL); th.appendChild(del);
+      } else {
+        th.textContent = c.custom ? (c.label || '') : t(c.k);
+      }
+      htr.appendChild(th);
+    });
+    if (!prev) { var thA = document.createElement('th'); thA.setAttribute('aria-label', t('tradeDelRow')); htr.appendChild(thA); }
+    thead.appendChild(htr);
+    tbl.appendChild(thead);
+    var tbody = document.createElement('tbody'); tbody.id = 'tradeBody';
+    if (!rows.length) {
+      var trE = document.createElement('tr');
+      var tdE = h('td', { class: 'trade-empty', colspan: String(cols.length + (prev ? 0 : 1)) },
+        prev ? (tradeFarmFilter ? t('tradeEmptyCrop') : t('tradeEmptyPreview')) : (tradeFarmFilter ? t('tradeEmptyCrop') : t('tradeEmpty')));
+      trE.appendChild(tdE); tbody.appendChild(trE);
+    }
+    rows.forEach(function (r) { tbody.appendChild(tradeRowEl(r, cols, prev)); });
+    tbl.appendChild(tbody);
+  }
+  function tradeRowEl(r, cols, prev) {
+    var tr = document.createElement('tr');
+    if (!prev) tr.setAttribute('data-row', r.id);
+    cols.forEach(function (c) {
+      var td = document.createElement('td');
+      var v = r.v[c.id] != null ? r.v[c.id] : '';
+      if (prev) {
+        td.className = 'trade-td';
+        td.textContent = tradeValText(c, v);
+        tr.appendChild(td);
+        return;
+      }
+      if (c.type === 'check') {
+        var cb = h('button', { type: 'button', class: 'trade-chk' + (v ? ' on' : ''), 'aria-pressed': v ? 'true' : 'false', 'data-col': c.id, 'aria-label': t(c.k) }, v ? '☑' : '☐');
+        cb.addEventListener('click', function () {
+          var nv = r.v[c.id] ? '' : '1';
+          r.v[c.id] = nv;
+          tradeSetCell(r.id, c.id, nv);
+          cb.classList.toggle('on', !!nv); cb.textContent = nv ? '☑' : '☐'; cb.setAttribute('aria-pressed', nv ? 'true' : 'false');
+        });
+        td.appendChild(cb);
+      } else if (c.opts && TRADE_OPTS[c.opts]) {
+        var sel = h('select', { class: 'trade-in', 'data-col': c.id, 'aria-label': t(c.k) });
+        sel.appendChild(h('option', { value: '' }, '-'));
+        TRADE_OPTS[c.opts].forEach(function (ok) { sel.appendChild(h('option', { value: ok }, t(ok))); });
+        sel.value = String(v);
+        sel.addEventListener('change', function () { r.v[c.id] = sel.value; tradeSetCell(r.id, c.id, sel.value); });
+        td.appendChild(sel);
+      } else if (c.crop) {
+        var inC = h('input', { type: 'text', class: 'trade-in', list: 'tradeCropDl', value: tradeRowCropLabel(v), maxlength: '16', autocomplete: 'off', 'data-col': c.id, 'aria-label': t(c.k) });
+        inC.addEventListener('change', function () { var nv = tradeCropStore(inC.value); r.v[c.id] = nv; tradeSetCell(r.id, c.id, nv); });
+        td.appendChild(inC);
+      } else {
+        var inp = h('input', { type: c.type === 'date' ? 'date' : 'text', class: 'trade-in', value: v, autocomplete: 'off', 'data-col': c.id, 'aria-label': t(c.k) });
+        inp.addEventListener('change', function () { r.v[c.id] = inp.value; tradeSetCell(r.id, c.id, inp.value); });
+        td.appendChild(inp);
+      }
+      tr.appendChild(td);
+    });
+    if (!prev) {
+      var tdA = document.createElement('td'); tdA.className = 'trade-td-act';
+      var dbtn = h('button', { type: 'button', class: 'trade-row-del', 'aria-label': t('tradeDelRow'), title: t('tradeDelRow') }, '✕');
+      dbtn.addEventListener('click', function () { tradeDeleteRow(r.id); });
+      tdA.appendChild(dbtn); tr.appendChild(tdA);
+    }
+    return tr;
+  }
+  function tradeSetCell(rowId, colId, val) {
+    tradeMutate(function (b) {
+      for (var i = 0; i < b.rows.length; i++) if (b.rows[i].id === rowId) { if (!b.rows[i].v) b.rows[i].v = {}; b.rows[i].v[colId] = val; break; }
+    });
+  }
+  function tradeCollectInputs() {
+    if (tradeIsPreview()) return;
+    var out = {};
+    $$('#tradeBody tr[data-row]').forEach(function (tr) {
+      var rid = tr.getAttribute('data-row');
+      var vals = {};
+      $$('.trade-in, .trade-chk', tr).forEach(function (el) {
+        var cid = el.getAttribute('data-col');
+        if (!cid) return;
+        if (el.classList.contains('trade-chk')) vals[cid] = el.classList.contains('on') ? '1' : '';
+        else if (el.classList.contains('trade-in') && el.tagName === 'INPUT' && el.type !== 'date' && el.getAttribute('list') === 'tradeCropDl') vals[cid] = tradeCropStore(el.value);
+        else vals[cid] = el.value;
+      });
+      out[rid] = vals;
+    });
+    tradeMutate(function (b) {
+      b.rows.forEach(function (r) { var nv = out[r.id]; if (nv) { if (!r.v) r.v = {}; Object.keys(nv).forEach(function (k) { r.v[k] = nv[k]; }); } });
+    });
+  }
+  function tradeAddRow() {
+    if (tradeIsPreview()) return;
+    var cols = tradeCols();
+    var v = {};
+    cols.forEach(function (c) { v[c.id] = ''; });
+    if (tradeTpl().crops && tradeFarmFilter && cols.length) {
+      v[cols[0].id] = tradeFarmFilter.charAt(0) === '~' ? tradeFarmFilter.slice(1) : tradeFarmFilter;
+    }
+    var nid = tradeNewId('r');
+    tradeMutate(function (b) { b.rows.unshift({ id: nid, v: v }); });
+    renderTrade();
+    setTimeout(function () {
+      var row = document.querySelector('#tradeBody tr[data-row="' + nid + '"]');
+      var f = row && row.querySelector('.trade-in');
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+    }, 30);
+    toast(t('tradeRowAdded'));
+  }
+  function tradeAddCol() {
+    if (tradeIsPreview()) return;
+    tradeMutate(function (b) {
+      var n = b.addCols.length + 1;
+      b.addCols.push({ id: tradeNewId('u'), label: t('tradeColNew') + ' ' + n });
+    });
+    renderTrade();
+    setTimeout(function () {
+      var ins = document.querySelectorAll('#tradeThead .trade-th-in');
+      var last = ins[ins.length - 1];
+      if (last) { try { last.focus(); last.select(); } catch (e) {} }
+      var wrap = $('#tradeWrap'); if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+    }, 30);
+    toast(t('tradeColAdded'));
+  }
+  function tradeRenameCol(id, label) {
+    var lb = String(label == null ? '' : label).trim().slice(0, 12) || t('tradeColNew');
+    tradeMutate(function (b) { b.addCols.forEach(function (a) { if (a.id === id) a.label = lb; }); });
+    renderTrade();
+  }
+  function tradeDeleteCol(id) {
+    if (tradeIsPreview()) return;
+    tradeMutate(function (b) {
+      b.addCols = b.addCols.filter(function (a) { return a.id !== id; });
+      b.rows.forEach(function (r) { if (r.v) delete r.v[id]; });
+    });
+    renderTrade();
+    toast(t('tradeColDeleted'));
+  }
+  function tradeDeleteRow(id) {
+    if (tradeIsPreview()) return;
+    tradeMutate(function (b) { b.rows = b.rows.filter(function (r) { return r.id !== id; }); });
+    renderTrade();
+    toast(t('tradeRowDeleted'));
+  }
+  function tradeSaveNow() {
+    if (tradeIsPreview()) return;
+    tradeCollectInputs();
+    toast(t('tradeSaved'));
+  }
+  function tradeSetCareTab(id) {
+    tradeCareTab = id;
+    if (id !== 'patients') tradeCareUnlocked = false;
+    renderTrade();
+  }
+  function tradeSetFarmFilter(f) {
+    if (f === '__custom') { tradeCropCustomOpen = !tradeCropCustomOpen; renderTrade(); if (tradeCropCustomOpen) setTimeout(function () { var i = $('#tradeCropCustomIn'); if (i) { try { i.focus(); } catch (e) {} } }, 30); return; }
+    tradeCropCustomOpen = false;
+    tradeFarmFilter = (tradeFarmFilter === f) ? '' : f;
+    renderTrade();
+  }
+
+  function renderTrade() {
+    if (curView !== 'trade') return;
+    var tpl = tradeTpl();
+    var def = tradeTabDef();
+    var prev = tradeIsPreview();
+    var ownKey = tradeOwnKey();
+    /* 상단 배지 — 보기 전용 미리보기 / 내 업종 */
+    var bd = $('#tradeBadge');
+    if (bd) {
+      bd.textContent = prev ? t('tradeBadgePreview') : t('tradeBadgeOwn');
+      bd.classList.toggle('is-preview', prev);
+      bd.classList.toggle('is-own', !prev);
+    }
+    /* 다른 업종 맛보기 전환 칩 */
+    var sw = $('#tradeSwitch');
+    if (sw) {
+      sw.textContent = '';
+      sw.appendChild(h('span', { class: 'trade-switch-l' }, t('tradeSwitchTitle')));
+      TRADE_LIST.forEach(function (it) {
+        var isOwn = it.key === ownKey;
+        var on = it.key === tradeCtx.key;
+        var lbl = (isOwn && ctKeyOfLabel(companyTypeSaved()) && it.key === 'farm') ? companyTypeLabel() : t(it.k);
+        var chip = h('button', { type: 'button', class: 'trade-chip' + (on ? ' on' : '') + (isOwn ? ' own' : ''), 'data-trade': it.key, 'aria-pressed': on ? 'true' : 'false' },
+          h('b', null, lbl), h('small', null, isOwn ? t('tradeOwnTag') : t('tradePreviewChip')));
+        chip.addEventListener('click', function () { openTradeView(it.key); });
+        sw.appendChild(chip);
+      });
+    }
+    /* 제목·설명 */
+    var ct = $('#tradeCardTitle'); if (ct) ct.textContent = t(tpl.nameKey);
+    var cs = $('#tradeCardSub'); if (cs) cs.textContent = t(tpl.subKey);
+    /* 요양원·병원 4탭 */
+    var tabsHost = $('#tradeTabs');
+    if (tabsHost) {
+      tabsHost.textContent = '';
+      tabsHost.hidden = !tpl.tabs;
+      if (tpl.tabs) {
+        tpl.tabs.forEach(function (tb) {
+          var on = tb.id === tradeCareTab;
+          var b = h('button', { type: 'button', class: 'trade-tab' + (on ? ' on' : ''), role: 'tab', 'aria-selected': on ? 'true' : 'false', 'data-caretab': tb.id }, t(tb.k));
+          b.addEventListener('click', function () { tradeSetCareTab(tb.id); });
+          tabsHost.appendChild(b);
+        });
+      }
+    }
+    /* 농사업 작물 선택 칩 */
+    var cropsHost = $('#tradeCrops');
+    if (cropsHost) {
+      cropsHost.textContent = '';
+      cropsHost.hidden = !tpl.crops;
+      if (tpl.crops) {
+        var allB = h('button', { type: 'button', class: 'trade-crop' + (!tradeFarmFilter ? ' on' : ''), 'data-crop': '' }, t('tradeAllCrops'));
+        allB.addEventListener('click', function () { tradeFarmFilter = ''; tradeCropCustomOpen = false; renderTrade(); });
+        cropsHost.appendChild(allB);
+        TRADE_OPTS.crop.forEach(function (ck) {
+          var b = h('button', { type: 'button', class: 'trade-crop' + (tradeFarmFilter === ck ? ' on' : ''), 'data-crop': ck }, t(ck));
+          b.addEventListener('click', function () { tradeSetFarmFilter(ck); });
+          cropsHost.appendChild(b);
+        });
+        var cuB = h('button', { type: 'button', class: 'trade-crop' + (tradeCropCustomOpen || tradeFarmFilter.charAt(0) === '~' ? ' on' : ''), 'data-crop': '__custom' }, t('tradeCropCustom'));
+        cuB.addEventListener('click', function () { tradeSetFarmFilter('__custom'); });
+        cropsHost.appendChild(cuB);
+        if (tradeCropCustomOpen) {
+          var rowC = h('div', { class: 'trade-crop-custom' });
+          var inCr = h('input', { type: 'text', class: 'input', id: 'tradeCropCustomIn', maxlength: '16', autocomplete: 'off', placeholder: t('tradeCropCustomPh'), 'aria-label': t('tradeCropCustomPh'), value: tradeFarmFilter.charAt(0) === '~' ? tradeFarmFilter.slice(1) : '' });
+          var okCr = h('button', { type: 'button', class: 'btn sm key', id: 'tradeCropCustomOk' }, t('tradeCropCustomOk'));
+          var applyCr = function () { var v = String(inCr.value || '').trim().slice(0, 16); tradeCropCustomOpen = false; tradeFarmFilter = v ? ('~' + v) : ''; renderTrade(); };
+          okCr.addEventListener('click', applyCr);
+          inCr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); applyCr(); } });
+          rowC.appendChild(inCr); rowC.appendChild(okCr);
+          cropsHost.appendChild(rowC);
+        }
+      }
+    }
+    /* 작물 목록 datalist */
+    var dl = $('#tradeCropDl');
+    if (dl) {
+      dl.textContent = '';
+      TRADE_OPTS.crop.forEach(function (ck) { dl.appendChild(h('option', { value: t(ck) })); });
+    }
+    /* 도구줄 — 내 업종일 때만 (보기 전용은 쓰기·삭제 잠금) */
+    var tools = $('#tradeTools');
+    var lockFoot = $('#tradeLockFoot');
+    var needPin = !!(def.lock && !tradeCareUnlocked);
+    if (tools) {
+      tools.hidden = prev;
+      var ar = $('#tradeAddRow'); if (ar) ar.textContent = t('tradeAddRow');
+      var ac = $('#tradeAddCol'); if (ac) ac.textContent = t('tradeAddCol');
+      var sv = $('#tradeSave'); if (sv) sv.textContent = t('tradeSave');
+      var lb = $('#tradeLockBtn');
+      if (lb) { lb.hidden = !(def.lock && tradeCareUnlocked); lb.textContent = '🔒 ' + t('careLockBtn'); }
+      var lb2 = $('#tradeLockBtn2');
+      if (lb2) lb2.textContent = '🔒 ' + t('careLockBtn');
+    }
+    if (lockFoot) lockFoot.hidden = !(prev && def.lock && tradeCareUnlocked);
+    /* 표 / 비밀번호 잠금 */
+    var pinEl = $('#tradePin'), wrapEl = $('#tradeWrap');
+    if (needPin) {
+      if (pinEl) pinEl.hidden = false;
+      if (wrapEl) wrapEl.hidden = true;
+      paintTradePin();
+    } else {
+      if (pinEl) pinEl.hidden = true;
+      if (wrapEl) wrapEl.hidden = false;
+      paintTradeTable();
+    }
+    /* 안내 문구 */
+    var nt = $('#tradeNote');
+    if (nt) {
+      var msg = prev ? t('tradePreviewNote') : t('tradeOwnNote');
+      if (tpl.crops) msg += ' ' + t('tradeFarmHint');
+      if (tpl.tabs) msg += ' ' + t('careMaskNote');
+      nt.textContent = msg;
+    }
+  }
+
+  /* ============================================================
      render · language
      ============================================================ */
   function render() {
@@ -16969,6 +18599,7 @@
     renderSettings();
     renderScan();
     renderScanReview();
+    renderTrade();
     paintSortBtns();
     if (curView !== 'home' && VIEW_NAMES.indexOf(curView) >= 0) $('#detailTitle').textContent = viewTitleOf(curView);
   }
@@ -17085,6 +18716,26 @@
     $('#tile-library').addEventListener('click', function () { showView('library'); });
     $('#tile-support').addEventListener('click', function () { showView('support'); });
     $('#tile-settings').addEventListener('click', function () { showView('settings'); });
+    /* 2027-01-02d: 홈 [업종별 맛보기 세부관리] 단추 + 업종별 맛보기/내 업종 세부관리 화면 */
+    $('#homeTradeBtn').addEventListener('click', function () {
+      var ok = tradeOwnKey();
+      openTradeView(ok || 'broker');
+    });
+    $('#tradeAddRow').addEventListener('click', tradeAddRow);
+    $('#tradeAddCol').addEventListener('click', tradeAddCol);
+    $('#tradeSave').addEventListener('click', tradeSaveNow);
+    $('#tradeLockBtn').addEventListener('click', lockTradeCare);
+    $('#tradeLockBtn2').addEventListener('click', lockTradeCare);
+    $('#tradePinGo').addEventListener('click', submitTradePin);
+    ['#tradePinNew', '#tradePinCfm'].forEach(function (sel) {
+      var pin = $(sel); if (!pin) return;
+      pin.addEventListener('input', function () {
+        var v = pin.value.replace(/\D/g, '').slice(0, 4);
+        if (v !== pin.value) pin.value = v;
+        var er = $('#tradePinErr'); if (er) er.hidden = true;
+      });
+      pin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); submitTradePin(); } });
+    });
     /* 2027-01-02: 홈 상단 [사원수  n명] 단추 — 그 자리에서 사원수 · 이름 입력 시트를 연다 (최대 5명) */
     document.getElementById('homeStaffBtn').addEventListener('click', function () { openStaffSheet(); });
     $('#sheetStaff').addEventListener('click', function (ev) { if (ev.target === this) closeStaffSheet(); });

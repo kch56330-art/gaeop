@@ -1422,6 +1422,9 @@
   .doc-col-chip b { font-size: 13.5px; font-weight: 800; }
   .doc-col-del { min-width: 36px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--danger-text); font-size: 16px; font-weight: 800; }
   .doc-col-add { min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); white-space: nowrap; }
+  /* 2027-01-02: 📥 CSV·JSON 가져오기 — 거래처 사업자정보 표 위 버튼(좁은 화면에서도 넘침 없이 한 줄 전체 사용) */
+  .doc-col-bar { flex-wrap: wrap; row-gap: 6px; }
+  .doc-col-bar .doc-col-import { position: relative; overflow: hidden; cursor: pointer; flex: 1 1 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--tbl-line); color: var(--text); white-space: normal; line-height: 1.25; text-align: center; }
   th.sup-add-th { white-space: nowrap; }
   th.sup-add-th .doc-col-in { min-height: 44px; width: 120px; font-size: 15px; padding: 0 8px; margin-right: 4px; }
   th.sup-add-th .btn { min-height: 44px; padding: 0 10px; font-size: 13.5px; font-weight: 800; }
@@ -4307,7 +4310,7 @@
       pdfWorkList: '작업 목록', pdfByDriver: '기사별 매출', pdfByClient: '거래처별 매출', pdfExpList: '지출 내역', pdfCatSum: '항목별 지출', pdfScanList: '스캔·증빙 정리 표', pdfCollectList: '수금·미수 내역',
       pdfColDate: '날짜', pdfColClient: '거래처', pdfColDriver: '기사', pdfColItem: '내용', pdfColQty: '수량', pdfColPrice: '단가', pdfColAmt: '금액', pdfColStatus: '상태', pdfColCnt: '건수', pdfColRev: '매출', pdfColPaid: '수금', pdfColUnpaid: '미수', pdfColCat: '항목', pdfColMemo: '메모', pdfColKind: '종류', pdfColTitle: '제목 / 거래처', pdfColDday: '만료·오일',
       pdfTotalRev: '총 매출', pdfTotalPaid: '수금 합계', pdfTotalUnpaid: '미수 합계', pdfTotalExp: '지출 합계', pdfTotalNet: '순수익', pdfTotalAll: '합계', pdfPrintedAt: '인쇄일', pdfPeriodLabel: '기간', pdfNoRows: '표시할 내역이 없어요.', ccOldest: '최초 미수 {d}'
-      ,actScan: '스캔', actAdd: '추가', actAddInput: '입력추가', rowEdit: '수정', rowDel: '삭제', rowDelConfirm: '삭제 확인', tblManage: '관리', tblDate: '날짜', tblClient: '거래처', tblDriver: '기사', tblItem: '품목·내용', tblQtyPrice: '수량 × 단가', tblAmount: '금액', tblStatus: '상태', tblCat: '항목', tblMemo: '메모', tblTitleWork: '사업성과 정리표', tblTitleCollect: '수입 정리표', tblTitleExpense: '지출 정리표', tblPaidHistory: '수금 완료 이력 {n}건 (최신순)', scanModeScan: '스캔·증빙', scanModeSupport: '지원서류', camGuideHint: '네모 안에 서류를 맞춰 주세요', fileSupport: '지원서류', tblSwipeHint: '표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정', tblSwipeHintReport: '표를 좌우로 밀면 모든 열이 보여요', tblTitleReport: '사업성과 정리표', tblTitleSales: '매출 정리표', tblWorkItem: '작업내용', tblTime: '시간', tileReportCap: '읽기 전용 자동 집계', tileSalesCap: '스캔 · 입력 · 수정', tileIncomeCap: '미수 · 입금 체크', tileLibraryCap: '거래명세서 · 스캔 증빙', tileSupportCap: '사업자등록증 · 각종 서류', tileReportVal: '순수익 {v}', tileSalesVal: '{n}건 · 매출 {v}', tileLibraryVal: '문서 {n}건', tileSupportVal: '서류 {n}건', workReportNote: '보고서 전용 화면이에요 · 매출·수입·지출·지원서류에서 입력·수정하면 여기에 바로 반영돼요.', repSumTitle: '전체 핵심 요약', repNetNote: '순이익 = 매출 − 지출 (VAT 별도)', repKpiTotal: '총 매출', repKpiPaid: '수금', repKpiUnpaid: '미수금', repKpiExp: '지출', repKpiNet: '순이익 (매출 − 지출)', repDriverTitle: '개인별 매출 집계표', repClientTitle: '거래처별 매출 집계표', repCollectTitle: '수금 · 미수금 집계표', repExpenseTitle: '지출 집계표', repPaidRecent: '최근 수금 내역', repUnpaidByClient: '거래처별 미수금', repColWorker: '작업자', repColCnt: '건수', repColTime: '수량', repColRev: '매출', repColPaid: '수금', repColUnpaid: '미수금', repColAmt: '금액', repColShare: '비중', repColFirstUnpaid: '최초 미수', repSumRow: '합계', repCollectSub: '이번 달 수금 {p} ({pc}건) · 지급 전 {nc}건 {cv} · 전체 미수금 {u} ({uc}곳)', repTabCollect: '수금', repTabUnpaid: '미수금', repCollectCurTitle: '수금표 (지급 전)', repPayBtn: '지급 (정산 회차 마감)', repPayHint: '지급을 누르면 이 수금표가 지급일 기준 보관표로 저장되고, 다음에 들어오는 수금은 새 수금표에 쌓여요.', repRoundsTitle: '보관된 지급 회차', repRoundsEmpty: '아직 지급(정산 마감)한 회차가 없어요.', repRoundNo: '{n}회차 지급', repRoundMeta: '지급일 {d} · {n}건 · 합계 {v}', repExpMonthNote: '{m} 한 달 전체 · 월말 마감 ({a} ~ {b}) · {n}건 · {v}', repExpMonthNoteAll: '전체 기간 · {n}건 · {v}', repExpListTitle: '월 지출 내역 (전체)', repUnpaidTitle: '미수금 현황', repUnpaidSub: '전체 미수금 {u} · {c}곳 · {n}건 · 월 많은 곳 상단', repDupTitle: '같은 거래처 중복 미수 (맨 위)', repSingleTitle: '1건 미수 거래처', repDupEmpty: '중복 미수는 없어요.', repSingleEmpty: '1건 미수 거래처도 없어요.', repGroupSum: '소계 {v}', dupCountBadge: '{n}건 중복', toastPayRound: '지급 처리했어요 · {no}회차 · {n}건 · {v} (보관된 지급 회차에 저장)', repCollectNone: '지급 전 수금이 없어요 · 수입 메뉴에서 입금 체크하면 여기에 쌓여요.', sortNew: '정리: 최신순 ↓', sortOld: '정리: 오래된순 ↑', sortHigh: '정리: 높은순 ↓', sortLow: '정리: 낮은순 ↑', incUnpaidTitle: '미수금내역', incCollectCol: '수금', incCollectBtn: '수금', incInvCol: '계산서', incPaidTitle: '수금 완료 이력', incPaidEmptyTitle: '수금 완료 내역이 없어요', incPaidEmptySub: '거래처별 미수금에서 수금 단추를 누르면 여기에 쌓여요.', incRestMemo: '잔액', toastCollected: '수금 처리했어요 · {v}', incPartialBtn: '부분', toastPartCollected: '부분 수금 {v} 처리 · 남은 미수 {r}', supColAddBtn: '열 추가', supRowAddBtn: '행 추가', supColAddPh: '예: 만료일, 보험사, 교육기관', supColAdded: '열을 추가했어요: {name}', misuColMonth: '월', misuEmpty: '아직 미수금이 없어요 · 매출을 저장하면 그 거래처·그 달 미수금내역이 바로 생겨요', misuPaidDone: '수금완', misuPaidDoneAria: '수금완 · 누르면 미수로 되돌리기', misuUndoToast: '미수로 되돌렸어요 · {v}', misuMenuAria: '수금 처리 열기', misuColAct: '처리', misuErrOver: '남은 잔액은 미수금보다 클 수 없어요', misuColFullLabel: '미수금 수금완({ym})', misuColPartLabel: '미수금 부분수금({ym})', toastColUndone: '수금 기록을 지웠어요 · 미수로 되돌렸어요 · {v}', resetBtn: '데이터 초기화 (포맷)', resetTitle: '데이터 초기화 (포맷)', resetMsg1: '모든 시험 데이터를 지우고 처음 상태로 비울까요?', resetMsg2: '정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.', resetCount: '지금 저장된 데이터 · 매출 {w}건 · 지출 {e}건 · 거래처 {c}곳 · 수금 {k}건 · 스캔 {s}건', resetKeptNote: '체험 시작일 같은 앱 정보는 그대로 두고, 장부·사진만 비워요.', resetNext: '다음', resetDo: '초기화'
+      ,actScan: '스캔', actAdd: '추가', actAddInput: '입력추가', rowEdit: '수정', rowDel: '삭제', rowDelConfirm: '삭제 확인', tblManage: '관리', tblDate: '날짜', tblClient: '거래처', tblDriver: '기사', tblItem: '품목·내용', tblQtyPrice: '수량 × 단가', tblAmount: '금액', tblStatus: '상태', tblCat: '항목', tblMemo: '메모', tblTitleWork: '사업성과 정리표', tblTitleCollect: '수입 정리표', tblTitleExpense: '지출 정리표', tblPaidHistory: '수금 완료 이력 {n}건 (최신순)', scanModeScan: '스캔·증빙', scanModeSupport: '지원서류', camGuideHint: '네모 안에 서류를 맞춰 주세요', fileSupport: '지원서류', tblSwipeHint: '표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정', tblSwipeHintReport: '표를 좌우로 밀면 모든 열이 보여요', tblTitleReport: '사업성과 정리표', tblTitleSales: '매출 정리표', tblWorkItem: '작업내용', tblTime: '시간', tileReportCap: '읽기 전용 자동 집계', tileSalesCap: '스캔 · 입력 · 수정', tileIncomeCap: '미수 · 입금 체크', tileLibraryCap: '거래명세서 · 스캔 증빙', tileSupportCap: '사업자등록증 · 각종 서류', tileReportVal: '순수익 {v}', tileSalesVal: '{n}건 · 매출 {v}', tileLibraryVal: '문서 {n}건', tileSupportVal: '서류 {n}건', workReportNote: '보고서 전용 화면이에요 · 매출·수입·지출·지원서류에서 입력·수정하면 여기에 바로 반영돼요.', repSumTitle: '전체 핵심 요약', repNetNote: '순이익 = 매출 − 지출 (VAT 별도)', repKpiTotal: '총 매출', repKpiPaid: '수금', repKpiUnpaid: '미수금', repKpiExp: '지출', repKpiNet: '순이익 (매출 − 지출)', repDriverTitle: '개인별 매출 집계표', repClientTitle: '거래처별 매출 집계표', repCollectTitle: '수금 · 미수금 집계표', repExpenseTitle: '지출 집계표', repPaidRecent: '최근 수금 내역', repUnpaidByClient: '거래처별 미수금', repColWorker: '작업자', repColCnt: '건수', repColTime: '수량', repColRev: '매출', repColPaid: '수금', repColUnpaid: '미수금', repColAmt: '금액', repColShare: '비중', repColFirstUnpaid: '최초 미수', repSumRow: '합계', repCollectSub: '이번 달 수금 {p} ({pc}건) · 지급 전 {nc}건 {cv} · 전체 미수금 {u} ({uc}곳)', repTabCollect: '수금', repTabUnpaid: '미수금', repCollectCurTitle: '수금표 (지급 전)', repPayBtn: '지급 (정산 회차 마감)', repPayHint: '지급을 누르면 이 수금표가 지급일 기준 보관표로 저장되고, 다음에 들어오는 수금은 새 수금표에 쌓여요.', repRoundsTitle: '보관된 지급 회차', repRoundsEmpty: '아직 지급(정산 마감)한 회차가 없어요.', repRoundNo: '{n}회차 지급', repRoundMeta: '지급일 {d} · {n}건 · 합계 {v}', repExpMonthNote: '{m} 한 달 전체 · 월말 마감 ({a} ~ {b}) · {n}건 · {v}', repExpMonthNoteAll: '전체 기간 · {n}건 · {v}', repExpListTitle: '월 지출 내역 (전체)', repUnpaidTitle: '미수금 현황', repUnpaidSub: '전체 미수금 {u} · {c}곳 · {n}건 · 월 많은 곳 상단', repDupTitle: '같은 거래처 중복 미수 (맨 위)', repSingleTitle: '1건 미수 거래처', repDupEmpty: '중복 미수는 없어요.', repSingleEmpty: '1건 미수 거래처도 없어요.', repGroupSum: '소계 {v}', dupCountBadge: '{n}건 중복', toastPayRound: '지급 처리했어요 · {no}회차 · {n}건 · {v} (보관된 지급 회차에 저장)', repCollectNone: '지급 전 수금이 없어요 · 수입 메뉴에서 입금 체크하면 여기에 쌓여요.', sortNew: '정리: 최신순 ↓', sortOld: '정리: 오래된순 ↑', sortHigh: '정리: 높은순 ↓', sortLow: '정리: 낮은순 ↑', incUnpaidTitle: '미수금내역', incCollectCol: '수금', incCollectBtn: '수금', incInvCol: '계산서', incPaidTitle: '수금 완료 이력', incPaidEmptyTitle: '수금 완료 내역이 없어요', incPaidEmptySub: '거래처별 미수금에서 수금 단추를 누르면 여기에 쌓여요.', incRestMemo: '잔액', toastCollected: '수금 처리했어요 · {v}', incPartialBtn: '부분', toastPartCollected: '부분 수금 {v} 처리 · 남은 미수 {r}', supColAddBtn: '열 추가', supRowAddBtn: '행 추가', supColAddPh: '예: 만료일, 보험사, 교육기관', supColAdded: '열을 추가했어요: {name}', supImportBtn: '📥 CSV·JSON 가져오기', supImportToast: '신규 {n}곳 추가 · 기존 {u}곳 보강 · 비거래처 {x}건 제외', supImportErr: '파일을 읽지 못했어요 — CSV·JSON 파일을 골라 주세요', supImportNone: '가져올 거래처가 없어요', misuColMonth: '월', misuEmpty: '아직 미수금이 없어요 · 매출을 저장하면 그 거래처·그 달 미수금내역이 바로 생겨요', misuPaidDone: '수금완', misuPaidDoneAria: '수금완 · 누르면 미수로 되돌리기', misuUndoToast: '미수로 되돌렸어요 · {v}', misuMenuAria: '수금 처리 열기', misuColAct: '처리', misuErrOver: '남은 잔액은 미수금보다 클 수 없어요', misuColFullLabel: '미수금 수금완({ym})', misuColPartLabel: '미수금 부분수금({ym})', toastColUndone: '수금 기록을 지웠어요 · 미수로 되돌렸어요 · {v}', resetBtn: '데이터 초기화 (포맷)', resetTitle: '데이터 초기화 (포맷)', resetMsg1: '모든 시험 데이터를 지우고 처음 상태로 비울까요?', resetMsg2: '정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.', resetCount: '지금 저장된 데이터 · 매출 {w}건 · 지출 {e}건 · 거래처 {c}곳 · 수금 {k}건 · 스캔 {s}건', resetKeptNote: '체험 시작일 같은 앱 정보는 그대로 두고, 장부·사진만 비워요.', resetNext: '다음', resetDo: '초기화'
       ,salesDriverTitle: '개인별매출표', salesClientTitle: '거래처별매출표', salesStmtTitle: '거래명세서', salesUnpaidTitle: '미수금관리',
       salesDriverSub: '월을 누르면 그 달의 개인별매출표가 격자로 열려요.', salesClientSub: '월을 누르면 그 달의 거래처별매출표가 격자로 열려요.',
       salesStmtSub: '월을 누르면 거래처별 거래명세서 PDF가 펼쳐져요. 보낸 명세서는 🔒 발송 마감으로 잠겨요.',
@@ -4580,7 +4583,7 @@
       scanReviewSavedWork: 'Saved to sales: {name} {v}', scanReviewSavedCollect: 'Saved to income: {name} {v}'
       ,savedMonthToast: 'Saved to {m}', savedMonthLockedNote: '🔒 The sent statement was left as is; added as a new entry', scanReviewMonthNote: '📅 Will be saved to {m}', scanReviewLockNote: '🔒 This client-month statement was already sent. It stays as is; this is added as a new entry'
       ,scanReviewPickClient: 'Open registered clients list', scanReviewNoClients: 'No registered clients yet. Register one in Support docs first.'
-      ,actScan: 'Scan', actAdd: 'Add', actAddInput: 'Add entry', rowEdit: 'Edit', rowDel: 'Delete', rowDelConfirm: 'Confirm delete', tblManage: 'Actions', tblDate: 'Date', tblClient: 'Client', tblDriver: 'Driver', tblItem: 'Item', tblQtyPrice: 'Qty × Price', tblAmount: 'Amount', tblStatus: 'Status', tblCat: 'Category', tblMemo: 'Memo', tblTitleWork: 'Results report', tblTitleCollect: 'Income table', tblTitleExpense: 'Expenses table', tblPaidHistory: 'Paid history · {n} (latest first)', scanModeScan: 'Scan · Proof', scanModeSupport: 'Documents', camGuideHint: 'Fit the document inside the frame', fileSupport: 'Documents', tblSwipeHint: 'Swipe the table sideways for all columns · Edit/Delete stay pinned on the right', tblSwipeHintReport: 'Swipe the table sideways for all columns', tblTitleReport: 'Results report', tblTitleSales: 'Sales table', tblWorkItem: 'Work', tblTime: 'Hours', tileReportCap: 'Read-only auto report', tileSalesCap: 'Scan · add · edit', tileIncomeCap: 'Unpaid · mark paid', tileLibraryCap: 'Invoices · scan proofs', tileSupportCap: 'Business docs · licenses', tileReportVal: 'Net {v}', tileSalesVal: '{n} jobs · {v}', tileLibraryVal: 'Docs {n}', tileSupportVal: 'Files {n}', workReportNote: 'Read-only report · add or edit in Sales, Income, Expenses or Documents and it shows here right away.', repSumTitle: 'Key totals', repNetNote: 'Net profit = sales − expenses (excl. VAT)', repKpiTotal: 'Total sales', repKpiPaid: 'Collected', repKpiUnpaid: 'Unpaid', repKpiExp: 'Expenses', repKpiNet: 'Net profit (sales − expenses)', repDriverTitle: 'Sales by worker', repClientTitle: 'Sales by client', repCollectTitle: 'Collections · unpaid', repExpenseTitle: 'Expenses by category', repPaidRecent: 'Recent collections', repUnpaidByClient: 'Unpaid by client', repColWorker: 'Worker', repColCnt: 'Jobs', repColTime: 'Qty', repColRev: 'Sales', repColPaid: 'Collected', repColUnpaid: 'Unpaid', repColAmt: 'Amount', repColShare: 'Share', repColFirstUnpaid: 'Oldest unpaid', repSumRow: 'Total', repCollectSub: 'Collected this month {p} ({pc}) · before payout {nc} items {cv} · total unpaid {u} ({uc} clients)', repTabCollect: 'Collections', repTabUnpaid: 'Unpaid', repCollectCurTitle: 'Collection sheet (before payout)', repPayBtn: 'Payout (close this round)', repPayHint: 'Payout saves this collection sheet as a dated read-only round; new collections build a new sheet.', repRoundsTitle: 'Archived payout rounds', repRoundsEmpty: 'No payout round yet.', repRoundNo: 'Round {n} payout', repRoundMeta: 'Paid {d} · {n} items · total {v}', repExpMonthNote: '{m} full month · month-end closing ({a} ~ {b}) · {n} items · {v}', repExpMonthNoteAll: 'All time · {n} items · {v}', repExpListTitle: 'Monthly expenses (all)', repUnpaidTitle: 'Unpaid summary', repUnpaidSub: 'Total unpaid {u} · {c} clients · {n} items · most months first', repDupTitle: 'Duplicate unpaid by client (top)', repSingleTitle: 'Clients with one unpaid', repDupEmpty: 'No duplicate unpaid.', repSingleEmpty: 'No single unpaid client.', repGroupSum: 'Subtotal {v}', dupCountBadge: '{n} unpaid', toastPayRound: 'Payout done · round {no} · {n} items · {v}', repCollectNone: 'No collection before payout · mark paid in Income and it shows here.', sortNew: 'Sort: newest ↓', sortOld: 'Sort: oldest ↑', sortHigh: 'Sort: highest ↓', sortLow: 'Sort: lowest ↑', incUnpaidTitle: 'Unpaid list', incCollectCol: 'Collect', incCollectBtn: 'Collect', incInvCol: 'Invoice', incPaidTitle: 'Collected history', incPaidEmptyTitle: 'No collections yet', incPaidEmptySub: 'Press Collect on an unpaid item and it shows here.', incRestMemo: 'balance', toastCollected: 'Collected · {v}', incPartialBtn: 'Partial', toastPartCollected: 'Partial {v} collected · {r} left unpaid', supColAddBtn: 'Add column', supRowAddBtn: 'Add row', supColAddPh: 'e.g. Expiry, Insurer, Training center', supColAdded: 'Column added: {name}', misuColMonth: 'Month', misuEmpty: 'No unpaid yet · save a sale and that client’s month appears here right away', misuPaidDone: 'Paid', misuPaidDoneAria: 'Paid · tap to move back to unpaid', misuUndoToast: 'Moved back to unpaid · {v}', misuMenuAria: 'Open payment options', misuColAct: 'Action', misuErrOver: 'The remaining balance cannot exceed the unpaid amount', misuColFullLabel: 'Unpaid collected ({ym})', misuColPartLabel: 'Unpaid partial payment ({ym})', toastColUndone: 'Payment record deleted · moved back to unpaid · {v}'
+      ,actScan: 'Scan', actAdd: 'Add', actAddInput: 'Add entry', rowEdit: 'Edit', rowDel: 'Delete', rowDelConfirm: 'Confirm delete', tblManage: 'Actions', tblDate: 'Date', tblClient: 'Client', tblDriver: 'Driver', tblItem: 'Item', tblQtyPrice: 'Qty × Price', tblAmount: 'Amount', tblStatus: 'Status', tblCat: 'Category', tblMemo: 'Memo', tblTitleWork: 'Results report', tblTitleCollect: 'Income table', tblTitleExpense: 'Expenses table', tblPaidHistory: 'Paid history · {n} (latest first)', scanModeScan: 'Scan · Proof', scanModeSupport: 'Documents', camGuideHint: 'Fit the document inside the frame', fileSupport: 'Documents', tblSwipeHint: 'Swipe the table sideways for all columns · Edit/Delete stay pinned on the right', tblSwipeHintReport: 'Swipe the table sideways for all columns', tblTitleReport: 'Results report', tblTitleSales: 'Sales table', tblWorkItem: 'Work', tblTime: 'Hours', tileReportCap: 'Read-only auto report', tileSalesCap: 'Scan · add · edit', tileIncomeCap: 'Unpaid · mark paid', tileLibraryCap: 'Invoices · scan proofs', tileSupportCap: 'Business docs · licenses', tileReportVal: 'Net {v}', tileSalesVal: '{n} jobs · {v}', tileLibraryVal: 'Docs {n}', tileSupportVal: 'Files {n}', workReportNote: 'Read-only report · add or edit in Sales, Income, Expenses or Documents and it shows here right away.', repSumTitle: 'Key totals', repNetNote: 'Net profit = sales − expenses (excl. VAT)', repKpiTotal: 'Total sales', repKpiPaid: 'Collected', repKpiUnpaid: 'Unpaid', repKpiExp: 'Expenses', repKpiNet: 'Net profit (sales − expenses)', repDriverTitle: 'Sales by worker', repClientTitle: 'Sales by client', repCollectTitle: 'Collections · unpaid', repExpenseTitle: 'Expenses by category', repPaidRecent: 'Recent collections', repUnpaidByClient: 'Unpaid by client', repColWorker: 'Worker', repColCnt: 'Jobs', repColTime: 'Qty', repColRev: 'Sales', repColPaid: 'Collected', repColUnpaid: 'Unpaid', repColAmt: 'Amount', repColShare: 'Share', repColFirstUnpaid: 'Oldest unpaid', repSumRow: 'Total', repCollectSub: 'Collected this month {p} ({pc}) · before payout {nc} items {cv} · total unpaid {u} ({uc} clients)', repTabCollect: 'Collections', repTabUnpaid: 'Unpaid', repCollectCurTitle: 'Collection sheet (before payout)', repPayBtn: 'Payout (close this round)', repPayHint: 'Payout saves this collection sheet as a dated read-only round; new collections build a new sheet.', repRoundsTitle: 'Archived payout rounds', repRoundsEmpty: 'No payout round yet.', repRoundNo: 'Round {n} payout', repRoundMeta: 'Paid {d} · {n} items · total {v}', repExpMonthNote: '{m} full month · month-end closing ({a} ~ {b}) · {n} items · {v}', repExpMonthNoteAll: 'All time · {n} items · {v}', repExpListTitle: 'Monthly expenses (all)', repUnpaidTitle: 'Unpaid summary', repUnpaidSub: 'Total unpaid {u} · {c} clients · {n} items · most months first', repDupTitle: 'Duplicate unpaid by client (top)', repSingleTitle: 'Clients with one unpaid', repDupEmpty: 'No duplicate unpaid.', repSingleEmpty: 'No single unpaid client.', repGroupSum: 'Subtotal {v}', dupCountBadge: '{n} unpaid', toastPayRound: 'Payout done · round {no} · {n} items · {v}', repCollectNone: 'No collection before payout · mark paid in Income and it shows here.', sortNew: 'Sort: newest ↓', sortOld: 'Sort: oldest ↑', sortHigh: 'Sort: highest ↓', sortLow: 'Sort: lowest ↑', incUnpaidTitle: 'Unpaid list', incCollectCol: 'Collect', incCollectBtn: 'Collect', incInvCol: 'Invoice', incPaidTitle: 'Collected history', incPaidEmptyTitle: 'No collections yet', incPaidEmptySub: 'Press Collect on an unpaid item and it shows here.', incRestMemo: 'balance', toastCollected: 'Collected · {v}', incPartialBtn: 'Partial', toastPartCollected: 'Partial {v} collected · {r} left unpaid', supColAddBtn: 'Add column', supRowAddBtn: 'Add row', supColAddPh: 'e.g. Expiry, Insurer, Training center', supColAdded: 'Column added: {name}', supImportBtn: '📥 Import CSV · JSON', supImportToast: '{n} new · {u} updated · {x} non-clients excluded', supImportErr: 'Could not read the file — please pick a CSV or JSON file', supImportNone: 'No clients to import', misuColMonth: 'Month', misuEmpty: 'No unpaid yet · save a sale and that client’s month appears here right away', misuPaidDone: 'Paid', misuPaidDoneAria: 'Paid · tap to move back to unpaid', misuUndoToast: 'Moved back to unpaid · {v}', misuMenuAria: 'Open payment options', misuColAct: 'Action', misuErrOver: 'The remaining balance cannot exceed the unpaid amount', misuColFullLabel: 'Unpaid collected ({ym})', misuColPartLabel: 'Unpaid partial payment ({ym})', toastColUndone: 'Payment record deleted · moved back to unpaid · {v}'
       ,salesDriverTitle: 'Sales by worker', salesClientTitle: 'Sales by client', salesStmtTitle: 'Statements', salesUnpaidTitle: 'Unpaid',
       salesDriverSub: 'Tap a month to open that month’s sales-by-worker grid.', salesClientSub: 'Tap a month to open that month’s sales-by-client grid.',
       salesStmtSub: 'Tap a month to open each client’s statement PDF. Sent statements are locked (🔒 sent & locked).',
@@ -4852,7 +4855,7 @@
       scanReviewSavedWork: '已保存到销售：{name} {v}', scanReviewSavedCollect: '已保存到收入：{name} {v}'
       ,savedMonthToast: '已保存到 {m}', savedMonthLockedNote: '🔒 已发送锁定的明细单保持不变，已作为新记录追加', scanReviewMonthNote: '📅 将保存到 {m}', scanReviewLockNote: '🔒 该客户·月份已发送锁定。已发送明细单保持不变，作为新记录追加'
       ,scanReviewPickClient: '打开已登记客户列表', scanReviewNoClients: '还没有登记的客户。请先在支持文件里登记。'
-      ,actScan: '扫描', actAdd: '添加', actAddInput: '添加输入', rowEdit: '修改', rowDel: '删除', rowDelConfirm: '确认删除', tblManage: '管理', tblDate: '日期', tblClient: '客户', tblDriver: '司机', tblItem: '项目·内容', tblQtyPrice: '数量 × 单价', tblAmount: '金额', tblStatus: '状态', tblCat: '项目', tblMemo: '备注', tblTitleWork: '经营成果汇总表', tblTitleCollect: '收入汇总表', tblTitleExpense: '支出汇总表', tblPaidHistory: '已收款记录 {n}条 (最新优先)', scanModeScan: '扫描·凭证', scanModeSupport: '支持文件', camGuideHint: '请将文件对准方框内', fileSupport: '支持文件', tblSwipeHint: '左右滑动表格可查看全部列 · 修改/删除固定在右侧', tblSwipeHintReport: '左右滑动表格可查看全部列', tblTitleReport: '经营成果汇总表', tblTitleSales: '销售汇总表', tblWorkItem: '作业内容', tblTime: '时间', tileReportCap: '只读自动汇总', tileSalesCap: '扫描 · 录入 · 修改', tileIncomeCap: '未收 · 确认入账', tileLibraryCap: '明细单 · 扫描凭证', tileSupportCap: '营业执照 · 各类文件', tileReportVal: '净利 {v}', tileSalesVal: '{n}条 · 销售 {v}', tileLibraryVal: '文档 {n}件', tileSupportVal: '文件 {n}件', workReportNote: '这是只读报表 · 在销售·收入·支出·支持文件中录入或修改后，会立即反映到这里。', repSumTitle: '整体核心汇总', repNetNote: '净利 = 销售 − 支出 (不含增值税)', repKpiTotal: '总销售', repKpiPaid: '已收款', repKpiUnpaid: '未收款', repKpiExp: '支出', repKpiNet: '净利 (销售 − 支出)', repDriverTitle: '个人销售汇总表', repClientTitle: '客户销售汇总表', repCollectTitle: '收款 · 未收款汇总表', repExpenseTitle: '支出汇总表', repPaidRecent: '最近收款明细', repUnpaidByClient: '客户未收款', repColWorker: '作业人', repColCnt: '件数', repColTime: '数量', repColRev: '销售', repColPaid: '收款', repColUnpaid: '未收', repColAmt: '金额', repColShare: '占比', repColFirstUnpaid: '最早未收', repSumRow: '合计', repCollectSub: '本月收款 {p} ({pc}条) · 付款前 {nc}条 {cv} · 全部未收 {u} ({uc}家)', repTabCollect: '收款', repTabUnpaid: '未收款', repCollectCurTitle: '收款表 (付款前)', repPayBtn: '付款 (结算本轮)', repPayHint: '点击付款后，本收款表会按付款日存为只读保管表，之后新收款进入新收款表。', repRoundsTitle: '已保管的付款轮次', repRoundsEmpty: '还没有付款(结算)轮次。', repRoundNo: '第{n}轮付款', repRoundMeta: '付款日 {d} · {n}条 · 合计 {v}', repExpMonthNote: '{m} 整月 · 月末结算 ({a} ~ {b}) · {n}条 · {v}', repExpMonthNoteAll: '全部期间 · {n}条 · {v}', repExpListTitle: '月支出明细 (全部)', repUnpaidTitle: '未收款情况', repUnpaidSub: '全部未收 {u} · {c}家 · {n}条 · 月份多的排前', repDupTitle: '同一客户重复未收 (最上方)', repSingleTitle: '仅1条未收的客户', repDupEmpty: '没有重复未收。', repSingleEmpty: '没有单条未收客户。', repGroupSum: '小计 {v}', dupCountBadge: '{n}条重复', toastPayRound: '付款处理完成 · 第{no}轮 · {n}条 · {v}', repCollectNone: '付款前暂无收款 · 在收入中确认入账后会显示在这里。', sortNew: '整理: 最新 ↓', sortOld: '整理: 最早 ↑', sortHigh: '整理: 最高 ↓', sortLow: '整理: 最低 ↑', incUnpaidTitle: '未收明细', incCollectCol: '收款', incCollectBtn: '收款', incInvCol: '发票', incPaidTitle: '已收款记录', incPaidEmptyTitle: '暂无已收款记录', incPaidEmptySub: '在客户未收款中点击“收款”后会显示在这里。', incRestMemo: '余额', toastCollected: '已收款 · {v}', incPartialBtn: '部分', toastPartCollected: '部分收款 {v} 已处理 · 剩余未收 {r}', supColAddBtn: '添加列', supRowAddBtn: '添加行', supColAddPh: '例: 到期日, 保险公司, 培训机构', supColAdded: '已添加列: {name}', misuColMonth: '月份', misuEmpty: '暂无未收款 · 保存销售后会立即生成该客户该月份的未收明细', misuPaidDone: '已收完', misuPaidDoneAria: '已收完 · 点击可改回未收', misuUndoToast: '已改回未收 · {v}', misuMenuAria: '打开收款选项', misuColAct: '处理', misuErrOver: '剩余金额不能超过未收金额', misuColFullLabel: '未收款已收完({ym})', misuColPartLabel: '未收款部分收款({ym})', toastColUndone: '已删除收款记录 · 改回未收 · {v}'
+      ,actScan: '扫描', actAdd: '添加', actAddInput: '添加输入', rowEdit: '修改', rowDel: '删除', rowDelConfirm: '确认删除', tblManage: '管理', tblDate: '日期', tblClient: '客户', tblDriver: '司机', tblItem: '项目·内容', tblQtyPrice: '数量 × 单价', tblAmount: '金额', tblStatus: '状态', tblCat: '项目', tblMemo: '备注', tblTitleWork: '经营成果汇总表', tblTitleCollect: '收入汇总表', tblTitleExpense: '支出汇总表', tblPaidHistory: '已收款记录 {n}条 (最新优先)', scanModeScan: '扫描·凭证', scanModeSupport: '支持文件', camGuideHint: '请将文件对准方框内', fileSupport: '支持文件', tblSwipeHint: '左右滑动表格可查看全部列 · 修改/删除固定在右侧', tblSwipeHintReport: '左右滑动表格可查看全部列', tblTitleReport: '经营成果汇总表', tblTitleSales: '销售汇总表', tblWorkItem: '作业内容', tblTime: '时间', tileReportCap: '只读自动汇总', tileSalesCap: '扫描 · 录入 · 修改', tileIncomeCap: '未收 · 确认入账', tileLibraryCap: '明细单 · 扫描凭证', tileSupportCap: '营业执照 · 各类文件', tileReportVal: '净利 {v}', tileSalesVal: '{n}条 · 销售 {v}', tileLibraryVal: '文档 {n}件', tileSupportVal: '文件 {n}件', workReportNote: '这是只读报表 · 在销售·收入·支出·支持文件中录入或修改后，会立即反映到这里。', repSumTitle: '整体核心汇总', repNetNote: '净利 = 销售 − 支出 (不含增值税)', repKpiTotal: '总销售', repKpiPaid: '已收款', repKpiUnpaid: '未收款', repKpiExp: '支出', repKpiNet: '净利 (销售 − 支出)', repDriverTitle: '个人销售汇总表', repClientTitle: '客户销售汇总表', repCollectTitle: '收款 · 未收款汇总表', repExpenseTitle: '支出汇总表', repPaidRecent: '最近收款明细', repUnpaidByClient: '客户未收款', repColWorker: '作业人', repColCnt: '件数', repColTime: '数量', repColRev: '销售', repColPaid: '收款', repColUnpaid: '未收', repColAmt: '金额', repColShare: '占比', repColFirstUnpaid: '最早未收', repSumRow: '合计', repCollectSub: '本月收款 {p} ({pc}条) · 付款前 {nc}条 {cv} · 全部未收 {u} ({uc}家)', repTabCollect: '收款', repTabUnpaid: '未收款', repCollectCurTitle: '收款表 (付款前)', repPayBtn: '付款 (结算本轮)', repPayHint: '点击付款后，本收款表会按付款日存为只读保管表，之后新收款进入新收款表。', repRoundsTitle: '已保管的付款轮次', repRoundsEmpty: '还没有付款(结算)轮次。', repRoundNo: '第{n}轮付款', repRoundMeta: '付款日 {d} · {n}条 · 合计 {v}', repExpMonthNote: '{m} 整月 · 月末结算 ({a} ~ {b}) · {n}条 · {v}', repExpMonthNoteAll: '全部期间 · {n}条 · {v}', repExpListTitle: '月支出明细 (全部)', repUnpaidTitle: '未收款情况', repUnpaidSub: '全部未收 {u} · {c}家 · {n}条 · 月份多的排前', repDupTitle: '同一客户重复未收 (最上方)', repSingleTitle: '仅1条未收的客户', repDupEmpty: '没有重复未收。', repSingleEmpty: '没有单条未收客户。', repGroupSum: '小计 {v}', dupCountBadge: '{n}条重复', toastPayRound: '付款处理完成 · 第{no}轮 · {n}条 · {v}', repCollectNone: '付款前暂无收款 · 在收入中确认入账后会显示在这里。', sortNew: '整理: 最新 ↓', sortOld: '整理: 最早 ↑', sortHigh: '整理: 最高 ↓', sortLow: '整理: 最低 ↑', incUnpaidTitle: '未收明细', incCollectCol: '收款', incCollectBtn: '收款', incInvCol: '发票', incPaidTitle: '已收款记录', incPaidEmptyTitle: '暂无已收款记录', incPaidEmptySub: '在客户未收款中点击“收款”后会显示在这里。', incRestMemo: '余额', toastCollected: '已收款 · {v}', incPartialBtn: '部分', toastPartCollected: '部分收款 {v} 已处理 · 剩余未收 {r}', supColAddBtn: '添加列', supRowAddBtn: '添加行', supColAddPh: '例: 到期日, 保险公司, 培训机构', supColAdded: '已添加列: {name}', supImportBtn: '📥 导入 CSV·JSON', supImportToast: '新增 {n} 家 · 补充 {u} 家 · 排除非客户 {x} 件', supImportErr: '无法读取文件 — 请选择 CSV 或 JSON 文件', supImportNone: '没有可导入的客户', misuColMonth: '月份', misuEmpty: '暂无未收款 · 保存销售后会立即生成该客户该月份的未收明细', misuPaidDone: '已收完', misuPaidDoneAria: '已收完 · 点击可改回未收', misuUndoToast: '已改回未收 · {v}', misuMenuAria: '打开收款选项', misuColAct: '处理', misuErrOver: '剩余金额不能超过未收金额', misuColFullLabel: '未收款已收完({ym})', misuColPartLabel: '未收款部分收款({ym})', toastColUndone: '已删除收款记录 · 改回未收 · {v}'
       ,salesDriverTitle: '按人员销售表', salesClientTitle: '按客户销售表', salesStmtTitle: '交易明细单', salesUnpaidTitle: '未收款管理',
       salesDriverSub: '点击月份即可打开该月的按人员销售表（网格）。', salesClientSub: '点击月份即可打开该月的按客户销售表（网格）。',
       salesStmtSub: '点击月份即可查看各客户的交易明细单 PDF。已发送的明细单会被锁定为 🔒 已发送锁定。',
@@ -5124,7 +5127,7 @@
       scanReviewSavedWork: '売上に保存しました：{name} {v}', scanReviewSavedCollect: '収入に保存しました：{name} {v}'
       ,savedMonthToast: '{m}に保存しました', savedMonthLockedNote: '🔒 送信ロック済みの明細書はそのままにし、新しい明細として追加しました', scanReviewMonthNote: '📅 {m}に保存されます', scanReviewLockNote: '🔒 送信ロック済みの取引先・月です。既存明細書はそのままにし、新しい明細として追加します'
       ,scanReviewPickClient: '登録取引先の一覧を開く', scanReviewNoClients: '登録済みの取引先がありません。先に支援書類で登録してください。'
-      ,actScan: 'スキャン', actAdd: '追加', actAddInput: '入力追加', rowEdit: '編集', rowDel: '削除', rowDelConfirm: '削除確認', tblManage: '管理', tblDate: '日付', tblClient: '取引先', tblDriver: 'ドライバー', tblItem: '品目·内容', tblQtyPrice: '数量 × 単価', tblAmount: '金額', tblStatus: '状態', tblCat: '項目', tblMemo: 'メモ', tblTitleWork: '事業成果一覧表', tblTitleCollect: '収入一覧表', tblTitleExpense: '支出一覧表', tblPaidHistory: '入金済み履歴 {n}件（新しい順）', scanModeScan: 'スキャン·証憑', scanModeSupport: '支援書類', camGuideHint: '枠の中に書類を合わせてください', fileSupport: '支援書類', tblSwipeHint: '表を左右にスクロールで全列表示 · 編集/削除は右側に固定', tblSwipeHintReport: '表を左右にスクロールで全列表示', tblTitleReport: '事業成果一覧表', tblTitleSales: '売上一覧表', tblWorkItem: '作業内容', tblTime: '時間', tileReportCap: '閲覧専用 自動集計', tileSalesCap: 'スキャン · 入力 · 修正', tileIncomeCap: '未収 · 入金チェック', tileLibraryCap: '明細書 · スキャン証憑', tileSupportCap: '事業者登録証 · 各種書類', tileReportVal: '純利益 {v}', tileSalesVal: '{n}件 · 売上 {v}', tileLibraryVal: '書類 {n}件', tileSupportVal: '書類 {n}件', workReportNote: '閲覧専用の報告画面です · 売上・収入・支出・支援書類で入力・修正すると、ここにすぐ反映されます。', repSumTitle: '全体の要点', repNetNote: '純利益 = 売上 − 支出（税抜）', repKpiTotal: '総売上', repKpiPaid: '入金', repKpiUnpaid: '未収金', repKpiExp: '支出', repKpiNet: '純利益（売上 − 支出）', repDriverTitle: '個人別売上集計表', repClientTitle: '取引先別売上集計表', repCollectTitle: '入金 · 未収金集計表', repExpenseTitle: '支出集計表', repPaidRecent: '最近の入金内訳', repUnpaidByClient: '取引先別未収金', repColWorker: '作業者', repColCnt: '件数', repColTime: '数量', repColRev: '売上', repColPaid: '入金', repColUnpaid: '未収金', repColAmt: '金額', repColShare: '割合', repColFirstUnpaid: '最初の未収', repSumRow: '合計', repCollectSub: '今月の入金 {p}（{pc}件）· 支払前 {nc}件 {cv} · 未収金合計 {u}（{uc}先）', repTabCollect: '入金', repTabUnpaid: '未収金', repCollectCurTitle: '入金表（お支払い前）', repPayBtn: 'お支払い（精算ラウンド締め）', repPayHint: 'お支払いを押すと、この入金表は支払日付の閲覧専用保管表として保存され、次の入金は新しい入金表に積まれます。', repRoundsTitle: '保管されたお支払いラウンド', repRoundsEmpty: 'まだお支払い（精算締め）したラウンドがありません。', repRoundNo: '第{n}回 お支払い', repRoundMeta: '支払日 {d} · {n}件 · 合計 {v}', repExpMonthNote: '{m} の1か月全体 · 月末締め（{a} ~ {b}）· {n}件 · {v}', repExpMonthNoteAll: '全期間 · {n}件 · {v}', repExpListTitle: '月支出内訳（全件）', repUnpaidTitle: '未収金の状況', repUnpaidSub: '未収金合計 {u} · {c}先 · {n}件・月数の多い順', repDupTitle: '同一取引先の重複未収（最上部）', repSingleTitle: '1件のみ未収の取引先', repDupEmpty: '重複未収はありません。', repSingleEmpty: '1件のみの未収先もありません。', repGroupSum: '小計 {v}', dupCountBadge: '{n}件重複', toastPayRound: 'お支払い処理しました · 第{no}回 · {n}件 · {v}', repCollectNone: '支払前の入金はありません · 収入で入金チェックするとここに積まれます。', sortNew: '並び: 新しい順 ↓', sortOld: '並び: 古い順 ↑', sortHigh: '並び: 高い順 ↓', sortLow: '並び: 低い順 ↑', incUnpaidTitle: '未収明細', incCollectCol: '入金', incCollectBtn: '入金', incInvCol: '請求書', incPaidTitle: '入金済み履歴', incPaidEmptyTitle: '入金済みの記録がありません', incPaidEmptySub: '取引先別未収金で「入金」を押すとここに積まれます。', incRestMemo: '残額', toastCollected: '入金処理しました · {v}', incPartialBtn: '一部', toastPartCollected: '一部入金 {v} 処理 · 残り未収 {r}', supColAddBtn: '列を追加', supRowAddBtn: '行を追加', supColAddPh: '例: 有効期限, 保険会社, 教育機関', supColAdded: '列を追加しました: {name}', misuColMonth: '月', misuEmpty: '未収金はまだありません · 売上を保存するとその取引先・その月の未収明細がすぐできます', misuPaidDone: '入金済', misuPaidDoneAria: '入金済 · 押すと未収に戻す', misuUndoToast: '未収に戻しました · {v}', misuMenuAria: '入金処理を開く', misuColAct: '処理', misuErrOver: '残額は未収金より大きくできません', misuColFullLabel: '未収金 入金済({ym})', misuColPartLabel: '未収金 一部入金({ym})', toastColUndone: '入金記録を削除しました · 未収に戻しました · {v}'
+      ,actScan: 'スキャン', actAdd: '追加', actAddInput: '入力追加', rowEdit: '編集', rowDel: '削除', rowDelConfirm: '削除確認', tblManage: '管理', tblDate: '日付', tblClient: '取引先', tblDriver: 'ドライバー', tblItem: '品目·内容', tblQtyPrice: '数量 × 単価', tblAmount: '金額', tblStatus: '状態', tblCat: '項目', tblMemo: 'メモ', tblTitleWork: '事業成果一覧表', tblTitleCollect: '収入一覧表', tblTitleExpense: '支出一覧表', tblPaidHistory: '入金済み履歴 {n}件（新しい順）', scanModeScan: 'スキャン·証憑', scanModeSupport: '支援書類', camGuideHint: '枠の中に書類を合わせてください', fileSupport: '支援書類', tblSwipeHint: '表を左右にスクロールで全列表示 · 編集/削除は右側に固定', tblSwipeHintReport: '表を左右にスクロールで全列表示', tblTitleReport: '事業成果一覧表', tblTitleSales: '売上一覧表', tblWorkItem: '作業内容', tblTime: '時間', tileReportCap: '閲覧専用 自動集計', tileSalesCap: 'スキャン · 入力 · 修正', tileIncomeCap: '未収 · 入金チェック', tileLibraryCap: '明細書 · スキャン証憑', tileSupportCap: '事業者登録証 · 各種書類', tileReportVal: '純利益 {v}', tileSalesVal: '{n}件 · 売上 {v}', tileLibraryVal: '書類 {n}件', tileSupportVal: '書類 {n}件', workReportNote: '閲覧専用の報告画面です · 売上・収入・支出・支援書類で入力・修正すると、ここにすぐ反映されます。', repSumTitle: '全体の要点', repNetNote: '純利益 = 売上 − 支出（税抜）', repKpiTotal: '総売上', repKpiPaid: '入金', repKpiUnpaid: '未収金', repKpiExp: '支出', repKpiNet: '純利益（売上 − 支出）', repDriverTitle: '個人別売上集計表', repClientTitle: '取引先別売上集計表', repCollectTitle: '入金 · 未収金集計表', repExpenseTitle: '支出集計表', repPaidRecent: '最近の入金内訳', repUnpaidByClient: '取引先別未収金', repColWorker: '作業者', repColCnt: '件数', repColTime: '数量', repColRev: '売上', repColPaid: '入金', repColUnpaid: '未収金', repColAmt: '金額', repColShare: '割合', repColFirstUnpaid: '最初の未収', repSumRow: '合計', repCollectSub: '今月の入金 {p}（{pc}件）· 支払前 {nc}件 {cv} · 未収金合計 {u}（{uc}先）', repTabCollect: '入金', repTabUnpaid: '未収金', repCollectCurTitle: '入金表（お支払い前）', repPayBtn: 'お支払い（精算ラウンド締め）', repPayHint: 'お支払いを押すと、この入金表は支払日付の閲覧専用保管表として保存され、次の入金は新しい入金表に積まれます。', repRoundsTitle: '保管されたお支払いラウンド', repRoundsEmpty: 'まだお支払い（精算締め）したラウンドがありません。', repRoundNo: '第{n}回 お支払い', repRoundMeta: '支払日 {d} · {n}件 · 合計 {v}', repExpMonthNote: '{m} の1か月全体 · 月末締め（{a} ~ {b}）· {n}件 · {v}', repExpMonthNoteAll: '全期間 · {n}件 · {v}', repExpListTitle: '月支出内訳（全件）', repUnpaidTitle: '未収金の状況', repUnpaidSub: '未収金合計 {u} · {c}先 · {n}件・月数の多い順', repDupTitle: '同一取引先の重複未収（最上部）', repSingleTitle: '1件のみ未収の取引先', repDupEmpty: '重複未収はありません。', repSingleEmpty: '1件のみの未収先もありません。', repGroupSum: '小計 {v}', dupCountBadge: '{n}件重複', toastPayRound: 'お支払い処理しました · 第{no}回 · {n}件 · {v}', repCollectNone: '支払前の入金はありません · 収入で入金チェックするとここに積まれます。', sortNew: '並び: 新しい順 ↓', sortOld: '並び: 古い順 ↑', sortHigh: '並び: 高い順 ↓', sortLow: '並び: 低い順 ↑', incUnpaidTitle: '未収明細', incCollectCol: '入金', incCollectBtn: '入金', incInvCol: '請求書', incPaidTitle: '入金済み履歴', incPaidEmptyTitle: '入金済みの記録がありません', incPaidEmptySub: '取引先別未収金で「入金」を押すとここに積まれます。', incRestMemo: '残額', toastCollected: '入金処理しました · {v}', incPartialBtn: '一部', toastPartCollected: '一部入金 {v} 処理 · 残り未収 {r}', supColAddBtn: '列を追加', supRowAddBtn: '行を追加', supColAddPh: '例: 有効期限, 保険会社, 教育機関', supColAdded: '列を追加しました: {name}', supImportBtn: '📥 CSV·JSON 読み込み', supImportToast: '新規 {n}社追加 · 既存 {u}社補強 · 非取引先 {x}件除外', supImportErr: 'ファイルを読み込めませんでした — CSV・JSON ファイルを選んでください', supImportNone: '読み込む取引先がありません', misuColMonth: '月', misuEmpty: '未収金はまだありません · 売上を保存するとその取引先・その月の未収明細がすぐできます', misuPaidDone: '入金済', misuPaidDoneAria: '入金済 · 押すと未収に戻す', misuUndoToast: '未収に戻しました · {v}', misuMenuAria: '入金処理を開く', misuColAct: '処理', misuErrOver: '残額は未収金より大きくできません', misuColFullLabel: '未収金 入金済({ym})', misuColPartLabel: '未収金 一部入金({ym})', toastColUndone: '入金記録を削除しました · 未収に戻しました · {v}'
       ,salesDriverTitle: '個人別売上表', salesClientTitle: '取引先別売上表', salesStmtTitle: '取引明細書', salesUnpaidTitle: '未収金管理',
       salesDriverSub: '月を押すと、その月の個人別売上表（罫線格子）が開きます。', salesClientSub: '月を押すと、その月の取引先別売上表（罫線格子）が開きます。',
       salesStmtSub: '月を押すと取引先ごとの取引明細書 PDF が開きます。送信済みは 🔒 送信ロック になります。',
@@ -11436,6 +11439,180 @@
     custCols.forEach(function (nm) { thRow.appendChild(h('th', { class: 'sup-extra-th' }, nm)); });
     thRow.appendChild(h('th', null, t('tblManage')));
   }
+  /* ============================================================
+     2027-01-02: 📥 CSV·JSON 가져오기 — 거래처 사업자정보 일괄 등록
+     - clients_master.csv(UTF-8 BOM·따옴표 처리) 와 clients_master.json(clients 배열) 을 읽어
+       cat:'doc' · sub:'bizcli' · gubun:'cli' 행으로 지원서류 사업자정보 표에 넣는다.
+     - category 에 '비거래처' 가 든 행(고유번호증 등)은 넣지 않고 건수만 알려 준다.
+     - bizNo(숫자 10자리) 또는 normBizNameKey(상호) 로 기존 지원서류 행을 먼저 찾고,
+       있으면 mergeDocOcrInto 로 비파괴 병합(빈칸 채움 + 사업자정보 보강, 기존 memo·상호는 비었을 때만),
+       없으면 새 행을 만든다. 같은 파일을 다시 올려도 행이 늘지 않는다.
+     ============================================================ */
+  function bizImportSplitTel(phone) {
+    /* '031-297-2234 / F 031-297-2235 / H 010-8979-4650' → 사무실(officeTel) · 휴대폰(contactTel) */
+    var s = String(phone == null ? '' : phone);
+    var office = '', contact = '';
+    var parts = s.split('/');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].replace(/\s+/g, ' ').trim();
+      if (!p) continue;
+      var isMob = false;
+      var pm = /^H\s+(.*)$/i.exec(p);   /* H 010-… = 휴대폰 표기 */
+      if (pm) { isMob = true; p = pm[1].trim(); }
+      if (/^F\b/i.test(p) || /^FAX\b/i.test(p) || /(^|\s)F[.\s]/.test(p) || /^팩스/.test(p)) continue;
+      if (/담당|현장|관리팀|계산서|대표/.test(p)) continue;
+      if (isMob || /^01\d/.test(p)) {
+        if (!contact) contact = p.replace(/\s*\(.*\)\s*$/, '').trim();
+      } else if (/^\(?0\d/.test(p)) {
+        if (!office) office = p;
+      }
+    }
+    return { office: office, contact: contact };
+  }
+  function bizImportCsvCell(s) { return String(s == null ? '' : s).trim(); }
+  function bizImportParseCsv(text) {
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    var rows = [], cur = [], field = '', inQ = false, i = 0, c;
+    while (i < s.length) {
+      c = s.charAt(i);
+      if (inQ) {
+        if (c === '"') {
+          if (s.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
+          inQ = false; i += 1; continue;
+        }
+        field += c; i += 1; continue;
+      }
+      if (c === '"') { inQ = true; i += 1; continue; }
+      if (c === ',') { cur.push(field); field = ''; i += 1; continue; }
+      if (c === '\r' || c === '\n') {
+        if (c === '\r' && s.charAt(i + 1) === '\n') i += 1;
+        cur.push(field); field = ''; rows.push(cur); cur = []; i += 1; continue;
+      }
+      field += c; i += 1;
+    }
+    if (field.length || cur.length) { cur.push(field); rows.push(cur); }
+    var out = [];
+    for (var r = 0; r < rows.length; r++) {
+      var has = false;
+      for (var j = 0; j < rows[r].length; j++) if (String(rows[r][j]).trim() !== '') { has = true; break; }
+      if (has) out.push(rows[r]);
+    }
+    return out;
+  }
+  function bizImportFromCsv(text) {
+    var rows = bizImportParseCsv(text);
+    if (rows.length < 2) return [];
+    var head = rows[0].map(function (x) { return String(x == null ? '' : x).replace(/^\uFEFF/, '').trim().toLowerCase(); });
+    var out = [];
+    for (var i = 1; i < rows.length; i++) {
+      var o = {};
+      for (var j = 0; j < head.length; j++) if (head[j]) o[head[j]] = bizImportCsvCell(rows[i][j]);
+      out.push(o);
+    }
+    return out;
+  }
+  function bizImportFromJson(text) {
+    var j = JSON.parse(String(text == null ? '' : text).replace(/^\uFEFF/, ''));
+    var arr = [];
+    if (Object.prototype.toString.call(j) === '[object Array]') arr = j;
+    else if (j && Object.prototype.toString.call(j.clients) === '[object Array]') arr = j.clients;
+    else if (j && Object.prototype.toString.call(j.rows) === '[object Array]') arr = j.rows;
+    else if (j && Object.prototype.toString.call(j.items) === '[object Array]') arr = j.items;
+    else if (j && Object.prototype.toString.call(j.data) === '[object Array]') arr = j.data;
+    else if (j && typeof j === 'object') arr = [j];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) if (arr[i] && typeof arr[i] === 'object') out.push(arr[i]);
+    return out;
+  }
+  function bizImportPick(o, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = o[keys[i]];
+      if (v != null && String(v).trim() !== '') return String(v).trim();
+    }
+    return '';
+  }
+  function bizImportNorm(o) {
+    var ex = (o.extra && typeof o.extra === 'object') ? o.extra : {};
+    return {
+      category: bizImportPick(o, ['category', '구분', '분류']),
+      name: bizImportPick(o, ['company_name', 'companyName', 'bizName', 'company', '상호', '회사명', '거래처명']),
+      bizNo: bizImportPick(o, ['biz_no', 'bizNo', '사업자등록번호', '사업자번호']),
+      ceo: bizImportPick(o, ['ceo', '대표자', '대표']),
+      openDate: bizImportPick(o, ['open_date', 'openDate', '개업연월일']) || String(ex['개업연월일'] || '').trim(),
+      addr: bizImportPick(o, ['address', 'addr', '주소']),
+      bizType: bizImportPick(o, ['biz_type', 'bizType', '업태']),
+      item: bizImportPick(o, ['biz_item', 'item', '종목']),
+      email: bizImportPick(o, ['email', '이메일']),
+      phone: bizImportPick(o, ['phone', '전화', '연락처', 'tel']),
+      note: bizImportPick(o, ['note', 'memo', '비고', '메모'])
+    };
+  }
+  function bizImportMakeDoc(c) {
+    var tel = bizImportSplitTel(c.phone);
+    var sc = {
+      id: uid('sc'), cat: 'doc', sub: 'bizcli', title: '', date: todayYMD(), amount: 0, memo: c.note || '',
+      expiry: '', oilDue: '', oilType: '', kind: 'memo', data: '', fileName: '', size: 0,
+      at: Date.now(), ledger: '', driver: '', gubun: 'cli', calcSup: '',
+      bizName: c.name || '', bizNo: c.bizNo || '', ceo: c.ceo || '', addr: c.addr || '',
+      bizType: c.bizType || '', item: c.item || '', email: c.email || '',
+      contactTel: tel.contact || '', officeTel: tel.office || ''
+    };
+    if (c.openDate) sc.extra = { '개업연월일': c.openDate };
+    return sc;
+  }
+  function bizImportRun(text, fileName) {
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '').trim();
+    if (!s) { toast(t('supImportNone')); return { added: 0, updated: 0, excluded: 0 }; }
+    var raw = null;
+    var jsonName = /\.json$/i.test(String(fileName || ''));
+    if (jsonName || s.charAt(0) === '{' || s.charAt(0) === '[') {
+      try { raw = bizImportFromJson(s); }
+      catch (eJ) { if (jsonName) { toast(t('supImportErr')); return { added: 0, updated: 0, excluded: 0, error: true }; } raw = null; }
+    }
+    if (raw == null) raw = bizImportFromCsv(s);
+    var added = 0, updated = 0, excluded = 0, touched = [];
+    for (var i = 0; i < raw.length; i++) {
+      var c = bizImportNorm(raw[i]);
+      if (c.category.indexOf('비거래처') >= 0) { excluded += 1; continue; }
+      if (!c.name && !c.bizNo) continue;
+      var inc = bizImportMakeDoc(c);
+      var hit = findExistingDocByBizName(c.name, '', c.bizNo);
+      if (hit) {
+        mergeDocOcrInto(hit, inc);
+        autoLinkSupportDoc(hit);
+        if (writeScan(hit)) { updated += 1; touched.push(hit.id); }
+        continue;
+      }
+      if (!inc.bizName && inc.bizNo) inc.bizName = inc.bizNo;
+      scans.push(inc);
+      autoLinkSupportDoc(inc);
+      if (!writeScan(inc)) { scans.pop(); continue; }
+      added += 1;
+      touched.push(inc.id);
+    }
+    if (added || updated) {
+      cleanupEmptyDocDrafts('');
+      scanSortDesc();
+      if (touched.length) recentSupDocId = touched[0];
+      render();
+      toast(t('supImportToast', { n: added, u: updated, x: excluded }));
+    } else if (excluded) {
+      toast(t('supImportToast', { n: 0, u: 0, x: excluded }));
+    } else {
+      toast(t('supImportNone'));
+    }
+    return { added: added, updated: updated, excluded: excluded };
+  }
+  function bizImportReadFile(file) {
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try { bizImportRun(String(rd.result || ''), file.name || ''); }
+      catch (eR) { toast(t('supImportErr')); }
+    };
+    rd.onerror = function () { toast(t('supImportErr')); };
+    rd.readAsText(file, 'utf-8');
+  }
   /* 2027-01-01: ＋ 열 추가 막대 — 누르면 제목 입력칸 + [저장]이 열리고, 저장하면 새 열이 머리글과 행에 함께 생긴다 */
   function renderDocColBar() {
     var bar = $('#docColBar');
@@ -11467,6 +11644,20 @@
       badd.addEventListener('click', function () { docColEditing = true; renderScanSup(); });
       bar.appendChild(badd);
     }
+    /* 2027-01-02: 📥 CSV·JSON 가져오기 — 거래처 사업자정보 표에 clients_master.csv/json 을 한 번에 등록 */
+    var impLab = h('label', { class: 'btn sm doc-col-head-btn doc-col-import', id: 'supImportBtn', role: 'button', tabindex: '0', 'aria-label': t('supImportBtn') }, t('supImportBtn'));
+    var impIn = h('input', { type: 'file', class: 'sr', id: 'supImportFile', accept: '.csv,.json,text/csv,application/json', 'aria-label': t('supImportBtn') });
+    impIn.addEventListener('change', function () {
+      var f = impIn.files && impIn.files[0];
+      if (!f) return;
+      bizImportReadFile(f);
+      try { impIn.value = ''; } catch (eI) {}
+    });
+    impLab.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); try { impIn.click(); } catch (eK) {} }
+    });
+    impLab.appendChild(impIn);
+    bar.appendChild(impLab);
   }
   function renderDocCols() {
     var chips = $('#docColChips');

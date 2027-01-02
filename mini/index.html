@@ -1196,6 +1196,12 @@
   .pyr-banner:active { transform: scale(.98); background: rgb(255 255 255 / .15); }
   .pyr-scan-banner { background: linear-gradient(180deg, rgb(232 192 106 / .22) 0%, rgb(232 192 106 / .07) 100%); }
   .pyr-scan-banner:active { background: rgb(232 192 106 / .30); }
+  /* 2027-01-02: 🎉 베타 무료 체험 배지 배너 (홈) — 정식 정상화 전까지 무료 이용 안내 */
+  .pyr-beta { border-color: #F3D48A; background: linear-gradient(180deg, rgb(243 212 138 / .22) 0%, rgb(243 212 138 / .08) 100%); }
+  .pyr-beta:active { background: rgb(243 212 138 / .30); }
+  .pyr-beta { min-height: 46px; padding: 8px 12px 8px 14px; align-items: center; }
+  .pyr-beta .pyr-b-txt b { line-height: 1.35; word-break: keep-all; }
+  .pyr-beta .pyr-b-txt small { color: #F6E7BE; }
   .pyr-b-ico { flex: none; font-size: 24px; line-height: 1; }
   .pyr-b-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .pyr-b-txt b { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
@@ -2575,7 +2581,14 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </button>
 
-      <p class="pyr-foot" data-i18n="homeFoot">카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원</p>
+      <button type="button" class="pyr-banner pyr-slim pyr-beta" id="betaFreeBtn" data-i18n-al="betaFreeAria" aria-label="베타 무료 체험 안내 열기">
+        <span class="pyr-b-txt">
+          <b data-i18n="betaFreeBadge">🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용</b>
+          <small data-i18n="betaFreeDesc">정식 유료 전환 7일 전에 미리 안내해 드리며, 원하실 때만 결제됩니다. 이용 중 필요한 항목·업종은 문자로 주세요!</small>
+        </span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </button>
+      <p class="pyr-foot" data-i18n="homeFoot">카드를 누르면 열립니다 · 🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용 · 정식 출시 후 예정 요금: 5인 이하 월 3만 원 · 추가 1인당 +1만 원</p>
       <button type="button" class="reset-link" id="resetOpenBtn" data-i18n="resetBtn">데이터 초기화 (포맷)</button>
     </div>
   </div>
@@ -3037,13 +3050,13 @@
 
       <!-- 구독 · 체험 안내 -->
       <section class="plan" aria-label="무료 체험과 구독 안내">
-        <p class="plan-title" id="planTitle">10일 무료 체험 중이에요</p>
-        <p class="plan-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
-        <p class="plan-ask" data-i18n="planAskMore">서비스 사용 기간 중 추가하고 싶은 항목·업종은 문자(문의)로 주세요!</p>
+        <p class="plan-title" id="planTitle">🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용</p>
+        <p class="plan-copy" data-i18n="planCopy">정식 유료 전환 7일 전에 미리 안내해 드리며, 원하실 때만 결제됩니다. 이용 중 필요한 항목·업종은 문자로 주세요!</p>
+        <p class="plan-ask" id="planAsk" data-i18n="planAskMore">서비스 사용 기간 중 추가하고 싶은 항목·업종은 문자(문의)로 주세요!</p>
         <p class="plan-end" id="planEnd"></p>
         <p class="ref-bonus" id="planBonus" hidden></p>
-        <button type="button" class="btn big" id="openReferralBtn">🎁 <span data-i18n="refOpen">친구 소개 코드 · +10일 연장</span></button>
-        <button type="button" class="btn key big" id="openSubBtn" data-i18n="openSub">구독 신청 · 문의하기</button>
+        <button type="button" class="btn big" id="openReferralBtn">🎁 <span data-i18n="refOpen">친구에게 베타 무료로 추천하기</span></button>
+        <button type="button" class="btn key big" id="openSubBtn" data-i18n="openSub">요금제 안내 · 문의하기</button>
       </section>
 
       <p class="note" data-i18n="noteHometax">홈택스 전자세금계산서 발행과 사진 스캔 자동 입력은 앱 단독이 아니라 피클 비서 연동으로 쓸 수 있어요.</p>
@@ -3075,7 +3088,7 @@
       <p class="del-msg" id="resetMsg1">모든 시험 데이터를 지우고 처음 상태로 비울까요?</p>
       <p class="del-msg" id="resetMsg2" hidden>정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.</p>
       <p class="hint" id="resetCount"></p>
-      <p class="hint" data-i18n="resetKeptNote">체험 시작일 같은 앱 정보는 그대로 두고, 장부·사진만 비워요.</p>
+      <p class="hint" data-i18n="resetKeptNote">앱 설정(언어·업종 등)은 그대로 두고, 장부·사진만 비워요.</p>
       <div class="sheet-actions">
         <button type="button" class="btn" id="resetCancel" data-i18n="btnCancel">취소</button>
         <button type="button" class="btn key" id="resetNext">다음</button>
@@ -3159,10 +3172,11 @@
 <div class="backdrop" id="sheetSub" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="subTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="subTitle" data-i18n="subTitle">구독 신청 · 문의</h2>
+      <h2 class="sheet-title" id="subTitle" data-i18n="subTitle">요금제 안내 · 문의</h2>
       <button type="button" class="icon-btn" id="subClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
-    <p class="sub-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
+    <p class="sub-copy" data-i18n="planCopy">정식 유료 전환 7일 전에 미리 안내해 드리며, 원하실 때만 결제됩니다. 이용 중 필요한 항목·업종은 문자로 주세요!</p>
+    <p class="plan-end" id="subPlanNote" data-i18n="planPriceDetail">정식 출시 후 예정 요금 · 1~5인 월 3만 원 · 6명부터 1인당 +1만 원 (최대 30명)</p>
     <div class="price-strip">
       <div><span data-i18n="priceDay">하루</span><b data-i18n="priceDayVal">1,000원</b></div>
       <div><span data-i18n="priceMonth">한 달</span><b data-i18n="priceMonthVal">30,000원</b></div>
@@ -3173,7 +3187,7 @@
       <label class="fld"><span class="fld-l" data-i18n="subPayer">입금자명</span><input class="input" id="subPayer" data-i18n-ph="phSubPayer" placeholder="예: 홍길동" maxlength="20"></label>
       <label class="fld"><span class="fld-l" data-i18n="subMsgL">문의 내용 (선택)</span><textarea class="input" id="subMsg" rows="3" data-i18n-ph="phSubMsg" placeholder="궁금한 점이나 요청을 적어 주세요" maxlength="300"></textarea></label>
       <p class="form-err" id="subErr" hidden></p>
-      <button type="submit" class="btn key big" id="subSubmit" data-i18n="subSubmit">구독 신청 보내기</button>
+      <button type="submit" class="btn key big" id="subSubmit" data-i18n="subSubmit">문의 보내기</button>
     </form>
     <div class="sub-done" id="subDone" hidden>
       <div class="done-head"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg><span data-i18n="subDoneHead">접수되었어요</span></div>
@@ -3301,11 +3315,11 @@
 <div class="backdrop" id="sheetStaffMax" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stfMaxTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="stfMaxTitle" data-i18n="staffMaxTitle">사원수 요금 안내</h2>
+      <h2 class="sheet-title" id="stfMaxTitle" data-i18n="staffMaxTitle">사원수 요금 안내 (정식 출시 후 예정 요금)</h2>
       <button type="button" class="icon-btn" id="stfMaxClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="form-stack">
-      <p class="del-msg" id="stfMaxMsg" data-i18n="staffMaxMsg">5인 이하: 월 3만 원 · 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)</p>
+      <p class="del-msg" id="stfMaxMsg" data-i18n="staffMaxMsg">정식 출시 후 예정 요금 — 5인 이하: 월 3만 원 · 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)</p>
       <p class="hint" id="stfMaxCompany" data-i18n="staffMaxCompany">6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.</p>
       <div class="sheet-actions">
         <button type="button" class="btn key" id="stfMaxOk" data-i18n="staffMaxOk">확인</button>
@@ -3506,23 +3520,23 @@
 <div class="backdrop" id="sheetReferral" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="refTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="refTitle" data-i18n="refTitle">친구 소개 · 10일 연장</h2>
+      <h2 class="sheet-title" id="refTitle" data-i18n="refTitle">친구에게 베타 무료로 추천하기</h2>
       <button type="button" class="icon-btn" id="refClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="form-stack">
-      <p class="sub-copy" data-i18n="refCopy">이 앱을 친구에게 소개해 주세요. 아래 내 소개 코드를 친구에게 보내고, 친구가 준 코드를 넣으면 무료 체험이 10일 늘어나요 (1회 한정).</p>
+      <p class="sub-copy" data-i18n="refCopy">이 앱을 친구에게 소개해 주세요. 베타 기간에는 누구나 무료로 이용할 수 있어요. 아래 내 추천 코드를 친구에게 보내면 친구도 바로 시작할 수 있어요.</p>
       <div class="ref-code-box">
-        <span class="ref-code-l" data-i18n="refMineL">내 소개 코드</span>
+        <span class="ref-code-l" data-i18n="refMineL">내 추천 코드</span>
         <b class="ref-code-v" id="refMineCode">-</b>
         <button type="button" class="btn ref-code-copy" id="refCopyBtn" data-i18n="refCopyBtn">복사</button>
       </div>
-      <button type="button" class="btn big" id="refShareBtn">📤 <span data-i18n="refShare">친구에게 소개 보내기</span></button>
-      <label class="fld"><span class="fld-l" data-i18n="refCodeL">친구 소개 코드</span><input class="input" id="refCodeIn" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" data-i18n-ph="refCodePh" placeholder="예: SP-7K3Q"></label>
+      <button type="button" class="btn big" id="refShareBtn">📤 <span data-i18n="refShare">친구에게 추천 보내기</span></button>
+      <label class="fld"><span class="fld-l" data-i18n="refCodeL">친구 추천 코드</span><input class="input" id="refCodeIn" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" data-i18n-ph="refCodePh" placeholder="예: SP-7K3Q"></label>
       <p class="form-err" id="refErr" hidden></p>
       <p class="hint" id="refState"></p>
       <div class="sheet-actions">
         <button type="button" class="btn" id="refDone" data-i18n="btnClose">닫기</button>
-        <button type="button" class="btn key" id="refApplyBtn" data-i18n="refApply">+10일 연장 적용</button>
+        <button type="button" class="btn key" id="refApplyBtn" data-i18n="refApply">추천 코드 넣기</button>
       </div>
     </div>
   </div>
@@ -3557,8 +3571,9 @@
 <div class="lock" id="lock" hidden>
   <div class="lock-inner">
     <svg class="glyph lock-glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
-    <h1 class="lock-title" id="lockTitle">무료 체험이 끝났어요</h1>
-    <p class="lock-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
+    <h1 class="lock-title" id="lockTitle">🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용</h1>
+    <p class="lock-copy" data-i18n="planCopy">정식 유료 전환 7일 전에 미리 안내해 드리며, 원하실 때만 결제됩니다. 이용 중 필요한 항목·업종은 문자로 주세요!</p>
+    <p class="plan-end" data-i18n="planPriceDetail">정식 출시 후 예정 요금 · 1~5인 월 3만 원 · 6명부터 1인당 +1만 원 (최대 30명)</p>
     <div class="lock-price">
       <span><span data-i18n="priceDay">하루</span><b data-i18n="priceDayVal">1,000원</b></span>
       <span><span data-i18n="priceMonth">한 달</span><b data-i18n="priceMonthVal">30,000원</b></span>
@@ -3570,7 +3585,7 @@
       <button type="submit" class="btn key big" id="pinOpenBtn" data-i18n="btnOpen">열기</button>
     </form>
     <div class="lock-channels">
-      <button type="button" class="btn big" id="lockSubBtn" data-i18n="lockSubBtn">구독 신청서 작성</button>
+      <button type="button" class="btn big" id="lockSubBtn" data-i18n="lockSubBtn">요금제 문의 작성</button>
       <button type="button" class="alt-row" id="lockMail">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
         <span class="alt-txt"><b data-i18n="altMailTitle">전용 이메일 문의</b><small data-i18n="altMailSub">이메일 주소 개설 후 연결 예정</small></span>
@@ -4154,13 +4169,13 @@
   var I18N = {
     ko: {
       badge: '건설장비', appTitle: '우리회사현황판 미니', langLabel: '언어', unit: '원', jobLabel: '업종',
-      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 30명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 요금 안내', staffMaxMsg: '5인 이하: 월 3만 원 · 6명 이상: 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)', staffMaxCompany: '6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.', staffMaxInfoBtn: '요금 안내', staffMaxOk: '확인', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업',
+      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 30명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 요금 안내 (정식 출시 후 예정 요금)', staffMaxMsg: '정식 출시 후 예정 요금 — 5인 이하: 월 3만 원 · 6명 이상: 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)', staffMaxCompany: '6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.', staffMaxInfoBtn: '요금 안내', staffMaxOk: '확인', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업',
       ctBuild: '건설업', ctCarpenter: '목수', ctElecWork: '전기공사', ctInterior: '인테리어·리모델링', ctElectric: '전기·설비·배관', ctClean: '청소·방역·철거', ctGarden: '조경·벌초', ctTrans: '운수·용달·택배', ctManpower: '인력관리', ctBroker: '공인중개사', ctSales: '영업직', ctInsurance: '보험·금융설계', ctLegal: '법무·세무·노무', ctConsult: '컨설팅·마케팅', ctFarm: '농사업', ctOrchard: '과수·원예', ctLivestock: '축산·낙농', ctFishery: '수산·양식', ctRestaurant: '식당·음식점', ctCafe: '카페·베이커리', ctBeauty: '미용실·네일·에스테틱', ctLaundry: '세탁소·수선', ctLodging: '숙박·펜션', ctMart: '편의점·마트', ctRetail: '도소매·온라인쇼핑', ctFactory: '제조·공장', ctAuto: '자동차정비·카센터', ctFranchise: '프랜차이즈·가맹점', ctAcademy: '학원·교습소', ctFitness: '헬스·PT·필라테스', ctClinic: '병의원·한의원·약국', ctStudio: '사진·영상·스튜디오', ctPet: '반려동물·펫샵',
       jgBuild: '건설·물류·현장', jgBiz: '부동산·영업·전문직', jgFarm: '농수축산', jgStore: '외식·숙박·매장', jgMaking: '유통·제조·정비', jgEdu: '교육·건강·창작', jobTypeSearchPh: '업종 찾기 (예: 목수)', jobTypeNoRes: '찾는 업종이 없어요 — 아래 직접 입력에 적어 주세요.', jobTypeFirst: '처음이시네요! 회사에 맞는 업종을 고르고 아래 [확인]을 눌러 주세요. 홈 [업종] 단추에서 언제든 바꿀 수 있어요.', jobTypeOk: '확인',
-      homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원', backHome: '현황판', setTitle: '설정',
+      homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용 · 정식 출시 후 예정 요금: 5인 이하 월 3만 원 · 추가 1인당 +1만 원', backHome: '현황판', setTitle: '설정',
       tileWorkVal: '{n}건 · 매출 {v}', tileUnpaidVal: '미수 {v}', tileExpenseVal: '지출 {v}', tileStmtVal: '보관 {n}건 · PDF/문자',
       tileWorkCap: '한 줄 입력 · 매출 확인', tileCollectCap: '거래처별 미수 · 입금 체크', tileExpenseCap: '주유 · 수리 · 식대 기록', tileStmtCap: 'PDF · 문자 이미지 공유',
-      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 115종 · 기사/거래처 추가 · 4개국어 · 10일 무료 · 친구 소개 시 10일 연장',
+      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 115종 · 기사/거래처 추가 · 4개국어 · 🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용',
       setJobTitle: '업종 선택', setJobSub: '업종에 맞춰 품목·단위·지출 항목이 바뀌어요. (115종)', setTeamTitle: '기사 · 거래처', setTeamSub: '추가하면 매출과 수입에서 바로 골라 쓸 수 있어요.', setDriversL: '기사', setClientsL: '거래처',
       jobEquip: '건설장비', jobCargo: '용달·화물', jobFix: '설비·출장수리', jobClean: '청소·현장시공', jobGeneral: '일반 개인사업자',
       jbEquip: '건설장비', jbCargo: '용달·화물', jbFix: '설비·수리', jbClean: '현장·시공', jbGeneral: '사업장부',
@@ -4257,20 +4272,20 @@
       shareShort: '{client} 귀중 {ym} 거래명세서입니다',
       shareText: '[거래명세서] {biz} → {client}\n기간: {period} · 작업 {n}건\n공급가액 {supply} / 부가세 {vat} / 합계 {total}\n기입금액 {paid} · 미수잔액 {unpaid}\n입금계좌: {bank}',
       filePrefix: '거래명세서',
-      planTitleTrial: '10일 무료 체험 중이에요', planTitleOver: '무료 체험이 끝났어요',
-      planCopy: '10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.',
-      planEndTrial: '무료 체험 종료: {d} · {n}일 남음', planEndOver: '체험이 끝나 잠금 화면이 뜹니다. 구독 신청·문의로 연락 주시면 PIN을 드려요.',
-      openSub: '구독 신청 · 문의하기', noteSaved: '입력한 작업일보·수금·지출 장부는 이 미니앱에 저장돼요.', lockPreview: '잠금 화면 미리보기 (테스트)', lockSubBtn: '구독 신청서 작성',
-      subTitle: '구독 신청 · 문의', subBiz: '상호', subContact: '연락처', subPayer: '입금자명', subMsgL: '문의 내용 (선택)',
-      phSubContact: '예: 010-0000-0000', phSubPayer: '예: 홍길동', phSubMsg: '궁금한 점이나 요청을 적어 주세요', subSubmit: '구독 신청 보내기',
+      planTitleTrial: '🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용', planTitleOver: '🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용',
+      planCopy: '정식 유료 전환 7일 전에 미리 안내해 드리며, 원하실 때만 결제됩니다. 이용 중 필요한 항목·업종은 문자로 주세요!',
+      planEndTrial: '정식 출시 후 예정 요금: 5인 이하 월 3만 원 · 6명 이상 추가 1인당 +1만 원(6명 월 4만 원 · 최대 30명)', planEndOver: '무료 체험이 끝나면 잠금 화면이 뜹니다. 요금제 안내·문의로 연락 주시면 PIN을 드려요.',
+      openSub: '요금제 안내 · 문의하기', noteSaved: '입력한 작업일보·수금·지출 장부는 이 미니앱에 저장돼요.', lockPreview: '잠금 화면 미리보기 (테스트)', lockSubBtn: '요금제 문의 작성',
+      subTitle: '요금제 안내 · 문의', subBiz: '상호', subContact: '연락처', subPayer: '입금자명', subMsgL: '문의 내용 (선택)',
+      phSubContact: '예: 010-0000-0000', phSubPayer: '예: 홍길동', phSubMsg: '궁금한 점이나 요청을 적어 주세요', subSubmit: '문의 보내기',
       subErrBiz: '상호를 적어 주세요.', subErrContact: '연락처를 정확히 적어 주세요. (예: 010-0000-0000)', subDoneHead: '접수되었어요',
       subDoneTxt: '{biz} · {contact}{payer} 으로 접수했어요. 테스트판에서는 이 미니앱에 저장되고, 정식 오픈 후 담당자가 확인해 연락드려요.',
       subDonePayer: ' · 입금자 {p}', subDoneConfirm: '확인', subOtherWays: '다른 문의 창구',
       altMailTitle: '전용 이메일 문의', altMailSub: '이메일 주소 개설 후 연결 예정', altKakaoTitle: '카카오톡 채널 자동응답', altKakaoSub: '채널 개설 후 연결 예정',
       toastMailSoon: '전용 이메일 주소는 개설 후 연결됩니다.', toastKakaoSoon: '카카오톡 채널은 개설 후 연결됩니다.',
-      lockPinLabel: '구독 후 받은 4자리 PIN', lockPinAria: '4자리 PIN', lockNoteSaved: '저장된 장부 데이터는 그대로 남아 있어요. 구독 후 받은 PIN을 넣으면 그대로 열려요.',
-      lockNotePreview: '체험 모드예요 · 체험 PIN 0000', pinErrLen: '4자리 PIN을 넣어 주세요.', pinErrWrong: 'PIN이 올바르지 않아요. 다시 확인해 주세요.',
-      toastUnlocked: '잠금을 풀었어요', toastSubDone: '구독 신청이 접수되었어요',
+      lockPinLabel: '정식 출시 후 받은 4자리 PIN', lockPinAria: '4자리 PIN', lockNoteSaved: '저장된 장부 데이터는 그대로 남아 있어요. 정식 출시 후 받은 PIN을 넣으면 그대로 열려요.',
+      lockNotePreview: '미리보기예요 · 테스트 PIN 0000', pinErrLen: '4자리 PIN을 넣어 주세요.', pinErrWrong: 'PIN이 올바르지 않아요. 다시 확인해 주세요.',
+      toastUnlocked: '잠금을 풀었어요', toastSubDone: '문의가 접수되었어요',
       priceDay: '하루', priceMonth: '한 달', priceDayVal: '1,000원', priceMonthVal: '30,000원',
       tileScan: '스캔·증빙 보관', tileScanCap: '작업확인서 · 영수증 · 지원서류 · {n}건 · 사진·PDF', tabScan: '스캔·증빙 보관',
       scanCatsAria: '증빙 종류 선택', scanFilterAria: '증빙 종류 필터',
@@ -4355,7 +4370,7 @@
       pdfWorkList: '작업 목록', pdfByDriver: '기사별 매출', pdfByClient: '거래처별 매출', pdfExpList: '지출 내역', pdfCatSum: '항목별 지출', pdfScanList: '스캔·증빙 정리 표', pdfCollectList: '수금·미수 내역',
       pdfColDate: '날짜', pdfColClient: '거래처', pdfColDriver: '기사', pdfColItem: '내용', pdfColQty: '수량', pdfColPrice: '단가', pdfColAmt: '금액', pdfColStatus: '상태', pdfColCnt: '건수', pdfColRev: '매출', pdfColPaid: '수금', pdfColUnpaid: '미수', pdfColCat: '항목', pdfColMemo: '메모', pdfColKind: '종류', pdfColTitle: '제목 / 거래처', pdfColDday: '만료·오일',
       pdfTotalRev: '총 매출', pdfTotalPaid: '수금 합계', pdfTotalUnpaid: '미수 합계', pdfTotalExp: '지출 합계', pdfTotalNet: '순수익', pdfTotalAll: '합계', pdfPrintedAt: '인쇄일', pdfPeriodLabel: '기간', pdfNoRows: '표시할 내역이 없어요.', ccOldest: '최초 미수 {d}'
-      ,actScan: '스캔', actAdd: '추가', actAddInput: '입력추가', rowEdit: '수정', rowDel: '삭제', rowDelConfirm: '삭제 확인', tblManage: '관리', tblDate: '날짜', tblClient: '거래처', tblDriver: '기사', tblItem: '품목·내용', tblQtyPrice: '수량 × 단가', tblAmount: '금액', tblStatus: '상태', tblCat: '항목', tblMemo: '메모', tblTitleWork: '사업성과 정리표', tblTitleCollect: '수입 정리표', tblTitleExpense: '지출 정리표', tblPaidHistory: '수금 완료 이력 {n}건 (최신순)', scanModeScan: '스캔·증빙', scanModeSupport: '지원서류', camGuideHint: '네모 안에 서류를 맞춰 주세요', fileSupport: '지원서류', tblSwipeHint: '표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정', tblSwipeHintReport: '표를 좌우로 밀면 모든 열이 보여요', tblTitleReport: '사업성과 정리표', tblTitleSales: '매출 정리표', tblWorkItem: '작업내용', tblTime: '시간', tileReportCap: '읽기 전용 자동 집계', tileSalesCap: '스캔 · 입력 · 수정', tileIncomeCap: '미수 · 입금 체크', tileLibraryCap: '거래명세서 · 스캔 증빙', tileSupportCap: '사업자등록증 · 각종 서류', tileReportVal: '순수익 {v}', tileSalesVal: '{n}건 · 매출 {v}', tileLibraryVal: '문서 {n}건', tileSupportVal: '서류 {n}건', workReportNote: '보고서 전용 화면이에요 · 매출·수입·지출·지원서류에서 입력·수정하면 여기에 바로 반영돼요.', repSumTitle: '전체 핵심 요약', repNetNote: '순이익 = 매출 − 지출 (VAT 별도)', repKpiTotal: '총 매출', repKpiPaid: '수금', repKpiUnpaid: '미수금', repKpiExp: '지출', repKpiNet: '순이익 (매출 − 지출)', repDriverTitle: '개인별 매출 집계표', repClientTitle: '거래처별 매출 집계표', repCollectTitle: '수금 · 미수금 집계표', repExpenseTitle: '지출 집계표', repPaidRecent: '최근 수금 내역', repUnpaidByClient: '거래처별 미수금', repColWorker: '작업자', repColCnt: '건수', repColTime: '수량', repColRev: '매출', repColPaid: '수금', repColUnpaid: '미수금', repColAmt: '금액', repColShare: '비중', repColFirstUnpaid: '최초 미수', repSumRow: '합계', repCollectSub: '이번 달 수금 {p} ({pc}건) · 지급 전 {nc}건 {cv} · 전체 미수금 {u} ({uc}곳)', repTabCollect: '수금', repTabUnpaid: '미수금', repCollectCurTitle: '수금표 (지급 전)', repPayBtn: '지급 (정산 회차 마감)', repPayHint: '지급을 누르면 이 수금표가 지급일 기준 보관표로 저장되고, 다음에 들어오는 수금은 새 수금표에 쌓여요.', repRoundsTitle: '보관된 지급 회차', repRoundsEmpty: '아직 지급(정산 마감)한 회차가 없어요.', repRoundNo: '{n}회차 지급', repRoundMeta: '지급일 {d} · {n}건 · 합계 {v}', repExpMonthNote: '{m} 한 달 전체 · 월말 마감 ({a} ~ {b}) · {n}건 · {v}', repExpMonthNoteAll: '전체 기간 · {n}건 · {v}', repExpListTitle: '월 지출 내역 (전체)', repUnpaidTitle: '미수금 현황', repUnpaidSub: '전체 미수금 {u} · {c}곳 · {n}건 · 월 많은 곳 상단', repDupTitle: '같은 거래처 중복 미수 (맨 위)', repSingleTitle: '1건 미수 거래처', repDupEmpty: '중복 미수는 없어요.', repSingleEmpty: '1건 미수 거래처도 없어요.', repGroupSum: '소계 {v}', dupCountBadge: '{n}건 중복', toastPayRound: '지급 처리했어요 · {no}회차 · {n}건 · {v} (보관된 지급 회차에 저장)', repCollectNone: '지급 전 수금이 없어요 · 수입 메뉴에서 입금 체크하면 여기에 쌓여요.', sortNew: '정리: 최신순 ↓', sortOld: '정리: 오래된순 ↑', sortHigh: '정리: 높은순 ↓', sortLow: '정리: 낮은순 ↑', incUnpaidTitle: '미수금내역', incCollectCol: '수금', incCollectBtn: '수금', incInvCol: '계산서', incPaidTitle: '수금 완료 이력', incPaidEmptyTitle: '수금 완료 내역이 없어요', incPaidEmptySub: '거래처별 미수금에서 수금 단추를 누르면 여기에 쌓여요.', incRestMemo: '잔액', toastCollected: '수금 처리했어요 · {v}', incPartialBtn: '부분', toastPartCollected: '부분 수금 {v} 처리 · 남은 미수 {r}', supColAddBtn: '열 추가', supRowAddBtn: '행 추가', supColAddPh: '예: 만료일, 보험사, 교육기관', supColAdded: '열을 추가했어요: {name}', supImportBtn: '📥 CSV·JSON 가져오기', supImportToast: '신규 {n}곳 추가 · 기존 {u}곳 보강 · 비거래처 {x}건 제외', supImportErr: '파일을 읽지 못했어요 — CSV·JSON 파일을 골라 주세요', supImportNone: '가져올 거래처가 없어요', misuColMonth: '월', misuEmpty: '아직 미수금이 없어요 · 매출을 저장하면 그 거래처·그 달 미수금내역이 바로 생겨요', misuPaidDone: '수금완', misuPaidDoneAria: '수금완 · 누르면 미수로 되돌리기', misuUndoToast: '미수로 되돌렸어요 · {v}', misuMenuAria: '수금 처리 열기', misuColAct: '처리', misuErrOver: '남은 잔액은 미수금보다 클 수 없어요', misuColFullLabel: '미수금 수금완({ym})', misuColPartLabel: '미수금 부분수금({ym})', toastColUndone: '수금 기록을 지웠어요 · 미수로 되돌렸어요 · {v}', resetBtn: '데이터 초기화 (포맷)', resetTitle: '데이터 초기화 (포맷)', resetMsg1: '모든 시험 데이터를 지우고 처음 상태로 비울까요?', resetMsg2: '정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.', resetCount: '지금 저장된 데이터 · 매출 {w}건 · 지출 {e}건 · 거래처 {c}곳 · 수금 {k}건 · 스캔 {s}건', resetKeptNote: '체험 시작일 같은 앱 정보는 그대로 두고, 장부·사진만 비워요.', resetNext: '다음', resetDo: '초기화'
+      ,actScan: '스캔', actAdd: '추가', actAddInput: '입력추가', rowEdit: '수정', rowDel: '삭제', rowDelConfirm: '삭제 확인', tblManage: '관리', tblDate: '날짜', tblClient: '거래처', tblDriver: '기사', tblItem: '품목·내용', tblQtyPrice: '수량 × 단가', tblAmount: '금액', tblStatus: '상태', tblCat: '항목', tblMemo: '메모', tblTitleWork: '사업성과 정리표', tblTitleCollect: '수입 정리표', tblTitleExpense: '지출 정리표', tblPaidHistory: '수금 완료 이력 {n}건 (최신순)', scanModeScan: '스캔·증빙', scanModeSupport: '지원서류', camGuideHint: '네모 안에 서류를 맞춰 주세요', fileSupport: '지원서류', tblSwipeHint: '표를 좌우로 밀면 모든 열이 보여요 · ✏️수정 🗑️삭제는 오른쪽에 고정', tblSwipeHintReport: '표를 좌우로 밀면 모든 열이 보여요', tblTitleReport: '사업성과 정리표', tblTitleSales: '매출 정리표', tblWorkItem: '작업내용', tblTime: '시간', tileReportCap: '읽기 전용 자동 집계', tileSalesCap: '스캔 · 입력 · 수정', tileIncomeCap: '미수 · 입금 체크', tileLibraryCap: '거래명세서 · 스캔 증빙', tileSupportCap: '사업자등록증 · 각종 서류', tileReportVal: '순수익 {v}', tileSalesVal: '{n}건 · 매출 {v}', tileLibraryVal: '문서 {n}건', tileSupportVal: '서류 {n}건', workReportNote: '보고서 전용 화면이에요 · 매출·수입·지출·지원서류에서 입력·수정하면 여기에 바로 반영돼요.', repSumTitle: '전체 핵심 요약', repNetNote: '순이익 = 매출 − 지출 (VAT 별도)', repKpiTotal: '총 매출', repKpiPaid: '수금', repKpiUnpaid: '미수금', repKpiExp: '지출', repKpiNet: '순이익 (매출 − 지출)', repDriverTitle: '개인별 매출 집계표', repClientTitle: '거래처별 매출 집계표', repCollectTitle: '수금 · 미수금 집계표', repExpenseTitle: '지출 집계표', repPaidRecent: '최근 수금 내역', repUnpaidByClient: '거래처별 미수금', repColWorker: '작업자', repColCnt: '건수', repColTime: '수량', repColRev: '매출', repColPaid: '수금', repColUnpaid: '미수금', repColAmt: '금액', repColShare: '비중', repColFirstUnpaid: '최초 미수', repSumRow: '합계', repCollectSub: '이번 달 수금 {p} ({pc}건) · 지급 전 {nc}건 {cv} · 전체 미수금 {u} ({uc}곳)', repTabCollect: '수금', repTabUnpaid: '미수금', repCollectCurTitle: '수금표 (지급 전)', repPayBtn: '지급 (정산 회차 마감)', repPayHint: '지급을 누르면 이 수금표가 지급일 기준 보관표로 저장되고, 다음에 들어오는 수금은 새 수금표에 쌓여요.', repRoundsTitle: '보관된 지급 회차', repRoundsEmpty: '아직 지급(정산 마감)한 회차가 없어요.', repRoundNo: '{n}회차 지급', repRoundMeta: '지급일 {d} · {n}건 · 합계 {v}', repExpMonthNote: '{m} 한 달 전체 · 월말 마감 ({a} ~ {b}) · {n}건 · {v}', repExpMonthNoteAll: '전체 기간 · {n}건 · {v}', repExpListTitle: '월 지출 내역 (전체)', repUnpaidTitle: '미수금 현황', repUnpaidSub: '전체 미수금 {u} · {c}곳 · {n}건 · 월 많은 곳 상단', repDupTitle: '같은 거래처 중복 미수 (맨 위)', repSingleTitle: '1건 미수 거래처', repDupEmpty: '중복 미수는 없어요.', repSingleEmpty: '1건 미수 거래처도 없어요.', repGroupSum: '소계 {v}', dupCountBadge: '{n}건 중복', toastPayRound: '지급 처리했어요 · {no}회차 · {n}건 · {v} (보관된 지급 회차에 저장)', repCollectNone: '지급 전 수금이 없어요 · 수입 메뉴에서 입금 체크하면 여기에 쌓여요.', sortNew: '정리: 최신순 ↓', sortOld: '정리: 오래된순 ↑', sortHigh: '정리: 높은순 ↓', sortLow: '정리: 낮은순 ↑', incUnpaidTitle: '미수금내역', incCollectCol: '수금', incCollectBtn: '수금', incInvCol: '계산서', incPaidTitle: '수금 완료 이력', incPaidEmptyTitle: '수금 완료 내역이 없어요', incPaidEmptySub: '거래처별 미수금에서 수금 단추를 누르면 여기에 쌓여요.', incRestMemo: '잔액', toastCollected: '수금 처리했어요 · {v}', incPartialBtn: '부분', toastPartCollected: '부분 수금 {v} 처리 · 남은 미수 {r}', supColAddBtn: '열 추가', supRowAddBtn: '행 추가', supColAddPh: '예: 만료일, 보험사, 교육기관', supColAdded: '열을 추가했어요: {name}', supImportBtn: '📥 CSV·JSON 가져오기', supImportToast: '신규 {n}곳 추가 · 기존 {u}곳 보강 · 비거래처 {x}건 제외', supImportErr: '파일을 읽지 못했어요 — CSV·JSON 파일을 골라 주세요', supImportNone: '가져올 거래처가 없어요', misuColMonth: '월', misuEmpty: '아직 미수금이 없어요 · 매출을 저장하면 그 거래처·그 달 미수금내역이 바로 생겨요', misuPaidDone: '수금완', misuPaidDoneAria: '수금완 · 누르면 미수로 되돌리기', misuUndoToast: '미수로 되돌렸어요 · {v}', misuMenuAria: '수금 처리 열기', misuColAct: '처리', misuErrOver: '남은 잔액은 미수금보다 클 수 없어요', misuColFullLabel: '미수금 수금완({ym})', misuColPartLabel: '미수금 부분수금({ym})', toastColUndone: '수금 기록을 지웠어요 · 미수로 되돌렸어요 · {v}', resetBtn: '데이터 초기화 (포맷)', resetTitle: '데이터 초기화 (포맷)', resetMsg1: '모든 시험 데이터를 지우고 처음 상태로 비울까요?', resetMsg2: '정말 초기화할까요? 매출·수금·지출·거래처·사진이 모두 지워지고 되돌릴 수 없어요.', resetCount: '지금 저장된 데이터 · 매출 {w}건 · 지출 {e}건 · 거래처 {c}곳 · 수금 {k}건 · 스캔 {s}건', resetKeptNote: '앱 설정(언어·업종 등)은 그대로 두고, 장부·사진만 비워요.', resetNext: '다음', resetDo: '초기화'
       ,salesDriverTitle: '개인별매출표', salesClientTitle: '거래처별매출표', salesStmtTitle: '거래명세서', salesUnpaidTitle: '미수금관리',
       salesDriverSub: '월을 누르면 그 달의 개인별매출표가 격자로 열려요.', salesClientSub: '월을 누르면 그 달의 거래처별매출표가 격자로 열려요.',
       salesStmtSub: '월을 누르면 거래처별 거래명세서 PDF가 펼쳐져요. 보낸 명세서는 🔒 발송 마감으로 잠겨요.',
@@ -4429,13 +4444,13 @@
     },
     en: {
       badge: 'EQUIP', appTitle: 'My Company Board Mini', langLabel: 'Language', unit: 'KRW', jobLabel: 'Trade',
-      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 30', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff pricing', staffMaxMsg: 'Up to 5 staff: ₩30,000/month · 6 or more: +₩10,000 per extra person over 5 (6 staff ₩40,000 · 7 staff ₩50,000)', staffMaxCompany: 'With 6 or more staff you keep using this one app — you can add and save up to 30 staff.', staffMaxInfoBtn: 'Pricing guide', staffMaxOk: 'OK', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale',
+      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 30', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff pricing (planned price after launch)', staffMaxMsg: 'Planned price after official launch — up to 5 staff: ₩30,000/month · 6 or more: +₩10,000 per extra person over 5 (6 staff ₩40,000 · 7 staff ₩50,000)', staffMaxCompany: 'With 6 or more staff you keep using this one app — you can add and save up to 30 staff.', staffMaxInfoBtn: 'Pricing guide', staffMaxOk: 'OK', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale',
       ctBuild: 'Construction', ctCarpenter: 'Carpentry', ctElecWork: 'Electrical works', ctInterior: 'Interior · remodeling', ctElectric: 'Electrical · plumbing', ctClean: 'Cleaning · pest control · demolition', ctGarden: 'Landscaping · brush clearing', ctTrans: 'Transport · delivery · courier', ctManpower: 'Manpower · staffing', ctBroker: 'Real estate agent', ctSales: 'Sales', ctInsurance: 'Insurance · financial planning', ctLegal: 'Legal · tax · labor', ctConsult: 'Consulting · marketing', ctFarm: 'Farming', ctOrchard: 'Orchard · horticulture', ctLivestock: 'Livestock · dairy', ctFishery: 'Fishery · aquaculture', ctRestaurant: 'Restaurant', ctCafe: 'Cafe · bakery', ctBeauty: 'Hair salon · nails · esthetics', ctLaundry: 'Laundry · alterations', ctLodging: 'Lodging · pension', ctMart: 'Convenience store · mart', ctRetail: 'Wholesale & retail · online shop', ctFactory: 'Manufacturing · factory', ctAuto: 'Auto repair · service shop', ctFranchise: 'Franchise · branch', ctAcademy: 'Academy · tutoring', ctFitness: 'Gym · PT · pilates', ctClinic: 'Clinic · hospital · pharmacy', ctStudio: 'Photo · video studio', ctPet: 'Pet care · pet shop',
       jgBuild: 'Construction · logistics · field work', jgBiz: 'Real estate · sales · professions', jgFarm: 'Farm · livestock · fishery', jgStore: 'Dining · lodging · shops', jgMaking: 'Trade · manufacturing · repair', jgEdu: 'Education · health · creative', jobTypeSearchPh: 'Search trades (e.g. carpenter)', jobTypeNoRes: 'No matching trade — type it in Custom below.', jobTypeFirst: 'Welcome! Pick the trade that fits your business and tap [OK] below. You can change it anytime from the Home [Trade] button.', jobTypeOk: 'OK',
-      homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 10 days free · +10 days when you refer a friend · Up to 5 staff ₩30,000/mo · +₩10,000 per extra person', backHome: 'Board', setTitle: 'Settings',
+      homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 🎉 Beta free · Free until official launch · Planned price after launch: up to 5 staff ₩30,000/mo · +₩10,000 per extra person', backHome: 'Board', setTitle: 'Settings',
       tileWorkVal: '{n} jobs · {v}', tileUnpaidVal: 'Unpaid {v}', tileExpenseVal: 'Spent {v}', tileStmtVal: 'Saved {n} · PDF/text',
       tileWorkCap: 'One-line entry · check sales', tileCollectCap: 'Unpaid by client · mark paid', tileExpenseCap: 'Fuel · repair · meals', tileStmtCap: 'Share PDF · text image',
-      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '115 trades · add drivers/clients · 4 languages · 10 days free · +10 days when you refer a friend',
+      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '115 trades · add drivers/clients · 4 languages · 🎉 Beta free · Free until official launch',
       setJobTitle: 'Choose your trade', setJobSub: 'Item, unit and expense labels change to match your trade. (115 trades)', setTeamTitle: 'Drivers · Clients', setTeamSub: 'Added people appear right away in job logs and payments.', setDriversL: 'Drivers', setClientsL: 'Clients',
       jobEquip: 'Construction Equipment', jobCargo: 'Delivery · Freight', jobFix: 'Facility Repair', jobClean: 'Cleaning · Site Work', jobGeneral: 'General Business',
       jbEquip: 'EQUIP', jbCargo: 'FREIGHT', jbFix: 'REPAIR', jbClean: 'SITE WORK', jbGeneral: 'LEDGER',
@@ -4532,20 +4547,20 @@
       shareShort: '{client} — {ym} invoice',
       shareText: '[Invoice] {biz} → {client}\nPeriod: {period} · {n} jobs\nSubtotal {supply} / VAT {vat} / Total {total}\nPaid {paid} · Balance due {unpaid}\nBank: {bank}',
       filePrefix: 'Invoice',
-      planTitleTrial: '10-day free trial in progress', planTitleOver: 'Your free trial has ended',
-      planCopy: 'Free for 10 days — try it for 10 days, then decide. Refer a friend and get 10 more days (once only). Up to 5 staff ₩30,000/mo, +₩10,000 per extra person from the 6th (6 staff ₩40,000/mo). To keep using it, fill in the subscription form below or contact us by email or KakaoTalk.',
-      planEndTrial: 'Trial ends: {d} · {n} day(s) left', planEndOver: 'The trial is over and the lock screen appears. Contact us through the subscription form to get a PIN.',
-      openSub: 'Subscribe · Contact', noteSaved: 'The job log, payments and expenses you enter are saved in this mini-app.', lockPreview: 'Preview lock screen (test)', lockSubBtn: 'Fill in the subscription form',
-      subTitle: 'Subscribe · Contact', subBiz: 'Business name', subContact: 'Phone', subPayer: 'Payer name', subMsgL: 'Message (optional)',
-      phSubContact: 'e.g. 010-0000-0000', phSubPayer: 'e.g. 홍길동', phSubMsg: 'Tell us what you would like to know or ask for', subSubmit: 'Send subscription request',
+      planTitleTrial: '🎉 Beta free trial · Free until official launch', planTitleOver: '🎉 Beta free trial · Free until official launch',
+      planCopy: 'We will let you know 7 days before paid plans begin, and you are charged only if you choose to. Send us a text for any items or trades you need during use!',
+      planEndTrial: 'Planned price after official launch: up to 5 staff ₩30,000/mo · +₩10,000 per extra person from the 6th (6 staff ₩40,000/mo · up to 30 staff)', planEndOver: 'When the free trial ends the lock screen appears. Contact us through Pricing · Contact to get a PIN.',
+      openSub: 'Pricing · Contact', noteSaved: 'The job log, payments and expenses you enter are saved in this mini-app.', lockPreview: 'Preview lock screen (test)', lockSubBtn: 'Write an inquiry',
+      subTitle: 'Pricing · Contact', subBiz: 'Business name', subContact: 'Phone', subPayer: 'Payer name', subMsgL: 'Message (optional)',
+      phSubContact: 'e.g. 010-0000-0000', phSubPayer: 'e.g. 홍길동', phSubMsg: 'Tell us what you would like to know or ask for', subSubmit: 'Send inquiry',
       subErrBiz: 'Enter your business name.', subErrContact: 'Enter a valid phone number. (e.g. 010-0000-0000)', subDoneHead: 'Received',
       subDoneTxt: '{biz} · {contact}{payer} — received. In this test version it is saved in the mini-app; after launch, our staff will review and contact you.',
       subDonePayer: ' · payer {p}', subDoneConfirm: 'OK', subOtherWays: 'Other ways to reach us',
       altMailTitle: 'Email us', altMailSub: 'Email address coming soon', altKakaoTitle: 'KakaoTalk channel auto-reply', altKakaoSub: 'Channel coming soon',
       toastMailSoon: 'The email address will be connected soon.', toastKakaoSoon: 'The KakaoTalk channel will be connected soon.',
-      lockPinLabel: '4-digit PIN you received after subscribing', lockPinAria: '4-digit PIN', lockNoteSaved: 'Your saved ledger stays intact. Enter the PIN you receive after subscribing to open it.',
-      lockNotePreview: 'Demo mode · demo PIN 0000', pinErrLen: 'Enter the 4-digit PIN.', pinErrWrong: 'Incorrect PIN. Please check again.',
-      toastUnlocked: 'Unlocked', toastSubDone: 'Subscription request received',
+      lockPinLabel: '4-digit PIN you receive after official launch', lockPinAria: '4-digit PIN', lockNoteSaved: 'Your saved ledger stays intact. Enter the PIN you receive after official launch to open it.',
+      lockNotePreview: 'Preview · test PIN 0000', pinErrLen: 'Enter the 4-digit PIN.', pinErrWrong: 'Incorrect PIN. Please check again.',
+      toastUnlocked: 'Unlocked', toastSubDone: 'Inquiry received',
       priceDay: 'per day', priceMonth: 'per month', priceDayVal: '₩1,000', priceMonthVal: '₩30,000',
       tileScan: 'Scans · Documents', tileScanCap: 'Work sheets · receipts · docs · {n} · photo/PDF', tabScan: 'Scans · Documents',
       scanCatsAria: 'Choose document type', scanFilterAria: 'Filter by type',
@@ -4701,13 +4716,13 @@
     },
     zh: {
       badge: '工程机械', appTitle: '我们公司看板 迷你版', langLabel: '语言', unit: '韩元', jobLabel: '行业',
-      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多30名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数资费说明', staffMaxMsg: '5人以下：每月3万韩元 · 6人以上：超过5人每多1人加1万韩元（6人4万韩元 · 7人5万韩元）', staffMaxCompany: '6人以上也照样用这一个应用——最多可添加·保存30名员工。', staffMaxInfoBtn: '资费说明', staffMaxOk: '确认', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业',
+      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多30名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数资费说明（正式上线后预计资费）', staffMaxMsg: '正式上线后预计资费 — 5人以下：每月3万韩元 · 6人以上：超过5人每多1人加1万韩元（6人4万韩元 · 7人5万韩元）', staffMaxCompany: '6人以上也照样用这一个应用——最多可添加·保存30名员工。', staffMaxInfoBtn: '资费说明', staffMaxOk: '确认', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业',
       ctBuild: '建筑业', ctCarpenter: '木工', ctElecWork: '电气工程', ctInterior: '室内装修·翻新', ctElectric: '电气·设备·管道', ctClean: '清洁·防疫·拆除', ctGarden: '园林绿化·除草', ctTrans: '运输·货运·快递', ctManpower: '人力管理·劳务', ctBroker: '房地产经纪人', ctSales: '销售员', ctInsurance: '保险·理财规划', ctLegal: '法务·税务·劳务', ctConsult: '咨询·营销', ctFarm: '农业', ctOrchard: '果树·园艺', ctLivestock: '畜牧·乳业', ctFishery: '水产·养殖', ctRestaurant: '餐厅·餐饮', ctCafe: '咖啡厅·烘焙', ctBeauty: '美发·美甲·美容', ctLaundry: '洗衣·修补', ctLodging: '住宿·民宿', ctMart: '便利店·超市', ctRetail: '批发零售·网店', ctFactory: '制造·工厂', ctAuto: '汽车维修·修理厂', ctFranchise: '连锁加盟·加盟店', ctAcademy: '学院·补习班', ctFitness: '健身·私教·普拉提', ctClinic: '医院·诊所·药房', ctStudio: '摄影·摄像工作室', ctPet: '宠物·宠物店',
       jgBuild: '建筑·物流·现场', jgBiz: '房地产·销售·专业职', jgFarm: '农畜水产', jgStore: '餐饮·住宿·门店', jgMaking: '流通·制造·维修', jgEdu: '教育·健康·创作', jobTypeSearchPh: '搜索行业（例：木工）', jobTypeNoRes: '没有匹配的行业 — 请在下方直接输入。', jobTypeFirst: '欢迎！请选择适合您公司的行业，再点击下方[确认]。所选行业可随时在首页[行业]按钮中更改。', jobTypeOk: '确认',
-      homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 免费10天 · 推荐朋友再延长10天 · 5人以下每月3万韩元 · 每多1人加1万韩元', backHome: '看板', setTitle: '设置',
+      homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 🎉 测试免费体验 · 正式上线前免费使用 · 正式上线后预计资费：5人以下每月3万韩元 · 每多1人加1万韩元', backHome: '看板', setTitle: '设置',
       tileWorkVal: '{n}件 · 销售额 {v}', tileUnpaidVal: '未收 {v}', tileExpenseVal: '支出 {v}', tileStmtVal: '已存 {n}件 · PDF/短信',
       tileWorkCap: '一行输入 · 查看销售', tileCollectCap: '按客户未收 · 入账勾选', tileExpenseCap: '加油 · 维修 · 餐费', tileStmtCap: '分享PDF · 短信图片',
-      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '115种行业 · 添加司机/客户 · 4种语言 · 免费10天 · 推荐朋友再延长10天',
+      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '115种行业 · 添加司机/客户 · 4种语言 · 🎉 测试免费体验 · 正式上线前免费使用',
       setJobTitle: '选择行业', setJobSub: '项目·单位·支出项目会随行业变化。（115种）', setTeamTitle: '司机 · 客户', setTeamSub: '添加后可在工作日志和收款中直接选择。', setDriversL: '司机', setClientsL: '客户',
       jobEquip: '工程机械', jobCargo: '货运·物流', jobFix: '设备·上门维修', jobClean: '清洁·现场施工', jobGeneral: '一般个体商户',
       jbEquip: '工程机械', jbCargo: '货运', jbFix: '设备维修', jbClean: '现场施工', jbGeneral: '营业账簿',
@@ -4804,20 +4819,20 @@
       shareShort: '{client} {ym} 交易明细单',
       shareText: '[交易明细单] {biz} → {client}\n期间：{period} · 作业 {n}件\n供应价额 {supply} / 增值税 {vat} / 合计 {total}\n已收金额 {paid} · 未收余额 {unpaid}\n入账账号：{bank}',
       filePrefix: '明细单',
-      planTitleTrial: '10天免费试用中', planTitleOver: '免费试用已结束',
-      planCopy: '免费体验10天——试用10天后再决定订阅。推荐朋友可再延长10天（限1次）。5人以下每月3万韩元，6人以上每多1人加1万韩元（6人每月4万韩元）。想继续使用请填写下方订阅申请表或通过邮件·KakaoTalk频道联系。',
-      planEndTrial: '试用结束：{d} · 剩余 {n} 天', planEndOver: '试用结束将显示锁屏。请通过订阅申请·咨询联系我们获取PIN。',
-      openSub: '订阅申请 · 咨询', noteSaved: '输入的作业日志·收款·支出账簿会保存在这个迷你应用中。', lockPreview: '预览锁屏（测试）', lockSubBtn: '填写订阅申请表',
-      subTitle: '订阅申请 · 咨询', subBiz: '商号', subContact: '联系电话', subPayer: '汇款人姓名', subMsgL: '咨询内容（可选）',
-      phSubContact: '例：010-0000-0000', phSubPayer: '例：홍길동', phSubMsg: '请写下想了解的内容或要求', subSubmit: '发送订阅申请',
+      planTitleTrial: '🎉 测试免费体验 · 正式上线前免费使用', planTitleOver: '🎉 测试免费体验 · 正式上线前免费使用',
+      planCopy: '正式转为付费前7天会提前通知，并且只在您愿意时才会扣款。使用中需要的项目·行业请发短信告诉我们！',
+      planEndTrial: '正式上线后预计资费：5人以下每月3万韩元 · 6人起每多1人加1万韩元（6人每月4万韩元 · 最多30人）', planEndOver: '免费试用结束后会显示锁屏。请通过资费说明·咨询联系我们获取PIN。',
+      openSub: '资费说明 · 咨询', noteSaved: '输入的作业日志·收款·支出账簿会保存在这个迷你应用中。', lockPreview: '预览锁屏（测试）', lockSubBtn: '填写咨询',
+      subTitle: '资费说明 · 咨询', subBiz: '商号', subContact: '联系电话', subPayer: '汇款人姓名', subMsgL: '咨询内容（可选）',
+      phSubContact: '例：010-0000-0000', phSubPayer: '例：홍길동', phSubMsg: '请写下想了解的内容或要求', subSubmit: '发送咨询',
       subErrBiz: '请输入商号。', subErrContact: '请正确填写联系电话。（例：010-0000-0000）', subDoneHead: '已受理',
       subDoneTxt: '已受理 {biz} · {contact}{payer}。测试版会保存在此迷你应用中，正式开放后工作人员会确认并与您联系。',
       subDonePayer: ' · 汇款人 {p}', subDoneConfirm: '确认', subOtherWays: '其他咨询渠道',
       altMailTitle: '专用邮箱咨询', altMailSub: '邮箱地址开通后连接', altKakaoTitle: 'KakaoTalk频道自动回复', altKakaoSub: '频道开通后连接',
       toastMailSoon: '专用邮箱地址将在开通后连接。', toastKakaoSoon: 'KakaoTalk频道将在开通后连接。',
-      lockPinLabel: '订阅后收到的4位PIN', lockPinAria: '4位PIN', lockNoteSaved: '已保存的账簿数据仍然保留。输入订阅后收到的PIN即可打开。',
-      lockNotePreview: '体验模式 · 体验PIN 0000', pinErrLen: '请输入4位PIN。', pinErrWrong: 'PIN不正确，请重新确认。',
-      toastUnlocked: '已解锁', toastSubDone: '订阅申请已受理',
+      lockPinLabel: '正式上线后收到的4位PIN', lockPinAria: '4位PIN', lockNoteSaved: '已保存的账簿数据仍然保留。输入正式上线后收到的PIN即可打开。',
+      lockNotePreview: '预览 · 测试PIN 0000', pinErrLen: '请输入4位PIN。', pinErrWrong: 'PIN不正确，请重新确认。',
+      toastUnlocked: '已解锁', toastSubDone: '咨询已受理',
       priceDay: '每天', priceMonth: '每月', priceDayVal: '1,000韩元', priceMonthVal: '30,000韩元',
       tileScan: '扫描·凭证保管', tileScanCap: '工作确认单 · 收据 · 资料 · {n}件 · 照片/PDF', tabScan: '扫描·凭证保管',
       scanCatsAria: '选择凭证种类', scanFilterAria: '按种类筛选',
@@ -4973,13 +4988,13 @@
     },
     ja: {
       badge: '建設機械', appTitle: 'わが社ダッシュボード ミニ', langLabel: '言語', unit: 'ウォン', jobLabel: '業種',
-      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大30名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数の料金案内', staffMaxMsg: '5名以下：月3万ウォン · 6名以上：5名を超えた分1名ごとに+1万ウォン（6名 4万ウォン · 7名 5万ウォン）', staffMaxCompany: '6名以上もこのアプリひとつでそのまま使えます。社員数は30名まで追加・保存できます。', staffMaxInfoBtn: '料金案内', staffMaxOk: '確認', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業',
+      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大30名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数の料金案内（正式リリース後の予定料金）', staffMaxMsg: '正式リリース後の予定料金 — 5名以下：月3万ウォン · 6名以上：5名を超えた分1名ごとに+1万ウォン（6名 4万ウォン · 7名 5万ウォン）', staffMaxCompany: '6名以上もこのアプリひとつでそのまま使えます。社員数は30名まで追加・保存できます。', staffMaxInfoBtn: '料金案内', staffMaxOk: '確認', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業',
       ctBuild: '建設業', ctCarpenter: '大工', ctElecWork: '電気工事', ctInterior: 'インテリア・リフォーム', ctElectric: '電気・設備・配管', ctClean: '清掃・防除・解体', ctGarden: '造園・草刈り', ctTrans: '運輸・運送・宅配', ctManpower: '人材管理・スタッフ派遣', ctBroker: '宅地建物取引士', ctSales: '営業職', ctInsurance: '保険・ファイナンシャルプランニング', ctLegal: '法務・税務・労務', ctConsult: 'コンサルティング・マーケティング', ctFarm: '農業', ctOrchard: '果樹・園芸', ctLivestock: '畜産・酪農', ctFishery: '水産・養殖', ctRestaurant: '飲食店・レストラン', ctCafe: 'カフェ・ベーカリー', ctBeauty: '美容室・ネイル・エステ', ctLaundry: 'クリーニング・修理', ctLodging: '宿泊・ペンション', ctMart: 'コンビニ・スーパー', ctRetail: '卸売小売・ネット通販', ctFactory: '製造・工場', ctAuto: '自動車整備・カーセンター', ctFranchise: 'フランチャイズ・加盟店', ctAcademy: '塾・教室', ctFitness: 'ジム・PT・ピラティス', ctClinic: '病院・クリニック・薬局', ctStudio: '写真・映像スタジオ', ctPet: 'ペット・ペットショップ',
       jgBuild: '建設・物流・現場', jgBiz: '不動産・営業・専門職', jgFarm: '農林水産・畜産', jgStore: '外食・宿泊・店舗', jgMaking: '流通・製造・整備', jgEdu: '教育・健康・創作', jobTypeSearchPh: '業種を検索（例：大工）', jobTypeNoRes: '該当する業種がありません — 下の直接入力にご記入ください。', jobTypeFirst: 'ようこそ！会社に合う業種を選び、下の[確認]を押してください。選んだ業種はホーム[業種]ボタンからいつでも変更できます。', jobTypeOk: '確認',
-      homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・10日間無料・友だち紹介で10日延長・5名以下 月3万ウォン・1名増ごとに+1万ウォン', backHome: 'ボード', setTitle: '設定',
+      homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・🎉 ベータ無料体験・正式版まで無料で利用・正式リリース後の予定料金：5名以下 月3万ウォン・1名増ごとに+1万ウォン', backHome: 'ボード', setTitle: '設定',
       tileWorkVal: '{n}件・売上 {v}', tileUnpaidVal: '未収 {v}', tileExpenseVal: '経費 {v}', tileStmtVal: '保存 {n}件・PDF/文字',
       tileWorkCap: '一行入力・売上確認', tileCollectCap: '取引先別の未収・入金チェック', tileExpenseCap: '燃料・修理・食事代', tileStmtCap: 'PDF・文字用画像を共有',
-      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種115種・ドライバー/取引先追加・4言語・10日間無料・友だち紹介で10日延長',
+      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種115種・ドライバー/取引先追加・4言語・🎉 ベータ無料体験・正式版まで無料で利用',
       setJobTitle: '業種を選択', setJobSub: '品目・単位・支出項目が業種に合わせて変わります。（115種）', setTeamTitle: 'ドライバー・取引先', setTeamSub: '追加すると作業日誌や入金ですぐ選べます。', setDriversL: 'ドライバー', setClientsL: '取引先',
       jobEquip: '建設機械', jobCargo: '運送・貨物', jobFix: '設備・出張修理', jobClean: '清掃・現場施工', jobGeneral: '一般個人事業者',
       jbEquip: '建設機械', jbCargo: '運送', jbFix: '設備修理', jbClean: '現場施工', jbGeneral: '事業帳簿',
@@ -5076,20 +5091,20 @@
       shareShort: '{client} 様 {ym} 取引明細書です',
       shareText: '[取引明細書] {biz} → {client}\n期間：{period}・作業 {n}件\n供給価額 {supply} / 付加価値税 {vat} / 合計 {total}\n入金済額 {paid}・未収残高 {unpaid}\n入金口座：{bank}',
       filePrefix: '明細書',
-      planTitleTrial: '10日間無料トライアル中', planTitleOver: '無料トライアルが終了しました',
-      planCopy: '10日間無料トライアル — 10日間お試しのうえ、ご購読をご検討ください。友だちを紹介するとさらに10日延長（1回限り）。5名以下 月3万ウォン、6名以上は1名増えるごとに+1万ウォン（6名 月4万ウォン）。継続して使う方は下の申込フォームかメール・KakaoTalkチャンネルからご連絡ください。',
-      planEndTrial: 'トライアル終了：{d} · 残り {n}日', planEndOver: 'トライアルが終わるとロック画面が表示されます。申込・お問い合わせからご連絡いただければPINをお渡しします。',
-      openSub: '申込・お問い合わせ', noteSaved: '入力した作業日報・入金・支出の帳簿はこのミニアプリに保存されます。', lockPreview: 'ロック画面プレビュー（テスト）', lockSubBtn: '申込書を記入',
-      subTitle: '申込・お問い合わせ', subBiz: '商号', subContact: '連絡先', subPayer: '入金者名', subMsgL: 'お問い合わせ内容（任意）',
-      phSubContact: '例：010-0000-0000', phSubPayer: '例：홍길동', phSubMsg: 'ご質問やご要望をご記入ください', subSubmit: '申込を送信',
+      planTitleTrial: '🎉 ベータ無料体験 · 正式版まで無料でご利用いただけます', planTitleOver: '🎉 ベータ無料体験 · 正式版まで無料でご利用いただけます',
+      planCopy: '正式な有料移行の7日前に事前にお知らせし、ご希望の場合のみ課金されます。ご利用中に必要な項目・業種はメッセージでお送りください！',
+      planEndTrial: '正式リリース後の予定料金：5名以下 月3万ウォン · 6名から1名増ごとに+1万ウォン（6名 月4万ウォン · 最大30名）', planEndOver: '無料トライアルが終了するとロック画面が表示されます。料金案内・お問い合わせからご連絡いただければPINをお渡しします。',
+      openSub: '料金案内・お問い合わせ', noteSaved: '入力した作業日報・入金・支出の帳簿はこのミニアプリに保存されます。', lockPreview: 'ロック画面プレビュー（テスト）', lockSubBtn: 'お問い合わせを記入',
+      subTitle: '料金案内・お問い合わせ', subBiz: '商号', subContact: '連絡先', subPayer: '入金者名', subMsgL: 'お問い合わせ内容（任意）',
+      phSubContact: '例：010-0000-0000', phSubPayer: '例：홍길동', phSubMsg: 'ご質問やご要望をご記入ください', subSubmit: 'お問い合わせを送信',
       subErrBiz: '商号を入力してください。', subErrContact: '連絡先を正確に入力してください。（例：010-0000-0000）', subDoneHead: '受付完了',
       subDoneTxt: '{biz}・{contact}{payer} で受け付けました。テスト版ではこのミニアプリに保存され、正式オープン後に担当者が確認してご連絡します。',
       subDonePayer: '・入金者 {p}', subDoneConfirm: '確認', subOtherWays: 'その他のお問い合わせ',
       altMailTitle: '専用メールでのお問い合わせ', altMailSub: 'メールアドレス開設後に連携予定', altKakaoTitle: 'KakaoTalkチャンネル自動応答', altKakaoSub: 'チャンネル開設後に連携予定',
       toastMailSoon: '専用メールアドレスは開設後に連携されます。', toastKakaoSoon: 'KakaoTalkチャンネルは開設後に連携されます。',
-      lockPinLabel: '購読後に受け取った4桁のPIN', lockPinAria: '4桁のPIN', lockNoteSaved: '保存された帳簿データはそのまま残っています。購読後に受け取ったPINを入力すると、そのまま開きます。',
-      lockNotePreview: '体験モード・体験PIN 0000', pinErrLen: '4桁のPINを入力してください。', pinErrWrong: 'PINが正しくありません。もう一度確認してください。',
-      toastUnlocked: 'ロックを解除しました', toastSubDone: '申込を受け付けました',
+      lockPinLabel: '正式リリース後に受け取る4桁のPIN', lockPinAria: '4桁のPIN', lockNoteSaved: '保存された帳簿データはそのまま残っています。正式リリース後に受け取るPINを入力すると、そのまま開きます。',
+      lockNotePreview: 'プレビュー・テストPIN 0000', pinErrLen: '4桁のPINを入力してください。', pinErrWrong: 'PINが正しくありません。もう一度確認してください。',
+      toastUnlocked: 'ロックを解除しました', toastSubDone: 'お問い合わせを受け付けました',
       priceDay: '1日', priceMonth: '1か月', priceDayVal: '1,000ウォン', priceMonthVal: '30,000ウォン',
       tileScan: 'スキャン・証憑保管', tileScanCap: '作業確認書・レシート・書類・{n}件・写真/PDF', tabScan: 'スキャン・証憑保管',
       scanCatsAria: '証憑の種類を選択', scanFilterAria: '種類で絞り込み',
@@ -5275,18 +5290,18 @@
         sdSevHint1: '법정 퇴직금 = 1일 평균임금 × 30일 × (근속일수 ÷ 365) — 지금 근속 {d}일이면 1일 평균임금의 약 {x}일치예요. 직접 적어 주세요.',
         sdErrRrn1: '주민등록번호 앞 6자리를 넣어 주세요.', sdErrRrn2: '주민등록번호 뒤 7자리를 넣어 주세요.',
         sdErrSave: '저장하지 못했어요 — 기기 저장 공간을 확인해 주세요.', sdSaved: '세부정보를 저장했어요',
-        planBonusOn: '친구 소개 연장 +{n}일 적용됨 · 지금 {left}일 남음',
-        refOpen: '친구 소개 코드 · +10일 연장', refTitle: '친구 소개 · 10일 연장',
-        refCopy: '이 앱을 친구에게 소개해 주세요. 아래 내 소개 코드를 친구에게 보내고, 친구가 준 코드를 넣으면 무료 체험이 10일 늘어나요 (1회 한정).',
-        refMineL: '내 소개 코드', refCopyBtn: '복사', refShare: '친구에게 소개 보내기',
-        refCodeL: '친구 소개 코드', refCodePh: '예: SP-7K3Q', refApply: '+10일 연장 적용',
-        refErrEmpty: '친구 소개 코드를 넣어 주세요.', refErrShort: '친구 소개 코드가 올바르지 않아요.', refErrSelf: '내 소개 코드는 넣을 수 없어요.',
-        refErrUsed: '친구 소개 10일 연장은 한 번만 받을 수 있어요.', refErrOver: '무료 체험이 이미 끝나 연장할 수 없어요. 구독 신청·문의로 연락 주세요.',
-        refOk: '10일 연장됐어요 · 이제 {left}일 남았어요',
-        refStateNow: '지금 무료 체험 {left}일 남음 · 친구 소개 코드를 넣으면 +10일',
-        refStateDone: '친구 소개 연장 +{n}일 적용됨 · 지금 {left}일 남음',
-        refCodeCopied: '내 소개 코드를 복사했어요', refCopyOk: '소개 문구를 복사했어요 — 친구에게 붙여넣어 보내세요', refCopyFail: '복사하지 못했어요 — 코드를 길게 눌러 복사해 주세요',
-        refShareMsg: '우리 회사 현황판 앱 써 보세요! 무료 10일이고, 내 소개 코드({code})를 넣으면 10일 더 늘어나요.'
+        planBonusOn: '추천 코드 +{n}일 적용됨 · 베타 기간 내내 무료 이용',
+        refOpen: '친구에게 베타 무료로 추천하기', refTitle: '친구에게 베타 무료로 추천하기',
+        refCopy: '이 앱을 친구에게 소개해 주세요. 베타 기간에는 누구나 무료로 이용할 수 있어요. 아래 내 추천 코드를 친구에게 보내면 친구도 바로 시작할 수 있어요.',
+        refMineL: '내 추천 코드', refCopyBtn: '복사', refShare: '친구에게 추천 보내기',
+        refCodeL: '친구 추천 코드', refCodePh: '예: SP-7K3Q', refApply: '추천 코드 넣기',
+        refErrEmpty: '친구 추천 코드를 넣어 주세요.', refErrShort: '친구 추천 코드가 올바르지 않아요.', refErrSelf: '내 추천 코드는 넣을 수 없어요.',
+        refErrUsed: '추천 코드는 한 번만 넣을 수 있어요.', refErrOver: '지금은 추천 코드를 넣을 수 없어요. 문의로 연락 주세요.',
+        refOk: '추천 코드를 확인했어요 · 베타 기간 동안 무료로 이용하실 수 있어요',
+        refStateNow: '🎉 베타 무료 체험 중 — 정식 정상화 전까지 누구나 무료로 이용할 수 있어요.',
+        refStateDone: '🎉 베타 무료 체험 중 — 추천 코드 {n}일 연장도 적용됐어요. 정식 정상화 전까지 무료로 이용하실 수 있어요.',
+        refCodeCopied: '내 추천 코드를 복사했어요', refCopyOk: '추천 문구를 복사했어요 — 친구에게 붙여넣어 보내세요', refCopyFail: '복사하지 못했어요 — 코드를 길게 눌러 복사해 주세요',
+        refShareMsg: '우리 회사 현황판 앱 써 보세요! 지금 베타 기간이라 정식 정상화 전까지 무료로 쓸 수 있어요. 내 추천 코드({code})를 넣으면 바로 시작할 수 있어요.'
       },
       en: {
         stfMgrOpen: 'Staff register',
@@ -5313,18 +5328,18 @@
         sdSevHint1: 'Statutory severance = daily average wage × 30 days × (days served ÷ 365) — at {d} days served it is about {x} days of the daily average wage. Enter it yourself.',
         sdErrRrn1: 'Enter the first 6 digits of the ID number.', sdErrRrn2: 'Enter the last 7 digits of the ID number.',
         sdErrSave: 'Could not save — check the device storage.', sdSaved: 'Details saved',
-        planBonusOn: 'Friend referral +{n} days applied · {left} days left',
-        refOpen: 'Referral code · +10 days', refTitle: 'Refer a friend · +10 days',
-        refCopy: 'Tell a friend about this app. Send your code below, and enter the code your friend gives you to add 10 days to your free trial (once only).',
-        refMineL: 'My referral code', refCopyBtn: 'Copy', refShare: 'Send to a friend',
-        refCodeL: 'Friend\'s referral code', refCodePh: 'e.g. SP-7K3Q', refApply: '+10 days apply',
+        planBonusOn: 'Referral +{n} days applied · free throughout the beta',
+        refOpen: 'Recommend beta free to a friend', refTitle: 'Recommend beta free to a friend',
+        refCopy: 'Tell a friend about this app. During the beta anyone can use it free. Send your referral code below and your friend can start right away.',
+        refMineL: 'My referral code', refCopyBtn: 'Copy', refShare: 'Send a recommendation',
+        refCodeL: 'Friend\'s referral code', refCodePh: 'e.g. SP-7K3Q', refApply: 'Enter referral code',
         refErrEmpty: 'Enter your friend\'s referral code.', refErrShort: 'That referral code is not valid.', refErrSelf: 'You cannot enter your own code.',
-        refErrUsed: 'The 10-day referral bonus can be used only once.', refErrOver: 'Your free trial has already ended. Contact us through the subscription form.',
-        refOk: '10 days added · {left} days left now',
-        refStateNow: '{left} days of free trial left · add a friend\'s code for +10 days',
-        refStateDone: 'Referral +{n} days applied · {left} days left',
-        refCodeCopied: 'Your referral code was copied', refCopyOk: 'Intro text copied — paste it to your friend', refCopyFail: 'Could not copy — press and hold the code to copy it',
-        refShareMsg: 'Try our company board app! It is free for 10 days, and my referral code ({code}) adds 10 more days.'
+        refErrUsed: 'A referral code can be entered only once.', refErrOver: 'A referral code cannot be entered right now. Contact us through the inquiry form.',
+        refOk: 'Referral code confirmed · free during the beta',
+        refStateNow: '🎉 Beta free — everyone can use it free until official launch.',
+        refStateDone: '🎉 Beta free — referral +{n} days applied too. Free until official launch.',
+        refCodeCopied: 'Your referral code was copied', refCopyOk: 'Recommendation text copied — paste it to your friend', refCopyFail: 'Could not copy — press and hold the code to copy it',
+        refShareMsg: 'Try our company board app! It is in beta, so it is free until official launch. Enter my referral code ({code}) and you can start right away.'
       },
       zh: {
         stfMgrOpen: '员工管理表',
@@ -5351,18 +5366,18 @@
         sdSevHint1: '法定退职金 = 日平均工资 × 30天 × (工龄天数 ÷ 365) — 现在工龄 {d}天，约为日平均工资的 {x} 天。请直接填写。',
         sdErrRrn1: '请输入居民登录号前6位。', sdErrRrn2: '请输入居民登录号后7位。',
         sdErrSave: '保存失败 — 请检查设备存储空间。', sdSaved: '已保存详细信息',
-        planBonusOn: '朋友推荐延长 +{n}天已应用 · 现剩 {left}天',
-        refOpen: '朋友推荐码 · +10天', refTitle: '推荐朋友 · 延长10天',
-        refCopy: '把这个应用介绍给朋友吧。把下面的我的推荐码发给朋友，再输入朋友给的推荐码，免费试用就延长10天（限1次）。',
-        refMineL: '我的推荐码', refCopyBtn: '复制', refShare: '发给朋友',
-        refCodeL: '朋友推荐码', refCodePh: '例：SP-7K3Q', refApply: '+10天 延长应用',
+        planBonusOn: '推荐码 +{n}天已应用 · 测试期间免费使用',
+        refOpen: '推荐朋友免费体验', refTitle: '推荐朋友免费体验',
+        refCopy: '把这个应用介绍给朋友吧。测试期间谁都可以免费使用。把下面的我的推荐码发给朋友，朋友马上就能开始使用。',
+        refMineL: '我的推荐码', refCopyBtn: '复制', refShare: '推荐给朋友',
+        refCodeL: '朋友推荐码', refCodePh: '例：SP-7K3Q', refApply: '输入推荐码',
         refErrEmpty: '请输入朋友推荐码。', refErrShort: '推荐码不正确。', refErrSelf: '不能输入自己的推荐码。',
-        refErrUsed: '朋友推荐10天延长只能领取一次。', refErrOver: '免费试用已结束，无法延长。请通过订阅申请·咨询联系我们。',
-        refOk: '已延长10天 · 现剩 {left}天',
-        refStateNow: '现在免费试用剩 {left}天 · 输入朋友推荐码 +10天',
-        refStateDone: '朋友推荐延长 +{n}天已应用 · 现剩 {left}天',
-        refCodeCopied: '已复制我的推荐码', refCopyOk: '已复制介绍文字 — 粘贴发给朋友吧', refCopyFail: '复制失败 — 请长按代码复制',
-        refShareMsg: '试试我们的公司看板应用！免费10天，输入我的推荐码({code})再延长10天。'
+        refErrUsed: '推荐码只能输入一次。', refErrOver: '现在无法输入推荐码。请通过咨询联系我们。',
+        refOk: '推荐码已确认 · 测试期间可以免费使用',
+        refStateNow: '🎉 测试免费体验中 — 正式上线前谁都可以免费使用。',
+        refStateDone: '🎉 测试免费体验中 — 推荐码 {n}天延长也已应用。正式上线前可免费使用。',
+        refCodeCopied: '已复制我的推荐码', refCopyOk: '已复制推荐文字 — 粘贴发给朋友吧', refCopyFail: '复制失败 — 请长按代码复制',
+        refShareMsg: '试试我们的公司看板应用！现在是测试期间，正式上线前都可以免费使用。输入我的推荐码({code})马上就能开始。'
       },
       ja: {
         stfMgrOpen: '社員管理表',
@@ -5389,18 +5404,18 @@
         sdSevHint1: '法定退職金 = 1日の平均賃金 × 30日 × (勤続日数 ÷ 365) — 現在の勤続{d}日なら1日の平均賃金の約{x}日分です。直接入力してください。',
         sdErrRrn1: '住民登録番号の前6桁を入力してください。', sdErrRrn2: '住民登録番号の後ろ7桁を入力してください。',
         sdErrSave: '保存できませんでした — 端末の保存容量を確認してください。', sdSaved: '詳細を保存しました',
-        planBonusOn: '友だち紹介延長 +{n}日 適用済み · 残り{left}日',
-        refOpen: '友だち紹介コード · +10日延長', refTitle: '友だち紹介 · 10日延長',
-        refCopy: 'このアプリを友だちに紹介してください。下の自分の紹介コードを友だちに送り、友だちがくれたコードを入力すると無料トライアルが10日延びます（1回限り）。',
+        planBonusOn: '紹介コード +{n}日 適用済み · ベータ期間中は無料',
+        refOpen: '友だちにベータ無料を紹介', refTitle: '友だちにベータ無料を紹介',
+        refCopy: 'このアプリを友だちに紹介してください。ベータ期間中はどなたでも無料で使えます。下の自分の紹介コードを友だちに送ると、友だちもすぐに始められます。',
         refMineL: '自分の紹介コード', refCopyBtn: 'コピー', refShare: '友だちに紹介を送る',
-        refCodeL: '友だちの紹介コード', refCodePh: '例：SP-7K3Q', refApply: '+10日延長を適用',
+        refCodeL: '友だちの紹介コード', refCodePh: '例：SP-7K3Q', refApply: '紹介コードを入力',
         refErrEmpty: '友だちの紹介コードを入力してください。', refErrShort: '紹介コードが正しくありません。', refErrSelf: '自分の紹介コードは入力できません。',
-        refErrUsed: '友だち紹介の10日延長は1回だけ受けられます。', refErrOver: '無料トライアルはすでに終了しているため延長できません。申込・お問い合わせからご連絡ください。',
-        refOk: '10日延長しました · 残り{left}日',
-        refStateNow: '無料トライアル残り{left}日 · 友だちの紹介コードで+10日',
-        refStateDone: '友だち紹介延長 +{n}日 適用済み · 残り{left}日',
+        refErrUsed: '紹介コードは1回だけ入力できます。', refErrOver: '今は紹介コードを入力できません。お問い合わせからご連絡ください。',
+        refOk: '紹介コードを確認しました · ベータ期間中は無料でご利用いただけます',
+        refStateNow: '🎉 ベータ無料体験中 — 正式版までどなたでも無料でご利用いただけます。',
+        refStateDone: '🎉 ベータ無料体験中 — 紹介コード {n}日延長も適用されました。正式版まで無料でご利用いただけます。',
         refCodeCopied: '自分の紹介コードをコピーしました', refCopyOk: '紹介文をコピーしました — 友だちに貼り付けて送ってください', refCopyFail: 'コピーできませんでした — コードを長押ししてコピーしてください',
-        refShareMsg: 'うちの会社ボードアプリを使ってみて！無料10日間、私の紹介コード({code})を入れると10日延びます。'
+        refShareMsg: 'うちの会社ボードアプリを使ってみて！今はベータ期間中で、正式版まで無料で使えます。私の紹介コード({code})を入れるとすぐに始められます。'
       }
     };
     Object.keys(X).forEach(function (lg) {
@@ -5413,32 +5428,48 @@
   (function () {
     var X = {
       ko: {
-        staffPlanLow: '요금제 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원',
-        staffPlanHigh: '요금제 · {n}명 · 월 {v}',
-        staffPlanToast: '{n}명 · 월 {v} — 5인 초과 1인당 +1만 원이에요',
+        staffPlanLow: '정식 출시 후 예정 요금 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원',
+        staffPlanHigh: '정식 출시 후 예정 요금 · {n}명 · 월 {v}',
+        staffPlanToast: '{n}명 · 월 {v} — 정식 출시 후 예정 요금 (5인 초과 1인당 +1만 원)',
         staffErrMax: '사원수는 최대 {n}명까지 넣을 수 있어요.',
-        staffPlanAria: '사원수 요금 안내 열기'
+        betaFreeBadge: '🎉 베타 무료 체험 · 정식 정상화 전까지 무료 이용',
+        betaFreeDesc: '정식 유료 전환 7일 전에 미리 안내해 드리며, 원하실 때만 결제됩니다. 이용 중 필요한 항목·업종은 문자로 주세요!',
+        betaFreeAria: '베타 무료 체험 안내 열기',
+        planPriceDetail: '정식 출시 후 예정 요금 · 1~5인 월 3만 원 · 6명부터 1인당 +1만 원 (최대 30명)',
+        staffPlanAria: '사원수 요금 안내 열기 (정식 출시 후 예정 요금)'
       },
       en: {
-        staffPlanLow: 'Plan · up to 5 staff ₩30,000/mo · +₩10,000 per extra person',
-        staffPlanHigh: 'Plan · {n} staff · {v}/mo',
-        staffPlanToast: '{n} staff · {v}/mo — ₩10,000 more per person over 5',
+        staffPlanLow: 'Planned price after official launch · up to 5 staff ₩30,000/mo · +₩10,000 per extra person',
+        staffPlanHigh: 'Planned price after official launch · {n} staff · {v}/mo',
+        staffPlanToast: '{n} staff · {v}/mo — planned price after official launch (₩10,000 more per person over 5)',
         staffErrMax: 'You can add up to {n} staff.',
-        staffPlanAria: 'Open staff pricing guide'
+        betaFreeBadge: '🎉 Beta free trial · Free until official launch',
+        betaFreeDesc: 'We will let you know 7 days before paid plans begin, and you are charged only if you choose to. Send us a text for any items or trades you need during use!',
+        betaFreeAria: 'Open beta free info',
+        planPriceDetail: 'Planned price after official launch · 1–5 staff ₩30,000/mo · +₩10,000 per extra person from the 6th (up to 30 staff)',
+        staffPlanAria: 'Open staff pricing guide (planned price after launch)'
       },
       zh: {
-        staffPlanLow: '资费 · 5人以下每月3万韩元 · 每多1人加1万韩元',
-        staffPlanHigh: '资费 · {n}人 · 每月{v}',
-        staffPlanToast: '{n}人 · 每月{v} — 超过5人后每多1人加1万韩元',
+        staffPlanLow: '正式上线后预计资费 · 5人以下每月3万韩元 · 每多1人加1万韩元',
+        staffPlanHigh: '正式上线后预计资费 · {n}人 · 每月{v}',
+        staffPlanToast: '{n}人 · 每月{v} — 正式上线后预计资费（超过5人后每多1人加1万韩元）',
         staffErrMax: '员工数最多可输入{n}名。',
-        staffPlanAria: '打开员工数资费说明'
+        betaFreeBadge: '🎉 测试免费体验 · 正式上线前免费使用',
+        betaFreeDesc: '正式转为付费前7天会提前通知，并且只在您愿意时才会扣款。使用中需要的项目·行业请发短信告诉我们！',
+        betaFreeAria: '打开测试免费体验说明',
+        planPriceDetail: '正式上线后预计资费 · 1~5人每月3万韩元 · 6人起每多1人加1万韩元（最多30人）',
+        staffPlanAria: '打开员工数资费说明（正式上线后预计资费）'
       },
       ja: {
-        staffPlanLow: '料金 · 5名以下 月3万ウォン · 1名増えるごとに+1万ウォン',
-        staffPlanHigh: '料金 · {n}名 · 月{v}',
-        staffPlanToast: '{n}名 · 月{v} — 5名を超えると1名ごとに+1万ウォン',
+        staffPlanLow: '正式リリース後の予定料金 · 5名以下 月3万ウォン · 1名増えるごとに+1万ウォン',
+        staffPlanHigh: '正式リリース後の予定料金 · {n}名 · 月{v}',
+        staffPlanToast: '{n}名 · 月{v} — 正式リリース後の予定料金（5名を超えると1名ごとに+1万ウォン）',
         staffErrMax: '社員数は最大{n}名まで入力できます。',
-        staffPlanAria: '社員数の料金案内を開く'
+        betaFreeBadge: '🎉 ベータ無料体験 · 正式版まで無料でご利用いただけます',
+        betaFreeDesc: '正式な有料移行の7日前に事前にお知らせし、ご希望の場合のみ課金されます。ご利用中に必要な項目・業種はメッセージでお送りください！',
+        betaFreeAria: 'ベータ無料体験の案内を開く',
+        planPriceDetail: '正式リリース後の予定料金 · 1〜5名 月3万ウォン · 6名から1名増ごとに+1万ウォン（最大30名）',
+        staffPlanAria: '社員数の料金案内を開く（正式リリース後の予定料金）'
       }
     };
     Object.keys(X).forEach(function (lg) {
@@ -6454,6 +6485,7 @@
      ============================================================ */
   var APP_CONFIG = {
     TRIAL_DAYS: 10,   /* 2027-01-02: 10일 무료 + 친구 소개 시 10일 연장(trialBonusDays) */
+    BETA_FREE: true,  /* 2027-01-02: 🎉 정식 정상화 전까지 전액 무료(베타 체험) — 체험 일수가 지나도 잠기지 않는다. 정식 유료 전환 때 false */
     DEMO_PIN: '0000',
     OCR_MODE: 'server',
     OCR_STATIC: false,   /* 2027-01-01: 실제 손글씨 OCR 만 쓴다 — 가짜 샘플 fallback 끔(실패하면 솔직하게 오류 표시) */
@@ -10878,6 +10910,7 @@
     $('#planEnd').textContent = over ? t('planEndOver') : t('planEndTrial', { d: fmtTrialDate(trialEndsAt()), n: trialDaysLeft() });
     var pb = $('#planBonus');
     if (pb) { pb.hidden = bonus <= 0; if (bonus > 0) pb.textContent = t('planBonusOn', { n: bonus, left: trialDaysLeft() }); }
+    var pa = $('#planAsk'); if (pa) pa.hidden = isBetaFreeMode();   /* 2027-01-02: 베타 무료 안내에 같은 문장이 이미 있어 중복 줄은 숨긴다 */
     var rs = $('#refState');
     if (rs && !$('#sheetReferral').hidden) paintReferralSheet();
   }
@@ -19075,9 +19108,11 @@
   /* 2027-01-02: 남은 기간 = (10일 + 친구 소개 연장일) — trialBonusDays */
   function trialEndsAt() { return trialStartedAt() + (TRIAL_DAYS + trialBonusDays()) * 86400000; }
   function trialDaysLeft() { return Math.max(0, Math.ceil((trialEndsAt() - Date.now()) / 86400000)); }
-  function isTrialOver() { return Date.now() >= trialEndsAt(); }
+  /* 2027-01-02: 🎉 베타 무료 체험 — 정식 정상화 전까지는 체험 일수가 지나도 자동으로 잠기지 않는다 */
+  function isBetaFreeMode() { return !!APP_CONFIG.BETA_FREE; }
+  function isTrialOver() { return !isBetaFreeMode() && Date.now() >= trialEndsAt(); }
   function isUnlocked() { return sessionStorage.getItem(K_UNLOCK) === '1'; }
-  function shouldLock() { return isTrialOver() && !isUnlocked(); }
+  function shouldLock() { return !isBetaFreeMode() && isTrialOver() && !isUnlocked(); }
 
 
   /* ============================================================
@@ -20228,6 +20263,7 @@
 
     // 구독 sheet
     $('#openSubBtn').addEventListener('click', openSubSheet);
+    if ($('#betaFreeBtn')) $('#betaFreeBtn').addEventListener('click', openSubSheet);   /* 2027-01-02: 홈 베타 무료 배지 → 요금제·베타 안내 시트 */
     $('#subClose').addEventListener('click', function () { closeSheet($('#sheetSub')); });
     $('#subDoneClose').addEventListener('click', function () { closeSheet($('#sheetSub')); });
     $('#altMail').addEventListener('click', function () { toast(t('toastMailSoon')); });
@@ -20496,7 +20532,7 @@
       recalcAll: recalcAll,
       syncAll: syncAll,
       config: function () { return APP_CONFIG; },
-      trial: function () { return { days: TRIAL_DAYS, bonus: trialBonusDays(), left: trialDaysLeft(), endsAt: trialEndsAt(), ref: trialReferralSaved(), code: myRefCode() }; },
+      trial: function () { return { days: TRIAL_DAYS, bonus: trialBonusDays(), left: trialDaysLeft(), endsAt: trialEndsAt(), ref: trialReferralSaved(), code: myRefCode(), betaFree: isBetaFreeMode() }; },
       staffPin: staffPinGet, staffMeta: staffMetaGet, staffDetail: staffDetailGet,
       review: function () { return scanReview; },
       snapshot: function () { return S; },

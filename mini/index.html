@@ -2043,6 +2043,59 @@
   .cs-pop-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--tbl-line); }
   .cs-pop-cur { font-size: 12.5px; color: var(--quiet); font-weight: 700; }
   .cs-just { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--tbl-line); border-radius: 10px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+  /* ---------- 2027-01-02: 👥 사원관리 표(사원수 2명 이상) · 4자리 비밀번호 잠금 · 세부정보(주민등록번호 가림) ---------- */
+  .stfm-btn { width: 100%; min-height: 50px; margin-top: 2px; font-size: 15.5px; font-weight: 800; background: var(--card); border: 1.5px solid var(--key); color: var(--text); }
+  .stfm-btn:active { transform: scale(.98); background: var(--fill); }
+  .stfm-wrap { margin-top: 2px; border: 1px solid var(--tbl-line); border-radius: 14px; overflow: hidden; background: var(--card); }
+  table.stfm-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.stfm-tbl col.stfm-c-dept { width: 24%; }
+  table.stfm-tbl col.stfm-c-rank { width: 24%; }
+  table.stfm-tbl th { padding: 9px 4px; background: var(--tbl-head); border-bottom: 2px solid var(--tbl-head-line); border-right: 1px solid var(--tbl-line); font-size: 14px; font-weight: 800; color: var(--text); text-align: center; }
+  table.stfm-tbl th:last-child { border-right: 0; }
+  table.stfm-tbl td { padding: 0; border-top: 1px solid var(--tbl-line); border-right: 1px solid var(--tbl-line); vertical-align: middle; }
+  table.stfm-tbl td:last-child { border-right: 0; }
+  table.stfm-tbl tbody tr:first-child td { border-top: 0; }
+  .stfm-in { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 0 6px; border: 0; border-radius: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 700; text-align: center; }
+  .stfm-in::placeholder { color: var(--faint); font-weight: 500; font-size: 13px; }
+  .stfm-in:focus { outline: none; box-shadow: inset 0 0 0 2px var(--key); }
+  .stfm-name-cell { display: flex; align-items: center; min-width: 0; }
+  .stfm-name-btn { flex: 1; min-width: 0; min-height: 52px; padding: 0 4px 0 8px; border: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 800; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stfm-name-btn:active { background: var(--fill); }
+  .stfm-edit-btn { flex: none; min-width: 44px; min-height: 52px; padding: 0; border: 0; border-left: 1px solid var(--tbl-line); background: transparent; color: var(--quiet); display: grid; place-items: center; }
+  .stfm-edit-btn:active { background: var(--fill); }
+  .stfm-edit-btn .glyph { width: 17px; height: 17px; }
+  /* 사원 세부정보 · 4자리 비밀번호 */
+  .sd-note { margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.5; word-break: keep-all; }
+  .sd-rrn-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .sd-rrn-row .input { padding: 0 6px; text-align: center; }
+  .sd-rrn-dash { flex: none; font-weight: 800; color: var(--quiet); }
+  .sd-eye-btn { flex: none; min-height: 46px; padding: 0 10px; border: 1.5px solid var(--tbl-line); border-radius: 12px; background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+  .sd-eye-btn:active { background: var(--fill); }
+  .sd-eye-btn .glyph { width: 17px; height: 17px; }
+  .sd-eye-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  .sd-rrn-mask { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .sd-rrn-mask small { margin-left: 6px; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .sd-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; }
+  .sd-auto { display: flex; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 12px; background: var(--fill); font-size: 15px; font-weight: 800; color: var(--text); min-width: 0; }
+  .sd-auto.is-empty { font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.35; word-break: keep-all; }
+  .sd-money { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .sd-money .input { flex: 1; text-align: right; }
+  .sd-money span { flex: none; font-size: 14px; font-weight: 700; color: var(--quiet); }
+  .sd-sub-actions { display: flex; gap: 8px; }
+  .sd-sub-actions .btn { flex: 1; min-height: 46px; font-size: 14px; font-weight: 800; }
+  .staff-pin-in { text-align: center; font-size: 24px; font-weight: 900; letter-spacing: .3em; padding-left: calc(12px + .3em); }
+  /* 🎁 친구 소개 · 10일 연장 */
+  .ref-bonus { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--c1-bg); color: var(--c1-ink); font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+  .ref-code-box { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-radius: 14px; background: var(--fill); min-width: 0; }
+  .ref-code-l { font-size: 12.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .ref-code-v { margin-left: auto; font-size: 20px; font-weight: 900; letter-spacing: .05em; -webkit-user-select: text; user-select: text; }
+  .ref-code-copy { flex: none; min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 800; }
+
+  /* 2027-01-02(추가): 사원수 요금제 — 5인 이하 월 3만 원 · 추가 1인당 +1만 원 */
+  .staff-plan { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; text-align: center; line-height: 1.4; word-break: keep-all; }
+  .staff-plan.is-high { background: var(--c5-bg); color: var(--c5-ink); }
+  .staff-plan:active { transform: scale(.99); }
 </style>
 </head>
 <body>
@@ -2063,6 +2116,8 @@
   <symbol id="glyph-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="glyph-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
   <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol>
+  <symbol id="glyph-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="glyph-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
 </svg>
 
 <datalist id="equipSuggest">
@@ -2173,7 +2228,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </button>
 
-      <p class="pyr-foot" data-i18n="homeFoot">카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원</p>
+      <p class="pyr-foot" data-i18n="homeFoot">카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원</p>
       <button type="button" class="reset-link" id="resetOpenBtn" data-i18n="resetBtn">데이터 초기화 (포맷)</button>
     </div>
   </div>
@@ -2600,9 +2655,11 @@
 
       <!-- 구독 · 체험 안내 -->
       <section class="plan" aria-label="무료 체험과 구독 안내">
-        <p class="plan-title" id="planTitle">7일 무료 체험 중이에요</p>
-        <p class="plan-copy" data-i18n="planCopy">일주일간 무료 배포 — 일주일간 사용해 보시고 구독을 결정하세요. 하루 1,000원(월 30,000원), 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
+        <p class="plan-title" id="planTitle">10일 무료 체험 중이에요</p>
+        <p class="plan-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
         <p class="plan-end" id="planEnd"></p>
+        <p class="ref-bonus" id="planBonus" hidden></p>
+        <button type="button" class="btn big" id="openReferralBtn">🎁 <span data-i18n="refOpen">친구 소개 코드 · +10일 연장</span></button>
         <button type="button" class="btn key big" id="openSubBtn" data-i18n="openSub">구독 신청 · 문의하기</button>
       </section>
 
@@ -2711,7 +2768,7 @@
       <h2 class="sheet-title" id="subTitle" data-i18n="subTitle">구독 신청 · 문의</h2>
       <button type="button" class="icon-btn" id="subClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
-    <p class="sub-copy" data-i18n="planCopy">일주일간 무료 배포 — 일주일간 사용해 보시고 구독을 결정하세요. 하루 1,000원(월 30,000원), 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
+    <p class="sub-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
     <div class="price-strip">
       <div><span data-i18n="priceDay">하루</span><b data-i18n="priceDayVal">1,000원</b></div>
       <div><span data-i18n="priceMonth">한 달</span><b data-i18n="priceMonthVal">30,000원</b></div>
@@ -2833,6 +2890,7 @@
           <button type="button" class="staff-cnt-btn" id="stfPlus" data-i18n-al="staffCntInc" aria-label="사원수 늘리기">＋</button>
         </div>
       </div>
+      <button type="button" class="staff-plan" id="stfPlan" data-i18n-al="staffPlanAria" aria-label="사원수 요금 안내"></button>
       <div class="staff-names" id="stfNames"></div>
       <p class="hint" data-i18n="staffSheetHint">숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.</p>
       <p class="form-err" id="stfErr" hidden></p>
@@ -2840,23 +2898,144 @@
         <button type="button" class="btn" id="stfCancel" data-i18n="btnCancel">취소</button>
         <button type="button" class="btn key" id="stfSave" data-i18n="btnSave">저장</button>
       </div>
+      <button type="button" class="btn stfm-btn" id="stfMgrBtn" hidden>👥 <span data-i18n="stfMgrOpen">사원관리 표</span></button>
     </div>
   </div>
 </div>
 
-<!-- ===== 사원수 6명째 안내 — 이 미니 앱은 5명까지 (기업용 앱은 별도) ===== -->
+<!-- ===== 2027-01-02: 사원수 요금 안내 — 5인 이하 월 3만 원 · 추가 1인당 +1만 원 (이 앱 하나로 6명 이상도 그대로) ===== -->
 <div class="backdrop" id="sheetStaffMax" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stfMaxTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="stfMaxTitle" data-i18n="staffMaxTitle">사원수 안내</h2>
+      <h2 class="sheet-title" id="stfMaxTitle" data-i18n="staffMaxTitle">사원수 요금 안내</h2>
       <button type="button" class="icon-btn" id="stfMaxClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="form-stack">
-      <p class="del-msg" id="stfMaxMsg" data-i18n="staffMaxMsg">이 미니 앱은 5명까지 지원해요. 6명 이상 회사는 기업용 앱으로 이용해 주세요!</p>
-      <p class="hint" id="stfMaxCompany" hidden data-i18n="staffMaxCompany">기업용 앱은 5명 이상 회사·부서별 업무까지 담는 별도 상품이에요. 준비가 끝나면 이 앱에서 안내해 드릴게요.</p>
+      <p class="del-msg" id="stfMaxMsg" data-i18n="staffMaxMsg">5인 이하: 월 3만 원 · 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)</p>
+      <p class="hint" id="stfMaxCompany" data-i18n="staffMaxCompany">6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.</p>
       <div class="sheet-actions">
-        <button type="button" class="btn" id="stfMaxInfo" data-i18n="staffMaxInfoBtn">기업용 앱 안내</button>
-        <button type="button" class="btn key" id="stfMaxOk" data-i18n="staffMaxOk">확인 (5명 유지)</button>
+        <button type="button" class="btn key" id="stfMaxOk" data-i18n="staffMaxOk">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2027-01-02: 👥 사원관리 표 — 사원수가 2명 이상일 때만 (부서 | 직급 | 이름) ===== -->
+<div class="backdrop" id="sheetStaffMgr" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stmTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="stmTitle"><span data-i18n="stmTitle">사원관리 표</span> <span class="title-small" id="stmCount"></span></h2>
+      <button type="button" class="icon-btn" id="stmClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="stfm-wrap">
+      <table class="stfm-tbl" aria-label="사원관리 표">
+        <colgroup><col class="stfm-c-dept"><col class="stfm-c-rank"><col class="stfm-c-name"></colgroup>
+        <thead><tr>
+          <th><span data-i18n="stmColDept">부서</span></th>
+          <th><span data-i18n="stmColRank">직급</span></th>
+          <th><span data-i18n="stmColName">이름</span></th>
+        </tr></thead>
+        <tbody id="stmBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" data-i18n="stmHint">부서·직급은 적으면 바로 저장돼요 · 이름을 누르면 4자리 비밀번호를 거쳐 세부정보를 봅니다 · ✏️로 이름을 고칠 수 있어요</p>
+    <p class="form-err" id="stmErr" hidden></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="stmCloseBtn" data-i18n="btnClose">닫기</button>
+      <button type="button" class="btn key" id="stmSave" data-i18n="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2027-01-02: 사원 세부정보 — 4자리 비밀번호 잠금 · 주민등록번호 가림 · 근속일수 자동 ===== -->
+<div class="backdrop" id="sheetStaffDetail" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sdTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="sdTitle"><span data-i18n="sdTitle">사원 세부정보</span> <span class="title-small" id="sdWho"></span></h2>
+      <button type="button" class="icon-btn" id="sdClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <p class="sd-note" data-i18n="sdLocalNote">주민등록번호 같은 민감한 정보는 서버로 보내지 않고 이 기기(폰)에만 저장돼요.</p>
+    <div class="form-stack">
+      <label class="fld"><span class="fld-l" data-i18n="sdName">성명</span><input class="input" id="sdNameIn" type="text" maxlength="20" autocomplete="off"></label>
+      <div class="fld">
+        <span class="fld-l" data-i18n="sdRrn">주민등록번호</span>
+        <div class="sd-rrn-row">
+          <input class="input" id="sdRrn1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="앞 6자리" data-i18n-al="sdRrnAria1" aria-label="주민등록번호 앞 6자리">
+          <span class="sd-rrn-dash" aria-hidden="true">-</span>
+          <input class="input" id="sdRrn2" type="password" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="뒤 7자리" data-i18n-al="sdRrnAria2" aria-label="주민등록번호 뒤 7자리">
+          <button type="button" class="sd-eye-btn" id="sdRrnEye" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-eye"></use></svg><span id="sdRrnEyeTxt">보기</span></button>
+        </div>
+        <p class="sd-rrn-mask"><span id="sdRrnMaskV"></span><small id="sdRrnMaskNote"></small></p>
+      </div>
+      <div class="sd-row2">
+        <label class="fld"><span class="fld-l" data-i18n="sdGender">성별</span>
+          <span class="select-wrap"><select class="input select" id="sdGender"><option value="">-</option><option value="M">남</option><option value="F">여</option></select><svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></span>
+        </label>
+        <label class="fld"><span class="fld-l" data-i18n="sdAge">나이</span><input class="input" id="sdAge" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="만 나이"></label>
+      </div>
+      <div class="sd-row2">
+        <label class="fld"><span class="fld-l" data-i18n="sdHire">입사일</span><input type="date" class="input" id="sdHire"></label>
+        <div class="fld"><span class="fld-l" data-i18n="sdTenure">근속일수</span><div class="sd-auto is-empty" id="sdTenure"></div></div>
+      </div>
+      <label class="fld"><span class="fld-l" data-i18n="sdPension">국민연금 (월)</span><div class="sd-money"><input class="input" id="sdPension" inputmode="numeric" autocomplete="off" placeholder="0"><span data-i18n="sdWon">원</span></div></label>
+      <label class="fld"><span class="fld-l" data-i18n="sdHealth">건강보험료 (월)</span><div class="sd-money"><input class="input" id="sdHealth" inputmode="numeric" autocomplete="off" placeholder="0"><span data-i18n="sdWon">원</span></div></label>
+      <label class="fld"><span class="fld-l" data-i18n="sdSeverance">퇴직금</span><div class="sd-money"><input class="input" id="sdSeverance" inputmode="numeric" autocomplete="off" placeholder="0"><span data-i18n="sdWon">원</span></div></label>
+      <p class="hint" id="sdSevHint"></p>
+      <p class="form-err" id="sdErr" hidden></p>
+    </div>
+    <div class="sd-sub-actions">
+      <button type="button" class="btn" id="sdPinChange" data-i18n="sdPinChange">비밀번호 변경</button>
+      <button type="button" class="btn" id="sdLockBtn"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg><span data-i18n="spLockBtn">잠그기</span></button>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="sdCancel" data-i18n="btnCancel">취소</button>
+      <button type="button" class="btn key" id="sdSave" data-i18n="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2027-01-02: 사원 세부정보 4자리 비밀번호 (설정 · 확인 · 변경) ===== -->
+<div class="backdrop" id="sheetStaffPin" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="spTitle">비밀번호</h2>
+      <button type="button" class="icon-btn" id="spClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="form-stack">
+      <p class="sd-note" id="spNote"></p>
+      <label class="fld" id="spCurWrap"><span class="fld-l" data-i18n="spCurLbl">지금 비밀번호</span><input type="password" class="input staff-pin-in" id="spCur" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+      <label class="fld"><span class="fld-l" id="spNewLbl">새 4자리 비밀번호</span><input type="password" class="input staff-pin-in" id="spNew" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+      <label class="fld" id="spCfmWrap"><span class="fld-l" data-i18n="spCfmL">한 번 더 입력</span><input type="password" class="input staff-pin-in" id="spCfm" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+      <p class="form-err" id="spErr" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="spCancel" data-i18n="btnCancel">취소</button>
+        <button type="button" class="btn key" id="spSubmit" data-i18n="btnConfirm">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2027-01-02: 🎁 친구 소개 — 내 코드 공유 · 친구 코드를 넣으면 무료 체험 10일 연장 ===== -->
+<div class="backdrop" id="sheetReferral" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="refTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="refTitle" data-i18n="refTitle">친구 소개 · 10일 연장</h2>
+      <button type="button" class="icon-btn" id="refClose" data-i18n-al="btnClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="form-stack">
+      <p class="sub-copy" data-i18n="refCopy">이 앱을 친구에게 소개해 주세요. 아래 내 소개 코드를 친구에게 보내고, 친구가 준 코드를 넣으면 무료 체험이 10일 늘어나요 (1회 한정).</p>
+      <div class="ref-code-box">
+        <span class="ref-code-l" data-i18n="refMineL">내 소개 코드</span>
+        <b class="ref-code-v" id="refMineCode">-</b>
+        <button type="button" class="btn ref-code-copy" id="refCopyBtn" data-i18n="refCopyBtn">복사</button>
+      </div>
+      <button type="button" class="btn big" id="refShareBtn">📤 <span data-i18n="refShare">친구에게 소개 보내기</span></button>
+      <label class="fld"><span class="fld-l" data-i18n="refCodeL">친구 소개 코드</span><input class="input" id="refCodeIn" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" data-i18n-ph="refCodePh" placeholder="예: SP-7K3Q"></label>
+      <p class="form-err" id="refErr" hidden></p>
+      <p class="hint" id="refState"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="refDone" data-i18n="btnClose">닫기</button>
+        <button type="button" class="btn key" id="refApplyBtn" data-i18n="refApply">+10일 연장 적용</button>
       </div>
     </div>
   </div>
@@ -2886,7 +3065,7 @@
   <div class="lock-inner">
     <svg class="glyph lock-glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
     <h1 class="lock-title" id="lockTitle">무료 체험이 끝났어요</h1>
-    <p class="lock-copy" data-i18n="planCopy">일주일간 무료 배포 — 일주일간 사용해 보시고 구독을 결정하세요. 하루 1,000원(월 30,000원), 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
+    <p class="lock-copy" data-i18n="planCopy">10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.</p>
     <div class="lock-price">
       <span><span data-i18n="priceDay">하루</span><b data-i18n="priceDayVal">1,000원</b></span>
       <span><span data-i18n="priceMonth">한 달</span><b data-i18n="priceMonthVal">30,000원</b></span>
@@ -3482,10 +3661,10 @@
   var I18N = {
     ko: {
       badge: '건설장비', appTitle: '우리회사현황판 미니', langLabel: '언어', unit: '원', jobLabel: '업종',
-      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 5명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 안내', staffMaxMsg: '이 미니 앱은 5명까지 지원해요. 6명 이상 회사는 기업용 앱으로 이용해 주세요!', staffMaxCompany: '기업용 앱은 5명 이상 회사·부서별 업무까지 담는 별도 상품이에요. 준비가 끝나면 이 앱에서 안내해 드릴게요.', staffMaxInfoBtn: '기업용 앱 안내', staffMaxOk: '확인 (5명 유지)', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업', homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 7일 무료 후 하루 1,000원', backHome: '현황판', setTitle: '설정',
+      homeTag: '매출·수금·지출, 한눈에', homeBoss: '회사구조', homeStaffL: '사원수', homeStaffN: '{n}명', homeStaffAria: '사원수·이름 입력 열기 — 사원수 {n}명', homeJobL: '업종:', homeJobAria: '업종 선택 열기 — 지금 업종 {v}', staffSheetTitle: '사원수 · 이름 입력', staffCntL: '사원수', staffCntMax: '최대 30명', staffCntDec: '사원수 줄이기', staffCntInc: '사원수 늘리기', staffNameL: '{n}번 사원 이름', staffNamePh: '이름 (예: 홍길동)', staffSheetHint: '숫자만큼 이름 칸이 생겨요. 이름을 넣고 저장하면 수입표·지출표·개인별매출표의 사람 열이 이 이름으로 저절로 바뀌어요. 1명이면 회사통합으로 자동 적용돼요.', staffErrName: '사원 이름을 모두 적어 주세요.', staffErrDup: '같은 이름이 두 번 있어요.', staffSaved: '사원 {n}명 저장 — 수입표·지출표·개인별매출표에 바로 반영했어요', staffMaxTitle: '사원수 요금 안내', staffMaxMsg: '5인 이하: 월 3만 원 · 6명 이상: 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원)', staffMaxCompany: '6명 이상도 이 앱 하나로 그대로 쓰실 수 있어요. 사원수를 30명까지 추가·저장할 수 있어요.', staffMaxInfoBtn: '요금 안내', staffMaxOk: '확인', staffColsAutoHint: '사원 열은 홈 [사원수 N명]에 넣은 사원 이름을 자동으로 따라가요', staffColsCompanyHint: '회사통합 — 사람 열 없이 합계만 보여요 · 사원을 2명 이상으로 늘리면 사람 열이 자동으로 생겨요', jobTypeSheetTitle: '업종 선택', jobTypeCustomL: '직접 입력', jobTypeCustomPh: '직접 입력 (예: 소방설비)', jobTypeHint: '고른 업종은 홈 [업종] 단추에 바로 바뀌고, 다음에 열어도 그대로 유지돼요.', jobTypeSaved: '업종 · {v} — 홈 [업종] 단추에 반영했어요', jobTypeEmpty: '업종을 고르거나 직접 입력해 주세요.', ctEquip: '건설기계', ctCargo: '일반화물', ctDump: '덤프', ctMixer: '레미콘', ctFree: '프리랜서', ctWarehouse: '창고업', ctFood: '식품도매업', homeDistAria: '회사 운영 방식(분배구조)', homeDistCompany: '회사통합', homeDistPersonal: '개인별', homeDistEqual: '균등분할', homeNet: '순수익 {v}', homeFoot: '카드를 누르면 열립니다 · 10일 무료 · 친구 소개 시 10일 연장 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원', backHome: '현황판', setTitle: '설정',
       tileWorkVal: '{n}건 · 매출 {v}', tileUnpaidVal: '미수 {v}', tileExpenseVal: '지출 {v}', tileStmtVal: '보관 {n}건 · PDF/문자',
       tileWorkCap: '한 줄 입력 · 매출 확인', tileCollectCap: '거래처별 미수 · 입금 체크', tileExpenseCap: '주유 · 수리 · 식대 기록', tileStmtCap: 'PDF · 문자 이미지 공유',
-      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 5종 · 기사/거래처 추가 · 4개국어 · 7일 무료 후 월 3만 원',
+      tileSettings: '업종·기사·거래처·구독 설정', tileSettingsCap: '업종 5종 · 기사/거래처 추가 · 4개국어 · 10일 무료 · 친구 소개 시 10일 연장',
       setJobTitle: '업종 선택', setJobSub: '업종에 맞춰 품목·단위·지출 항목이 바뀌어요. (5종)', setTeamTitle: '기사 · 거래처', setTeamSub: '추가하면 매출과 수입에서 바로 골라 쓸 수 있어요.', setDriversL: '기사', setClientsL: '거래처',
       jobEquip: '건설장비', jobCargo: '용달·화물', jobFix: '설비·출장수리', jobClean: '청소·현장시공', jobGeneral: '일반 개인사업자',
       jbEquip: '건설장비', jbCargo: '용달·화물', jbFix: '설비·수리', jbClean: '현장·시공', jbGeneral: '사업장부',
@@ -3582,8 +3761,8 @@
       shareShort: '{client} 귀중 {ym} 거래명세서입니다',
       shareText: '[거래명세서] {biz} → {client}\n기간: {period} · 작업 {n}건\n공급가액 {supply} / 부가세 {vat} / 합계 {total}\n기입금액 {paid} · 미수잔액 {unpaid}\n입금계좌: {bank}',
       filePrefix: '거래명세서',
-      planTitleTrial: '7일 무료 체험 중이에요', planTitleOver: '무료 체험이 끝났어요',
-      planCopy: '일주일간 무료 배포 — 일주일간 사용해 보시고 구독을 결정하세요. 하루 1,000원(월 30,000원), 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.',
+      planTitleTrial: '10일 무료 체험 중이에요', planTitleOver: '무료 체험이 끝났어요',
+      planCopy: '10일 무료 체험 — 10일간 사용해 보시고 구독을 결정하세요. 친구를 소개하면 10일을 더 드려요(1회 한정). 5인 이하 월 3만 원, 6명 이상은 추가 1인당 +1만 원(6명 월 4만 원) — 계속 쓰실 분은 아래 구독 신청 폼이나 이메일·카톡 채널로 연락 주세요.',
       planEndTrial: '무료 체험 종료: {d} · {n}일 남음', planEndOver: '체험이 끝나 잠금 화면이 뜹니다. 구독 신청·문의로 연락 주시면 PIN을 드려요.',
       openSub: '구독 신청 · 문의하기', noteSaved: '입력한 작업일보·수금·지출 장부는 이 미니앱에 저장돼요.', lockPreview: '잠금 화면 미리보기 (테스트)', lockSubBtn: '구독 신청서 작성',
       subTitle: '구독 신청 · 문의', subBiz: '상호', subContact: '연락처', subPayer: '입금자명', subMsgL: '문의 내용 (선택)',
@@ -3754,10 +3933,10 @@
     },
     en: {
       badge: 'EQUIP', appTitle: 'My Company Board Mini', langLabel: 'Language', unit: 'KRW', jobLabel: 'Trade',
-      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 5', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff limit', staffMaxMsg: 'This mini app supports up to 5 staff. For 6 or more, please use the enterprise app!', staffMaxCompany: 'The enterprise app is a separate product for companies of 5+ with department workflows. We will guide you here once it is ready.', staffMaxInfoBtn: 'About enterprise app', staffMaxOk: 'OK (keep 5)', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale', homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 7 days free, then ₩1,000/day', backHome: 'Board', setTitle: 'Settings',
+      homeTag: 'Sales · payments · expenses at a glance', homeBoss: 'Company', homeStaffL: 'Staff', homeStaffN: '{n}', homeStaffAria: 'Open staff count · names — {n} people', homeJobL: 'Trade:', homeJobAria: 'Open trade picker — current {v}', staffSheetTitle: 'Staff count · names', staffCntL: 'Staff', staffCntMax: 'Up to 30', staffCntDec: 'Fewer staff', staffCntInc: 'More staff', staffNameL: 'Staff {n} name', staffNamePh: 'Name (e.g. ○○○)', staffSheetHint: 'Set the number and the name fields appear. Save and the people columns of Income, Expenses and Sales by worker follow these names. With 1 person the company total is applied.', staffErrName: 'Please fill in every staff name.', staffErrDup: 'The same name appears twice.', staffSaved: 'Saved {n} staff — Income, Expenses and Sales by worker updated', staffMaxTitle: 'Staff pricing', staffMaxMsg: 'Up to 5 staff: ₩30,000/month · 6 or more: +₩10,000 per extra person over 5 (6 staff ₩40,000 · 7 staff ₩50,000)', staffMaxCompany: 'With 6 or more staff you keep using this one app — you can add and save up to 30 staff.', staffMaxInfoBtn: 'Pricing guide', staffMaxOk: 'OK', staffColsAutoHint: 'People columns follow the staff names set in Home [Staff N]', staffColsCompanyHint: 'Company total — no people columns, totals only · add a 2nd staff and people columns appear automatically', jobTypeSheetTitle: 'Choose trade', jobTypeCustomL: 'Custom', jobTypeCustomPh: 'Type your trade (e.g. fire safety)', jobTypeHint: 'The trade shows on the Home [Trade] button and stays saved next time.', jobTypeSaved: 'Trade · {v} — updated on the Home button', jobTypeEmpty: 'Pick a trade or type one.', ctEquip: 'Construction machinery', ctCargo: 'General freight', ctDump: 'Dump truck', ctMixer: 'Ready-mix concrete', ctFree: 'Freelancer', ctWarehouse: 'Warehousing', ctFood: 'Food wholesale', homeDistAria: 'Company distribution mode', homeDistCompany: 'Company', homeDistPersonal: 'Personal', homeDistEqual: 'Equal', homeNet: 'Net {v}', homeFoot: 'Tap a card to open · 10 days free · +10 days when you refer a friend · Up to 5 staff ₩30,000/mo · +₩10,000 per extra person', backHome: 'Board', setTitle: 'Settings',
       tileWorkVal: '{n} jobs · {v}', tileUnpaidVal: 'Unpaid {v}', tileExpenseVal: 'Spent {v}', tileStmtVal: 'Saved {n} · PDF/text',
       tileWorkCap: 'One-line entry · check sales', tileCollectCap: 'Unpaid by client · mark paid', tileExpenseCap: 'Fuel · repair · meals', tileStmtCap: 'Share PDF · text image',
-      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '5 trades · add drivers/clients · 4 languages · 7 days free, then ₩30,000/mo',
+      tileSettings: 'Trade · drivers · clients · plan', tileSettingsCap: '5 trades · add drivers/clients · 4 languages · 10 days free · +10 days when you refer a friend',
       setJobTitle: 'Choose your trade', setJobSub: 'Item, unit and expense labels change to match your trade. (5 presets)', setTeamTitle: 'Drivers · Clients', setTeamSub: 'Added people appear right away in job logs and payments.', setDriversL: 'Drivers', setClientsL: 'Clients',
       jobEquip: 'Construction Equipment', jobCargo: 'Delivery · Freight', jobFix: 'Facility Repair', jobClean: 'Cleaning · Site Work', jobGeneral: 'General Business',
       jbEquip: 'EQUIP', jbCargo: 'FREIGHT', jbFix: 'REPAIR', jbClean: 'SITE WORK', jbGeneral: 'LEDGER',
@@ -3854,8 +4033,8 @@
       shareShort: '{client} — {ym} invoice',
       shareText: '[Invoice] {biz} → {client}\nPeriod: {period} · {n} jobs\nSubtotal {supply} / VAT {vat} / Total {total}\nPaid {paid} · Balance due {unpaid}\nBank: {bank}',
       filePrefix: 'Invoice',
-      planTitleTrial: '7-day free trial in progress', planTitleOver: 'Your free trial has ended',
-      planCopy: 'Free for 7 days — try it for a week, then decide. ₩1,000 per day (₩30,000 per month). To keep using it, fill in the subscription form below or contact us by email or KakaoTalk.',
+      planTitleTrial: '10-day free trial in progress', planTitleOver: 'Your free trial has ended',
+      planCopy: 'Free for 10 days — try it for 10 days, then decide. Refer a friend and get 10 more days (once only). Up to 5 staff ₩30,000/mo, +₩10,000 per extra person from the 6th (6 staff ₩40,000/mo). To keep using it, fill in the subscription form below or contact us by email or KakaoTalk.',
       planEndTrial: 'Trial ends: {d} · {n} day(s) left', planEndOver: 'The trial is over and the lock screen appears. Contact us through the subscription form to get a PIN.',
       openSub: 'Subscribe · Contact', noteSaved: 'The job log, payments and expenses you enter are saved in this mini-app.', lockPreview: 'Preview lock screen (test)', lockSubBtn: 'Fill in the subscription form',
       subTitle: 'Subscribe · Contact', subBiz: 'Business name', subContact: 'Phone', subPayer: 'Payer name', subMsgL: 'Message (optional)',
@@ -4023,10 +4202,10 @@
     },
     zh: {
       badge: '工程机械', appTitle: '我们公司看板 迷你版', langLabel: '语言', unit: '韩元', jobLabel: '行业',
-      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多5名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数提示', staffMaxMsg: '本迷你应用最多支持5名员工。6名以上的公司请使用企业版应用！', staffMaxCompany: '企业版应用是面向5名以上公司·部门业务的另一款产品，准备好后会在这里通知。', staffMaxInfoBtn: '企业版应用介绍', staffMaxOk: '确认（保持5名）', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业', homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 7天免费后每天1,000韩元', backHome: '看板', setTitle: '设置',
+      homeTag: '销售·收款·支出，一目了然', homeBoss: '公司结构', homeStaffL: '员工数', homeStaffN: '{n}名', homeStaffAria: '打开员工数·姓名输入 — 员工数 {n}名', homeJobL: '行业:', homeJobAria: '打开行业选择 — 当前 {v}', staffSheetTitle: '员工数 · 姓名输入', staffCntL: '员工数', staffCntMax: '最多30名', staffCntDec: '减少员工数', staffCntInc: '增加员工数', staffNameL: '第{n}位员工姓名', staffNamePh: '姓名（例：○○○）', staffSheetHint: '设定人数后会出现相应数量的姓名栏。保存后，收入表·支出表·按人销售表的人员列会自动跟着这些姓名变化。1人时自动适用公司合计。', staffErrName: '请填写所有员工姓名。', staffErrDup: '有重复的姓名。', staffSaved: '已保存员工{n}名 — 已反映到收入表·支出表·按人销售表', staffMaxTitle: '员工数资费说明', staffMaxMsg: '5人以下：每月3万韩元 · 6人以上：超过5人每多1人加1万韩元（6人4万韩元 · 7人5万韩元）', staffMaxCompany: '6人以上也照样用这一个应用——最多可添加·保存30名员工。', staffMaxInfoBtn: '资费说明', staffMaxOk: '确认', staffColsAutoHint: '人员列自动跟随首页[员工数 N名]中设定的员工姓名', staffColsCompanyHint: '公司合计 — 不显示人员列，只显示合计 · 增加到2名以上会自动出现人员列', jobTypeSheetTitle: '选择行业', jobTypeCustomL: '直接输入', jobTypeCustomPh: '直接输入（例：消防设备）', jobTypeHint: '所选行业会立即显示在首页[行业]按钮上，下次打开仍然保留。', jobTypeSaved: '行业 · {v} — 已反映到首页按钮', jobTypeEmpty: '请选择行业或直接输入。', ctEquip: '工程机械', ctCargo: '普通货运', ctDump: '翻斗车', ctMixer: '混凝土搅拌车', ctFree: '自由职业者', ctWarehouse: '仓储业', ctFood: '食品批发业', homeDistAria: '公司分配方式', homeDistCompany: '公司合计', homeDistPersonal: '个人', homeDistEqual: '平均分配', homeNet: '净利润 {v}', homeFoot: '点击卡片即可打开 · 免费10天 · 推荐朋友再延长10天 · 5人以下每月3万韩元 · 每多1人加1万韩元', backHome: '看板', setTitle: '设置',
       tileWorkVal: '{n}件 · 销售额 {v}', tileUnpaidVal: '未收 {v}', tileExpenseVal: '支出 {v}', tileStmtVal: '已存 {n}件 · PDF/短信',
       tileWorkCap: '一行输入 · 查看销售', tileCollectCap: '按客户未收 · 入账勾选', tileExpenseCap: '加油 · 维修 · 餐费', tileStmtCap: '分享PDF · 短信图片',
-      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '5种行业 · 添加司机/客户 · 4种语言 · 7天免费后每月3万韩元',
+      tileSettings: '行业·司机·客户·订阅设置', tileSettingsCap: '5种行业 · 添加司机/客户 · 4种语言 · 免费10天 · 推荐朋友再延长10天',
       setJobTitle: '选择行业', setJobSub: '项目·单位·支出项目会随行业变化。（5种）', setTeamTitle: '司机 · 客户', setTeamSub: '添加后可在工作日志和收款中直接选择。', setDriversL: '司机', setClientsL: '客户',
       jobEquip: '工程机械', jobCargo: '货运·物流', jobFix: '设备·上门维修', jobClean: '清洁·现场施工', jobGeneral: '一般个体商户',
       jbEquip: '工程机械', jbCargo: '货运', jbFix: '设备维修', jbClean: '现场施工', jbGeneral: '营业账簿',
@@ -4123,8 +4302,8 @@
       shareShort: '{client} {ym} 交易明细单',
       shareText: '[交易明细单] {biz} → {client}\n期间：{period} · 作业 {n}件\n供应价额 {supply} / 增值税 {vat} / 合计 {total}\n已收金额 {paid} · 未收余额 {unpaid}\n入账账号：{bank}',
       filePrefix: '明细单',
-      planTitleTrial: '7天免费试用中', planTitleOver: '免费试用已结束',
-      planCopy: '免费体验7天——试用一周后再决定订阅。每天1,000韩元（每月30,000韩元），想继续使用请填写下方订阅申请表或通过邮件·KakaoTalk频道联系。',
+      planTitleTrial: '10天免费试用中', planTitleOver: '免费试用已结束',
+      planCopy: '免费体验10天——试用10天后再决定订阅。推荐朋友可再延长10天（限1次）。5人以下每月3万韩元，6人以上每多1人加1万韩元（6人每月4万韩元）。想继续使用请填写下方订阅申请表或通过邮件·KakaoTalk频道联系。',
       planEndTrial: '试用结束：{d} · 剩余 {n} 天', planEndOver: '试用结束将显示锁屏。请通过订阅申请·咨询联系我们获取PIN。',
       openSub: '订阅申请 · 咨询', noteSaved: '输入的作业日志·收款·支出账簿会保存在这个迷你应用中。', lockPreview: '预览锁屏（测试）', lockSubBtn: '填写订阅申请表',
       subTitle: '订阅申请 · 咨询', subBiz: '商号', subContact: '联系电话', subPayer: '汇款人姓名', subMsgL: '咨询内容（可选）',
@@ -4292,10 +4471,10 @@
     },
     ja: {
       badge: '建設機械', appTitle: 'わが社ダッシュボード ミニ', langLabel: '言語', unit: 'ウォン', jobLabel: '業種',
-      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大5名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数のご案内', staffMaxMsg: 'このミニアプリは5名まで対応しています。6名以上の会社は企業向けアプリをご利用ください！', staffMaxCompany: '企業向けアプリは5名以上の会社・部署業務までの別商品です。準備ができたらこのアプリでご案内します。', staffMaxInfoBtn: '企業向けアプリのご案内', staffMaxOk: '確認（5名を維持）', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業', homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・7日無料後 1日1,000ウォン', backHome: 'ボード', setTitle: '設定',
+      homeTag: '売上・入金・支出をひと目で', homeBoss: '会社構造', homeStaffL: '社員数', homeStaffN: '{n}名', homeStaffAria: '社員数・名前入力を開く — 社員数 {n}名', homeJobL: '業種:', homeJobAria: '業種選択を開く — 現在 {v}', staffSheetTitle: '社員数・名前入力', staffCntL: '社員数', staffCntMax: '最大30名', staffCntDec: '社員数を減らす', staffCntInc: '社員数を増やす', staffNameL: '{n}番目の社員名', staffNamePh: '名前（例：○○○）', staffSheetHint: '人数を決めるとその数だけ名前欄が出ます。保存すると収入表・支出表・個人別売上表の担当列がこの名前を自動で追いかけます。1名なら会社合算が自動適用。', staffErrName: '社員名をすべて入力してください。', staffErrDup: '同じ名前が2回あります。', staffSaved: '社員{n}名を保存 — 収入表・支出表・個人別売上表に反映しました', staffMaxTitle: '社員数の料金案内', staffMaxMsg: '5名以下：月3万ウォン · 6名以上：5名を超えた分1名ごとに+1万ウォン（6名 4万ウォン · 7名 5万ウォン）', staffMaxCompany: '6名以上もこのアプリひとつでそのまま使えます。社員数は30名まで追加・保存できます。', staffMaxInfoBtn: '料金案内', staffMaxOk: '確認', staffColsAutoHint: '担当列はホーム[社員数 N名]で入力した社員名を自動で反映します', staffColsCompanyHint: '会社合算 — 担当列なしで合計のみ表示 · 2名以上に増やすと担当列が自動で表示されます', jobTypeSheetTitle: '業種を選択', jobTypeCustomL: '直接入力', jobTypeCustomPh: '直接入力（例：消防設備）', jobTypeHint: '選んだ業種はホーム[業種]ボタンにすぐ反映され、次に開いても保持されます。', jobTypeSaved: '業種 · {v} — ホームボタンに反映しました', jobTypeEmpty: '業種を選ぶか直接入力してください。', ctEquip: '建設機械', ctCargo: '一般貨物', ctDump: 'ダンプ', ctMixer: 'レミコン', ctFree: 'フリーランス', ctWarehouse: '倉庫業', ctFood: '食品卸売業', homeDistAria: '会社の配分方式', homeDistCompany: '会社合算', homeDistPersonal: '個人別', homeDistEqual: '均等割り', homeNet: '純利益 {v}', homeFoot: 'カードをタップで開きます・10日間無料・友だち紹介で10日延長・5名以下 月3万ウォン・1名増ごとに+1万ウォン', backHome: 'ボード', setTitle: '設定',
       tileWorkVal: '{n}件・売上 {v}', tileUnpaidVal: '未収 {v}', tileExpenseVal: '経費 {v}', tileStmtVal: '保存 {n}件・PDF/文字',
       tileWorkCap: '一行入力・売上確認', tileCollectCap: '取引先別の未収・入金チェック', tileExpenseCap: '燃料・修理・食事代', tileStmtCap: 'PDF・文字用画像を共有',
-      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種5種・ドライバー/取引先追加・4言語・7日無料後 月3万ウォン',
+      tileSettings: '業種・ドライバー・取引先・購読設定', tileSettingsCap: '業種5種・ドライバー/取引先追加・4言語・10日間無料・友だち紹介で10日延長',
       setJobTitle: '業種を選択', setJobSub: '品目・単位・支出項目が業種に合わせて変わります。（5種）', setTeamTitle: 'ドライバー・取引先', setTeamSub: '追加すると作業日誌や入金ですぐ選べます。', setDriversL: 'ドライバー', setClientsL: '取引先',
       jobEquip: '建設機械', jobCargo: '運送・貨物', jobFix: '設備・出張修理', jobClean: '清掃・現場施工', jobGeneral: '一般個人事業者',
       jbEquip: '建設機械', jbCargo: '運送', jbFix: '設備修理', jbClean: '現場施工', jbGeneral: '事業帳簿',
@@ -4392,8 +4571,8 @@
       shareShort: '{client} 様 {ym} 取引明細書です',
       shareText: '[取引明細書] {biz} → {client}\n期間：{period}・作業 {n}件\n供給価額 {supply} / 付加価値税 {vat} / 合計 {total}\n入金済額 {paid}・未収残高 {unpaid}\n入金口座：{bank}',
       filePrefix: '明細書',
-      planTitleTrial: '7日間無料トライアル中', planTitleOver: '無料トライアルが終了しました',
-      planCopy: '7日間無料配布 — 1週間お試しのうえ、ご購読をご検討ください。1日1,000ウォン（月30,000ウォン）。継続して使う方は下の申込フォームかメール・KakaoTalkチャンネルからご連絡ください。',
+      planTitleTrial: '10日間無料トライアル中', planTitleOver: '無料トライアルが終了しました',
+      planCopy: '10日間無料トライアル — 10日間お試しのうえ、ご購読をご検討ください。友だちを紹介するとさらに10日延長（1回限り）。5名以下 月3万ウォン、6名以上は1名増えるごとに+1万ウォン（6名 月4万ウォン）。継続して使う方は下の申込フォームかメール・KakaoTalkチャンネルからご連絡ください。',
       planEndTrial: 'トライアル終了：{d} · 残り {n}日', planEndOver: 'トライアルが終わるとロック画面が表示されます。申込・お問い合わせからご連絡いただければPINをお渡しします。',
       openSub: '申込・お問い合わせ', noteSaved: '入力した作業日報・入金・支出の帳簿はこのミニアプリに保存されます。', lockPreview: 'ロック画面プレビュー（テスト）', lockSubBtn: '申込書を記入',
       subTitle: '申込・お問い合わせ', subBiz: '商号', subContact: '連絡先', subPayer: '入金者名', subMsgL: 'お問い合わせ内容（任意）',
@@ -4560,6 +4739,208 @@
       vaultMailFallback: 'メールアプリを開き文をコピーしました — ファイルは [共有] で添付してください', vaultMailFallbackNoCopy: 'メールアプリを開きました — ファイルは [共有] で添付してください'
     }
   };
+
+  /* ============================================================
+     2027-01-02: 👥 사원관리 표 · 사원 세부정보(주민등록번호 가림 · 4자리 비밀번호) · 🎁 친구 소개 10일 연장 (4개국어)
+     ============================================================ */
+  (function () {
+    var X = {
+      ko: {
+        stfMgrOpen: '사원관리 표',
+        stmTitle: '사원관리 표', stmCount: '{n}명', stmColDept: '부서', stmColRank: '직급', stmColName: '이름',
+        stmPhDept: '부서', stmPhRank: '직급',
+        stmHint: '부서·직급은 적으면 바로 저장돼요 · 이름을 누르면 4자리 비밀번호를 거쳐 세부정보를 봅니다 · ✏️로 이름을 고칠 수 있어요',
+        stmOpenAria: '{name} 세부정보 보기 (비밀번호 필요)', stmEditNameAria: '이름 고치기 — {name}',
+        stmSaved: '사원관리 표를 저장했어요', stmNameSaved: '이름을 {name}(으)로 바꿨어요',
+        spTitleSet: '비밀번호 설정', spTitleVerify: '비밀번호 확인', spTitleChange: '비밀번호 변경',
+        spNoteSet: '사원 세부정보를 열 때 쓸 4자리 비밀번호를 정해 주세요. 이 기기에만 저장돼요.',
+        spNoteVerify: '{name}님의 세부정보를 보려면 4자리 비밀번호를 넣어 주세요.',
+        spNoteChange: '지금 비밀번호를 넣고 새 4자리 비밀번호를 정해 주세요.',
+        spCurLbl: '지금 비밀번호', spNewLbl: '새 4자리 비밀번호', spVerifyLbl: '4자리 비밀번호', spCfmL: '한 번 더 입력', spUnlock: '열기',
+        spErrLen: '4자리 숫자를 넣어 주세요.', spErrWrong: '비밀번호가 맞지 않아요.', spErrCfm: '두 번 넣은 비밀번호가 달라요.',
+        spSetDone: '비밀번호를 정했어요', spChanged: '비밀번호를 바꿨어요', spLockBtn: '잠그기', sdLocked: '잠갔어요',
+        sdTitle: '사원 세부정보', sdPinChange: '비밀번호 변경',
+        sdLocalNote: '주민등록번호 같은 민감한 정보는 서버로 보내지 않고 이 기기(폰)에만 저장돼요.',
+        sdName: '성명', sdRrn: '주민등록번호', sdRrnAria1: '주민등록번호 앞 6자리', sdRrnAria2: '주민등록번호 뒤 7자리',
+        sdEyeShow: '보기', sdEyeHide: '숨기기', sdRrnNone: '아직 입력 전', sdRrnMaskNote: '뒤 7자리 가림', sdRrnShownNote: '전체 보기 중 · 8초 뒤 다시 가려져요',
+        sdGender: '성별', sdGenderM: '남', sdGenderF: '여', sdAge: '나이', sdHire: '입사일', sdTenure: '근속일수',
+        sdTenureNone: '입사일을 고르면 저절로 계산돼요', yrN: '{n}년', moN: '{n}개월', dayN: '{n}일',
+        sdPension: '국민연금 (월)', sdHealth: '건강보험료 (월)', sdSeverance: '퇴직금', sdWon: '원',
+        sdSevHint0: '1년 미만 근무면 법정 퇴직금은 없어요(회사 규정에 따라 다름). 받은 금액이 있으면 직접 적어 주세요.',
+        sdSevHint1: '법정 퇴직금 = 1일 평균임금 × 30일 × (근속일수 ÷ 365) — 지금 근속 {d}일이면 1일 평균임금의 약 {x}일치예요. 직접 적어 주세요.',
+        sdErrRrn1: '주민등록번호 앞 6자리를 넣어 주세요.', sdErrRrn2: '주민등록번호 뒤 7자리를 넣어 주세요.',
+        sdErrSave: '저장하지 못했어요 — 기기 저장 공간을 확인해 주세요.', sdSaved: '세부정보를 저장했어요',
+        planBonusOn: '친구 소개 연장 +{n}일 적용됨 · 지금 {left}일 남음',
+        refOpen: '친구 소개 코드 · +10일 연장', refTitle: '친구 소개 · 10일 연장',
+        refCopy: '이 앱을 친구에게 소개해 주세요. 아래 내 소개 코드를 친구에게 보내고, 친구가 준 코드를 넣으면 무료 체험이 10일 늘어나요 (1회 한정).',
+        refMineL: '내 소개 코드', refCopyBtn: '복사', refShare: '친구에게 소개 보내기',
+        refCodeL: '친구 소개 코드', refCodePh: '예: SP-7K3Q', refApply: '+10일 연장 적용',
+        refErrEmpty: '친구 소개 코드를 넣어 주세요.', refErrShort: '친구 소개 코드가 올바르지 않아요.', refErrSelf: '내 소개 코드는 넣을 수 없어요.',
+        refErrUsed: '친구 소개 10일 연장은 한 번만 받을 수 있어요.', refErrOver: '무료 체험이 이미 끝나 연장할 수 없어요. 구독 신청·문의로 연락 주세요.',
+        refOk: '10일 연장됐어요 · 이제 {left}일 남았어요',
+        refStateNow: '지금 무료 체험 {left}일 남음 · 친구 소개 코드를 넣으면 +10일',
+        refStateDone: '친구 소개 연장 +{n}일 적용됨 · 지금 {left}일 남음',
+        refCodeCopied: '내 소개 코드를 복사했어요', refCopyOk: '소개 문구를 복사했어요 — 친구에게 붙여넣어 보내세요', refCopyFail: '복사하지 못했어요 — 코드를 길게 눌러 복사해 주세요',
+        refShareMsg: '우리 회사 현황판 앱 써 보세요! 무료 10일이고, 내 소개 코드({code})를 넣으면 10일 더 늘어나요.'
+      },
+      en: {
+        stfMgrOpen: 'Staff register',
+        stmTitle: 'Staff register', stmCount: '{n} people', stmColDept: 'Dept', stmColRank: 'Position', stmColName: 'Name',
+        stmPhDept: 'Dept', stmPhRank: 'Rank',
+        stmHint: 'Dept and position save as you type · Tap a name to enter the 4-digit passcode and see details · Use ✏️ to edit a name',
+        stmOpenAria: 'View details of {name} (passcode required)', stmEditNameAria: 'Edit name — {name}',
+        stmSaved: 'Staff register saved', stmNameSaved: 'Name changed to {name}',
+        spTitleSet: 'Set passcode', spTitleVerify: 'Enter passcode', spTitleChange: 'Change passcode',
+        spNoteSet: 'Choose a 4-digit passcode for opening staff details. It is stored only on this device.',
+        spNoteVerify: 'Enter the 4-digit passcode to see the details of {name}.',
+        spNoteChange: 'Enter your current passcode and choose a new 4-digit one.',
+        spCurLbl: 'Current passcode', spNewLbl: 'New 4-digit passcode', spVerifyLbl: '4-digit passcode', spCfmL: 'Enter it again', spUnlock: 'Open',
+        spErrLen: 'Enter 4 digits.', spErrWrong: 'That passcode is not correct.', spErrCfm: 'The two passcodes do not match.',
+        spSetDone: 'Passcode set', spChanged: 'Passcode changed', spLockBtn: 'Lock', sdLocked: 'Locked',
+        sdTitle: 'Staff details', sdPinChange: 'Change passcode',
+        sdLocalNote: 'Sensitive data such as the national ID number is never sent to a server — it stays on this device only.',
+        sdName: 'Name', sdRrn: 'National ID number', sdRrnAria1: 'First 6 digits', sdRrnAria2: 'Last 7 digits',
+        sdEyeShow: 'Show', sdEyeHide: 'Hide', sdRrnNone: 'Not entered yet', sdRrnMaskNote: 'last 7 digits hidden', sdRrnShownNote: 'Showing all · hides again in 8 seconds',
+        sdGender: 'Gender', sdGenderM: 'Male', sdGenderF: 'Female', sdAge: 'Age', sdHire: 'Hire date', sdTenure: 'Years of service',
+        sdTenureNone: 'Pick a hire date to calculate', yrN: '{n} yr', moN: '{n} mo', dayN: '{n} days',
+        sdPension: 'National pension (monthly)', sdHealth: 'Health insurance (monthly)', sdSeverance: 'Severance pay', sdWon: 'KRW',
+        sdSevHint0: 'Under one year there is no statutory severance pay (depends on company rules). Enter any amount received.',
+        sdSevHint1: 'Statutory severance = daily average wage × 30 days × (days served ÷ 365) — at {d} days served it is about {x} days of the daily average wage. Enter it yourself.',
+        sdErrRrn1: 'Enter the first 6 digits of the ID number.', sdErrRrn2: 'Enter the last 7 digits of the ID number.',
+        sdErrSave: 'Could not save — check the device storage.', sdSaved: 'Details saved',
+        planBonusOn: 'Friend referral +{n} days applied · {left} days left',
+        refOpen: 'Referral code · +10 days', refTitle: 'Refer a friend · +10 days',
+        refCopy: 'Tell a friend about this app. Send your code below, and enter the code your friend gives you to add 10 days to your free trial (once only).',
+        refMineL: 'My referral code', refCopyBtn: 'Copy', refShare: 'Send to a friend',
+        refCodeL: 'Friend\'s referral code', refCodePh: 'e.g. SP-7K3Q', refApply: '+10 days apply',
+        refErrEmpty: 'Enter your friend\'s referral code.', refErrShort: 'That referral code is not valid.', refErrSelf: 'You cannot enter your own code.',
+        refErrUsed: 'The 10-day referral bonus can be used only once.', refErrOver: 'Your free trial has already ended. Contact us through the subscription form.',
+        refOk: '10 days added · {left} days left now',
+        refStateNow: '{left} days of free trial left · add a friend\'s code for +10 days',
+        refStateDone: 'Referral +{n} days applied · {left} days left',
+        refCodeCopied: 'Your referral code was copied', refCopyOk: 'Intro text copied — paste it to your friend', refCopyFail: 'Could not copy — press and hold the code to copy it',
+        refShareMsg: 'Try our company board app! It is free for 10 days, and my referral code ({code}) adds 10 more days.'
+      },
+      zh: {
+        stfMgrOpen: '员工管理表',
+        stmTitle: '员工管理表', stmCount: '{n}名', stmColDept: '部门', stmColRank: '职位', stmColName: '姓名',
+        stmPhDept: '部门', stmPhRank: '职位',
+        stmHint: '部门·职位输入后立即保存 · 点姓名需输入4位密码查看详细信息 · 用✏️可修改姓名',
+        stmOpenAria: '查看{name}的详细信息（需要密码）', stmEditNameAria: '修改姓名 — {name}',
+        stmSaved: '员工管理表已保存', stmNameSaved: '姓名已改为{name}',
+        spTitleSet: '设置密码', spTitleVerify: '输入密码', spTitleChange: '修改密码',
+        spNoteSet: '请设置打开员工详细信息时使用的4位密码。只保存在本机。',
+        spNoteVerify: '请输入4位密码以查看{name}的详细信息。',
+        spNoteChange: '请输入当前密码，并设置新的4位密码。',
+        spCurLbl: '当前密码', spNewLbl: '新的4位密码', spVerifyLbl: '4位密码', spCfmL: '再输入一次', spUnlock: '打开',
+        spErrLen: '请输入4位数字。', spErrWrong: '密码不正确。', spErrCfm: '两次输入的密码不一致。',
+        spSetDone: '已设置密码', spChanged: '已修改密码', spLockBtn: '锁定', sdLocked: '已锁定',
+        sdTitle: '员工详细信息', sdPinChange: '修改密码',
+        sdLocalNote: '身份证号等敏感信息不会发送到服务器，只保存在本机（手机）上。',
+        sdName: '姓名', sdRrn: '居民登录号', sdRrnAria1: '前6位', sdRrnAria2: '后7位',
+        sdEyeShow: '查看', sdEyeHide: '隐藏', sdRrnNone: '尚未输入', sdRrnMaskNote: '后7位已隐藏', sdRrnShownNote: '正在查看全部 · 8秒后重新隐藏',
+        sdGender: '性别', sdGenderM: '男', sdGenderF: '女', sdAge: '年龄', sdHire: '入职日', sdTenure: '工龄',
+        sdTenureNone: '选择入职日后自动计算', yrN: '{n}年', moN: '{n}个月', dayN: '{n}天',
+        sdPension: '国民年金（月）', sdHealth: '健康保险费（月）', sdSeverance: '退职金', sdWon: '韩元',
+        sdSevHint0: '未满1年没有法定退职金（视公司规定而定）。如有收到的金额请直接填写。',
+        sdSevHint1: '法定退职金 = 日平均工资 × 30天 × (工龄天数 ÷ 365) — 现在工龄 {d}天，约为日平均工资的 {x} 天。请直接填写。',
+        sdErrRrn1: '请输入居民登录号前6位。', sdErrRrn2: '请输入居民登录号后7位。',
+        sdErrSave: '保存失败 — 请检查设备存储空间。', sdSaved: '已保存详细信息',
+        planBonusOn: '朋友推荐延长 +{n}天已应用 · 现剩 {left}天',
+        refOpen: '朋友推荐码 · +10天', refTitle: '推荐朋友 · 延长10天',
+        refCopy: '把这个应用介绍给朋友吧。把下面的我的推荐码发给朋友，再输入朋友给的推荐码，免费试用就延长10天（限1次）。',
+        refMineL: '我的推荐码', refCopyBtn: '复制', refShare: '发给朋友',
+        refCodeL: '朋友推荐码', refCodePh: '例：SP-7K3Q', refApply: '+10天 延长应用',
+        refErrEmpty: '请输入朋友推荐码。', refErrShort: '推荐码不正确。', refErrSelf: '不能输入自己的推荐码。',
+        refErrUsed: '朋友推荐10天延长只能领取一次。', refErrOver: '免费试用已结束，无法延长。请通过订阅申请·咨询联系我们。',
+        refOk: '已延长10天 · 现剩 {left}天',
+        refStateNow: '现在免费试用剩 {left}天 · 输入朋友推荐码 +10天',
+        refStateDone: '朋友推荐延长 +{n}天已应用 · 现剩 {left}天',
+        refCodeCopied: '已复制我的推荐码', refCopyOk: '已复制介绍文字 — 粘贴发给朋友吧', refCopyFail: '复制失败 — 请长按代码复制',
+        refShareMsg: '试试我们的公司看板应用！免费10天，输入我的推荐码({code})再延长10天。'
+      },
+      ja: {
+        stfMgrOpen: '社員管理表',
+        stmTitle: '社員管理表', stmCount: '{n}名', stmColDept: '部署', stmColRank: '役職', stmColName: '氏名',
+        stmPhDept: '部署', stmPhRank: '役職',
+        stmHint: '部署・役職は入力するとすぐ保存 · 氏名を押すと4桁のパスワードを経て詳細を表示 · ✏️で氏名を修正',
+        stmOpenAria: '{name}の詳細を見る（パスワードが必要）', stmEditNameAria: '氏名を修正 — {name}',
+        stmSaved: '社員管理表を保存しました', stmNameSaved: '氏名を{name}に変更しました',
+        spTitleSet: 'パスワード設定', spTitleVerify: 'パスワード確認', spTitleChange: 'パスワード変更',
+        spNoteSet: '社員詳細を開くときに使う4桁のパスワードを決めてください。この端末にだけ保存されます。',
+        spNoteVerify: '{name}さんの詳細を見るには4桁のパスワードを入力してください。',
+        spNoteChange: '今のパスワードを入力し、新しい4桁のパスワードを決めてください。',
+        spCurLbl: '今のパスワード', spNewLbl: '新しい4桁のパスワード', spVerifyLbl: '4桁のパスワード', spCfmL: 'もう一度入力', spUnlock: '開く',
+        spErrLen: '4桁の数字を入力してください。', spErrWrong: 'パスワードが一致しません。', spErrCfm: '2回入力したパスワードが違います。',
+        spSetDone: 'パスワードを設定しました', spChanged: 'パスワードを変更しました', spLockBtn: 'ロック', sdLocked: 'ロックしました',
+        sdTitle: '社員詳細', sdPinChange: 'パスワード変更',
+        sdLocalNote: '住民登録番号などの機密情報はサーバーに送らず、この端末（スマホ）にだけ保存されます。',
+        sdName: '氏名', sdRrn: '住民登録番号', sdRrnAria1: '前6桁', sdRrnAria2: '後ろ7桁',
+        sdEyeShow: '表示', sdEyeHide: '隠す', sdRrnNone: 'まだ未入力', sdRrnMaskNote: '後ろ7桁は非表示', sdRrnShownNote: '全体表示中 · 8秒後に再び隠れます',
+        sdGender: '性別', sdGenderM: '男', sdGenderF: '女', sdAge: '年齢', sdHire: '入社日', sdTenure: '勤続日数',
+        sdTenureNone: '入社日を選ぶと自動で計算', yrN: '{n}年', moN: '{n}ヶ月', dayN: '{n}日',
+        sdPension: '国民年金（月）', sdHealth: '健康保険料（月）', sdSeverance: '退職金', sdWon: 'ウォン',
+        sdSevHint0: '1年未満は法定退職金はありません（会社の規定による）。受け取った金額があれば入力してください。',
+        sdSevHint1: '法定退職金 = 1日の平均賃金 × 30日 × (勤続日数 ÷ 365) — 現在の勤続{d}日なら1日の平均賃金の約{x}日分です。直接入力してください。',
+        sdErrRrn1: '住民登録番号の前6桁を入力してください。', sdErrRrn2: '住民登録番号の後ろ7桁を入力してください。',
+        sdErrSave: '保存できませんでした — 端末の保存容量を確認してください。', sdSaved: '詳細を保存しました',
+        planBonusOn: '友だち紹介延長 +{n}日 適用済み · 残り{left}日',
+        refOpen: '友だち紹介コード · +10日延長', refTitle: '友だち紹介 · 10日延長',
+        refCopy: 'このアプリを友だちに紹介してください。下の自分の紹介コードを友だちに送り、友だちがくれたコードを入力すると無料トライアルが10日延びます（1回限り）。',
+        refMineL: '自分の紹介コード', refCopyBtn: 'コピー', refShare: '友だちに紹介を送る',
+        refCodeL: '友だちの紹介コード', refCodePh: '例：SP-7K3Q', refApply: '+10日延長を適用',
+        refErrEmpty: '友だちの紹介コードを入力してください。', refErrShort: '紹介コードが正しくありません。', refErrSelf: '自分の紹介コードは入力できません。',
+        refErrUsed: '友だち紹介の10日延長は1回だけ受けられます。', refErrOver: '無料トライアルはすでに終了しているため延長できません。申込・お問い合わせからご連絡ください。',
+        refOk: '10日延長しました · 残り{left}日',
+        refStateNow: '無料トライアル残り{left}日 · 友だちの紹介コードで+10日',
+        refStateDone: '友だち紹介延長 +{n}日 適用済み · 残り{left}日',
+        refCodeCopied: '自分の紹介コードをコピーしました', refCopyOk: '紹介文をコピーしました — 友だちに貼り付けて送ってください', refCopyFail: 'コピーできませんでした — コードを長押ししてコピーしてください',
+        refShareMsg: 'うちの会社ボードアプリを使ってみて！無料10日間、私の紹介コード({code})を入れると10日延びます。'
+      }
+    };
+    Object.keys(X).forEach(function (lg) {
+      if (!I18N[lg]) return;
+      Object.keys(X[lg]).forEach(function (k) { I18N[lg][k] = X[lg][k]; });
+    });
+  })();
+
+  /* 2027-01-02(추가): 사원수 요금제 — 5인 이하 월 3만 원 · 추가 1인당 +1만 원 (6명 4만 원 · 7명 5만 원 …, 4개국어) */
+  (function () {
+    var X = {
+      ko: {
+        staffPlanLow: '요금제 · 5인 이하 월 3만 원 · 추가 1인당 +1만 원',
+        staffPlanHigh: '요금제 · {n}명 · 월 {v}',
+        staffPlanToast: '{n}명 · 월 {v} — 5인 초과 1인당 +1만 원이에요',
+        staffErrMax: '사원수는 최대 {n}명까지 넣을 수 있어요.',
+        staffPlanAria: '사원수 요금 안내 열기'
+      },
+      en: {
+        staffPlanLow: 'Plan · up to 5 staff ₩30,000/mo · +₩10,000 per extra person',
+        staffPlanHigh: 'Plan · {n} staff · {v}/mo',
+        staffPlanToast: '{n} staff · {v}/mo — ₩10,000 more per person over 5',
+        staffErrMax: 'You can add up to {n} staff.',
+        staffPlanAria: 'Open staff pricing guide'
+      },
+      zh: {
+        staffPlanLow: '资费 · 5人以下每月3万韩元 · 每多1人加1万韩元',
+        staffPlanHigh: '资费 · {n}人 · 每月{v}',
+        staffPlanToast: '{n}人 · 每月{v} — 超过5人后每多1人加1万韩元',
+        staffErrMax: '员工数最多可输入{n}名。',
+        staffPlanAria: '打开员工数资费说明'
+      },
+      ja: {
+        staffPlanLow: '料金 · 5名以下 月3万ウォン · 1名増えるごとに+1万ウォン',
+        staffPlanHigh: '料金 · {n}名 · 月{v}',
+        staffPlanToast: '{n}名 · 月{v} — 5名を超えると1名ごとに+1万ウォン',
+        staffErrMax: '社員数は最大{n}名まで入力できます。',
+        staffPlanAria: '社員数の料金案内を開く'
+      }
+    };
+    Object.keys(X).forEach(function (lg) {
+      if (!I18N[lg]) return;
+      Object.keys(X[lg]).forEach(function (k) { I18N[lg][k] = X[lg][k]; });
+    });
+  })();
   var LANG_KEY = 'fieldLedger:lang';
   var lang = 'ko';
   function t(k, vars) {
@@ -4578,13 +4959,13 @@
 
   /* ============================================================
      설정(APP_CONFIG) · 상태
-     - 무료 체험: 사용자가 처음 연 시각(localStorage.trialStartedAt)부터 정확히 7일 뒤 잠금
+     - 무료 체험: 사용자가 처음 연 시각(localStorage.trialStartedAt)부터 10일 뒤 잠금 (친구 소개 코드를 넣으면 trialBonusDays 만큼 더 — 1회 10일)
      - 잠금 PIN: 스토어 체험판은 체험용 PIN('0000')으로 열리는 안내용 잠금이다.
        자체 서버(PWA)·정기결제 연동 때는 서버가 확인한 구독 상태/PIN 으로 이 설정만 교체한다.
      - OCR_MODE: 'demo' = 백엔드의 체험용 샘플 판독 · 'server' = 자체 서버 AI 판독
      ============================================================ */
   var APP_CONFIG = {
-    TRIAL_DAYS: 7,
+    TRIAL_DAYS: 10,   /* 2027-01-02: 10일 무료 + 친구 소개 시 10일 연장(trialBonusDays) */
     DEMO_PIN: '0000',
     OCR_MODE: 'server',
     OCR_STATIC: false,   /* 2027-01-01: 실제 손글씨 OCR 만 쓴다 — 가짜 샘플 fallback 끔(실패하면 솔직하게 오류 표시) */
@@ -8991,8 +9372,13 @@
 
   function renderPlan() {
     var over = isTrialOver();
+    var bonus = trialBonusDays();
     $('#planTitle').textContent = over ? t('planTitleOver') : t('planTitleTrial');
     $('#planEnd').textContent = over ? t('planEndOver') : t('planEndTrial', { d: fmtTrialDate(trialEndsAt()), n: trialDaysLeft() });
+    var pb = $('#planBonus');
+    if (pb) { pb.hidden = bonus <= 0; if (bonus > 0) pb.textContent = t('planBonusOn', { n: bonus, left: trialDaysLeft() }); }
+    var rs = $('#refState');
+    if (rs && !$('#sheetReferral').hidden) paintReferralSheet();
   }
 
   /* ============================================================
@@ -11928,7 +12314,16 @@
   }
   /* 2027-01-02: 지금 실제로 적용되는 분배구조 — 사원수 1명(또는 0명)이면 언제나 회사통합 */
   function effDistMode() { return staffDistSingle() ? 'company' : incDistCur(); }
-  var STAFF_MAX = 5;   /* 이 미니 앱은 사원 5명까지 — 6명째를 넣으려 하면 저장하지 않고 기업용 앱 안내를 띄운다 */
+  var STAFF_MAX = 30;   /* 2027-01-02: 6명 이상 제한 해제 — 30명까지 그대로 추가·저장 (5인 이하 월 3만 원 · 추가 1인당 +1만 원) */
+  var STAFF_PLAN_CUT = 5;   /* 1~5명 월 3만 원 · 5인 초과 1인당 +1만 원 (6명 4만 원 · 7명 5만 원) */
+  function staffMonthlyFee(n) { n = num(n) || 0; return 30000 + Math.max(0, n - STAFF_PLAN_CUT) * 10000; }
+  function staffFeeLabel(n) {
+    var amt = staffMonthlyFee(n), man = (amt % 10000 === 0);
+    if (lang === 'en') return '₩' + fmt(amt);
+    if (lang === 'zh') return man ? (amt / 10000) + '万韩元' : fmt(amt) + '韩元';
+    if (lang === 'ja') return man ? (amt / 10000) + '万ウォン' : fmt(amt) + 'ウォン';
+    return man ? (amt / 10000) + '만 원' : fmt(amt) + '원';
+  }
 
   /* ============================================================
      2027-01-02: 수입표 · 지출표 '사람 열'을 사원 명단(S.drivers)과 1:1 자동 동기화
@@ -12011,7 +12406,7 @@
      2027-01-02: 홈 [사원수  N명] → 사원수 · 이름 입력 시트 (최대 5명)
      - − / ＋ 로 사원수를 정하면 그 수만큼 이름 칸이 생긴다 → [저장] 하면 S.drivers 에 반영
      - 수입표 · 지출표 · 개인별매출표의 사람 열이 이 이름으로 바로 바뀐다 (1명이면 회사통합 자동)
-     - 5명에서 한 번 더 올리거나 6명 이상을 저장하려 하면 저장하지 않고 기업용 앱 안내를 띄운다
+     - 6명 이상도 그대로 추가·저장 (5인 이하 월 3만 원 · 추가 1인당 +1만 원 요금제 — 6명째에 안내 배지·토스트)
      ============================================================ */
   var staffDraft = null;
   function openStaffSheet() {
@@ -12040,12 +12435,20 @@
       })(i);
     }
     var minus = $('#stfMinus'); if (minus) minus.disabled = staffDraft.count <= 1;
+    var mgrB = $('#stfMgrBtn'); if (mgrB) mgrB.hidden = drivers.length < 2;   /* 2027-01-02: 사원수가 2명 이상일 때만 사원관리 표 단추를 보여 준다 */
+    var pl = $('#stfPlan');
+    if (pl) {
+      var hi = staffDraft.count > STAFF_PLAN_CUT;
+      pl.textContent = hi ? t('staffPlanHigh', { n: staffDraft.count, v: staffFeeLabel(staffDraft.count) }) : t('staffPlanLow');
+      pl.classList.toggle('is-high', hi);
+    }
   }
   function staffCountPlus() {
     if (!staffDraft) return;
-    if (staffDraft.count >= STAFF_MAX) { openStaffMaxSheet(); return; }   /* 6명째 → 저장하지 않고 안내 */
+    if (staffDraft.count >= STAFF_MAX) { toast(t('staffErrMax', { n: STAFF_MAX })); return; }   /* 30명까지만 */
     staffDraft.count += 1;
     paintStaffSheet();
+    if (staffDraft.count === STAFF_PLAN_CUT + 1) toast(t('staffPlanToast', { n: staffDraft.count, v: staffFeeLabel(staffDraft.count) }));   /* 2027-01-02: 6명째 — 부드럽게 요금제 안내 */
     var ins = document.querySelectorAll('#stfNames .staff-name-in');
     if (ins.length) {
       var last = ins[ins.length - 1];
@@ -12061,15 +12464,14 @@
   function openStaffMaxSheet() {
     var el = $('#sheetStaffMax');
     if (!el) return;
-    var info = $('#stfMaxCompany'); if (info) info.hidden = true;
-    openSheet(el);
+    openSheet(el);   /* 2027-01-02: 사원수 요금 안내 시트 (5인 이하 월 3만 원 · 추가 1인당 +1만 원) */
   }
   function closeStaffMaxSheet() { var el = $('#sheetStaffMax'); if (el && !el.hidden) closeSheet(el); }
   function saveStaffSheet() {
     if (!staffDraft) return;
     var err = $('#stfErr');
     var n = staffDraft.count;
-    if (n > STAFF_MAX) { openStaffMaxSheet(); return; }   /* 6명 이상은 저장하지 않는다 */
+    if (n > STAFF_MAX) { toast(t('staffErrMax', { n: STAFF_MAX })); return; }   /* 30명까지만 */
     var list = [], seen = {};
     for (var i = 0; i < n; i++) {
       var ent = staffDraft.names[i] || { id: null, name: '' };
@@ -12111,6 +12513,373 @@
     syncStaffDist();
     render();
     toast(t('staffSaved', { n: list.length }));
+  }
+
+  /* ============================================================
+     2027-01-02: 👥 사원관리 표 (사원수가 2명 이상일 때만) · 4자리 비밀번호 잠금 · 세부정보
+     - 목록: 부서 | 직급 | 이름 3열 — 부서·직급은 적으면 바로 저장(fieldLedger:staffMeta:<사원id>)
+     - 이름을 누르면 4자리 비밀번호(fieldLedger:staffPin)를 거쳐 세부정보를 연다 (처음엔 비밀번호 설정)
+     - 세부정보: 성명 · 주민등록번호(가림) · 성별 · 나이 · 입사일 · 근속일수(자동) · 국민연금 · 건강보험료 · 퇴직금
+       → fieldLedger:staffDetails:<사원id> (서버로 보내지 않고 이 기기 localStorage 에만 저장)
+     ============================================================ */
+  var K_STAFF_PIN = PFX + 'staffPin';
+  function kStaffMeta(id) { return PFX + 'staffMeta:' + id; }
+  function kStaffDetail(id) { return PFX + 'staffDetails:' + id; }
+  function staffJson(key, def) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? def : v; } catch (e) { return def; } }
+  function staffPinGet() { var v = ''; try { v = String(localStorage.getItem(K_STAFF_PIN) || ''); } catch (e) {} return /^\d{4}$/.test(v) ? v : ''; }
+  function staffPinPut(p) { try { localStorage.setItem(K_STAFF_PIN, p); } catch (e) {} }
+  function staffMetaGet(id) { var m = staffJson(kStaffMeta(id), {}) || {}; return { dept: String(m.dept || ''), rank: String(m.rank || '') }; }
+  function staffMetaPut(id, m) { safeSetItem(kStaffMeta(id), JSON.stringify({ dept: String(m.dept || ''), rank: String(m.rank || '') })); }
+  function staffDetailGet(id) { return staffJson(kStaffDetail(id), null); }
+  function staffDetailPut(id, o) { return safeSetItem(kStaffDetail(id), JSON.stringify(o)); }
+  function staffMgrDrivers() { return drivers.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
+  var stmEditNameId = '';
+
+  function openStaffMgrSheet() {
+    if (drivers.length < 2) return;   /* 사원수가 2명 이상일 때만 */
+    var er = $('#stmErr'); if (er) er.hidden = true;
+    stmEditNameId = '';
+    paintStaffMgrSheet();
+    if (!$('#sheetStaff').hidden) swapSheet($('#sheetStaff'), $('#sheetStaffMgr'));   /* 사원수 시트 자리를 사원관리 표로 바꿔 연다 */
+    else openSheet($('#sheetStaffMgr'));
+  }
+  function closeStaffMgrSheet() { stmEditNameId = ''; var sh = $('#sheetStaffMgr'); if (sh && !sh.hidden) closeSheet(sh); }
+  function stmFail(msg) { var er = $('#stmErr'); if (er) { er.textContent = msg; er.hidden = false; } }
+
+  function paintStaffMgrSheet() {
+    var body = $('#stmBody');
+    if (!body) return;
+    var ds = staffMgrDrivers();
+    var cnt = $('#stmCount'); if (cnt) cnt.textContent = t('stmCount', { n: ds.length });
+    body.textContent = '';
+    ds.forEach(function (d) {
+      var meta = staffMetaGet(d.id);
+      var tr = document.createElement('tr');
+      ['dept', 'rank'].forEach(function (f) {
+        var td = document.createElement('td');
+        var inp = h('input', { type: 'text', class: 'stfm-in', 'data-field': f, 'data-id': d.id, value: meta[f], maxlength: '16', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': (f === 'dept' ? t('stmColDept') : t('stmColRank')) + ' — ' + d.name, placeholder: f === 'dept' ? t('stmPhDept') : t('stmPhRank') });
+        inp.addEventListener('change', function () {
+          var m = staffMetaGet(d.id); m[f] = inp.value.trim(); staffMetaPut(d.id, m);
+          meta[f] = m[f];
+        });
+        inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } });
+        td.appendChild(inp);
+        tr.appendChild(td);
+      });
+      var tdN = document.createElement('td');
+      if (stmEditNameId === d.id) {
+        var inN = h('input', { type: 'text', class: 'stfm-in', 'data-field': 'name', 'data-id': d.id, value: d.name, maxlength: '20', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': t('stmColName') });
+        inN.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); commitStaffName(d.id, inN.value); }
+          else if (ev.key === 'Escape') { ev.stopPropagation(); stmEditNameId = ''; paintStaffMgrSheet(); }
+        });
+        inN.addEventListener('blur', function () { if (stmEditNameId === d.id) commitStaffName(d.id, inN.value); });
+        tdN.appendChild(inN);
+        tr.appendChild(tdN);
+        body.appendChild(tr);
+        setTimeout(function () { try { inN.focus(); inN.select(); } catch (e) {} }, 30);
+        return;
+      }
+      var cell = h('div', { class: 'stfm-name-cell' });
+      var btn = h('button', { type: 'button', class: 'stfm-name-btn', 'data-stm-open': d.id, 'aria-label': t('stmOpenAria', { name: d.name }) }, d.name);
+      btn.addEventListener('click', function () { staffMgrOpenDetail(d.id); });
+      var ed = h('button', { type: 'button', class: 'stfm-edit-btn', 'data-stm-edit': d.id, 'aria-label': t('stmEditNameAria', { name: d.name }) }, icon('pencil'));
+      ed.addEventListener('click', function () { stmEditNameId = d.id; paintStaffMgrSheet(); });
+      cell.appendChild(btn); cell.appendChild(ed);
+      tdN.appendChild(cell);
+      tr.appendChild(tdN);
+      body.appendChild(tr);
+    });
+  }
+  function commitStaffName(id, raw) {
+    var nm = String(raw || '').trim();
+    var d = driverOf(id);
+    stmEditNameId = '';
+    if (!d) { paintStaffMgrSheet(); return; }
+    if (!nm) { stmFail(t('staffErrName')); paintStaffMgrSheet(); return; }
+    var dup = drivers.some(function (x) { return x.id !== id && String(x.name || '').trim().toLowerCase() === nm.toLowerCase(); });
+    if (dup) { stmFail(t('staffErrDup')); paintStaffMgrSheet(); return; }
+    var er = $('#stmErr'); if (er) er.hidden = true;
+    if (nm !== d.name) {
+      d.name = nm;
+      writeDriver(d);
+      try { syncStaffDist(); } catch (e1) {}
+      try { render(); } catch (e2) {}
+      try { if (!$('#sheetStaff').hidden && staffDraft) paintStaffSheet(); } catch (e3) {}
+      toast(t('stmNameSaved', { name: nm }));
+    }
+    paintStaffMgrSheet();
+  }
+  function saveStaffMgrSheet() {
+    if (stmEditNameId) {
+      var inN = document.querySelector('#stmBody .stfm-in[data-field="name"]');
+      if (inN) commitStaffName(stmEditNameId, inN.value);
+    }
+    $$('#stmBody .stfm-in[data-field]').forEach(function (inp) {
+      var f = inp.getAttribute('data-field');
+      if (f !== 'dept' && f !== 'rank') return;
+      var id = inp.getAttribute('data-id');
+      var m = staffMetaGet(id); m[f] = inp.value.trim(); staffMetaPut(id, m);
+    });
+    paintStaffMgrSheet();
+    toast(t('stmSaved'));
+  }
+
+  /* --- 4자리 비밀번호 (설정 · 확인 · 변경) --- */
+  var staffPinCtx = null;   /* { mode:'set'|'verify'|'change', driverId } */
+  function staffMgrOpenDetail(id) {
+    if (!driverOf(id)) return;
+    openStaffPinSheet(staffPinGet() ? 'verify' : 'set', id);
+  }
+  function openStaffPinSheet(mode, id) {
+    var d = driverOf(id);
+    if (!d) return;
+    staffPinCtx = { mode: mode, driverId: id };
+    $('#spTitle').textContent = mode === 'set' ? t('spTitleSet') : mode === 'change' ? t('spTitleChange') : t('spTitleVerify');
+    $('#spNote').textContent = mode === 'set' ? t('spNoteSet') : mode === 'change' ? t('spNoteChange') : t('spNoteVerify', { name: d.name || '' });
+    $('#spCurWrap').hidden = (mode !== 'change');
+    $('#spCfmWrap').hidden = (mode === 'verify');
+    $('#spNewLbl').textContent = mode === 'verify' ? t('spVerifyLbl') : t('spNewLbl');
+    $('#spCur').value = ''; $('#spNew').value = ''; $('#spCfm').value = '';
+    $('#spErr').hidden = true;
+    $('#spSubmit').textContent = mode === 'verify' ? t('spUnlock') : t('btnSave');
+    openSheet($('#sheetStaffPin'));
+    setTimeout(function () { try { (mode === 'change' ? $('#spCur') : $('#spNew')).focus(); } catch (e) {} }, 40);
+  }
+  function closeStaffPinSheet() { staffPinCtx = null; var sh = $('#sheetStaffPin'); if (sh && !sh.hidden) closeSheet(sh); }
+  function submitStaffPin() {
+    if (!staffPinCtx) return;
+    var mode = staffPinCtx.mode, id = staffPinCtx.driverId;
+    var er = $('#spErr');
+    var cur = $('#spCur').value.replace(/\D/g, ''), nw = $('#spNew').value.replace(/\D/g, ''), cfm = $('#spCfm').value.replace(/\D/g, '');
+    function fail(msg, inp) { er.textContent = msg; er.hidden = false; try { inp.focus(); inp.select(); } catch (e) {} }
+    er.hidden = true;
+    if (mode === 'verify') {
+      if (nw.length !== 4) return fail(t('spErrLen'), $('#spNew'));
+      if (nw !== staffPinGet()) return fail(t('spErrWrong'), $('#spNew'));
+      $('#spNew').value = '';
+      staffPinCtx = null;
+      openStaffDetail(id, $('#sheetStaffPin'));
+      return;
+    }
+    if (mode === 'change') {
+      if (cur.length !== 4) return fail(t('spErrLen'), $('#spCur'));
+      if (cur !== staffPinGet()) return fail(t('spErrWrong'), $('#spCur'));
+      if (nw.length !== 4) return fail(t('spErrLen'), $('#spNew'));
+      if (nw !== cfm) return fail(t('spErrCfm'), $('#spCfm'));
+      staffPinPut(nw);
+      staffPinCtx = null;
+      closeSheet($('#sheetStaffPin'));
+      toast(t('spChanged'));
+      return;
+    }
+    if (nw.length !== 4) return fail(t('spErrLen'), $('#spNew'));
+    if (nw !== cfm) return fail(t('spErrCfm'), $('#spCfm'));
+    staffPinPut(nw);
+    staffPinCtx = null;
+    toast(t('spSetDone'));
+    openStaffDetail(id, $('#sheetStaffPin'));
+  }
+
+  /* --- 세부정보 (주민등록번호 가림 · 나이/성별 자동 · 근속일수 자동) --- */
+  var staffDetailCtx = null;   /* { id, shown, timer, genderAuto } */
+  function rrnDigits(s, n) { return String(s == null ? '' : s).replace(/\D/g, '').slice(0, n); }
+  function rrnBirth(r1) {
+    var s = String(r1 || '');
+    if (s.length !== 6) return null;
+    var yy = parseInt(s.slice(0, 2), 10), mm = parseInt(s.slice(2, 4), 10), dd = parseInt(s.slice(4, 6), 10);
+    if (!(mm >= 1 && mm <= 12) || !(dd >= 1 && dd <= 31)) return null;
+    var curY = new Date().getFullYear();
+    var year = yy <= (curY % 100) ? 2000 + yy : 1900 + yy;
+    var dt = new Date(year, mm - 1, dd);
+    if (dt.getFullYear() !== year || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return null;
+    return { y: year, m: mm, d: dd };
+  }
+  function ageFromBirth(b) {
+    if (!b) return '';
+    var now = new Date();
+    var age = now.getFullYear() - b.y;
+    if (now.getMonth() + 1 < b.m || (now.getMonth() + 1 === b.m && now.getDate() < b.d)) age -= 1;
+    return age >= 0 && age < 130 ? age : '';
+  }
+  function genderFromRrn(r2) {
+    var s = String(r2 || '');
+    if (!s.length) return '';
+    var c = s.charAt(0);
+    if ('13579'.indexOf(c) >= 0) return 'M';
+    if ('24680'.indexOf(c) >= 0) return 'F';
+    return '';
+  }
+  function tenureCalc(hireYmd) {
+    var s = String(hireYmd || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    var p = s.split('-');
+    var h = new Date(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var td = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (h > td) return null;
+    var days = Math.round((td - h) / 86400000);
+    var y = td.getFullYear() - h.getFullYear(), m = td.getMonth() - h.getMonth(), dd = td.getDate() - h.getDate();
+    if (dd < 0) { m -= 1; dd += new Date(td.getFullYear(), td.getMonth(), 0).getDate(); }
+    if (m < 0) { y -= 1; m += 12; }
+    return { days: days, y: y, m: m, d: dd };
+  }
+  function tenureText(hireYmd) {
+    var tt = tenureCalc(hireYmd);
+    if (!tt) return '';
+    var parts = [];
+    if (tt.y > 0) parts.push(t('yrN', { n: tt.y }));
+    if (tt.m > 0) parts.push(t('moN', { n: tt.m }));
+    var ds = t('dayN', { n: fmt(tt.days) });
+    return parts.length ? parts.join(' ') + ' (' + ds + ')' : ds;
+  }
+  function rrnMask(r1, r2) {
+    r1 = rrnDigits(r1, 6); r2 = rrnDigits(r2, 7);
+    if (!r1 && !r2) return '';
+    var a = r1 ? (r1 + '******').slice(0, 6) : '******';
+    var b = r2 ? (r2.charAt(0) + '******') : '*******';
+    return a + '-' + b;
+  }
+  function paintRrnMask() {
+    var v = $('#sdRrnMaskV'), note = $('#sdRrnMaskNote');
+    if (!v) return;
+    var r1 = rrnDigits($('#sdRrn1').value, 6), r2 = rrnDigits($('#sdRrn2').value, 7);
+    var shown = !!(staffDetailCtx && staffDetailCtx.shown);
+    if (shown) {
+      v.textContent = (r1 || '******') + '-' + (r2 || '*******');
+      if (note) note.textContent = t('sdRrnShownNote');
+    } else if (r1 || r2) {
+      v.textContent = rrnMask(r1, r2);
+      if (note) note.textContent = t('sdRrnMaskNote');
+    } else {
+      v.textContent = t('sdRrnNone');
+      if (note) note.textContent = '';
+    }
+    var eb = $('#sdRrnEye');
+    if (eb) {
+      eb.setAttribute('aria-pressed', shown ? 'true' : 'false');
+      var tx = $('#sdRrnEyeTxt'); if (tx) tx.textContent = shown ? t('sdEyeHide') : t('sdEyeShow');
+      var u = eb.querySelector('use'); if (u) u.setAttribute('href', shown ? '#glyph-eye-off' : '#glyph-eye');
+    }
+  }
+  function setRrnShown(on) {
+    if (!staffDetailCtx) return;
+    staffDetailCtx.shown = !!on;
+    $('#sdRrn1').type = on ? 'text' : 'password';
+    $('#sdRrn2').type = on ? 'text' : 'password';
+    if (staffDetailCtx.timer) { clearTimeout(staffDetailCtx.timer); staffDetailCtx.timer = null; }
+    if (on) {
+      staffDetailCtx.timer = setTimeout(function () {
+        if (!staffDetailCtx) return;
+        if ($('#sheetStaffDetail').hidden) { staffDetailCtx = null; return; }
+        setRrnShown(false);   /* 8초 뒤 다시 가림 */
+      }, 8000);
+    }
+    paintRrnMask();
+  }
+  function paintStaffDetailAuto() {
+    var hire = $('#sdHire') ? $('#sdHire').value : '';
+    var tt = tenureCalc(hire);
+    var el = $('#sdTenure');
+    if (el) {
+      if (tt) { el.textContent = tenureText(hire); el.classList.remove('is-empty'); }
+      else { el.textContent = t('sdTenureNone'); el.classList.add('is-empty'); }
+    }
+    var hint = $('#sdSevHint');
+    if (hint) {
+      if (tt && tt.days >= 365) hint.textContent = t('sdSevHint1', { d: fmt(tt.days), x: fmt(Math.round(30 * tt.days / 365)) });
+      else hint.textContent = t('sdSevHint0');
+    }
+  }
+  function onRrnEdited() {
+    var a = $('#sdRrn1'), b = $('#sdRrn2');
+    var v1 = rrnDigits(a.value, 6), v2 = rrnDigits(b.value, 7);
+    if (v1 !== a.value) a.value = v1;
+    if (v2 !== b.value) b.value = v2;
+    if (!staffDetailCtx) { paintRrnMask(); return; }
+    var bd = rrnBirth(v1);
+    if (bd) {
+      var age = ageFromBirth(bd);
+      var ai = $('#sdAge');
+      if (age !== '' && (!ai.value || ai.getAttribute('data-auto') === '1')) { ai.value = String(age); ai.setAttribute('data-auto', '1'); }
+    }
+    var g = genderFromRrn(v2);
+    if (g) {
+      var gs = $('#sdGender');
+      if (!gs.value || gs.value === staffDetailCtx.genderAuto) gs.value = g;
+      staffDetailCtx.genderAuto = g;
+    }
+    paintRrnMask();
+  }
+  function openStaffDetail(id, swapFrom) {
+    var d = driverOf(id);
+    if (!d) return;
+    var det = staffDetailGet(id) || {};
+    if (staffDetailCtx && staffDetailCtx.timer) clearTimeout(staffDetailCtx.timer);
+    staffDetailCtx = { id: id, shown: false, timer: null, genderAuto: '' };
+    var who = $('#sdWho'); if (who) who.textContent = (d.name || '');
+    var gm = $('#sdGender').querySelector('option[value="M"]'); if (gm) gm.textContent = t('sdGenderM');
+    var gf = $('#sdGender').querySelector('option[value="F"]'); if (gf) gf.textContent = t('sdGenderF');
+    $('#sdNameIn').value = det.name || d.name || '';
+    $('#sdRrn1').value = rrnDigits(det.rrn1, 6);
+    $('#sdRrn2').value = rrnDigits(det.rrn2, 7);
+    var g0 = String(det.gender || '');
+    $('#sdGender').value = (g0 === 'M' || g0 === 'F') ? g0 : '';
+    $('#sdAge').value = (det.age === 0 || det.age) ? String(det.age) : '';
+    $('#sdAge').setAttribute('data-auto', '1');
+    $('#sdHire').value = /^\d{4}-\d{2}-\d{2}$/.test(String(det.hireDate || '')) ? det.hireDate : '';
+    $('#sdPension').value = num(det.pension) ? fmt(det.pension) : '';
+    $('#sdHealth').value = num(det.health) ? fmt(det.health) : '';
+    $('#sdSeverance').value = num(det.severance) ? fmt(det.severance) : '';
+    $('#sdErr').hidden = true;
+    setRrnShown(false);
+    paintStaffDetailAuto();
+    paintRrnMask();
+    if (swapFrom && !swapFrom.hidden) swapSheet(swapFrom, $('#sheetStaffDetail'));   /* 비밀번호 시트 자리를 세부정보로 바꿔 연다 */
+    else openSheet($('#sheetStaffDetail'));
+  }
+  function closeStaffDetail() {
+    if (staffDetailCtx && staffDetailCtx.timer) clearTimeout(staffDetailCtx.timer);
+    staffDetailCtx = null;
+    var sh = $('#sheetStaffDetail'); if (sh && !sh.hidden) closeSheet(sh);
+  }
+  function saveStaffDetail() {
+    if (!staffDetailCtx) return;
+    var id = staffDetailCtx.id;
+    var d = driverOf(id);
+    if (!d) { closeStaffDetail(); return; }
+    var er = $('#sdErr');
+    var nm = String($('#sdNameIn').value || '').trim();
+    var r1 = rrnDigits($('#sdRrn1').value, 6), r2 = rrnDigits($('#sdRrn2').value, 7);
+    function fail(msg, sel) { er.textContent = msg; er.hidden = false; var el = $(sel); if (el) { try { el.focus(); } catch (e) {} } }
+    er.hidden = true;
+    if (!nm) return fail(t('staffErrName'), '#sdNameIn');
+    var dup = drivers.some(function (x) { return x.id !== id && String(x.name || '').trim().toLowerCase() === nm.toLowerCase(); });
+    if (dup) return fail(t('staffErrDup'), '#sdNameIn');
+    if (r1 && r1.length !== 6) return fail(t('sdErrRrn1'), '#sdRrn1');
+    if (r2 && r2.length !== 7) return fail(t('sdErrRrn2'), '#sdRrn2');
+    var det = {
+      name: nm, rrn1: r1, rrn2: r2,
+      gender: $('#sdGender').value || '',
+      age: $('#sdAge').value === '' ? '' : num($('#sdAge').value),
+      hireDate: /^\d{4}-\d{2}-\d{2}$/.test($('#sdHire').value) ? $('#sdHire').value : '',
+      pension: num($('#sdPension').value), health: num($('#sdHealth').value), severance: num($('#sdSeverance').value),
+      updatedAt: new Date().toISOString()
+    };
+    if (!staffDetailPut(id, det)) return fail(t('sdErrSave'), '#sdSave');
+    $('#sdPension').value = det.pension ? fmt(det.pension) : '';
+    $('#sdHealth').value = det.health ? fmt(det.health) : '';
+    $('#sdSeverance').value = det.severance ? fmt(det.severance) : '';
+    if (nm !== d.name) {
+      d.name = nm;
+      writeDriver(d);
+      try { syncStaffDist(); } catch (e1) {}
+      try { render(); } catch (e2) {}
+      try { if (!$('#sheetStaff').hidden && staffDraft) paintStaffSheet(); } catch (e3) {}
+    }
+    var who = $('#sdWho'); if (who) who.textContent = nm;
+    try { if (!$('#sheetStaffMgr').hidden) paintStaffMgrSheet(); } catch (e4) {}
+    toast(t('sdSaved'));
   }
 
   /* ============================================================
@@ -15793,6 +16562,23 @@
     if (wasOpen) navCloseEntry('sheet:' + el.id);
   }
 
+  /* 2027-01-02: 시트 하나를 다른 시트로 바로 바꿔 연다 — 히스토리 칸 수를 그대로 둔다(뒤로가기 한 번에 새 시트가 닫힌다).
+     닫기(history.back)와 열기(pushState)를 한 동작 안에서 겹치면 뒤로가기 칸이 어긋나므로 한 칸을 그대로 바꿔 쓴다. */
+  function swapSheet(oldEl, newEl) {
+    var wasOpen = !!(oldEl && !oldEl.hidden);
+    if (oldEl) oldEl.hidden = true;
+    newEl.hidden = false;
+    document.body.classList.add('sheet-open');
+    var top = navStack.length ? navStack[navStack.length - 1] : null;
+    if (wasOpen && top && top.kind === 'sheet:' + oldEl.id) {
+      top.kind = 'sheet:' + newEl.id;
+      top.close = function () { closeSheet(newEl); };
+      try { history.replaceState({ cbNav: navStack.length, kind: top.kind }, '', location.href); } catch (e) {}
+    } else {
+      navPush('sheet:' + newEl.id, function () { closeSheet(newEl); });
+    }
+  }
+
   /* ============================================================
      2027-01-01: 핵심 4개 메뉴 공통 상단 액션바 — 📷 스캔(CamGuide 네모 가이드선) + ＋ 추가
      ============================================================ */
@@ -15911,7 +16697,31 @@
   /* ============================================================
      잠금 화면
      ============================================================ */
-  /* 무료 체험: 처음 연 시각(localStorage.trialStartedAt)부터 7일 */
+  /* 무료 체험: 처음 연 시각(localStorage.trialStartedAt)부터 10일 (친구 소개 코드를 넣으면 +10일 — trialBonusDays) */
+  var K_TRIAL_BONUS = 'trialBonusDays';
+  var K_TRIAL_REF = 'trialReferral';
+  var K_REF_CODE = 'trialRefCode';
+  var REF_BONUS_DAYS = 10;
+  var REF_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function trialBonusDays() {
+    var v = 0;
+    try { v = Number(localStorage.getItem(K_TRIAL_BONUS) || '0'); } catch (e) { v = 0; }
+    return (isFinite(v) && v > 0) ? Math.min(365, Math.floor(v)) : 0;
+  }
+  function trialReferralSaved() {
+    try { var o = JSON.parse(localStorage.getItem(K_TRIAL_REF) || 'null'); return (o && typeof o === 'object') ? o : null; } catch (e) { return null; }
+  }
+  function myRefCode() {
+    var c = '';
+    try { c = String(localStorage.getItem(K_REF_CODE) || ''); } catch (e) {}
+    if (!/^SP-[A-Z0-9]{4}$/.test(c)) {
+      c = 'SP-';
+      for (var i = 0; i < 4; i++) c += REF_ALPHA.charAt(Math.floor(Math.random() * REF_ALPHA.length));
+      try { localStorage.setItem(K_REF_CODE, c); } catch (e2) {}
+    }
+    return c;
+  }
+  function normRefCode(s) { return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function trialStartedAt() {
     var v = 0;
     try { v = Number(localStorage.getItem(K_TRIAL_START) || '0'); } catch (e) { v = 0; }
@@ -15921,13 +16731,74 @@
     }
     return v;
   }
-  function trialEndsAt() { return trialStartedAt() + TRIAL_MS; }
+  /* 2027-01-02: 남은 기간 = (10일 + 친구 소개 연장일) — trialBonusDays */
+  function trialEndsAt() { return trialStartedAt() + (TRIAL_DAYS + trialBonusDays()) * 86400000; }
   function trialDaysLeft() { return Math.max(0, Math.ceil((trialEndsAt() - Date.now()) / 86400000)); }
   function isTrialOver() { return Date.now() >= trialEndsAt(); }
   function isUnlocked() { return sessionStorage.getItem(K_UNLOCK) === '1'; }
   function shouldLock() { return isTrialOver() && !isUnlocked(); }
 
+
+  /* ============================================================
+     2027-01-02: 🎁 친구 소개 — 내 소개 코드를 보내고, 친구가 준 코드를 1번 넣으면 무료 체험 10일 연장
+     - 체험 기간 = 10일(TRIAL_DAYS) + 연장일(trialBonusDays, 친구 소개 1회 10일)
+     - 중복 악용 방지: 연장은 기기당 1회만 — 이미 받았으면 더 이상 늘지 않는다
+     ============================================================ */
+  function paintReferralSheet() {
+    var mine = $('#refMineCode'); if (mine) mine.textContent = myRefCode();
+    var st = $('#refState'); if (!st) return;
+    var bonus = trialBonusDays(), left = trialDaysLeft();
+    st.textContent = bonus > 0 ? t('refStateDone', { n: bonus, left: left }) : t('refStateNow', { left: left });
+  }
+  function openReferralSheet() {
+    var er = $('#refErr'); if (er) er.hidden = true;
+    var inp = $('#refCodeIn'); if (inp) inp.value = '';
+    paintReferralSheet();
+    openSheet($('#sheetReferral'));
+  }
+  function closeReferralSheet() { var sh = $('#sheetReferral'); if (sh && !sh.hidden) closeSheet(sh); }
+  function selectTextOf(el) {
+    try { if (!el) return; var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  /* 2027-01-02: 미니앱 화면에는 navigator.clipboard 가 없을 수 있다 — 복사가 안 되면 글자를 선택해 주고 길게 눌러 복사하라고 안내한다 */
+  function refCopyText(txt, okMsg, selEl) {
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+        ok = document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (!ok && selEl) selectTextOf(selEl);
+      toast(ok ? okMsg : t('refCopyFail'));
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }, fallback); return; }
+    } catch (e) {}
+    fallback();
+  }
+  function refShareText() { return t('refShareMsg', { code: myRefCode() }); }
+  function applyReferralFromSheet() {
+    var er = $('#refErr');
+    var code = normRefCode($('#refCodeIn') ? $('#refCodeIn').value : '');
+    function fail(msg) { er.textContent = msg; er.hidden = false; var i = $('#refCodeIn'); if (i) { try { i.focus(); } catch (e) {} } }
+    er.hidden = true;
+    if (!code) return fail(t('refErrEmpty'));
+    if (code.length < 4) return fail(t('refErrShort'));
+    if (code === normRefCode(myRefCode())) return fail(t('refErrSelf'));
+    if (trialBonusDays() > 0) return fail(t('refErrUsed'));
+    if (isTrialOver()) return fail(t('refErrOver'));
+    safeSetItem(K_TRIAL_BONUS, String(REF_BONUS_DAYS));
+    safeSetItem(K_TRIAL_REF, JSON.stringify({ code: code, days: REF_BONUS_DAYS, at: Date.now() }));
+    if ($('#refCodeIn')) $('#refCodeIn').value = '';
+    renderPlan();
+    paintReferralSheet();
+    toast(t('refOk', { left: trialDaysLeft() }));
+  }
+
   function showLock(preview) {
+
     lockPreview = !!preview;
     var lk = $('#lock');
     lk.hidden = false;
@@ -16119,8 +16990,62 @@
     $('#stfPlus').addEventListener('click', staffCountPlus);
     $('#sheetStaffMax').addEventListener('click', function (ev) { if (ev.target === this) closeStaffMaxSheet(); });
     $('#stfMaxClose').addEventListener('click', closeStaffMaxSheet);
-    $('#stfMaxOk').addEventListener('click', closeStaffMaxSheet);   /* 확인 — 5명 유지 (사원수 시트로 돌아감) */
-    $('#stfMaxInfo').addEventListener('click', function () { var el = $('#stfMaxCompany'); if (el) el.hidden = false; });
+    $('#stfMaxOk').addEventListener('click', closeStaffMaxSheet);   /* 확인 — 사원수 시트로 돌아감 */
+    $('#stfPlan').addEventListener('click', openStaffMaxSheet);   /* 요금 배지 → 사원수 요금 안내 시트 */
+    /* 2027-01-02: 👥 사원관리 표 · 4자리 비밀번호 · 사원 세부정보 · 🎁 친구 소개 10일 연장 */
+    $('#stfMgrBtn').addEventListener('click', function () { openStaffMgrSheet(); });
+    $('#stmClose').addEventListener('click', closeStaffMgrSheet);
+    $('#stmCloseBtn').addEventListener('click', closeStaffMgrSheet);
+    $('#stmSave').addEventListener('click', saveStaffMgrSheet);
+    $('#sheetStaffMgr').addEventListener('click', function (ev) { if (ev.target === this) closeStaffMgrSheet(); });
+    $('#spClose').addEventListener('click', closeStaffPinSheet);
+    $('#spCancel').addEventListener('click', closeStaffPinSheet);
+    $('#spSubmit').addEventListener('click', submitStaffPin);
+    $('#sheetStaffPin').addEventListener('click', function (ev) { if (ev.target === this) closeStaffPinSheet(); });
+    ['#spCur', '#spNew', '#spCfm'].forEach(function (sel) {
+      var inp = $(sel); if (!inp) return;
+      inp.addEventListener('input', function () {
+        var v = inp.value.replace(/\D/g, '').slice(0, 4);
+        if (v !== inp.value) inp.value = v;
+        var er = $('#spErr'); if (er) er.hidden = true;
+      });
+      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); submitStaffPin(); } });
+    });
+    $('#sdClose').addEventListener('click', closeStaffDetail);
+    $('#sdCancel').addEventListener('click', closeStaffDetail);
+    $('#sdSave').addEventListener('click', saveStaffDetail);
+    $('#sdLockBtn').addEventListener('click', function () { closeStaffDetail(); toast(t('sdLocked')); });
+    $('#sdPinChange').addEventListener('click', function () { if (staffDetailCtx) openStaffPinSheet('change', staffDetailCtx.id); });
+    $('#sheetStaffDetail').addEventListener('click', function (ev) { if (ev.target === this) closeStaffDetail(); });
+    $('#sdRrnEye').addEventListener('click', function () { if (staffDetailCtx) setRrnShown(!staffDetailCtx.shown); });
+    $('#sdRrn1').addEventListener('input', onRrnEdited);
+    $('#sdRrn2').addEventListener('input', onRrnEdited);
+    $('#sdGender').addEventListener('change', function () { if (staffDetailCtx) staffDetailCtx.genderAuto = ''; });
+    $('#sdAge').addEventListener('input', function () {
+      var a = $('#sdAge');
+      var v = a.value.replace(/\D/g, '').slice(0, 3);
+      if (v !== a.value) a.value = v;
+      a.setAttribute('data-auto', '0');
+    });
+    $('#sdHire').addEventListener('change', paintStaffDetailAuto);
+    $('#sdHire').addEventListener('input', paintStaffDetailAuto);
+    $('#sdPension').addEventListener('blur', function () { var e = $('#sdPension'); if (num(e.value)) e.value = fmt(e.value); });
+    $('#sdHealth').addEventListener('blur', function () { var e = $('#sdHealth'); if (num(e.value)) e.value = fmt(e.value); });
+    $('#sdSeverance').addEventListener('blur', function () { var e = $('#sdSeverance'); if (num(e.value)) e.value = fmt(e.value); });
+    $('#openReferralBtn').addEventListener('click', openReferralSheet);
+    $('#refClose').addEventListener('click', closeReferralSheet);
+    $('#refDone').addEventListener('click', closeReferralSheet);
+    $('#sheetReferral').addEventListener('click', function (ev) { if (ev.target === this) closeReferralSheet(); });
+    $('#refCopyBtn').addEventListener('click', function () { refCopyText(myRefCode(), t('refCodeCopied'), $('#refMineCode')); });
+    $('#refMineCode').addEventListener('click', function () { selectTextOf($('#refMineCode')); });   /* 코드를 누르면 글자가 선택돼 길게 눌러 복사할 수 있어요 */
+    $('#refShareBtn').addEventListener('click', function () {
+      var txt = refShareText();
+      if (navigator.share) { try { navigator.share({ text: txt }).catch(function () {}); return; } catch (e) {} }
+      refCopyText(txt, t('refCopyOk'), $('#refMineCode'));
+    });
+    $('#refApplyBtn').addEventListener('click', applyReferralFromSheet);
+    $('#refCodeIn').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); applyReferralFromSheet(); } });
+    $('#refCodeIn').addEventListener('input', function () { var er = $('#refErr'); if (er) er.hidden = true; });
     /* 2027-01-02: 홈 [업종: ○○] 단추 — 업종 선택 시트 (기본 7가지 + 직접 입력) */
     document.getElementById('homeJobBtn').addEventListener('click', openJobTypeSheet);
     $('#sheetJobType').addEventListener('click', function (ev) { if (ev.target === this) closeJobTypeSheet(); });
@@ -16397,6 +17322,10 @@
         if (!$('#sheetDist').hidden) { closeDistSheet(); return; }
         if (!$('#sheetStaffMax').hidden) { closeStaffMaxSheet(); return; }
         if (!$('#sheetStaff').hidden) { closeStaffSheet(); return; }
+        if (!$('#sheetReferral').hidden) { closeReferralSheet(); return; }
+        if (!$('#sheetStaffDetail').hidden) { closeStaffDetail(); return; }
+        if (!$('#sheetStaffPin').hidden) { closeStaffPinSheet(); return; }
+        if (!$('#sheetStaffMgr').hidden) { closeStaffMgrSheet(); return; }
         if (!$('#sheetJobType').hidden) { closeJobTypeSheet(); return; }
         if (!$('#sheetSub').hidden) closeSheet($('#sheetSub'));
       }
@@ -16587,6 +17516,8 @@
       recalcAll: recalcAll,
       syncAll: syncAll,
       config: function () { return APP_CONFIG; },
+      trial: function () { return { days: TRIAL_DAYS, bonus: trialBonusDays(), left: trialDaysLeft(), endsAt: trialEndsAt(), ref: trialReferralSaved(), code: myRefCode() }; },
+      staffPin: staffPinGet, staffMeta: staffMetaGet, staffDetail: staffDetailGet,
       review: function () { return scanReview; },
       snapshot: function () { return S; },
       state: function () { return { works: works, exps: exps, clients: clients, drivers: drivers, scans: scans, savedStmts: savedStmts, payRounds: payRounds, profile: profile, monthSel: monthSel, jobType: jobType, lang: lang }; },

@@ -258,7 +258,7 @@
   .incdist-modebadge:active { transform: scale(.97); }
   .incdist-modebadge[hidden] { display: none; }
   @media (prefers-color-scheme: dark) { .incdist-modebadge { border-color: #6BA4FF; background: #1B2A3D; color: #FFFFFF; } }
-  .incdist-badge-note { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .incdist-badge-note { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; max-width: 100%; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
   .collect-head .list-sum { margin-left: auto; flex: 0 1 auto; min-width: 0; font-size: 12px; white-space: nowrap; text-align: right; overflow: hidden; text-overflow: ellipsis; }
   .dist-opts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .dist-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 58px; padding: 0 16px; border: 1.5px solid var(--tbl-line); border-radius: 14px; background: var(--card); color: var(--text); font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-align: left; }
@@ -999,6 +999,10 @@
     #printArea .pr-tbl.pr-rep-tbl th:nth-child(2), #printArea .pr-tbl.pr-rep-tbl td:nth-child(2) { width: 26mm; }
     #printArea .pr-tbl.pr-rep-tbl th:nth-child(3), #printArea .pr-tbl.pr-rep-tbl td:nth-child(3) { width: 36mm; }
     #printArea .pr-tbl.pr-rep-tbl th:nth-child(4), #printArea .pr-tbl.pr-rep-tbl td:nth-child(4) { width: 36mm; }
+    /* 2027-01-02c: 균등분할(사원 열 N개) — 시간·매출은 좁게, 작업자·사원 열은 남는 폭을 똑같이 나눠 A4 안에 다 들어오게 */
+    #printArea .pr-tbl.pr-rep-eq th:nth-child(2), #printArea .pr-tbl.pr-rep-eq td:nth-child(2) { width: 22mm; }
+    #printArea .pr-tbl.pr-rep-eq th:nth-child(3), #printArea .pr-tbl.pr-rep-eq td:nth-child(3) { width: 30mm; }
+    #printArea .pr-tbl.pr-rep-eq th:nth-child(n+4), #printArea .pr-tbl.pr-rep-eq td:nth-child(n+4) { width: auto; }
     #printArea .pr-tbl.pr-rep-tbl td.num { text-align: right; }
     /* 2026-12-31: 지원서류 세부내용 11열 표 (A4 세로에 맞춰 작은 글씨·줄바꿈) */
     #printArea .pr-tbl.pr-sup { table-layout: fixed; font-size: 9.5px; }
@@ -1775,10 +1779,24 @@
   table.ledger-tbl.ssm-sum-tbl tr.total-row td:first-child { text-align: left; }
   .rep-th-edit { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: center; cursor: pointer; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
   .rep-th-edit:hover, .rep-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(1), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(1) { width: auto; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(2), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(2) { width: 76px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(3), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(3) { width: 98px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(4), table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver th:nth-child(4) { width: 84px; }
+  /* 2027-01-02c: 개인별·거래처별 매출표 — 미수금 열 삭제(미수금은 미수금관리에서 따로 봐요) · 표가 카드 폭 안에 딱 맞춰 들어가 좌우로 밀리지 않게
+     (예전엔 min-width 330px + 고정 px 열 폭 → 좁은 화면/큰 글씨에서 표가 카드 밖으로 넘쳐 가로 스크롤되며 맨 왼쪽 [작업자] 열이 화면 밖으로 숨었다) */
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client { table-layout: fixed; width: 100%; min-width: 0; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(1) { width: 32%; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(2) { width: 24%; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(3) { width: 44%; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver { table-layout: fixed; width: 100%; min-width: 0; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-d3 th:nth-child(1) { width: 32%; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-d3 th:nth-child(2) { width: 24%; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-d3 th:nth-child(3) { width: 44%; }
+  /* 균등분할(사원 열 N개): 열이 많아 좁은 폰에서 넘칠 때만 표만 가로 스크롤 · 맨 왼쪽 [작업자] 열은 왼쪽 고정(sticky)이라 밀어도 이름·합계가 늘 보인다 */
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq { table-layout: auto; width: 100%; min-width: 0; font-size: 11px; letter-spacing: -0.04em; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td { padding: 8px 3px; font-size: 11px; letter-spacing: -0.04em; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th:first-child, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td:first-child { position: sticky; left: 0; min-width: 44px; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th:first-child { z-index: 3; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td:first-child { z-index: 2; box-shadow: 2px 0 3px -1px rgba(30,58,95,.20); }
+  .ssm-sum-swipe-hint { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+  .ssm-sum-swipe-hint[hidden] { display: none; }
   .ssm-table-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .ssm-table-title { margin: 0; font-size: 15px; font-weight: 800; min-width: 0; }
   .ssm-pdf-btn { min-height: 44px; font-size: 13.5px; font-weight: 800; background: var(--key); color: var(--on-key); }
@@ -4122,9 +4140,9 @@
       incDistBadgeAria: '분배구조 바꾸기 — 누르면 분배구조 선택으로 이동해요',
       expSetFormulaCompany: '계산식 · 회사통합 — 지출을 사람별로 분배하지 않고 총합계만 보여 줘요 (지출 데이터·사람 열 입력은 그대로 보관 · 단위: 원)',
       expSetFormulaPersonal: '계산식 · 개인매출 — 각자 본인이 쓴 금액 그대로 합계만 보여 줘요 · 균등분할·정산금액 없음 (단위: 원)',
-      salesDriverNoteCompany: '회사통합 — 개인별로 쪼개지 않고 이 달 전체 매출·수금·미수 합계만 보여 줘요',
-      salesDriverNotePersonal: '개인매출 — 잔액 비율 분배 없이 각자 본인 작업의 매출·수금·미수 그대로 보여 줘요',
-      salesDriverNoteEqual: '균등분할 — 수금액을 그 시점의 개인별 남은 미수 잔액 비율로 나눠 보여 줘요',
+      salesDriverNoteCompany: '회사통합 — 개인별로 쪼개지 않고 이 달 전체 매출 합계만 보여 줘요',
+      salesDriverNotePersonal: '개인매출 — 분배 없이 각자 본인 작업의 매출 그대로 보여 줘요',
+      salesDriverNoteEqual: '균등분할 — 매출을 사원 수만큼 똑같이 나눠(1원 오차 없이) 보여 줘요',
       incSetFormulaCompany: '계산식 · 회사통합 — 수금미입금액 없음 · 정산금액 = 합계 · 최종지급액 = 정산금액 − 지출정산금액 (단위: 원)',
       expSetTitle: '지출내역', expSetColDate: '월일', expSetColContent: '내용', expSetColAmt: '금액', expSetColNote: '비고',
       expSetBarHint: '열 이름을 누르면 이름 변경 · × 누르면 삭제', expSetColAdd: '열 추가', expSetDefCol: '사람 {n}',
@@ -4394,9 +4412,9 @@
       incDistBadgeAria: 'Change distribution — opens the distribution options',
       expSetFormulaCompany: 'Company total — expenses are not split per person; only the grand total is shown (expense data and people-column entries are kept · KRW)',
       expSetFormulaPersonal: 'By sales — only the total of what each person actually spent is shown · no equal split or settled row (KRW)',
-      salesDriverNoteCompany: 'Company total — no per-person rows; only the month’s total sales, paid and unpaid',
-      salesDriverNotePersonal: 'By sales — each person’s own sales, paid and unpaid, without balance-ratio splitting',
-      salesDriverNoteEqual: 'Equal split — payments are divided by each person’s remaining unpaid balance at the time of each payment',
+      salesDriverNoteCompany: 'Company total — no per-person rows; only the month’s total sales',
+      salesDriverNotePersonal: 'By sales — each person’s own sales, without splitting',
+      salesDriverNoteEqual: 'Equal split — sales are divided equally among the staff, down to the last won',
       incSetFormulaCompany: 'Settled = Total (no uncollected line in company total) · Final payout = Settled − Expense settled (KRW)',
       expSetTitle: 'Expense details', expSetColDate: 'Date', expSetColContent: 'Item', expSetColAmt: 'Amount', expSetColNote: 'Note',
       expSetBarHint: 'Tap a column name to rename · × to delete', expSetColAdd: 'Add column', expSetDefCol: 'Person {n}',
@@ -4666,9 +4684,9 @@
       incDistBadgeAria: '更改分配结构 — 点击后打开分配结构选项',
       expSetFormulaCompany: '公司合计 — 支出不按人分配，只显示总合计（支出数据与人员列输入原样保留 · 单位：韩元）',
       expSetFormulaPersonal: '个人业绩 — 只显示各自实际支出金额的合计 · 无均摊·结算金额（单位：韩元）',
-      salesDriverNoteCompany: '公司合计 — 不按人拆分，只显示本月整体业绩·收款·未收合计',
-      salesDriverNotePersonal: '个人业绩 — 不按余额比例分配，原样显示各自本人工作的业绩·收款·未收',
-      salesDriverNoteEqual: '平均分配 — 收款额按收款时各人剩余未收余额比例分配显示',
+      salesDriverNoteCompany: '公司合计 — 不按人拆分，只显示本月整体业绩合计',
+      salesDriverNotePersonal: '个人业绩 — 不分配，原样显示各自本人工作的业绩',
+      salesDriverNoteEqual: '平均分配 — 业绩按员工人数平均分配（1元误差也没有）',
       incSetFormulaCompany: '公司合计无未收行 · 结算额 = 合计 · 最终支付额 = 结算额 − 支出结算额（韩元）',
       expSetTitle: '支出明细', expSetColDate: '月日', expSetColContent: '内容', expSetColAmt: '金额', expSetColNote: '备注',
       expSetBarHint: '点列名可改名 · 点 × 可删除', expSetColAdd: '添加列', expSetDefCol: '人员 {n}',
@@ -4938,9 +4956,9 @@
       incDistBadgeAria: '配分構造を変更 — 押すと配分構造の選択が開きます',
       expSetFormulaCompany: '会社合算 — 支出を担当別に分けず合計のみ表示します（支出データ・担当列の入力はそのまま保存 · 単位：ウォン）',
       expSetFormulaPersonal: '個人売上 — 各自が使った金額そのままの合計のみ表示 · 均等割り・精算額なし（単位：ウォン）',
-      salesDriverNoteCompany: '会社合算 — 担当別に分けず、この月全体の売上・入金・未収合計のみ表示します',
-      salesDriverNotePersonal: '個人売上 — 残高比率配分なしで、各自本人の作業の売上・入金・未収をそのまま表示します',
-      salesDriverNoteEqual: '均等割り — 入金額をその時点の担当別の残る未収残高の比率で分けて表示します',
+      salesDriverNoteCompany: '会社合算 — 担当別に分けず、この月全体の売上合計のみ表示します',
+      salesDriverNotePersonal: '個人売上 — 配分なしで、各自本人の作業の売上をそのまま表示します',
+      salesDriverNoteEqual: '均等割り — 売上を社員の人数で1円の誤差もなく均等に分けて表示します',
       incSetFormulaCompany: '会社合算では入金未済行なし · 精算額 = 合計 · 最終支給額 = 精算額 − 支出精算額（ウォン）',
       expSetTitle: '支出内訳', expSetColDate: '月日', expSetColContent: '内容', expSetColAmt: '金額', expSetColNote: '備考',
       expSetBarHint: '列名を押すと名前変更 · × で削除', expSetColAdd: '列を追加', expSetDefCol: '担当 {n}',
@@ -11653,7 +11671,7 @@
     var thead = h('thead'); var tr = h('tr');
     cols.forEach(function (c, ci) {
       var th = h('th', { class: c.num ? 'num' : '' });
-      if (editKind) th.appendChild(h('button', { type: 'button', class: 'rep-th-edit', 'data-kind': editKind, 'data-ci': String(ci), title: '눌러서 제목 수정' }, c.l));
+      if (editKind && !c.fixed) th.appendChild(h('button', { type: 'button', class: 'rep-th-edit', 'data-kind': editKind, 'data-ci': String(ci), title: '눌러서 제목 수정' }, c.l));
       else th.textContent = c.l;
       tr.appendChild(th);
     });
@@ -16011,8 +16029,8 @@
   /* 2027-01-01: 개인별매출표 · 거래처별매출표 머리글 — 눌러서 직접 수정, localStorage에 영구 저장 (화면·PDF 공통) */
   var K_REP_HEADS = PFX + 'repHeads';
   var REP_HEAD_COLS = {
-    driver: ['repColWorker', 'repColTime', 'repColRev', 'repColUnpaid'],
-    client: ['tblClient', 'repColTime', 'repColRev', 'repColUnpaid']
+    driver: ['repColWorker', 'repColTime', 'repColRev'],   /* 2027-01-02c: 미수금 열 삭제 — 기본 3열(균등분할 사원 열 제목은 사원 이름) */
+    client: ['tblClient', 'repColTime', 'repColRev']
   };
   var _repHeads = null;
   function repHeadsLoad() {
@@ -17117,20 +17135,28 @@
       pdfGrand(t('repKpiTotal'), money(total)) +
       pdfTotals([[t('repKpiPaid'), money(paid)], [t('repKpiUnpaid'), money(unpaid), unpaid > 0 ? 'unpaid' : '']]);
     var hrsAll = sum(mw.map(function (w) { return num(w.qty); }));
+    /* 2027-01-02c: PDF 도 화면과 똑같이 — 미수금 열 삭제 · 회사통합: 합계 1줄만 · 개인매출: 작업자별 매출 그대로
+       · 균등분할: 작업자 | 시간 | 매출 | <사원1> | … 열을 사원 수만큼 만들고 행마다 매출을 1원 오차 없이 균등분배 */
+    var dmP = effDistMode();
+    var eqP = kind === 'driver' && dmP === 'equal';
+    var staffP = eqP ? drivers.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }) : [];
     var pcols = [
       { l: repHead(kind, 0) }, { l: repHead(kind, 1), num: true },
-      { l: repHead(kind, 2), num: true }, { l: repHead(kind, 3), num: true }
+      { l: repHead(kind, 2), num: true }
     ];
-    /* 2027-01-02: PDF 도 화면과 같은 분배구조를 따른다 — 회사통합: 합계 1줄만 · 균등분할: 수금액 잔액 비율 분배 · 개인매출: 본인 작업 그대로 */
-    var dmP = effDistMode();
+    staffP.forEach(function (d2) { pcols.push({ l: d2.name, num: true }); });
     var pRows = kind === 'driver'
-      ? (dmP === 'company' ? [] : (dmP === 'equal' ? driverSalesRowsEqual(ym) : driverSalesRows(ym)))
+      ? (dmP === 'company' ? [] : driverSalesRows(ym))
       : clientSalesRows(ym);
     var prow = pRows.map(function (r) {
-      return [r.name, qtyPartsText(r.qtyParts), fmt(r.rev), r.unpaid ? { v: fmt(r.unpaid), cls: 'unpaid' } : fmt(r.unpaid)];
+      var rowP = [r.name, qtyPartsText(r.qtyParts), fmt(r.rev)];
+      if (eqP && staffP.length) incDistEqualVals(Math.round(num(r.rev)), staffP.length).forEach(function (v3) { rowP.push(fmt(v3)); });
+      return rowP;
     });
-    prow.push([t('repSumRow'), qtyText(mw), fmt(total), fmt(unpaid)]);
-    html += pdfTable(pcols, prow, 'pr-rep-tbl');
+    var sumP = [t('repSumRow'), qtyText(mw), fmt(total)];
+    if (eqP && staffP.length) incDistEqualVals(Math.round(num(total)), staffP.length).forEach(function (v4) { sumP.push(fmt(v4)); });
+    prow.push(sumP);
+    html += pdfTable(pcols, prow, 'pr-rep-tbl' + (eqP ? ' pr-rep-eq' : ''));
     return html + pdfDocClose();
   }
   function printSalesSheetMonth() {
@@ -17232,32 +17258,54 @@
     card.appendChild(head);
     var tRows = [];
     if (kind === 'driver') {
-      /* 2027-01-02: 분배구조 연동 — 회사통합: 개인별 행 없이 합계 1줄만 · 균등분할: 수금액을 잔액 비율로 분배 · 개인매출: 본인 작업 그대로 */
-      var rowsD = dmSheet === 'company' ? [] : (dmSheet === 'equal' ? driverSalesRowsEqual(ym) : rows);
+      /* 2027-01-02c: 미수금 열 삭제(미수금은 미수금관리에서 따로) — 3모드 공통
+         · 회사통합: 작업자 | 시간 | 매출 — 합계 1줄만
+         · 개인매출: 작업자 | 시간 | 매출 — 작업자별 매출 그대로
+         · 균등분할: 작업자 | 시간 | 매출 | <사원1> | <사원2> | … — 행마다 매출을 사원 수만큼 1원 오차 없이 균등분배(합계 줄도 총매출을 균등분배) */
+      var eqD = dmSheet === 'equal';
+      var staffD = eqD ? drivers.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }) : [];
+      var rowsD = dmSheet === 'company' ? [] : rows;
       rowsD.forEach(function (r) {
-        tRows.push(repRow([r.name, { v: qtyPartsText(r.qtyParts), num: true },
-          { v: money(r.rev), num: true }, { v: money(r.unpaid), num: true }]));
+        var cD = [r.name, { v: qtyPartsText(r.qtyParts), num: true }, { v: money(r.rev), num: true }];
+        if (eqD && staffD.length) incDistEqualVals(Math.round(num(r.rev)), staffD.length).forEach(function (v1) { cD.push({ v: money(v1), num: true }); });
+        tRows.push(repRow(cD));
       });
-      tRows.push(repRow([t('repSumRow'), { v: monthQtyTxt, num: true },
-        { v: money(total), num: true }, { v: money(unpaid), num: true }], 'total-row'));
-      card.appendChild(renderReportTable(t('salesDriverTitle'), [
-        { l: repHead('driver', 0) }, { l: repHead('driver', 1), num: true },
-        { l: repHead('driver', 2), num: true }, { l: repHead('driver', 3), num: true }
-      ], tRows, 'ssm-sum-tbl ssm-sum-driver', 'driver'));
+      var cSum = [t('repSumRow'), { v: monthQtyTxt, num: true }, { v: money(total), num: true }];
+      if (eqD && staffD.length) incDistEqualVals(Math.round(num(total)), staffD.length).forEach(function (v2) { cSum.push({ v: money(v2), num: true }); });
+      tRows.push(repRow(cSum, 'total-row'));
+      var colsD = [{ l: repHead('driver', 0) }, { l: repHead('driver', 1), num: true }, { l: repHead('driver', 2), num: true }];
+      if (eqD) staffD.forEach(function (d1) { colsD.push({ l: d1.name, num: true, fixed: true }); });
+      card.appendChild(renderReportTable(t('salesDriverTitle'), colsD, tRows,
+        'ssm-sum-tbl ssm-sum-driver ' + (eqD ? 'is-deq' : 'is-d3'), 'driver'));
+      if (eqD) {
+        var hintD = h('p', { class: 'ssm-sum-swipe-hint', hidden: true }, t('tblSwipeHintReport'));
+        card.appendChild(hintD);
+        /* 2027-01-02c: 글자 크기·화면 폭이 달라질 때마다 다시 재서 넘칠 때만 안내를 보여 준다 */
+        var syncHintD = function () { var wD = card.querySelector('.ssm-sum-driver'); hintD.hidden = !(wD && wD.scrollWidth > wD.clientWidth + 1); };
+        if (typeof ResizeObserver === 'function') {
+          try {
+            var roD = new ResizeObserver(syncHintD);
+            var tD = card.querySelector('table'); if (tD) roD.observe(tD);
+            var wD0 = card.querySelector('.ssm-sum-driver'); if (wD0) roD.observe(wD0);
+          } catch (eRs) {}
+        }
+        setTimeout(syncHintD, 80);
+      }
     } else {
-      /* 2027-01-01b: 건수 대신 단가 적용 시간 — 거래처 | 시간 | 매출 | 미수금 (360~390px 화면에 딱 맞춤) */
+      /* 2027-01-02c: 거래처별매출표도 미수금 열 삭제 — 거래처 | 시간 | 매출 (360~390px 화면에 딱 맞춤) */
       rows.forEach(function (r) {
-        tRows.push(repRow([r.name, { v: qtyPartsText(r.qtyParts), num: true },
-          { v: money(r.rev), num: true }, { v: money(r.unpaid), num: true }]));
+        tRows.push(repRow([r.name, { v: qtyPartsText(r.qtyParts), num: true }, { v: money(r.rev), num: true }]));
       });
-      tRows.push(repRow([t('repSumRow'), { v: monthQtyTxt, num: true },
-        { v: money(total), num: true }, { v: money(unpaid), num: true }], 'total-row'));
+      tRows.push(repRow([t('repSumRow'), { v: monthQtyTxt, num: true }, { v: money(total), num: true }], 'total-row'));
       card.appendChild(renderReportTable(t('salesClientTitle'), [
         { l: repHead('client', 0) }, { l: repHead('client', 1), num: true },
-        { l: repHead('client', 2), num: true }, { l: repHead('client', 3), num: true }
+        { l: repHead('client', 2), num: true }
       ], tRows, 'ssm-sum-tbl ssm-sum-client', 'client'));
     }
     list.appendChild(card);
+    /* 2027-01-02c: 카드가 화면에 붙은 뒤에 재야 사원 열이 카드 밖으로 넘치는지 정확히 안다 → 그때만 '좌우로 밀면 모든 열이 보여요' 안내 */
+    var hintD2 = card.querySelector('.ssm-sum-swipe-hint');
+    if (hintD2) { var wD2 = card.querySelector('.ssm-sum-driver'); hintD2.hidden = !(wD2 && wD2.scrollWidth > wD2.clientWidth + 1); }
   }
 
   /* ---------- 인쇄 · 파일 ---------- */

@@ -1548,9 +1548,9 @@
      2027-01-01b: 폭을 68px 로 줄여(390px 화면의 17%) 데이터 열이 반절 넘게 가려지지 않게 한다.
      2027-01-01c: 고정 [관리] 열 배경 불투명 마감 — 읽기·편집·잠금·hover 어느 상태에서도 단색 불투명 배경(th=헤더색 #e2e8f0, td=흰색 #ffffff·편집바탕)
      스스로 칠하고 왼쪽에 1px 구분선+은은한 그림자, z-index(th 5·td 3)를 줘 옆 열 글자가 1px도 비쳐 보이지 않게 한다. */
-  table.ledger-tbl th:last-child, table.ledger-tbl td.td-actions,
+  table.ledger-tbl:not(.ssm-sum-tbl) th:last-child, table.ledger-tbl td.td-actions,
   table.sup-tbl th:last-child, table.sup-tbl td.sup-act { position: sticky; right: 0; z-index: 3; background-color: var(--card); background-clip: padding-box; box-shadow: inset 1px 0 0 var(--tbl-line), -3px 0 6px -3px rgb(15 23 42 / .14); width: 68px; min-width: 68px; max-width: 68px; padding: 8px 4px; box-sizing: border-box; text-align: center; }
-  table.ledger-tbl thead th:last-child, table.sup-tbl thead th:last-child { z-index: 5; background-color: var(--tbl-head); padding: 10px 4px; text-align: center; }
+  table.ledger-tbl:not(.ssm-sum-tbl) thead th:last-child, table.sup-tbl thead th:last-child { z-index: 5; background-color: var(--tbl-head); padding: 10px 4px; text-align: center; }
   /* 표 상태별 배경(편집·잠금·합계)도 고정 [관리] 칸은 불투명 단색으로 스스로 칠한다 */
   table.ledger-tbl tr.is-editing td.td-actions, table.sup-tbl tr.is-editing td.sup-act { background-color: var(--ground); }
   table.ledger-tbl tr.edit-row td.td-actions { background-color: var(--ground); }
@@ -1584,7 +1584,8 @@
   .sup-wrap, .tbl-wrap { scroll-padding-right: 68px; }
   .sup-wrap, .tbl-wrap { scroll-snap-type: x proximity; }
   table.sup-tbl thead th:not(:last-child), table.sup-tbl tbody td:not(.sup-act) { scroll-snap-align: start; }
-  table.ledger-tbl thead th:not(:last-child), table.ledger-tbl tbody td:not(.td-actions) { scroll-snap-align: end; }
+  table.ledger-tbl:not(.ssm-sum-tbl) thead th:not(:last-child), table.ledger-tbl:not(.ssm-sum-tbl) tbody td:not(.td-actions) { scroll-snap-align: end; }
+  .ssm-sum-tbl, .ssm-sum-tbl.rep-tbl-wrap { scroll-padding-right: 0; scroll-snap-type: none; }
   .tbl-hint { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: var(--quiet); font-weight: 600; word-break: keep-all; }
   .cell-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .cb-s { font-size: 15px; }
@@ -1781,21 +1782,40 @@
   .rep-th-edit:hover, .rep-th-edit:focus-visible { text-decoration: underline dotted; outline: none; }
   /* 2027-01-02c: 개인별·거래처별 매출표 — 미수금 열 삭제(미수금은 미수금관리에서 따로 봐요) · 표가 카드 폭 안에 딱 맞춰 들어가 좌우로 밀리지 않게
      (예전엔 min-width 330px + 고정 px 열 폭 → 좁은 화면/큰 글씨에서 표가 카드 밖으로 넘쳐 가로 스크롤되며 맨 왼쪽 [작업자] 열이 화면 밖으로 숨었다) */
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client { table-layout: fixed; width: 100%; min-width: 0; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-client { table-layout: auto; width: 100%; min-width: 0; }
   table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(1) { width: 32%; }
   table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(2) { width: 24%; }
   table.ledger-tbl.ssm-sum-tbl.ssm-sum-client th:nth-child(3) { width: 44%; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver { table-layout: fixed; width: 100%; min-width: 0; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver { table-layout: auto; width: 100%; min-width: 0; }
   table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-d3 th:nth-child(1) { width: 32%; }
   table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-d3 th:nth-child(2) { width: 24%; }
   table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-d3 th:nth-child(3) { width: 44%; }
-  /* 균등분할(사원 열 N개): 열이 많아 좁은 폰에서 넘칠 때만 표만 가로 스크롤 · 맨 왼쪽 [작업자] 열은 왼쪽 고정(sticky)이라 밀어도 이름·합계가 늘 보인다 */
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq { table-layout: auto; width: 100%; min-width: 0; font-size: 11px; letter-spacing: -0.04em; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td { padding: 8px 3px; font-size: 11px; letter-spacing: -0.04em; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th:first-child, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td:first-child { position: sticky; left: 0; min-width: 44px; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th:first-child { z-index: 3; }
-  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td:first-child { z-index: 2; box-shadow: 2px 0 3px -1px rgba(30,58,95,.20); }
-  .ssm-sum-swipe-hint { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+  /* 2027-01-02d: 균등분할(사원 열 N개) 개인별매출표 — 열이 많아 좁은 화면에서 넘칠 때만 표만 가로 스크롤.
+     · 첫 열 [작업자]만 position: sticky; left: 0 으로 왼쪽 고정 — 나머지 [시간|매출|사원…] 열은 전부 일반 스크롤 열(오른쪽 고정 열 없음 → 겹침 0)
+     · border-collapse: separate + border-spacing: 0 → sticky 칸이 옆 칸 테두리를 물고 늘어지거나 글자를 덮지 않는다
+     · 고정 칸은 완전 불투명 배경(헤더 #1E3A5F · 본문 #FFFFFF/#F2F6FB · 합계 #16304F) + 오른쪽 1px 구분선 → 밀어도 뒤 열 글자가 비쳐 보이지 않는다 */
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq { table-layout: auto; width: 100%; min-width: 0; max-width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #1E3A5F; border-radius: 0; font-size: 11px; letter-spacing: -0.04em; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td { padding: 8px 4px; font-size: 11px; letter-spacing: -0.04em; border: 0; border-right: 1px solid #C9D4E2; border-bottom: 1px solid #C9D4E2; white-space: nowrap; overflow: visible; text-overflow: clip; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq thead th { background: #1E3A5F !important; color: #FFFFFF !important; border-right: 1px solid #33517D !important; border-bottom: 1px solid #1E3A5F !important; line-height: 1.25; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th:last-child, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td:last-child { border-right: 0; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq tbody tr:last-child td { border-bottom: 0; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq th:first-child, table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq td:first-child { text-align: left; white-space: nowrap; word-break: keep-all; line-height: 1.25; min-width: 46px; box-sizing: border-box; }
+  /* [작업자] 고정 칸 — 왼쪽 0 기준 · z-index(헤더 6 · 합계 4 · 본문 3)로 다른 열 위에 단색으로 덮는다 */
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq thead th:first-child { position: sticky; left: 0; z-index: 6; background: #1E3A5F !important; box-shadow: inset -1px 0 0 #4A6A96; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq tbody td:first-child { position: sticky; left: 0; z-index: 3; background: var(--card, #FFFFFF) !important; box-shadow: inset -1px 0 0 #C9D4E2, 2px 0 4px -2px rgba(30,58,95,.22); }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq tbody tr:nth-child(even) td:first-child { background: #F2F6FB !important; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq tr.total-row td { border-color: #2E4C78; padding-top: 9px; padding-bottom: 9px; line-height: 1.35; }
+  table.ledger-tbl.ssm-sum-tbl.ssm-sum-driver.is-deq tbody tr.total-row td:first-child { background: #16304F !important; color: #FFFFFF !important; z-index: 4; box-shadow: inset -1px 0 0 #3A5A88; }
+  /* 2027-01-02d: 개인별매출표 화면 — 좁은 화면·큰 글씨에서도 페이지 전체 가로 넘침 0 (표는 자기 상자 안에서만 스크롤 · 제목·배지·PDF 단추는 줄바꿈) */
+  #tab-sales, #salesSheetPane, #salesSheetMonthView, #salesSheetMonthsView, #salesSheetList, .ssm-month-head, .ssm-table-head { min-width: 0; max-width: 100%; }
+  .ssm-list { width: 100%; max-width: 100%; }
+  .ssm-table-card { width: 100%; max-width: 100%; min-width: 0; }
+  .ssm-sum-tbl, .ssm-sum-tbl.rep-tbl-wrap { width: 100%; max-width: 100%; min-width: 0; contain: inline-size; }
+  #salesSheetTitle, #salesSheetMonthTitle { min-width: 0; max-width: 100%; flex: 1 1 auto; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; }
+  .ssm-table-title { flex: 1 1 auto; min-width: 0; max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }
+  #salesSheetPdfBtn { flex: 0 1 auto; min-width: 0; max-width: 100%; height: auto; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; padding: 8px 12px; text-align: center; }
+  #salesDistBadge { max-width: 100%; height: auto; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; padding: 7px 12px; text-align: center; }
+  .ssm-sum-swipe-hint { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.4; overflow-wrap: anywhere; }
   .ssm-sum-swipe-hint[hidden] { display: none; }
   .ssm-table-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .ssm-table-title { margin: 0; font-size: 15px; font-weight: 800; min-width: 0; }

@@ -2,8 +2,8 @@
    - 네트워크 우선: 온라인이면 항상 새 파일을 받아 캐시를 갱신한다.
    - 오프라인일 때만 캐시(마지막으로 받은 화면)로 연다.
    - 이 폴더(scope) 안의 같은 오리진만 다룬다. 다른 요청·POST(api/ocr 등)는 건드리지 않는다. */
-var CACHE = 'board-mini-demo-v1';
-var CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+var CACHE = 'board-mini-demo-v2';
+var CORE = ['./', './index.html', './supabase_sync.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

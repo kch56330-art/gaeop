@@ -2406,7 +2406,34 @@
   .jobtype-search-wrap .jobtype-search:focus { outline: none; border-color: #F3D48A; box-shadow: 0 0 0 3px rgb(232 192 106 / .35), 0 5px 14px rgb(24 14 58 / .30); }
   .jobtype-search-wrap .jobtype-search::-webkit-search-cancel-button { -webkit-appearance: none; }
   .jobtype-search-wrap .jobtype-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: #F3D48A; pointer-events: none; }
+
+  /* 2027-01-02: ☁️ 실시간 공유·인증 (Supabase) — 선택 기능. 로그인 안 하면 기존처럼 로컬 모드 */
+  .cloud-badge { flex: none; padding: 3px 9px; border-radius: 999px; background: rgb(255 255 255 / .14); color: #F3D48A; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .cloud-badge.on { background: #1F7A4D; color: #FFFFFF; }
+  .cloud-tabs { width: 100%; }
+  .cloud-tabs button { flex: 1; min-width: 0; padding: 0 8px; }
+  .cloud-state { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--text); white-space: pre-line; word-break: break-word; }
+  .cloud-row { display: flex; gap: 8px; }
+  .cloud-row .btn { flex: 1; min-width: 0; min-height: 48px; }
+  .cloud-ok { margin: 0; font-size: 13px; font-weight: 700; color: #1F7A4D; line-height: 1.45; word-break: break-word; }
+  .cloud-code { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  .cloud-sec { margin: 4px 0 0; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+  .cloud-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .cloud-mem { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--fill); min-width: 0; }
+  .cloud-mem-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .cloud-mem-name { font-size: 14.5px; font-weight: 800; word-break: break-word; }
+  .cloud-mem-st { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--card); color: var(--quiet); }
+  .cloud-mem-st.active { color: #1F7A4D; }
+  .cloud-mem-st.revoked { color: var(--danger-text); }
+  .cloud-mem-code { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .cloud-mem-code b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 17px; letter-spacing: .12em; word-break: break-all; }
+  .cloud-mem-code .btn { min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+  .cloud-mem-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cloud-mem-btns .btn { flex: 1 1 auto; min-height: 40px; padding: 0 10px; font-size: 12.5px; white-space: normal; line-height: 1.2; }
+  @media (prefers-color-scheme: dark) { .cloud-ok { color: #7BE0A8; } .cloud-badge.on { background: #17603C; } .cloud-mem-st.active { color: #7BE0A8; } }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase_sync.js"></script>
 </head>
 <body>
 
@@ -2538,6 +2565,13 @@
         <span class="pyr-b-txt">
           <b data-i18n="tileSettings">업종·기사·거래처·구독 설정</b>
         </span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </button>
+
+      <button type="button" class="pyr-banner pyr-slim" id="cloudOpenBtn" aria-label="실시간 공유·인증 열기">
+        <span class="pyr-b-ico" aria-hidden="true">☁️</span>
+        <span class="pyr-b-txt"><b>실시간 공유·인증</b></span>
+        <span class="cloud-badge" id="cloudBadge">로컬</span>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </button>
 
@@ -3016,6 +3050,17 @@
       <p class="note" data-i18n="noteSaved">입력한 작업일보·수금·지출 장부는 이 미니앱에 저장돼요.</p>
       <button type="button" class="lock-preview" id="lockPreviewBtn"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg><span data-i18n="lockPreview">잠금 화면 미리보기 (테스트)</span></button>
     </section>
+  </div>
+</div>
+
+<!-- ===== ☁️ 실시간 공유·인증 (Supabase) — 사장님 로그인 / 직원 초대코드 ===== -->
+<div class="backdrop" id="sheetCloud" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="cloudTitle">☁️ 실시간 공유·인증</h2>
+      <button type="button" class="icon-btn" id="cloudClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="form-stack" id="cloudBody"></div>
   </div>
 </div>
 
@@ -20489,6 +20534,451 @@
     }, 20000);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && shouldLock() && $('#lock').hidden) showLock(false);
+    });
+    /* 2027-01-02: ☁️ 실시간 공유·인증 (Supabase) — 선택 기능, 로그인 안 하면 로컬 모드 그대로 */
+    cloudInit();
+  }
+
+  /* ============================================================
+     2027-01-02: ☁️ 실시간 공유·인증 (Supabase) — 선택 기능
+     · 기본은 로컬 모드: 로그인하지 않으면 지금까지처럼 이 폰에만 저장(기존 화면·데이터 그대로)
+     · 사장님: 이메일 계정 → 회사 만들기(가업지게차 · 기본 5명) → 직원 초대코드 발급
+     · 직원: 초대코드 입장 → 이 폰에 1회 영구 등록(다른 폰은 서버가 device_mismatch 로 차단)
+     ※ 여기에는 공개 URL 과 publishable(공개) 키만 둔다. service_role/secret 키는 절대 넣지 않는다.
+     ============================================================ */
+  var SUPABASE_URL = 'https://sfvhypugietvhvmwynop.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9fa8w3afdepJWN6GR9YDHw_3cHwyQq3';
+  var cloudTab = 'owner';
+  var cloudStatus = null;
+  var cloudSig = '';
+  var cloudDirty = false;
+  var cloudMsg = '';
+  var cloudMsgKind = '';
+  var cloudMembers = null;
+  var cloudLastInvite = null;
+  var cloudArmed = '';
+  var cloudMembersLoading = false;
+
+  function cloudMod() {
+    return (typeof window.SupabaseSync === 'object' && window.SupabaseSync) ? window.SupabaseSync : null;
+  }
+  function cloudClient() {
+    var m = cloudMod();
+    try { return (m && m._internals && m._internals.getClient) ? m._internals.getClient() : null; } catch (e0) { return null; }
+  }
+  function cloudEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function cloudErrText(err) {
+    var m = cloudMod();
+    var code = (err && err.code) || '';
+    if (m && m.ERR_TEXT && code && m.ERR_TEXT[code]) return m.ERR_TEXT[code];
+    var raw = String((err && (err.message || err.detail || err)) || '').trim();
+    if (m && m.ERR_TEXT) {
+      var low = raw.toLowerCase();
+      for (var k in m.ERR_TEXT) {
+        if (Object.prototype.hasOwnProperty.call(m.ERR_TEXT, k) && low.indexOf(k) >= 0) return m.ERR_TEXT[k];
+      }
+    }
+    if (/invalid login credentials/i.test(raw)) return '이메일 또는 비밀번호가 맞지 않아요. 처음이면 [계정 만들기]를 눌러 주세요.';
+    if (/user already registered|already been registered/i.test(raw)) return '이미 가입된 이메일이에요. [로그인]을 눌러 주세요.';
+    if (/password should be at least|password.*6/i.test(raw)) return '비밀번호는 6자 이상으로 정해 주세요.';
+    if (/unable to validate email|invalid email/i.test(raw)) return '이메일 주소를 확인해 주세요.';
+    if (/rate limit|too many/i.test(raw)) return '너무 빨리 여러 번 시도했어요. 잠시 뒤에 다시 해 주세요.';
+    if (/anonymous/i.test(raw)) return 'Supabase 설정에서 익명 로그인을 켜야 직원 초대가 돼요.';
+    return raw || '잘 안 됐어요. 잠시 뒤에 다시 시도해 주세요.';
+  }
+  function cloudSetMsg(text, kind) {
+    cloudMsg = text || ''; cloudMsgKind = kind || '';
+    paintCloudSheet(true);
+  }
+  function cloudBadgeText(st) {
+    st = st || cloudStatus || {};
+    if (!cloudMod() || st.mode === 'local' || !st.signedIn) return '로컬';
+    if (!st.companyId) return '계정만';
+    return (st.member && st.member.role === 'owner') ? '☁️ 공유중' : '☁️ 직원';
+  }
+  function paintCloudBadge() {
+    var b = $('#cloudBadge'); if (!b) return;
+    var st = cloudStatus || {};
+    b.textContent = cloudBadgeText(st);
+    b.classList.toggle('on', !!(st.signedIn && st.companyId));
+  }
+  function cloudOnStatus(st) {
+    cloudStatus = st || null;
+    paintCloudBadge();
+    var sh = $('#sheetCloud');
+    if (sh && !sh.hidden) paintCloudSheet(false);
+  }
+  function cloudRealLabel(st) {
+    if (!st.signedIn || !st.companyId) return '';
+    if (st.realtime === 'joined') return '실시간 연결됨';
+    if (st.realtime === 'connecting') return '실시간 연결 중…';
+    if (st.realtime === 'error') return '실시간 재연결 중…';
+    return '실시간 꺼짐';
+  }
+  function paintCloudSheet(force) {
+    var body = $('#cloudBody'); if (!body) return;
+    var st = cloudStatus || {};
+    var mod = cloudMod();
+    var ae = document.activeElement;
+    var typing = !!(ae && body.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName));
+    var sig = [mod ? 1 : 0, st.mode || '', st.signedIn ? 1 : 0, st.companyId || '',
+      st.member ? (st.member.role + ':' + st.member.name + ':' + st.member.company_name + ':' + st.member.staff_limit + ':' + st.member.plan) : '',
+      st.realtime || '', st.pending || 0, st.lastError || '', cloudTab, cloudMsgKind, cloudMsg,
+      cloudMembers ? cloudMembers.length : -1, cloudLastInvite ? cloudLastInvite.invite_code : '', cloudArmed,
+      st.deviceLabel || '', (st.user && st.user.email) || ''].join('|');
+    if (!force && sig === cloudSig) return;
+    if (!force && typing) { cloudDirty = true; return; }
+    cloudSig = sig; cloudDirty = false;
+
+    if (!mod) {
+      body.innerHTML = '<p class="cloud-state">☁️ 연결 프로그램을 불러오지 못했어요. 인터넷이 되는 곳에서 다시 열어 주세요.\n지금은 이 폰에만 저장하는 로컬 모드로 그대로 쓸 수 있어요.</p>';
+      return;
+    }
+    if (st.mode === 'local') {
+      body.innerHTML = '<p class="cloud-state">☁️ ' + (st.reason === 'no_library' ? 'Supabase 연결 프로그램을 불러오지 못했어요(인터넷 확인).' : 'Supabase 주소·키가 아직 없어요.') + '\n지금은 이 폰에만 저장하는 로컬 모드로 그대로 쓸 수 있어요.</p>';
+      return;
+    }
+    var msgHtml = cloudMsg ? ('<p class="' + (cloudMsgKind === 'err' ? 'form-err' : 'cloud-ok') + '">' + cloudEsc(cloudMsg) + '</p>') : '';
+
+    if (!st.signedIn) {
+      var h1 = '<p class="cloud-state">지금은 <b>로컬 모드</b> — 로그인하지 않아도 이 폰에 그대로 저장돼요.\n로그인하면 회사 장부가 모든 폰에 <b>실시간</b>으로 같이 보여요.</p>';
+      h1 += '<div class="seg cloud-tabs" role="tablist">';
+      h1 += '<button type="button" data-ctab="owner" class="' + (cloudTab === 'owner' ? 'on' : '') + '">사장님 로그인</button>';
+      h1 += '<button type="button" data-ctab="staff" class="' + (cloudTab === 'staff' ? 'on' : '') + '">직원 초대코드</button>';
+      h1 += '</div>' + msgHtml;
+      if (cloudTab === 'staff') {
+        h1 += '<p class="hint">사장님께 받은 8자리 초대코드를 넣어 주세요. 이 폰에 한 번만 등록되고, 다른 폰에서는 같은 코드가 막혀요.</p>';
+        h1 += '<label class="fld"><span class="fld-l">초대코드</span><input class="input cloud-code" id="cloudInvite" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="예: ABCD2345"></label>';
+        h1 += '<button type="button" class="btn key big" id="cloudJoin">초대코드로 입장</button>';
+      } else {
+        h1 += '<label class="fld"><span class="fld-l">이메일</span><input class="input" id="cloudEmail" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소"></label>';
+        h1 += '<label class="fld"><span class="fld-l">비밀번호 <small>(처음이면 새로 정해요 · 6자 이상)</small></span><input class="input" id="cloudPw" type="password" autocomplete="current-password" placeholder="비밀번호"></label>';
+        h1 += '<div class="cloud-row"><button type="button" class="btn key" id="cloudSignIn">로그인</button><button type="button" class="btn" id="cloudSignUp">계정 만들기</button></div>';
+        h1 += '<button type="button" class="link-btn" id="cloudMagic">비밀번호 없이 로그인 링크 메일 받기</button>';
+        h1 += '<p class="hint">처음이면 [계정 만들기] → 회사 이름(가업지게차)을 확인하고 [회사 만들기]를 누르면 끝나요.</p>';
+      }
+      body.innerHTML = h1;
+      return;
+    }
+
+    if (!st.member) {
+      var h2 = '<p class="cloud-state">로그인됐어요 · ' + cloudEsc((st.user && st.user.email) || '') + '\n아직 회사가 없어요. 아래에서 회사를 만들면 실시간 공유가 시작돼요.</p>' + msgHtml;
+      h2 += '<label class="fld"><span class="fld-l">회사 이름</span><input class="input" id="cloudCoName" value="가업지게차" maxlength="40"></label>';
+      h2 += '<label class="fld"><span class="fld-l">사장님 이름</span><input class="input" id="cloudOwnerName" value="김차현" maxlength="20"></label>';
+      h2 += '<label class="fld"><span class="fld-l">인원 <small>(사장님 포함 · 기본 5명)</small></span><input class="input" id="cloudLimit" type="number" inputmode="numeric" min="1" max="100" value="5"></label>';
+      h2 += '<button type="button" class="btn key big" id="cloudCreate">회사 만들기 (실시간 공유 시작)</button>';
+      h2 += '<button type="button" class="link-btn" id="cloudSignOut">로그아웃</button>';
+      body.innerHTML = h2;
+      return;
+    }
+
+    var m = st.member || {};
+    var isOwner = m.role === 'owner';
+    var stLine = '회사: ' + (m.company_name || '') + '\n내 정보: ' + (isOwner ? '사장님' : '직원') + ' · ' + (m.name || '') +
+      '\n연결: ' + cloudRealLabel(st) + (st.pending ? (' · 올리는 중 ' + st.pending + '건') : '') +
+      '\n이 기기: ' + (st.deviceLabel || '') + '\n요금제: ' + (m.plan === 'paid' ? '유료' : '체험(무료)') + ' · 인원 ' + (m.staff_limit || 5) + '명까지';
+    var h3 = '<p class="cloud-state">' + cloudEsc(stLine) + '</p>' + msgHtml;
+    h3 += '<div class="cloud-row"><button type="button" class="btn" id="cloudSync">지금 맞추기</button><button type="button" class="btn" id="cloudSignOut">로그아웃</button></div>';
+    if (isOwner) {
+      h3 += '<p class="cloud-sec">직원 초대</p>';
+      h3 += '<label class="fld"><span class="fld-l">직원 이름</span><input class="input" id="cloudMName" maxlength="20" placeholder="예: 박직원"></label>';
+      h3 += '<label class="fld"><span class="fld-l">전화번호 <small>(선택)</small></span><input class="input" id="cloudMPhone" type="tel" inputmode="tel" placeholder="010-0000-0000"></label>';
+      h3 += '<button type="button" class="btn key big" id="cloudAddMember">직원 추가 · 초대코드 발급</button>';
+      if (cloudLastInvite) {
+        h3 += '<p class="cloud-ok">✅ ' + cloudEsc(cloudLastInvite.name) + ' 초대코드: <b>' + cloudEsc(cloudLastInvite.invite_code) + '</b> — 이 코드를 직원 폰에 넣어 주세요.</p>';
+      }
+      h3 += '<p class="cloud-sec">명단' + (cloudMembers ? (' · ' + cloudMembers.length + '명') : '') + '</p>';
+      if (!cloudMembers) {
+        h3 += '<p class="hint">' + (cloudMembersLoading ? '명단을 불러오는 중…' : '명단을 불러오지 못했어요. [지금 맞추기]를 눌러 보세요.') + '</p>';
+      } else if (!cloudMembers.length) {
+        h3 += '<p class="hint">아직 명단이 없어요.</p>';
+      } else {
+        h3 += '<div class="cloud-list">';
+        for (var i = 0; i < cloudMembers.length; i++) {
+          var mm = cloudMembers[i];
+          var stLabel = mm.status === 'active' ? '사용중' : mm.status === 'revoked' ? '정지됨' : (mm.device_id ? '재입장 대기' : '초대 대기');
+          h3 += '<div class="cloud-mem">';
+          h3 += '<div class="cloud-mem-top"><span class="cloud-mem-name">' + cloudEsc(mm.name || '(이름 없음)') + '</span><span class="cloud-mem-st ' + cloudEsc(mm.status) + '">' + (mm.role === 'owner' ? '사장님' : stLabel) + '</span></div>';
+          if (mm.role !== 'owner') {
+            h3 += '<div class="cloud-mem-code"><span class="fld-l">초대코드</span><b>' + cloudEsc(mm.invite_code || '') + '</b><button type="button" class="btn sm" data-cact="copy" data-mid="' + cloudEsc(mm.id) + '">복사</button></div>';
+            if (mm.device_label) h3 += '<p class="hint">기기: ' + cloudEsc(mm.device_label) + (mm.device_bound_at ? (' · ' + cloudEsc(String(mm.device_bound_at).slice(0, 10)) + ' 등록') : '') + '</p>';
+            h3 += '<div class="cloud-mem-btns">';
+            if (mm.status === 'active') {
+              h3 += '<button type="button" class="btn sm" data-cact="reset" data-mid="' + cloudEsc(mm.id) + '">' + (cloudArmed === 'reset:' + mm.id ? '한 번 더 → 기기 초기화' : '기기 초기화') + '</button>';
+            }
+            if (mm.status === 'revoked') {
+              h3 += '<button type="button" class="btn sm" data-cact="restore" data-mid="' + cloudEsc(mm.id) + '">되살리기</button>';
+            } else {
+              var rvLbl = mm.status === 'pending' ? '초대 취소' : '정지';
+              h3 += '<button type="button" class="btn sm danger" data-cact="revoke" data-mid="' + cloudEsc(mm.id) + '">' + (cloudArmed === 'revoke:' + mm.id ? ('한 번 더 → ' + rvLbl) : rvLbl) + '</button>';
+            }
+            h3 += '</div>';
+          }
+          h3 += '</div>';
+        }
+        h3 += '</div>';
+      }
+    } else {
+      h3 += '<p class="hint">직원으로 입장했어요. 사장님이 올린 장부가 이 폰에 실시간으로 같이 보여요. 폰을 바꾸면 사장님께 [기기 초기화]를 요청한 뒤 이 초대코드를 새 폰에 넣으세요.</p>';
+    }
+    body.innerHTML = h3;
+  }
+  async function cloudCopy(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e0) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e1) {}
+      document.body.removeChild(ta); return ok;
+    } catch (e2) { return false; }
+  }
+  async function cloudLoadMembers() {
+    var mod = cloudMod(); var st = mod && mod.getState ? mod.getState() : null;
+    if (!mod || !st || !st.signedIn || !st.companyId || !st.member || st.member.role !== 'owner') { cloudMembers = null; return; }
+    if (cloudMembersLoading) return;
+    cloudMembersLoading = true;
+    try {
+      var list = await mod.listMembers();
+      cloudMembers = Array.isArray(list) ? list : [];
+    } catch (e) {
+      cloudMembers = null;
+    } finally {
+      cloudMembersLoading = false;
+    }
+  }
+  async function cloudOwnerSignIn() {
+    var mod = cloudMod(); if (!mod) return;
+    var em = ($('#cloudEmail') && $('#cloudEmail').value || '').trim();
+    var pw = ($('#cloudPw') && $('#cloudPw').value || '');
+    if (!em) { cloudSetMsg('이메일을 넣어 주세요.', 'err'); return; }
+    if (!pw) { cloudSetMsg('비밀번호를 넣어 주세요.', 'err'); return; }
+    cloudSetMsg('로그인 중…', 'ok');
+    try {
+      await mod.signInWithPassword(em, pw);
+      cloudMsg = ''; cloudMsgKind = '';
+      var st0 = mod.getState();
+      if (st0 && st0.member && st0.member.role === 'owner') await cloudLoadMembers();
+      paintCloudSheet(true);
+    } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+  }
+  async function cloudOwnerSignUp() {
+    var mod = cloudMod(); var c = cloudClient();
+    if (!mod || !c) { cloudSetMsg('연결 프로그램을 불러오지 못했어요.', 'err'); return; }
+    var em = ($('#cloudEmail') && $('#cloudEmail').value || '').trim().toLowerCase();
+    var pw = ($('#cloudPw') && $('#cloudPw').value || '');
+    if (!em || em.indexOf('@') < 1) { cloudSetMsg('이메일 주소를 확인해 주세요.', 'err'); return; }
+    if (pw.length < 6) { cloudSetMsg('비밀번호는 6자 이상으로 정해 주세요.', 'err'); return; }
+    cloudSetMsg('계정을 만드는 중…', 'ok');
+    try {
+      var r = await c.auth.signUp({ email: em, password: pw });
+      if (r && r.error) throw r.error;
+      var sess = r && r.data && r.data.session;
+      if (!sess) {
+        cloudSetMsg('가입 확인 메일을 보냈어요. 메일함에서 링크를 누른 뒤 다시 열어 주세요.', 'ok');
+        return;
+      }
+      for (var i = 0; i < 30; i++) {
+        var st = mod.getState();
+        if (st && st.signedIn) break;
+        await new Promise(function (res) { setTimeout(res, 100); });
+      }
+      cloudMsg = ''; cloudMsgKind = '';
+      try { await mod.myMembership(); } catch (eM) {}
+      paintCloudSheet(true);
+    } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+  }
+  async function cloudMagicLink() {
+    var mod = cloudMod(); if (!mod) return;
+    var em = ($('#cloudEmail') && $('#cloudEmail').value || '').trim();
+    if (!em || em.indexOf('@') < 1) { cloudSetMsg('이메일 주소를 확인해 주세요.', 'err'); return; }
+    cloudSetMsg('로그인 링크를 보내는 중…', 'ok');
+    try {
+      await mod.signInOwner(em);
+      cloudSetMsg('로그인 링크를 메일로 보냈어요. 메일함에서 링크를 눌러 주세요. (같은 브라우저에서 열어야 로그인이 유지돼요)', 'ok');
+    } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+  }
+  async function cloudJoin() {
+    var mod = cloudMod(); if (!mod) return;
+    var el = $('#cloudInvite');
+    var code = String(el && el.value || '').replace(/\s+/g, '').toUpperCase();
+    if (!code) { cloudSetMsg('초대코드를 넣어 주세요.', 'err'); return; }
+    cloudSetMsg('초대코드를 확인하는 중…', 'ok');
+    try {
+      await mod.signInWithInvite(code);
+      cloudMsg = ''; cloudMsgKind = '';
+      toast('입장 완료 — 회사 장부를 실시간으로 같이 써요');
+      paintCloudSheet(true);
+    } catch (e) {
+      /* 초대 실패(잘못된 코드·다른 폰 등) — 방금 만든 익명 로그인은 다시 풀어 두어 직원이 코드만 다시 넣으면 되게 */
+      var st2 = mod.getState ? mod.getState() : null;
+      if (st2 && st2.signedIn && !st2.member && st2.user && st2.user.anonymous) {
+        try { await mod.signOut(); } catch (eS) {}
+      }
+      cloudTab = 'staff';
+      cloudSetMsg(cloudErrText(e), 'err');
+    }
+  }
+  async function cloudCreateCompany() {
+    var mod = cloudMod(); if (!mod) return;
+    var name = ($('#cloudCoName') && $('#cloudCoName').value || '').trim() || '가업지게차';
+    var owner = ($('#cloudOwnerName') && $('#cloudOwnerName').value || '').trim() || '사장님';
+    var lim = parseInt(($('#cloudLimit') && $('#cloudLimit').value) || '5', 10);
+    if (!(lim >= 1 && lim <= 100)) lim = 5;
+    cloudSetMsg('회사를 만드는 중…', 'ok');
+    try {
+      await mod.createCompany({ name: name, bizType: '', distMode: 'company', ownerName: owner, staffLimit: lim });
+      cloudMsg = ''; cloudMsgKind = '';
+      await cloudLoadMembers();
+      toast('회사 만들기 완료 — 이제 직원 초대코드를 발급할 수 있어요');
+      paintCloudSheet(true);
+    } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+  }
+  async function cloudAddMember() {
+    var mod = cloudMod(); if (!mod) return;
+    var nm = ($('#cloudMName') && $('#cloudMName').value || '').trim();
+    var ph = ($('#cloudMPhone') && $('#cloudMPhone').value || '').trim();
+    if (!nm) { cloudSetMsg('직원 이름을 넣어 주세요.', 'err'); return; }
+    cloudSetMsg('초대코드를 발급하는 중…', 'ok');
+    try {
+      var r = await mod.addMember({ name: nm, phone: ph || null });
+      cloudLastInvite = { name: (r && r.name) || nm, invite_code: (r && r.invite_code) || '' };
+      cloudMsg = '초대코드를 발급했어요. 직원 폰에 넣어 주세요.'; cloudMsgKind = 'ok';
+      await cloudLoadMembers();
+      paintCloudSheet(true);
+    } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+  }
+  async function cloudMemberAction(act, mid) {
+    var mod = cloudMod(); if (!mod || !mid) return;
+    if (act === 'copy') {
+      var hit = null;
+      for (var i = 0; cloudMembers && i < cloudMembers.length; i++) if (cloudMembers[i].id === mid) hit = cloudMembers[i];
+      var code = hit && hit.invite_code || '';
+      if (!code) return;
+      await cloudCopy(code);
+      cloudSetMsg('초대코드 ' + code + ' 를 복사했어요.', 'ok');
+      return;
+    }
+    if (act === 'reset') {
+      if (cloudArmed !== 'reset:' + mid) {
+        cloudArmed = 'reset:' + mid;
+        cloudMsg = '기기 초기화는 한 번 더 누르면 실행돼요. 그 직원 폰의 접속이 끊기고, 새 폰에서 같은 초대코드로 다시 들어올 수 있어요.'; cloudMsgKind = 'ok';
+        paintCloudSheet(true); return;
+      }
+      cloudArmed = '';
+      cloudSetMsg('기기 초기화하는 중…', 'ok');
+      try {
+        await mod.resetMemberDevice(mid); await cloudLoadMembers();
+        cloudSetMsg('기기를 초기화했어요. 직원이 새 폰에서 같은 초대코드로 다시 입장할 수 있어요.', 'ok');
+      } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+      return;
+    }
+    if (act === 'revoke') {
+      if (cloudArmed !== 'revoke:' + mid) {
+        cloudArmed = 'revoke:' + mid;
+        cloudMsg = '정지는 한 번 더 누르면 실행돼요. 그 직원 폰은 바로 접속이 끊겨요.'; cloudMsgKind = 'ok';
+        paintCloudSheet(true); return;
+      }
+      cloudArmed = '';
+      cloudSetMsg('정지하는 중…', 'ok');
+      try {
+        await mod.revokeMember(mid); await cloudLoadMembers();
+        cloudSetMsg('직원을 정지했어요. 그 폰에서는 더 이상 장부가 보이지 않아요.', 'ok');
+      } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+      return;
+    }
+    if (act === 'restore') {
+      cloudSetMsg('되살리는 중…', 'ok');
+      try {
+        await mod.restoreMember(mid); await cloudLoadMembers();
+        cloudSetMsg('되살렸어요. 그 직원이 같은 폰에서 초대코드를 다시 넣으면 들어와요.', 'ok');
+      } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+    }
+  }
+  async function cloudSyncNow() {
+    var mod = cloudMod(); if (!mod) return;
+    cloudSetMsg('맞추는 중…', 'ok');
+    try {
+      var r = await mod.syncNow();
+      if (r && r.ok) {
+        await cloudLoadMembers();
+        cloudSetMsg('서버와 맞췄어요.' + (r.pending ? (' 아직 올리는 중 ' + r.pending + '건') : ''), 'ok');
+      } else {
+        cloudSetMsg('맞추지 못했어요' + (r && r.reason === 'offline' ? ' — 인터넷을 확인해 주세요.' : (r && r.errors && r.errors.length ? ' (' + r.errors[0] + ')' : '')), 'err');
+      }
+    } catch (e) { cloudSetMsg(cloudErrText(e), 'err'); }
+  }
+  async function cloudSignOut() {
+    var mod = cloudMod(); if (!mod) return;
+    try { await mod.signOut(); } catch (e) {}
+    cloudMembers = null; cloudLastInvite = null; cloudArmed = ''; cloudMsg = ''; cloudMsgKind = '';
+    paintCloudSheet(true);
+  }
+  function openCloudSheet() {
+    cloudMsg = ''; cloudMsgKind = ''; cloudArmed = '';
+    paintCloudSheet(true);
+    openSheet($('#sheetCloud'));
+    cloudLoadMembers().then(function () { var sh = $('#sheetCloud'); if (sh && !sh.hidden) paintCloudSheet(true); });
+  }
+  function closeCloudSheet() { closeSheet($('#sheetCloud')); }
+  function cloudBind() {
+    var body = $('#cloudBody'); if (!body) return;
+    body.addEventListener('click', function (ev) {
+      var t = (ev.target && ev.target.closest) ? ev.target.closest('button') : null;
+      if (!t || !body.contains(t)) return;
+      var ctab = t.getAttribute('data-ctab');
+      if (ctab) { cloudTab = ctab; cloudMsg = ''; cloudMsgKind = ''; paintCloudSheet(true); return; }
+      var act = t.getAttribute('data-cact');
+      if (act) { cloudMemberAction(act, t.getAttribute('data-mid')); return; }
+      if (t.id === 'cloudSignIn') cloudOwnerSignIn();
+      else if (t.id === 'cloudSignUp') cloudOwnerSignUp();
+      else if (t.id === 'cloudMagic') cloudMagicLink();
+      else if (t.id === 'cloudJoin') cloudJoin();
+      else if (t.id === 'cloudCreate') cloudCreateCompany();
+      else if (t.id === 'cloudSync') cloudSyncNow();
+      else if (t.id === 'cloudSignOut') cloudSignOut();
+      else if (t.id === 'cloudAddMember') cloudAddMember();
+    });
+    body.addEventListener('focusout', function () {
+      setTimeout(function () { if (cloudDirty) paintCloudSheet(true); }, 0);
+    });
+  }
+  function cloudInit() {
+    /* 서버에서 받은 변경을 화면에 반영하는 다리 — 앱 메모리 배열을 다시 읽어온다 */
+    window.FieldLedgerBridge = {
+      reload: function () {
+        if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+        try { loadAll(); } catch (e0) {}
+        try { attLoad(); if (curView === 'support' && stmTab === 'att') paintAttAll(); } catch (e1) {}
+        try { render(); } catch (e2) {}
+      }
+    };
+    $('#cloudOpenBtn').addEventListener('click', openCloudSheet);
+    $('#cloudClose').addEventListener('click', closeCloudSheet);
+    $('#sheetCloud').addEventListener('click', function (ev) { if (ev.target === this) closeCloudSheet(); });
+    cloudBind();
+    var mod = cloudMod();
+    if (!mod) {
+      cloudStatus = { mode: 'local', reason: 'no_library', signedIn: false };
+      paintCloudBadge();
+      return;
+    }
+    paintCloudBadge();
+    mod.init({ url: SUPABASE_URL, anonKey: SUPABASE_PUBLISHABLE_KEY, onStatus: cloudOnStatus }).then(function (st) {
+      cloudStatus = st || cloudStatus;
+      paintCloudBadge();
+      if (st && st.signedIn && st.companyId && st.member && st.member.role === 'owner') {
+        cloudLoadMembers().then(function () { var sh = $('#sheetCloud'); if (sh && !sh.hidden) paintCloudSheet(true); });
+      }
+    }).catch(function () {
+      cloudStatus = { mode: 'local', reason: 'error', signedIn: false };
+      paintCloudBadge();
     });
   }
 
